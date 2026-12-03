@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { buildLandscapeIndex } from './lib.mjs';
 
@@ -56,9 +56,9 @@ test('adding a lifecycle record cannot change landscape counts or index contents
   } finally { fs.rmSync(file, { force: true }); }
 });
 
-test('both lifecycle pages render records and the empty state', { timeout: 30000 }, async () => {
-  const fixture = 'src/pages/lifecycle-empty-test.astro';
-  fs.writeFileSync(fixture, "---\nimport LifecyclePage from '../components/LifecyclePage.astro';\n---\n<LifecyclePage entries={[]} />\n", { flag: 'wx' });
+test('both Tomb pages render records and the empty state', { timeout: 30000 }, async () => {
+  const fixture = 'src/pages/tomb-empty-test.astro';
+  fs.writeFileSync(fixture, "---\nimport TombPage from '../components/TombPage.astro';\n---\n<TombPage entries={[]} />\n", { flag: 'wx' });
   const listener = createServer();
   await new Promise(resolve => listener.listen(0, '127.0.0.1', resolve));
   const port = listener.address().port;
@@ -67,20 +67,44 @@ test('both lifecycle pages render records and the empty state', { timeout: 30000
   try {
     let response;
     for (let i = 0; i < 80; i++) {
-      try { response = await fetch(`http://127.0.0.1:${port}/lifecycle-empty-test/`); if (response.ok) break; } catch {}
+      try { response = await fetch(`http://127.0.0.1:${port}/tomb-empty-test/`); if (response.ok) break; } catch {}
       await new Promise(resolve => setTimeout(resolve, 200));
     }
     assert.ok(response?.ok, 'Astro development server did not start');
-    assert.match(await response.text(), /No lifecycle records yet/);
-    for (const route of ['/lifecycle/', '/zh/lifecycle/']) {
+    assert.match(await response.text(), /No Tomb records yet/);
+    for (const route of ['/tomb/', '/zh/tomb/']) {
       const res = await fetch(`http://127.0.0.1:${port}${route}`);
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.match(html, /Heretic/);
       assert.match(html, /Vinay-Umrethe\/heretic/);
     }
+    for (const route of ['/lifecycle/', '/zh/lifecycle/']) {
+      assert.equal((await fetch(`http://127.0.0.1:${port}${route}`)).status, 404);
+    }
   } finally {
     server.kill();
     fs.rmSync(fixture, { force: true });
+  }
+});
+
+test('build emits the Tomb routes and accessible, consistently named map exports', { timeout: 60000 }, () => {
+  const out = fs.mkdtempSync('.tomb-build-');
+  try {
+    const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', out], { encoding: 'utf8' });
+    assert.equal(build.status, 0, build.stderr || build.stdout);
+    for (const prefix of ['', 'zh/']) {
+      assert.ok(fs.existsSync(`${out}/${prefix}tomb/index.html`));
+      assert.ok(!fs.existsSync(`${out}/${prefix}lifecycle/index.html`));
+      const html = fs.readFileSync(`${out}/${prefix}index.html`, 'utf8');
+      assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1);
+      assert.match(html, /<h2[^>]*id="lmap-title"[^>]*class="sr-only"/);
+      const title = prefix ? 'AI 原生全景图' : 'AI Native Landscape';
+      assert.ok(html.includes(`"title":"${title}"`), `map export title missing for ${prefix || 'en'}`);
+    }
+    const redirects = fs.readFileSync(`${out}/_redirects`, 'utf8');
+    assert.doesNotMatch(redirects, /^\/(?:zh\/)?tomb\/?\s/m);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
   }
 });

@@ -96,7 +96,7 @@ categories.forEach((category) => {
 const clientConfig = {
   lang,
   maxPoints: MAX_POINTS,
-  title: copy.lmapTitle,
+  title: lang === 'zh' ? copy.landscapeTitle : SITE.title,
   siteHost: new URL(SITE.url).host,
   summary: `${projectCount} ${copy.projects} · ${categories.length} ${copy.categories}`,
   labels: {
@@ -120,7 +120,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 <section class="lmap" id="landscape-map" data-lmap aria-labelledby="lmap-title">
   <div class="lmap__head">
     <div class="lmap__heading">
-      <h2 id="lmap-title">{copy.lmapTitle}</h2>
+      <h2 id="lmap-title" class="sr-only">{lang === 'zh' ? copy.landscapeTitle : SITE.title}</h2>
       <p class="lmap__stats">
         {landscape.projectCount} {copy.projects} · {listedCategoryCount} {copy.categories} ·{' '}
         <a href={localizedPath('/submit/', lang)}>{copy.submitProject}</a>
