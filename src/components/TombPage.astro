@@ -15,6 +15,16 @@ const groups = [
   { key: 'proposed', title: zh ? '提议移除' : 'Removal proposed', countLabel: zh ? '提议中' : 'Proposed' },
   { key: 'removed', title: zh ? '因其他原因移除' : 'Removed for other reasons', countLabel: zh ? '其他原因' : 'Other' },
 ];
+const proposalReasons = {
+  archived: zh ? '提议：仓库已归档。' : 'Proposed: repository archived.',
+  gone: zh ? '提议：仓库返回 404。' : 'Proposed: repository returned 404.',
+  inactive: zh ? '提议：项目不活跃。' : 'Proposed: project inactive.',
+  'end-of-life': zh ? '提议：项目已宣布终止。' : 'Proposed: project announced end of life.',
+};
+function proposalSourceLabel(url) {
+  const number = url.match(/\/(?:pull|issues)\/(\d+)\/?(?:[?#].*)?$/)?.[1];
+  return number ? `#${number}` : (zh ? '提议来源' : 'Proposal source');
+}
 const status = {
   archived: zh ? '已归档' : 'Archived',
   available: zh ? '可访问' : 'Available',
@@ -44,7 +54,7 @@ const status = {
           {items.map(entry => <article>
             <h3>{entry.checked.state === '404' ? <del>{entry.name}</del> : <a href={entry.repo}>{entry.name}</a>}</h3>
             <p class="meta">{entry.category} · {zh ? '收录' : 'Listed'} <a href={entry.listedSource}>{entry.listedDate}</a> – {entry.removedDate || (zh ? '提议中' : 'Proposed')}</p>
-            <p>{entry.outcome === 'proposed' ? (entry.proposalReason === 'gone' ? (zh ? '提议：仓库返回 404。' : 'Proposed: repository returned 404.') : (zh ? '提议：仓库已归档。' : 'Proposed: repository archived.')) : entry.outcome === 'archived' ? (zh ? '仓库已归档。' : 'Repository archived.') : entry.outcome === 'gone' ? (zh ? '仓库返回 404。' : 'Repository returned 404.') : (entry.note?.[lang] || (zh ? '原因未记录。' : 'Reason not recorded.'))} <a href={entry.removalSource}>{entry.outcome === 'proposed' ? '#65' : (zh ? '移除来源' : 'Removal source')}</a></p>
+            <p>{entry.outcome === 'proposed' ? (proposalReasons[entry.proposalReason] || (zh ? '提议：原因未记录。' : 'Proposed: reason not recorded.')) : entry.outcome === 'archived' ? (zh ? '仓库已归档。' : 'Repository archived.') : entry.outcome === 'gone' ? (zh ? '仓库返回 404。' : 'Repository returned 404.') : (entry.note?.[lang] || (zh ? '原因未记录。' : 'Reason not recorded.'))} {entry.outcome === 'removed' && entry.note && entry.noteSource && entry.noteSource !== entry.removalSource && <a href={entry.noteSource}>{zh ? '来源' : 'Source'}</a>} <a href={entry.removalSource}>{entry.outcome === 'proposed' ? proposalSourceLabel(entry.removalSource) : (zh ? '移除来源' : 'Removal source')}</a></p>
             {entry.note && entry.outcome !== 'removed' && <p>{entry.note[lang]} <a href={entry.noteSource}>{zh ? '来源' : 'Source'}</a></p>}
             {entry.firstFlag && <p class="meta">{zh ? '首次标记' : 'First flagged'}: <a href={entry.firstFlag.source}>{entry.firstFlag.date}</a></p>}
             <p class="meta">{zh ? '仓库状态' : 'Repository state'} ({entry.checkedDate}): {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</p>

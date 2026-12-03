@@ -18,7 +18,9 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
     assert.ok(['archived', 'available', '404', 'disabled', 'not checked'].includes(entry.checked.state));
     assert.ok(['archived', 'gone', 'removed', 'proposed'].includes(entry.outcome));
     if (entry.outcome === 'proposed') {
-      assert.ok(['archived', 'gone'].includes(entry.proposalReason), `${entry.slug} needs a valid proposal reason`);
+      if (Object.hasOwn(entry, 'proposalReason')) {
+        assert.ok(['archived', 'gone', 'inactive', 'end-of-life'].includes(entry.proposalReason), `${entry.slug} needs a valid proposal reason`);
+      }
     } else {
       assert.ok(!Object.hasOwn(entry, 'proposalReason'), `${entry.slug} must not have a proposal reason`);
     }
@@ -59,6 +61,20 @@ test('adding a lifecycle record cannot change landscape counts or index contents
 test('both Tomb pages render records and the empty state', { timeout: 30000 }, async () => {
   const fixture = 'src/pages/tomb-empty-test.astro';
   fs.writeFileSync(fixture, "---\nimport TombPage from '../components/TombPage.astro';\n---\n<TombPage entries={[]} />\n", { flag: 'wx' });
+  const casesFixtures = ['en', 'zh'].map(lang => `src/pages/tomb-cases-${lang}-test.astro`);
+  const base = { repo: 'https://example.test/repo', category: 'agents', listedDate: '2026-01-01', listedSource: 'https://example.test/listed', removedDate: null, checked: { state: 'available' }, checkedDate: '2026-12-03' };
+  const cases = [
+    { ...base, name: 'Archived case', outcome: 'proposed', proposalReason: 'archived', removalSource: 'https://example.test/owner/repo/pull/42' },
+    { ...base, name: 'Gone case', outcome: 'proposed', proposalReason: 'gone', removalSource: 'https://example.test/owner/repo/issues/99?ref=test' },
+    { ...base, name: 'Inactive case', outcome: 'proposed', proposalReason: 'inactive', removalSource: 'https://example.test/owner/repo/pull/44/' },
+    { ...base, name: 'End case', outcome: 'proposed', proposalReason: 'end-of-life', removalSource: 'https://example.test/owner/repo/pull/45' },
+    { ...base, name: 'Unknown case', outcome: 'proposed', removalSource: 'https://example.test/proposal' },
+    { ...base, name: 'Removed case', outcome: 'removed', removedDate: '2026-11-25', removalSource: 'https://example.test/removal', noteSource: 'https://example.test/note', note: { en: 'Reason from source.', zh: '来自来源的原因。' } },
+    { ...base, name: 'Same source case', outcome: 'removed', removedDate: '2026-11-25', removalSource: 'https://example.test/shared', noteSource: 'https://example.test/shared', note: { en: 'Same source reason.', zh: '同一来源原因。' } },
+  ];
+  for (const [index, lang] of ['en', 'zh'].entries()) {
+    fs.writeFileSync(casesFixtures[index], `---\nimport TombPage from '../components/TombPage.astro';\nconst entries = ${JSON.stringify(cases)};\n---\n<TombPage entries={entries} lang="${lang}" />\n`, { flag: 'wx' });
+  }
   const listener = createServer();
   await new Promise(resolve => listener.listen(0, '127.0.0.1', resolve));
   const port = listener.address().port;
@@ -82,9 +98,29 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
     for (const route of ['/lifecycle/', '/zh/lifecycle/']) {
       assert.equal((await fetch(`http://127.0.0.1:${port}${route}`)).status, 404);
     }
+    for (const lang of ['en', 'zh']) {
+      const res = await fetch(`http://127.0.0.1:${port}/tomb-cases-${lang}-test/`);
+      assert.equal(res.status, 200);
+      const articles = (await res.text()).match(/<article\b[\s\S]*?<\/article>/g) || [];
+      const article = name => { const result = articles.find(item => item.includes(name)); assert.ok(result, name); return result; };
+      assert.ok(article('Archived case').includes(lang === 'zh' ? '仓库已归档' : 'repository archived'), article('Archived case'));
+      assert.ok(article('Archived case').includes('#42'));
+      assert.ok(article('Gone case').includes(lang === 'zh' ? '仓库返回 404' : 'repository returned 404'));
+      assert.ok(article('Gone case').includes('#99'));
+      assert.ok(article('Inactive case').includes(lang === 'zh' ? '项目不活跃' : 'project inactive'));
+      assert.ok(article('End case').includes(lang === 'zh' ? '项目已宣布终止' : 'project announced end of life'));
+      assert.ok(article('Unknown case').includes(lang === 'zh' ? '原因未记录' : 'reason not recorded'));
+      assert.ok(article('Unknown case').includes(lang === 'zh' ? '提议来源' : 'Proposal source'));
+      const removed = article('Removed case');
+      assert.equal((removed.match(/https:\/\/example\.test\/note/g) || []).length, 1);
+      assert.equal((removed.match(/https:\/\/example\.test\/removal/g) || []).length, 1);
+      assert.equal((removed.match(new RegExp(lang === 'zh' ? '来自来源的原因' : 'Reason from source', 'g')) || []).length, 1);
+      assert.equal((article('Same source case').match(/https:\/\/example\.test\/shared/g) || []).length, 1);
+    }
   } finally {
     server.kill();
     fs.rmSync(fixture, { force: true });
+    for (const path of casesFixtures) fs.rmSync(path, { force: true });
   }
 });
 
