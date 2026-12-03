@@ -482,6 +482,7 @@
   },
   {
     "slug": "aworld",
+    "proposalReason": "archived",
     "catalogSlug": "aworld",
     "name": "AWorld",
     "repo": "https://github.com/inclusionai/aworld",
@@ -500,6 +501,7 @@
   },
   {
     "slug": "beta9",
+    "proposalReason": "gone",
     "catalogSlug": "beta9",
     "name": "Beta9",
     "repo": "https://github.com/beam-cloud/beta9",
@@ -516,6 +518,7 @@
   },
   {
     "slug": "heretic",
+    "proposalReason": "archived",
     "catalogSlug": "heretic",
     "name": "Heretic",
     "repo": "https://github.com/p-e-w/heretic",

@@ -17,6 +17,11 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
     assert.ok(date(entry.checkedDate));
     assert.ok(['archived', 'available', '404', 'disabled', 'not checked'].includes(entry.checked.state));
     assert.ok(['archived', 'gone', 'removed', 'proposed'].includes(entry.outcome));
+    if (entry.outcome === 'proposed') {
+      assert.ok(['archived', 'gone'].includes(entry.proposalReason), `${entry.slug} needs a valid proposal reason`);
+    } else {
+      assert.ok(!Object.hasOwn(entry, 'proposalReason'), `${entry.slug} must not have a proposal reason`);
+    }
     if (entry.note) assert.ok(entry.note.en && entry.note.zh && entry.noteSource);
     if (entry.successor) assert.ok(entry.successor.en && entry.successor.zh && entry.successor.source);
     if (entry.firstFlag) assert.ok(date(entry.firstFlag.date) && entry.firstFlag.source);
