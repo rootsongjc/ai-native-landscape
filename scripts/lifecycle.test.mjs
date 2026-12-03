@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
+import { runInNewContext } from 'node:vm';
 import { buildLandscapeIndex } from './lib.mjs';
 
 const entries = JSON.parse(fs.readFileSync('data/lifecycle/records.json', 'utf8'));
@@ -56,6 +57,31 @@ test('adding a lifecycle record cannot change landscape counts or index contents
     assert.deepEqual(after.projects.map(project => project.slug), before.projects.map(project => project.slug));
     assert.deepEqual(Object.fromEntries(Object.entries(after.byCategory).map(([k, v]) => [k, v.length])), Object.fromEntries(Object.entries(before.byCategory).map(([k, v]) => [k, v.length])));
   } finally { fs.rmSync(file, { force: true }); }
+});
+
+test('Tomb outcome filters show the selected group, empty state and all records', () => {
+  const groups = [{ tombGroup: 'archived', count: '2' }, { tombGroup: 'gone', count: '1' }, { tombGroup: 'proposed', count: '0' }, { tombGroup: 'removed', count: '1' }].map(dataset => ({ dataset, hidden: Number(dataset.count) === 0 }));
+  const filters = ['all', 'archived', 'gone', 'proposed', 'removed'].map(key => ({
+    dataset: { tombFilter: key }, attrs: {},
+    addEventListener(type, handler) { this.click = handler; },
+    setAttribute(name, value) { this.attrs[name] = value; },
+    removeAttribute(name) { delete this.attrs[name]; },
+  }));
+  const empty = { hidden: true };
+  const root = { querySelectorAll: selector => selector === '[data-tomb-filter]' ? filters : groups, querySelector: () => empty };
+  const source = fs.readFileSync('src/components/TombPage.astro', 'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(source);
+  runInNewContext(source, { document: { querySelector: () => root } });
+  const click = key => filters.find(filter => filter.dataset.tombFilter === key).click({ preventDefault() {} });
+  click('gone');
+  assert.deepEqual(groups.filter(group => !group.hidden).map(group => group.dataset.tombGroup), ['gone']);
+  assert.equal(filters.find(filter => filter.dataset.tombFilter === 'gone').attrs['aria-current'], 'true');
+  click('proposed');
+  assert.ok(groups.every(group => group.hidden));
+  assert.equal(empty.hidden, false);
+  click('all');
+  assert.deepEqual(groups.filter(group => !group.hidden).map(group => group.dataset.tombGroup), ['archived', 'gone', 'removed']);
+  assert.equal(empty.hidden, true);
 });
 
 test('both Tomb pages render records and the empty state', { timeout: 30000 }, async () => {
