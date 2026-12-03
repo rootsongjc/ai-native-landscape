@@ -482,15 +482,14 @@
   },
   {
     "slug": "aworld",
-    "proposalReason": "archived",
     "catalogSlug": "aworld",
     "name": "AWorld",
     "repo": "https://github.com/inclusionai/aworld",
     "category": "agents",
     "listedDate": "2026-05-29",
     "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
-    "outcome": "proposed",
-    "removedDate": null,
+    "outcome": "archived",
+    "removedDate": "2026-12-03",
     "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
     "checked": {
       "state": "archived",
@@ -501,15 +500,14 @@
   },
   {
     "slug": "beta9",
-    "proposalReason": "gone",
     "catalogSlug": "beta9",
     "name": "Beta9",
     "repo": "https://github.com/beam-cloud/beta9",
     "category": "inference-serving",
     "listedDate": "2026-05-29",
     "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
-    "outcome": "proposed",
-    "removedDate": null,
+    "outcome": "gone",
+    "removedDate": "2026-12-03",
     "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
     "checked": {
       "state": "404"
@@ -518,15 +516,14 @@
   },
   {
     "slug": "heretic",
-    "proposalReason": "archived",
     "catalogSlug": "heretic",
     "name": "Heretic",
     "repo": "https://github.com/p-e-w/heretic",
     "category": "training-optimization",
     "listedDate": "2026-05-29",
     "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
-    "outcome": "proposed",
-    "removedDate": null,
+    "outcome": "archived",
+    "removedDate": "2026-12-03",
     "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
     "checked": {
       "state": "archived",
