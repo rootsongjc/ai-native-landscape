@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import records from '../../data/lifecycle/records.json';
+import { localizedPath } from '../lib/landscape.mjs';
+
+const { lang = 'en', entries = records } = Astro.props;
+const zh = lang === 'zh';
+const title = zh ? '项目生命周期' : 'Project lifecycles';
+const groups = [
+  { key: 'proposed', title: zh ? '提议移除' : 'Removal proposed' },
+  { key: 'archived', title: zh ? '移除时仓库已归档' : 'Repository archived at removal' },
+  { key: 'gone', title: zh ? '移除时仓库不可访问' : 'Repository returned 404 at removal' },
+  { key: 'removed', title: zh ? '其他移除' : 'Other removals' },
+];
+const status = {
+  archived: zh ? '已归档' : 'Archived',
+  available: zh ? '可访问' : 'Available',
+  '404': zh ? '返回 404（可能为私有或不可访问）' : '404 (may be private or inaccessible)',
+  disabled: zh ? '已禁用' : 'Disabled',
+  'not checked': zh ? '未检查' : 'Not checked',
+};
+---
+<BaseLayout title={title} description={title} canonical={localizedPath('/lifecycle/', lang)} lang={lang}>
+  <main class="lifecycle">
+    <header>
+      <h1>{title}</h1>
+      <p>{zh ? '这里记录离开全景图的项目，以及尚未合并的移除提议；这些记录不属于项目目录。仓库的终结、项目的终结和技术路线的终结是不同的事。' : 'A record of projects that left the Landscape, including removals not yet merged. These records are outside the catalog. The end of a repository, a project, and a technical line are different things.'}</p>
+    </header>
+    {entries.length === 0 && <p>{zh ? '暂无生命周期记录。' : 'No lifecycle records yet.'}</p>}
+    {groups.map(group => {
+      const items = entries.filter(entry => entry.outcome === group.key).sort((a, b) => (b.removedDate || '').localeCompare(a.removedDate || '') || a.name.localeCompare(b.name));
+      return items.length > 0 && <section>
+        <h2>{group.title}</h2>
+        <div class="records">
+          {items.map(entry => <article>
+            <h3>{entry.checked.state === '404' ? <del>{entry.name}</del> : <a href={entry.repo}>{entry.name}</a>}</h3>
+            <p class="meta">{entry.category} · {zh ? '收录' : 'Listed'} <a href={entry.listedSource}>{entry.listedDate}</a> – {entry.removedDate || (zh ? '提议中' : 'Proposed')}</p>
+            <p>{entry.outcome === 'proposed' ? (entry.slug === 'beta9' ? (zh ? '提议：仓库返回 404。' : 'Proposed: repository returned 404.') : (zh ? '提议：仓库已归档。' : 'Proposed: repository archived.')) : entry.outcome === 'archived' ? (zh ? '仓库已归档。' : 'Repository archived.') : entry.outcome === 'gone' ? (zh ? '仓库返回 404。' : 'Repository returned 404.') : (entry.note?.[lang] || (zh ? '原因未记录。' : 'Reason not recorded.'))} <a href={entry.removalSource}>{entry.outcome === 'proposed' ? '#65' : (zh ? '移除来源' : 'Removal source')}</a></p>
+            {entry.note && entry.outcome !== 'removed' && <p>{entry.note[lang]} <a href={entry.noteSource}>{zh ? '来源' : 'Source'}</a></p>}
+            {entry.firstFlag && <p class="meta">{zh ? '首次标记' : 'First flagged'}: <a href={entry.firstFlag.source}>{entry.firstFlag.date}</a></p>}
+            <p class="meta">{zh ? '仓库状态' : 'Repository state'} ({entry.checkedDate}): {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</p>
+            {entry.successor && <p>{zh ? '继承关系' : 'Successor'}: <a href={entry.successor.repo}>{entry.successor.repo.replace('https://github.com/', '')}</a> — {entry.successor[lang]} (<a href={entry.successor.source}>{zh ? '来源' : 'source'}</a>)</p>}
+          </article>)}
+        </div>
+      </section>;
+    })}
+  </main>
+</BaseLayout>
+<style>
+  .lifecycle { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; }
+  header p { color: var(--muted); line-height: 1.6; max-width: 680px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 1.32rem; margin: 0 0 16px; }
+  .records { display: grid; gap: 12px; }
+  article { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+  h3 { margin: 0 0 8px; font-size: 1.02rem; }
+  article p { margin: 6px 0 0; line-height: 1.5; font-size: .9rem; }
+  .meta { color: var(--muted); font-size: .82rem; }
+  a { color: var(--accent); }
+  @media (max-width: 720px) { .lifecycle { padding: 24px 16px 48px; } section { margin-top: 32px; } }
+</style>

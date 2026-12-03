@@ -1,0 +1,569 @@
+[
+  {
+    "slug": "acontext",
+    "catalogSlug": "acontext",
+    "name": "Acontext",
+    "repo": "https://github.com/memodb-io/acontext",
+    "category": "rag-knowledge",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "memodb-io/Acontext",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-26",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/4f2da07cb17d67531b1399c7ffc972559d0a2246"
+    }
+  },
+  {
+    "slug": "agent-framework",
+    "catalogSlug": "agent-framework",
+    "name": "Agent Framework",
+    "repo": "https://github.com/microsoft/agent-framework",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "gone",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "available",
+      "fullName": "microsoft/agent-framework",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-22",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/6d3a181f13d6b9ca2d3c2c8d33fcc51e4d954d98"
+    }
+  },
+  {
+    "slug": "airweave",
+    "catalogSlug": "airweave",
+    "name": "Airweave",
+    "repo": "https://github.com/airweave-ai/airweave",
+    "category": "rag-knowledge",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "airweave-ai/airweave",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "autogen",
+    "catalogSlug": "autogen",
+    "name": "AutoGen",
+    "repo": "https://github.com/microsoft/autogen",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "microsoft/autogen",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-24",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/e70fd670593fbe63d60a90adad5db8ac46e708c8"
+    }
+  },
+  {
+    "slug": "daytona",
+    "catalogSlug": "daytona",
+    "name": "Daytona",
+    "repo": "https://github.com/daytonaio/daytona",
+    "category": "inference-serving",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "daytonaio/daytona",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "deepseek-reasonix",
+    "catalogSlug": "deepseek-reasonix",
+    "name": "DeepSeek-Reasonix",
+    "repo": "https://github.com/esengine/DeepSeek-Reasonix",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-30",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/253b6f7a0ee4d9bb8ae218858cc0f9765bffaf82",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "esengine/DeepSeek-Reasonix",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-21",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/0e11017c3b6fb50853673f7fd9f2fcf079b7c804"
+    }
+  },
+  {
+    "slug": "flowise",
+    "catalogSlug": "flowise",
+    "name": "Flowise",
+    "repo": "https://github.com/flowiseai/flowise",
+    "category": "applications-products",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "FlowiseAI/Flowise",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "free-llm-api-resources",
+    "catalogSlug": "free-llm-api-resources",
+    "name": "Free LLM API resources",
+    "repo": "https://github.com/cheahjs/free-llm-api-resources",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "gone",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "404"
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "git-worktree-runner",
+    "catalogSlug": "git-worktree-runner",
+    "name": "gtr — Git Worktree Runner",
+    "repo": "https://github.com/coderabbitai/git-worktree-runner",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "coderabbitai/git-worktree-runner",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-24",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/e70fd670593fbe63d60a90adad5db8ac46e708c8"
+    }
+  },
+  {
+    "slug": "hiclaw",
+    "catalogSlug": "hiclaw",
+    "name": "HiClaw",
+    "repo": "https://github.com/higress-group/hiclaw",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "gone",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "404"
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "kimi-cli",
+    "catalogSlug": "kimi-cli",
+    "name": "kimi-cli",
+    "repo": "https://github.com/moonshotai/kimi-cli",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "MoonshotAI/kimi-cli",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "klavis",
+    "catalogSlug": "klavis",
+    "name": "Klavis",
+    "repo": "https://github.com/klavis-ai/klavis",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "Klavis-AI/klavis",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-21",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/0e11017c3b6fb50853673f7fd9f2fcf079b7c804"
+    }
+  },
+  {
+    "slug": "ml-intern",
+    "catalogSlug": "ml-intern",
+    "name": "ML Intern",
+    "repo": "https://github.com/huggingface/ml-intern",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "huggingface/ml-intern",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "om1",
+    "catalogSlug": "om1",
+    "name": "OM1",
+    "repo": "https://github.com/openmind/om1",
+    "category": "inference-serving",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "OpenMind/OM1",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-21",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/0e11017c3b6fb50853673f7fd9f2fcf079b7c804"
+    }
+  },
+  {
+    "slug": "onnxruntime",
+    "catalogSlug": "onnxruntime",
+    "name": "ONNX Runtime",
+    "repo": "https://github.com/microsoft/onnxruntime",
+    "category": "inference-serving",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "gone",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "404"
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-11-24",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/e70fd670593fbe63d60a90adad5db8ac46e708c8"
+    }
+  },
+  {
+    "slug": "open-deep-research",
+    "catalogSlug": "open-deep-research",
+    "name": "Open Deep Research",
+    "repo": "https://github.com/langchain-ai/open_deep_research",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "langchain-ai/open_deep_research",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-10-19",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/3a3a47af02936fa96267b556dd55da0724a2dfc9"
+    }
+  },
+  {
+    "slug": "roo-code",
+    "catalogSlug": "roo-code",
+    "name": "Roo Code",
+    "repo": "https://github.com/roocodeinc/roo-code",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "RooCodeInc/Roo-Code",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-06-05",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/607866ab5e50e8a5dca5f7ec7c21303df8ffe7ee"
+    }
+  },
+  {
+    "slug": "vanna",
+    "catalogSlug": "vanna",
+    "name": "Vanna",
+    "repo": "https://github.com/vanna-ai/vanna",
+    "category": "rag-knowledge",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "vanna-ai/vanna",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-06-05",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/607866ab5e50e8a5dca5f7ec7c21303df8ffe7ee"
+    }
+  },
+  {
+    "slug": "vscode-copilot-chat",
+    "catalogSlug": "vscode-copilot-chat",
+    "name": "VSCode Copilot Chat",
+    "repo": "https://github.com/microsoft/vscode-copilot-chat",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/61",
+    "checked": {
+      "state": "archived",
+      "fullName": "microsoft/vscode-copilot-chat",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "firstFlag": {
+      "date": "2026-06-05",
+      "source": "https://github.com/rootsongjc/ai-native-landscape/commit/607866ab5e50e8a5dca5f7ec7c21303df8ffe7ee"
+    }
+  },
+  {
+    "slug": "deepanalyze",
+    "catalogSlug": "deepanalyze",
+    "name": "DeepAnalyze",
+    "repo": "https://github.com/ruc-datalab/deepanalyze",
+    "category": "applications-products",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "removed",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55",
+    "checked": {
+      "state": "available",
+      "fullName": "ruc-datalab/DeepAnalyze",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "note": {
+      "en": "Removed because the catalog does not list foundation models.",
+      "zh": "因全景图不收录基础模型而移除。"
+    },
+    "noteSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55"
+  },
+  {
+    "slug": "gpt-oss",
+    "catalogSlug": "gpt-oss",
+    "name": "gpt-oss",
+    "repo": "https://github.com/openai/gpt-oss",
+    "category": "inference-serving",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "removed",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55",
+    "checked": {
+      "state": "available",
+      "fullName": "openai/gpt-oss",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "note": {
+      "en": "Removed because the catalog does not list foundation models.",
+      "zh": "因全景图不收录基础模型而移除。"
+    },
+    "noteSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55"
+  },
+  {
+    "slug": "memt-1-0",
+    "catalogSlug": "memt-1-0",
+    "name": "MemT-1.0",
+    "repo": "https://github.com/MemTensor/MemT-1.0",
+    "category": "rag-knowledge",
+    "listedDate": "2026-10-21",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/fa219606fab715832b6e8882df82ac87d85c127c",
+    "outcome": "removed",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55",
+    "checked": {
+      "state": "available",
+      "fullName": "MemTensor/MemT-1.0",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "note": {
+      "en": "Removed because the catalog does not list foundation models.",
+      "zh": "因全景图不收录基础模型而移除。"
+    },
+    "noteSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55"
+  },
+  {
+    "slug": "aworld",
+    "catalogSlug": "aworld",
+    "name": "AWorld",
+    "repo": "https://github.com/inclusionai/aworld",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "proposed",
+    "removedDate": null,
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
+    "checked": {
+      "state": "archived",
+      "fullName": "inclusionAI/AWorld",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03"
+  },
+  {
+    "slug": "beta9",
+    "catalogSlug": "beta9",
+    "name": "Beta9",
+    "repo": "https://github.com/beam-cloud/beta9",
+    "category": "inference-serving",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "proposed",
+    "removedDate": null,
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
+    "checked": {
+      "state": "404"
+    },
+    "checkedDate": "2026-12-03"
+  },
+  {
+    "slug": "heretic",
+    "catalogSlug": "heretic",
+    "name": "Heretic",
+    "repo": "https://github.com/p-e-w/heretic",
+    "category": "training-optimization",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "proposed",
+    "removedDate": null,
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/65",
+    "checked": {
+      "state": "archived",
+      "fullName": "p-e-w/heretic",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "note": {
+      "en": "The original maintainer archived the repository and named no successor; the community is attempting to continue the project.",
+      "zh": "原维护者归档了仓库，未指定继任者；社区正在尝试延续项目。"
+    },
+    "noteSource": "https://github.com/rootsongjc/website/pull/388",
+    "successor": {
+      "repo": "https://github.com/Vinay-Umrethe/heretic",
+      "en": "Community continuation",
+      "zh": "社区续作",
+      "source": "https://github.com/Vinay-Umrethe/heretic#readme"
+    }
+  },
+  {
+    "slug": "phoenix-elixir",
+    "catalogSlug": "phoenix",
+    "name": "Phoenix",
+    "repo": "https://github.com/phoenixframework/phoenix",
+    "category": "training-optimization",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "removed",
+    "removedDate": "2026-11-25",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55",
+    "checked": {
+      "state": "available",
+      "fullName": "phoenixframework/phoenix",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-03",
+    "note": {
+      "en": "The entry incorrectly pointed to the Elixir web framework and was corrected to Arize AI Phoenix, a different project.",
+      "zh": "原条目误指 Elixir Web 框架，后更正为不同的项目 Arize AI Phoenix。"
+    },
+    "noteSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55"
+  }
+]
