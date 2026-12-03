@@ -4,10 +4,12 @@ import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { runInNewContext } from 'node:vm';
-import { buildLandscapeIndex } from './lib.mjs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const entries = JSON.parse(fs.readFileSync('data/lifecycle/records.json', 'utf8'));
 const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+const noRemovalDate = value => value === null || value === undefined;
 
 test('lifecycle records are sourced, unique, bilingual, dated and separated from the catalog', () => {
   assert.equal(new Set(entries.map(entry => entry.slug)).size, entries.length);
@@ -31,7 +33,7 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
     for (const lang of ['en', 'zh']) {
       const file = `data/projects/${entry.catalogSlug}.${lang}.md`;
       if (entry.outcome === 'proposed') {
-        assert.equal(entry.removedDate, null);
+        assert.ok(noRemovalDate(entry.removedDate));
         assert.ok(fs.existsSync(file));
       } else {
         assert.ok(date(entry.removedDate));
@@ -47,16 +49,36 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
   }
 });
 
+test('proposed records can omit the removal date or set it to null', () => {
+  assert.ok(noRemovalDate(undefined));
+  assert.ok(noRemovalDate(null));
+  assert.ok(!noRemovalDate('2026-12-03'));
+  assert.ok(!noRemovalDate(''));
+});
+
 test('adding a lifecycle record cannot change landscape counts or index contents', () => {
-  const before = buildLandscapeIndex();
-  const file = 'data/lifecycle/__count-test.json';
+  const root = fs.mkdtempSync(path.join(process.cwd(), '.tomb-isolation-'));
   try {
-    fs.writeFileSync(file, JSON.stringify({ slug: '__lifecycle-only__' }), { flag: 'wx' });
-    const after = buildLandscapeIndex();
-    assert.equal(after.projectCount, before.projectCount);
-    assert.deepEqual(after.projects.map(project => project.slug), before.projects.map(project => project.slug));
-    assert.deepEqual(Object.fromEntries(Object.entries(after.byCategory).map(([k, v]) => [k, v.length])), Object.fromEntries(Object.entries(before.byCategory).map(([k, v]) => [k, v.length])));
-  } finally { fs.rmSync(file, { force: true }); }
+    const data = path.join(root, 'data');
+    fs.mkdirSync(path.join(data, 'lifecycle'), { recursive: true });
+    fs.symlinkSync(path.resolve('data/projects'), path.join(data, 'projects'), 'dir');
+    for (const name of ['categories.yaml', 'signals.json']) {
+      fs.symlinkSync(path.resolve('data', name), path.join(data, name));
+    }
+    const file = path.join(data, 'lifecycle', 'records.json');
+    const moduleUrl = pathToFileURL(path.resolve('scripts/lib.mjs')).href;
+    const code = `import { buildLandscapeIndex } from ${JSON.stringify(moduleUrl)}; const x = buildLandscapeIndex(); console.log(JSON.stringify({ count: x.projectCount, slugs: x.projects.map(p => p.slug), categories: Object.fromEntries(Object.entries(x.byCategory).map(([k, v]) => [k, v.length])) }));`;
+    const index = () => {
+      const child = spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: root, encoding: 'utf8' });
+      assert.equal(child.status, 0, child.stderr);
+      return JSON.parse(child.stdout);
+    };
+    fs.writeFileSync(file, JSON.stringify(entries));
+    const before = index();
+    const added = { ...entries[0], slug: 'test-lifecycle-only', catalogSlug: 'test-lifecycle-only', name: 'Test lifecycle only', repo: 'https://github.com/example/test-lifecycle-only' };
+    fs.writeFileSync(file, JSON.stringify([...entries, added]));
+    assert.deepEqual(index(), before);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('Tomb outcome filters show the selected group, empty state and all records', () => {
