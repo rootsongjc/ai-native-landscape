@@ -106,6 +106,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
 
     // One deadline covers the request and the body read. A newer request cancels the old one silently; a timeout is reported.
     const REQUEST_TIMEOUT_MS = 8000;
+    const GRAPH_MAX_ROWS = 18;
     const timedOut = new WeakSet<AbortController>();
     const fetchText = (url: string, request: AbortController) => {
       let timer = 0;
@@ -181,6 +182,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       }
       update();
     }
+    const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;
     const loadOverflow = (target: HTMLElement) => {
       const pending = Number(target.dataset.overflow || 0);
       if (!pending) return Promise.resolve(true);
@@ -277,18 +279,28 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       active.querySelector('[data-visible-count]')!.textContent=String(visible.length);
       const expand=active.querySelector<HTMLButtonElement>('[data-expand]');
       if(expand){expand.hidden=total<=DEFAULT_NEIGHBORS;expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?copy.less:`${copy.more} (+${total-DEFAULT_NEIGHBORS})`;}
-      const nodes = [...active.querySelectorAll<HTMLElement>('[data-node]')];
+      // The graph keeps at most GRAPH_MAX_ROWS neighbors per side so that hub projects stay readable; the list has all of them.
+      const shown = new Set<string>();
       const columns: HTMLElement[][] = [[], []];
-      for (const node of nodes) {
-        node.hidden = !visibleEdges.has(node.dataset.node);
-        if (node.hidden) {
-          active.querySelector<SVGPathElement>(`[data-edge="${node.dataset.node}"]`)!.style.display = 'none';
-          continue;
-        }
+      const candidates = [...active.querySelectorAll<HTMLElement>('[data-node]')]
+        .filter(node => visibleEdges.has(node.dataset.node))
+        .sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
+      for (const node of candidates) {
         const side = node.dataset.orientation === 'incoming' ? 0
           : node.dataset.orientation === 'outgoing' ? 1
           : columns[0].length <= columns[1].length ? 0 : 1;
+        if (columns[side].length >= GRAPH_MAX_ROWS) continue;
         columns[side].push(node);
+        shown.add(node.dataset.node);
+      }
+      for (const node of active.querySelectorAll<HTMLElement>('[data-node]')) {
+        node.hidden = !shown.has(node.dataset.node);
+        active.querySelector<SVGPathElement>(`[data-edge="${node.dataset.node}"]`)!.style.display = node.hidden ? 'none' : '';
+      }
+      const note = active.querySelector<HTMLElement>('[data-graph-note]');
+      if (note) {
+        note.hidden = graphVisible && shown.size === candidates.length;
+        note.textContent = copy.graphNote.replace('{n}', String(shown.size));
       }
       const rows = Math.max(...columns.map(column => column.length));
       const h = Math.max(230, rows * 86 + 30);
@@ -325,7 +337,13 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           update();
           showEvidence(defaultEdge());
         } else {
-          void loadOverflow(view()).then(loaded => { if (loaded) { expanded = true; update(); } });
+          // A list longer than the graph can hold is easier to read as cards.
+          void loadOverflow(view()).then(loaded => {
+            if (!loaded) return;
+            expanded = true;
+            if (cardCount(view()) > 2 * GRAPH_MAX_ROWS) graphVisible = false;
+            update();
+          });
         }
       }
       if (button.dataset.relationFilter) {

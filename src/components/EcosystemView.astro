@@ -30,6 +30,7 @@ const position = new Map(edges.map((edge, i) => [edge.id, i]));
     </div>
   </div>
   <p class="eco-count" aria-live="polite"><span data-visible-count>{edges.length}</span> / {edges.length} {copy.shown}</p>
+  <p class="eco-note" data-graph-note hidden></p>
   <div class="eco-groups" data-cards>
     {groups.map(group => (
       <section class="eco-group" data-group>

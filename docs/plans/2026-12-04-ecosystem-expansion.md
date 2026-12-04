@@ -34,7 +34,7 @@ Two pairs of catalog entries point at the same work and should be resolved by a 
 
 ## Page weight
 
-A detail page embeds at most 30 relationships. Only nine projects exceed that limit (Claude Code, Codex, Ollama, vLLM, OpenCode, Gemini CLI, LangChain, OpenClaw, LiteLLM). Their remaining relationships load from `/ecosystem/<slug>/<lang>.json` when the reader expands the list. The other 657 projects need no extra request.
+A detail page embeds at most 30 relationships. Only nine projects exceed that limit (Claude Code, Codex, Ollama, vLLM, OpenCode, Gemini CLI, LangChain, OpenClaw, LiteLLM). Their remaining relationships load from `/ecosystem/<slug>/<lang>.json` when the reader expands the list. The other 657 projects need no extra request. The graph shows at most 18 neighbors on each side and says so below the picture. Expanding a hub that outgrows the graph switches to the list view, which holds every relationship.
 
 | Page | Before (raw / gzip) | After (raw / gzip) | Relationships |
 | --- | ---: | ---: | ---: |

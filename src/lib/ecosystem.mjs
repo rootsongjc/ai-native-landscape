@@ -13,7 +13,7 @@ export const ecosystemCopy = (lang) => lang === 'zh' ? {
   evidence: '用途与证据', verified: '核实日期', conditions: '适用条件', details: '项目详情', center: '以此为中心',
   more: '展开全部关系', less: '收起更多关系', capabilities: '能力定位', all: '全部能力',
   note: '箭头从集成方或使用方指向目标；无箭头表示对称关系。层级表示能力，不表示依赖。',
-  shown: '个直接邻居', reset: '回到当前项目', source: '官方来源',
+  graphNote: '图谱显示前 {n} 个直接邻居，其余请在关系列表中查看，或按类型筛选。', shown: '个直接邻居', reset: '回到当前项目', source: '官方来源',
   failed: '无法加载该项目的生态视图。', moreFailed: '其余关系加载失败。', retry: '重试', open: '打开项目页面',
 } : {
   title: 'Project ecosystem', intro: 'Who uses it, and what it runs with. Every relationship has official evidence and conditions.',
@@ -21,7 +21,7 @@ export const ecosystemCopy = (lang) => lang === 'zh' ? {
   evidence: 'Purpose & evidence', verified: 'Verified', conditions: 'Conditions', details: 'Project details', center: 'Center on this project',
   more: 'Show all relationships', less: 'Show fewer relationships', capabilities: 'Capabilities', all: 'All capabilities',
   note: 'Arrows point from integrator or consumer to target; no arrow means a symmetric relationship. Layers describe capabilities, not dependencies.',
-  shown: 'direct neighbors', reset: 'Back to this project', source: 'Official source',
+  graphNote: 'The graph shows the first {n} neighbors. Use the list view or the type filter to see the rest.', shown: 'direct neighbors', reset: 'Back to this project', source: 'Official source',
   failed: 'The ecosystem view for this project could not be loaded.', moreFailed: 'The remaining relationships could not be loaded.', retry: 'Try again', open: 'Open the project page',
 };
 
