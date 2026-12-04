@@ -369,6 +369,9 @@
     "autogpt": [
       "agent-framework"
     ],
+    "avante-nvim": [
+      "coding-tools"
+    ],
     "ax": [
       "sandbox"
     ],
@@ -377,6 +380,9 @@
     ],
     "axolotl": [
       "fine-tuning"
+    ],
+    "backlink-guard": [
+      "productivity"
     ],
     "bailinghub": [
       "security-governance"
@@ -399,7 +405,13 @@
     "blender-mcp": [
       "mcp-tooling"
     ],
+    "blinko": [
+      "productivity"
+    ],
     "bmad-method": [
+      "agent-framework"
+    ],
+    "boxagnts": [
       "agent-framework"
     ],
     "boxlite": [
@@ -418,6 +430,9 @@
       "browser-automation"
     ],
     "browseros": [
+      "browser-automation"
+    ],
+    "browserskill": [
       "browser-automation"
     ],
     "bubble-lab": [
@@ -894,6 +909,9 @@
     "ggml": [
       "edge-inference"
     ],
+    "giskard-oss": [
+      "evaluation"
+    ],
     "github-mcp-server": [
       "mcp-tooling"
     ],
@@ -902,6 +920,9 @@
     ],
     "google-generative-ai": [
       "retrieval"
+    ],
+    "google-skills": [
+      "mcp-tooling"
     ],
     "google-workspace-mcp": [
       "mcp-tooling"
@@ -940,6 +961,9 @@
     ],
     "guidellm": [
       "evaluation"
+    ],
+    "gymnasium": [
+      "training"
     ],
     "hami": [
       "scheduling",
@@ -1050,8 +1074,14 @@
     "kaito": [
       "platform"
     ],
+    "kcoral": [
+      "sandbox"
+    ],
     "kepler": [
       "gpu-observability"
+    ],
+    "keploy": [
+      "evaluation"
     ],
     "keras": [
       "training"
@@ -1156,6 +1186,9 @@
     "lightx2v": [
       "image-video-generation"
     ],
+    "lingo-dev": [
+      "developer-tool"
+    ],
     "litellm": [
       "gateway"
     ],
@@ -1164,6 +1197,9 @@
     ],
     "litgpt": [
       "training"
+    ],
+    "livebench": [
+      "evaluation"
     ],
     "livekit": [
       "sdk-framework"
@@ -1321,6 +1357,9 @@
     "mgrep": [
       "retrieval"
     ],
+    "midscene": [
+      "browser-automation"
+    ],
     "milvus": [
       "vector-store"
     ],
@@ -1390,6 +1429,9 @@
     "nanobot": [
       "agent-framework"
     ],
+    "nanochat": [
+      "training"
+    ],
     "nanoclaw": [
       "agent-framework"
     ],
@@ -1413,6 +1455,9 @@
     ],
     "nemoclaw": [
       "agent-framework"
+    ],
+    "neovate-code": [
+      "coding-tools"
     ],
     "netcatty": [
       "developer-tool"
@@ -1443,6 +1488,9 @@
     ],
     "nvidia-gpu-operator": [
       "infrastructure"
+    ],
+    "nvitop": [
+      "gpu-observability"
     ],
     "obot": [
       "application"
@@ -1711,6 +1759,9 @@
     "presenton": [
       "productivity"
     ],
+    "promptfoo": [
+      "evaluation"
+    ],
     "pydantic-ai": [
       "agent-framework"
     ],
@@ -1749,6 +1800,9 @@
     ],
     "rea": [
       "developer-tool"
+    ],
+    "react-grab": [
+      "coding-tools"
     ],
     "reef": [
       "agent-orchestration"
@@ -1873,6 +1927,9 @@
     "stagehand": [
       "browser-automation"
     ],
+    "stagewise": [
+      "coding-tools"
+    ],
     "stakpak-agent": [
       "coding-tools"
     ],
@@ -1911,6 +1968,9 @@
     ],
     "switchyard": [
       "gateway"
+    ],
+    "symbolicai": [
+      "sdk-framework"
     ],
     "sympozium": [
       "agent-orchestration"
@@ -2104,6 +2164,9 @@
     ],
     "vscode": [
       "coding-tools"
+    ],
+    "wandb": [
+      "mlops"
     ],
     "warp": [
       "developer-tool"
@@ -5664,6 +5727,81 @@
       ]
     },
     {
+      "id": "avante-nvim-claude-code",
+      "source": "avante-nvim",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Sign in with Claude Code subscriptions",
+        "zh": "使用 Claude Code 订阅登录"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/avante-corp/avante.nvim/blob/c20875d8c2698de8c78d1857653e3c798e5c0d38/CHANGELOG.md#L35",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “Add support for Claude Code Subscriptions”",
+            "zh": "官方文档 CHANGELOG.md原文：“Add support for Claude Code Subscriptions”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "avante-nvim-firecrawl",
+      "source": "avante-nvim",
+      "target": "firecrawl",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Firecrawl as a web search engine",
+        "zh": "将 Firecrawl 用作网页搜索引擎"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/avante-corp/avante.nvim/blob/c20875d8c2698de8c78d1857653e3c798e5c0d38/CHANGELOG.md#L105",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “add Firecrawl search engine”",
+            "zh": "官方文档 CHANGELOG.md原文：“add Firecrawl search engine”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "avante-nvim-llama-cpp",
+      "source": "avante-nvim",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate embeddings with llama.cpp",
+        "zh": "使用 llama.cpp 生成向量"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/avante-corp/avante.nvim/blob/c20875d8c2698de8c78d1857653e3c798e5c0d38/CHANGELOG.md#L103",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “support llama.cpp embeddings”",
+            "zh": "官方文档 CHANGELOG.md原文：“support llama.cpp embeddings”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "ax-agent-substrate",
       "source": "ax",
       "target": "agent-substrate",
@@ -5808,6 +5946,56 @@
           "summary": {
             "en": "The project README states: “with optional quantization for deployment with llama.cpp and Ollama”",
             "zh": "项目 README原文：“with optional quantization for deployment with llama.cpp and Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "backlink-guard-claude-code",
+      "source": "backlink-guard",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Claude Code as an MCP server",
+        "zh": "作为 MCP 服务为 Claude Code 提供能力"
+      },
+      "conditions": {
+        "en": "Connect Claude Code to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 Claude Code 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zhuyansen/backlink-guard/blob/5ed68106c8bc6bbcaef4cb732edf527c626679cb/CHANGELOG.md#L130",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “An MCP server, for Claude Code, Cursor, Claude Desktop and any client that speaks MCP”",
+            "zh": "官方文档 CHANGELOG.md原文：“An MCP server, for Claude Code, Cursor, Claude Desktop and any client that speaks MCP”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "backlink-guard-deepseek-harness",
+      "source": "backlink-guard",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside DeepSeek Harness",
+        "zh": "作为集成在 DeepSeek Harness 中运行"
+      },
+      "conditions": {
+        "en": "Installed as a skill with the codex target.",
+        "zh": "以 codex 为目标安装为技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zhuyansen/backlink-guard/blob/5ed68106c8bc6bbcaef4cb732edf527c626679cb/README.md#L475",
+          "summary": {
+            "en": "The official document README.md states: “The skill: `npx skills add zhuyansen/backlink-guard -a codex` installs it in `.agents/skills`”",
+            "zh": "官方文档 README.md原文：“The skill: `npx skills add zhuyansen/backlink-guard -a codex` installs it in `.agents/skills`”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -6139,6 +6327,31 @@
       ]
     },
     {
+      "id": "blinko-ollama",
+      "source": "blinko",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Ollama connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Ollama 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/blinkospace/blinko/blob/5a962d93bcb562a10ec665a968aac26e5e31dab0/README.zh-CN.md#L60",
+          "summary": {
+            "en": "The official document README.zh-CN.md states: “支持所有 Ollama 模型”",
+            "zh": "官方文档 README.zh-CN.md原文：“支持所有 Ollama 模型”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "bmad-method-claude-code",
       "source": "bmad-method",
       "target": "claude-code",
@@ -6183,6 +6396,56 @@
           "summary": {
             "en": "The project README states: “You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”",
             "zh": "项目 README原文：“You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "boxagnts-codex",
+      "source": "boxagnts",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Codex",
+        "zh": "使用 Codex 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Codex connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Codex 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/guyoung/boxagnts/blob/cde966e751f900580b91b3c4e34c9bfdc33c9277/README.md#L13",
+          "summary": {
+            "en": "The project README states: “Compatible with major AI model providers including OpenAI, Anthropic, CodeX, Google, Deepseek, MiniMax, OpenCode”",
+            "zh": "项目 README原文：“Compatible with major AI model providers including OpenAI, Anthropic, CodeX, Google, Deepseek, MiniMax, OpenCode”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "boxagnts-opencode",
+      "source": "boxagnts",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by OpenCode",
+        "zh": "使用 OpenCode 提供的模型"
+      },
+      "conditions": {
+        "en": "Through the OpenCode model provider.",
+        "zh": "通过 OpenCode 模型提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/guyoung/boxagnts/blob/cde966e751f900580b91b3c4e34c9bfdc33c9277/README.md#L13",
+          "summary": {
+            "en": "The project README states: “Compatible with major AI model providers including OpenAI, Anthropic, CodeX, Google, Deepseek, MiniMax, OpenCode”",
+            "zh": "项目 README原文：“Compatible with major AI model providers including OpenAI, Anthropic, CodeX, Google, Deepseek, MiniMax, OpenCode”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -6483,6 +6746,81 @@
           "summary": {
             "en": "The project README states: “Any agent that speaks MCP. Claude Code, Codex, Cursor, OpenCode, Antigravity, VS Code and Zed connect in one click”",
             "zh": "项目 README原文：“Any agent that speaks MCP. Claude Code, Codex, Cursor, OpenCode, Antigravity, VS Code and Zed connect in one click”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "browserskill-claude-code",
+      "source": "browserskill",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the browser skill and MCP tools for Claude Code",
+        "zh": "为 Claude Code 安装 browser 技能与 MCP 工具"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://browserskill.weixin.qq.com/manual.html",
+          "summary": {
+            "en": "The official source states: “MCP 客户端可对 Codex、Claude Code、Cursor 使用”",
+            "zh": "官方来源原文：“MCP 客户端可对 Codex、Claude Code、Cursor 使用”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "browserskill-codex",
+      "source": "browserskill",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the browser skill and MCP tools for Codex",
+        "zh": "为 Codex 安装 browser 技能与 MCP 工具"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Codex as documented.",
+        "zh": "按文档在 Codex 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://browserskill.weixin.qq.com/manual.html",
+          "summary": {
+            "en": "The official source states: “MCP 客户端可对 Codex、Claude Code、Cursor 使用”",
+            "zh": "官方来源原文：“MCP 客户端可对 Codex、Claude Code、Cursor 使用”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "browserskill-deepseek-harness",
+      "source": "browserskill",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside DeepSeek Harness",
+        "zh": "作为集成在 DeepSeek Harness 中运行"
+      },
+      "conditions": {
+        "en": "Through the DeepSeek Harness plugin.",
+        "zh": "通过 DeepSeek Harness 插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Tencent/BrowserSkill/blob/66fd687105149e77b36e4e995af1ad45031ec960/README.md#L214",
+          "summary": {
+            "en": "The official document README.md states: “## DeepSeek Harness plugin”",
+            "zh": "官方文档 README.md原文：“## DeepSeek Harness plugin”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -14712,6 +15050,81 @@
       ]
     },
     {
+      "id": "giskard-oss-litellm",
+      "source": "giskard-oss",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Reach providers without native support through LiteLLM",
+        "zh": "通过 LiteLLM 接入没有原生支持的提供方"
+      },
+      "conditions": {
+        "en": "Opt-in; the default generator does not use LiteLLM.",
+        "zh": "可选，默认生成器不使用 LiteLLM。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/giskard-ai/giskard-docs/blob/c162acdd16e24f9da7b14e579efa018c679d59a7/src/content/docs/oss/checks/installation.md#L31",
+          "summary": {
+            "en": "The official document src/content/docs/oss/checks/installation.md states: “For unsupported providers, install `pip install \"giskard[litellm]\"` and pass `LiteLLMGenerator` explicitly”",
+            "zh": "官方文档 src/content/docs/oss/checks/installation.md原文：“For unsupported providers, install `pip install \"giskard[litellm]\"` and pass `LiteLLMGenerator` explicitly”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "giskard-oss-ollama",
+      "source": "giskard-oss",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "OpenAI-compatible server registered with `configure`.",
+        "zh": "通过 `configure` 注册的 OpenAI 兼容服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/giskard-ai/giskard-docs/blob/c162acdd16e24f9da7b14e579efa018c679d59a7/src/content/docs/oss/checks/installation.md#L89",
+          "summary": {
+            "en": "The official document src/content/docs/oss/checks/installation.md states: “To use a server that exposes the OpenAI Chat Completions API, such as vLLM, Ollama, or OpenRouter, install the `openai` extra and register the server with `configure`”",
+            "zh": "官方文档 src/content/docs/oss/checks/installation.md原文：“To use a server that exposes the OpenAI Chat Completions API, such as vLLM, Ollama, or OpenRouter, install the `openai` extra and register the server with `configure`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "giskard-oss-vllm",
+      "source": "giskard-oss",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by vLLM",
+        "zh": "使用 vLLM 提供的模型"
+      },
+      "conditions": {
+        "en": "OpenAI-compatible server registered with `configure`.",
+        "zh": "通过 `configure` 注册的 OpenAI 兼容服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/giskard-ai/giskard-docs/blob/c162acdd16e24f9da7b14e579efa018c679d59a7/src/content/docs/oss/checks/installation.md#L89",
+          "summary": {
+            "en": "The official document src/content/docs/oss/checks/installation.md states: “To use a server that exposes the OpenAI Chat Completions API, such as vLLM, Ollama, or OpenRouter, install the `openai` extra and register the server with `configure`”",
+            "zh": "官方文档 src/content/docs/oss/checks/installation.md原文：“To use a server that exposes the OpenAI Chat Completions API, such as vLLM, Ollama, or OpenRouter, install the `openai` extra and register the server with `configure`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "github-mcp-server-vscode",
       "source": "github-mcp-server",
       "target": "vscode",
@@ -14781,6 +15194,81 @@
           "summary": {
             "en": "The project README states: “`gitnexus setup` detects Claude Code, Cursor, Codex, Antigravity, Factory Droid”",
             "zh": "项目 README原文：“`gitnexus setup` detects Claude Code, Cursor, Codex, Antigravity, Factory Droid”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-skills-claude-code",
+      "source": "google-skills",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google/skills/blob/ad0b97f0c907a1938639d840b2106c4369dc31c0/README.md#L286",
+          "summary": {
+            "en": "The project README states: “`claude plugin marketplace add google/skills`, then `claude plugin install <plugin>@google-plugins`”",
+            "zh": "项目 README原文：“`claude plugin marketplace add google/skills`, then `claude plugin install <plugin>@google-plugins`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-skills-opencode",
+      "source": "google-skills",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside OpenCode",
+        "zh": "作为集成在 OpenCode 中运行"
+      },
+      "conditions": {
+        "en": "Through `npx skills add google/skills`.",
+        "zh": "通过 `npx skills add google/skills`。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google/skills/blob/ad0b97f0c907a1938639d840b2106c4369dc31c0/plugins/health/google-health-developer/README.md#L36",
+          "summary": {
+            "en": "The official document plugins/health/google-health-developer/README.md states: “Install bundled skills via `npx skills add google/skills`”",
+            "zh": "官方文档 plugins/health/google-health-developer/README.md原文：“Install bundled skills via `npx skills add google/skills`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-skills-vscode",
+      "source": "google-skills",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve VS Code as an MCP server",
+        "zh": "作为 MCP 服务为 VS Code 提供能力"
+      },
+      "conditions": {
+        "en": "Health developer plugin.",
+        "zh": "Health developer 插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google/skills/blob/ad0b97f0c907a1938639d840b2106c4369dc31c0/plugins/health/google-health-developer/README.md#L35",
+          "summary": {
+            "en": "The official document plugins/health/google-health-developer/README.md states: “VS Code / GitHub Copilot & Cursor:** `.mcp.json`”",
+            "zh": "官方文档 plugins/health/google-health-developer/README.md原文：“VS Code / GitHub Copilot & Cursor:** `.mcp.json`”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -17787,6 +18275,31 @@
       ]
     },
     {
+      "id": "kcoral-claude-code",
+      "source": "kcoral",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Drive KCoral from Claude Code",
+        "zh": "从 Claude Code 驱动 KCoral"
+      },
+      "conditions": {
+        "en": "Thor example.",
+        "zh": "Thor 示例。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/mlc-ai/kcoral/blob/2120fb3c6a5992254bd6bcf5742d2c9869b71a87/examples/thor/README.md#L103",
+          "summary": {
+            "en": "The official document examples/thor/README.md states: “Claude Code, start `claude` in this directory with `KCORAL_URL` exported and”",
+            "zh": "官方文档 examples/thor/README.md原文：“Claude Code, start `claude` in this directory with `KCORAL_URL` exported and”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "kepler-dcgm-exporter",
       "source": "kepler",
       "target": "dcgm-exporter",
@@ -17831,6 +18344,56 @@
           "summary": {
             "en": "The official document docs/user/installation.md states: “To export GPU power metrics on clusters with the [NVIDIA GPU Operator]”",
             "zh": "官方文档 docs/user/installation.md原文：“To export GPU power metrics on clusters with the [NVIDIA GPU Operator]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "keploy-claude-code",
+      "source": "keploy",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Hand project setup to Claude Code from the Keploy extension",
+        "zh": "通过 Keploy 扩展将项目配置交给 Claude Code"
+      },
+      "conditions": {
+        "en": "Requires the Keploy extension for VS Code.",
+        "zh": "需要 VS Code 的 Keploy 扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://keploy.io/docs/keploy-explained/integrations-vscode/",
+          "summary": {
+            "en": "The official source states: “hands the setup to Claude Code (its VS Code extension's chat, or the claude CLI in an integrated terminal), GitHub Copilot, or Cursor's agent”",
+            "zh": "官方来源原文：“hands the setup to Claude Code (its VS Code extension's chat, or the claude CLI in an integrated terminal), GitHub Copilot, or Cursor's agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "keploy-copilot-cli",
+      "source": "keploy",
+      "target": "copilot-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Hand project setup to GitHub Copilot CLI from the Keploy extension",
+        "zh": "通过 Keploy 扩展将项目配置交给 GitHub Copilot CLI"
+      },
+      "conditions": {
+        "en": "Requires the Keploy extension for VS Code.",
+        "zh": "需要 VS Code 的 Keploy 扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://keploy.io/docs/keploy-explained/integrations-vscode/",
+          "summary": {
+            "en": "The official source states: “hands the setup to Claude Code (its VS Code extension's chat, or the claude CLI in an integrated terminal), GitHub Copilot, or Cursor's agent”",
+            "zh": "官方来源原文：“hands the setup to Claude Code (its VS Code extension's chat, or the claude CLI in an integrated terminal), GitHub Copilot, or Cursor's agent”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19562,6 +20125,31 @@
       ]
     },
     {
+      "id": "lingo-dev-claude-code",
+      "source": "lingo-dev",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Claude Code as an MCP server",
+        "zh": "作为 MCP 服务为 Claude Code 提供能力"
+      },
+      "conditions": {
+        "en": "Remote OAuth HTTP connection.",
+        "zh": "远程 OAuth HTTP 连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://lingo.dev/en/docs/mcp/connect",
+          "summary": {
+            "en": "The official source states: “Claude Code # Choose a remote OAuth HTTP connection for /mcp”",
+            "zh": "官方来源原文：“Claude Code # Choose a remote OAuth HTTP connection for /mcp”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "litellm-infinity",
       "source": "litellm",
       "target": "infinity",
@@ -19906,6 +20494,56 @@
           "summary": {
             "en": "The project README states: “powered by [Lightning Fabric]”",
             "zh": "项目 README原文：“powered by [Lightning Fabric]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "livebench-crawl4ai",
+      "source": "livebench",
+      "target": "crawl4ai",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Fetch web pages with Crawl4AI inside the sandbox",
+        "zh": "在沙箱内使用 Crawl4AI 抓取网页"
+      },
+      "conditions": {
+        "en": "Sandbox scrape endpoint.",
+        "zh": "沙箱的抓取接口。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/livebench/livebench/blob/56b8a86117a5d637d63868111e857e8a4852de2b/sandbox/README.md#L23",
+          "summary": {
+            "en": "The official document sandbox/README.md states: “Fetches each page with Crawl4AI”",
+            "zh": "官方文档 sandbox/README.md原文：“Fetches each page with Crawl4AI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "livebench-vllm",
+      "source": "livebench",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by vLLM",
+        "zh": "使用 vLLM 提供的模型"
+      },
+      "conditions": {
+        "en": "Recommended for local models.",
+        "zh": "推荐用于本地模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/livebench/livebench/blob/56b8a86117a5d637d63868111e857e8a4852de2b/v1/README.md#L71",
+          "summary": {
+            "en": "The official document v1/README.md states: “We highly recommend serving your model on an OpenAI compatible API using [vllm](https://github.com/vllm-project/vllm)”",
+            "zh": "官方文档 v1/README.md原文：“We highly recommend serving your model on an OpenAI compatible API using [vllm](https://github.com/vllm-project/vllm)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -22662,6 +23300,81 @@
       ]
     },
     {
+      "id": "midscene-claude-code",
+      "source": "midscene",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Install the midscene skills package.",
+        "zh": "安装 midscene 技能包。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.midscenejs.com/skills",
+          "summary": {
+            "en": "The official source states: “npx skills add web-infra-dev/midscene-skills -a claude-code”",
+            "zh": "官方来源原文：“npx skills add web-infra-dev/midscene-skills -a claude-code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "midscene-langfuse",
+      "source": "midscene",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send traces, logs or evaluations to Langfuse",
+        "zh": "将链路、日志或评估数据发送到 Langfuse"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.midscenejs.com/model-config",
+          "summary": {
+            "en": "The official source states: “LangSmith and Langfuse can be enabled simultaneously.”",
+            "zh": "官方来源原文：“LangSmith and Langfuse can be enabled simultaneously.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "midscene-openclaw",
+      "source": "midscene",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside OpenClaw",
+        "zh": "作为集成在 OpenClaw 中运行"
+      },
+      "conditions": {
+        "en": "Install the midscene skills package.",
+        "zh": "安装 midscene 技能包。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.midscenejs.com/skills",
+          "summary": {
+            "en": "The official source states: “npx skills add web-infra-dev/midscene-skills -a openclaw”",
+            "zh": "官方来源原文：“npx skills add web-infra-dev/midscene-skills -a openclaw”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "mindcraft-ollama",
       "source": "mindcraft",
       "target": "ollama",
@@ -23637,6 +24350,31 @@
       ]
     },
     {
+      "id": "nanochat-pytorch",
+      "source": "nanochat",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on PyTorch at runtime",
+        "zh": "运行时依赖 PyTorch"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/README.md#L84",
+          "summary": {
+            "en": "The project README states: “Most of the code is fairly vanilla PyTorch”",
+            "zh": "项目 README原文：“Most of the code is fairly vanilla PyTorch”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "nanogpt-pytorch",
       "source": "nanogpt",
       "target": "pytorch",
@@ -23831,6 +24569,106 @@
           "summary": {
             "en": "The project README states: “How OpenClaw, OpenShell, and NemoClaw form a stack”",
             "zh": "项目 README原文：“How OpenClaw, OpenShell, and NemoClaw form a stack”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "neovate-code-ollama",
+      "source": "neovate-code",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/CHANGELOG.md#L1471",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “feat: add support for Ollama AI provider and update model selection in CLI”",
+            "zh": "官方文档 CHANGELOG.md原文：“feat: add support for Ollama AI provider and update model selection in CLI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "neovate-code-stagewise",
+      "source": "neovate-code",
+      "target": "stagewise",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add a Stagewise agent command",
+        "zh": "添加 Stagewise 智能体命令"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/CHANGELOG.md#L845",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “feat: add stagewise command and improve agent description”",
+            "zh": "官方文档 CHANGELOG.md原文：“feat: add stagewise command and improve agent description”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "neovate-code-vercel-ai",
+      "source": "neovate-code",
+      "target": "vercel-ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Vercel AI",
+        "zh": "使用 Vercel AI 提供的模型"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/CHANGELOG.md#L1112",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “feat: add Vercel AI model support”",
+            "zh": "官方文档 CHANGELOG.md原文：“feat: add Vercel AI model support”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "neovate-code-vscode",
+      "source": "neovate-code",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add a VS Code extension workspace",
+        "zh": "新增 VS Code 扩展工作区"
+      },
+      "conditions": {
+        "en": "Release note.",
+        "zh": "发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/neovateai/neovate-code/blob/0a24b363ecbe24eb87a0190a88fcb78c80593b4b/CHANGELOG.md#L887",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “feat: add VS Code extension workspace and build scripts”",
+            "zh": "官方文档 CHANGELOG.md原文：“feat: add VS Code extension workspace and build scripts”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -24281,6 +25119,31 @@
           "summary": {
             "en": "The project README states: “The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows”",
             "zh": "项目 README原文：“The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvitop-pytorch-lightning",
+      "source": "nvitop",
+      "target": "pytorch-lightning",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Log GPU stats in a PyTorch Lightning callback",
+        "zh": "通过 PyTorch Lightning 回调记录 GPU 统计"
+      },
+      "conditions": {
+        "en": "Example callback in the repository.",
+        "zh": "仓库中的示例回调。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/XuehaiPan/nvitop/blob/c8f71e39803f5ccf6b975b0f1e9bc7892f56c509/examples/ml-framework-callbacks/README.md#L10",
+          "summary": {
+            "en": "The official document examples/ml-framework-callbacks/README.md states: “[Lightning] `Callback` (`lightning.pytorch.callbacks.Callback`) for GPU stats.”",
+            "zh": "官方文档 examples/ml-framework-callbacks/README.md原文：“[Lightning] `Callback` (`lightning.pytorch.callbacks.Callback`) for GPU stats.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -30087,6 +30950,481 @@
       ]
     },
     {
+      "id": "promptfoo-claude-code",
+      "source": "promptfoo",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Promptfoo agent skill into Claude Code",
+        "zh": "将 Promptfoo 智能体技能安装到 Claude Code"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/agent-skill.md#L3",
+          "summary": {
+            "en": "The official document site/docs/integrations/agent-skill.md states: “Install Promptfoo agent skills for eval writing, provider setup, and red-team workflows in Claude Code and OpenAI Codex”",
+            "zh": "官方文档 site/docs/integrations/agent-skill.md原文：“Install Promptfoo agent skills for eval writing, provider setup, and red-team workflows in Claude Code and OpenAI Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-codex",
+      "source": "promptfoo",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the Codex SDK as an eval provider",
+        "zh": "将 Codex SDK 用作评估提供方"
+      },
+      "conditions": {
+        "en": "OpenAI Codex SDK provider.",
+        "zh": "使用 OpenAI Codex SDK 提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/openai-codex-sdk.md#L4",
+          "summary": {
+            "en": "The official document site/docs/providers/openai-codex-sdk.md states: “Use OpenAI Codex SDK for evals with thread management, structured output, and Git-aware operations”",
+            "zh": "官方文档 site/docs/providers/openai-codex-sdk.md原文：“Use OpenAI Codex SDK for evals with thread management, structured output, and Git-aware operations”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-crewai",
+      "source": "promptfoo",
+      "target": "crewai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with CrewAI",
+        "zh": "与 CrewAI 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L16",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “crewai testing,”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“crewai testing,”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-helicone",
+      "source": "promptfoo",
+      "target": "helicone",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send traces, logs or evaluations to Helicone",
+        "zh": "将链路、日志或评估数据发送到 Helicone"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/helicone.md#L3",
+          "summary": {
+            "en": "The official document site/docs/integrations/helicone.md states: “Monitor and optimize LLM testing with Helicone integration in Promptfoo.”",
+            "zh": "官方文档 site/docs/integrations/helicone.md原文：“Monitor and optimize LLM testing with Helicone integration in Promptfoo.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-langchain",
+      "source": "promptfoo",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LangChain",
+        "zh": "与 LangChain 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L5",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “Integrates with LangChain, LangGraph, CrewAI, and more.”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“Integrates with LangChain, LangGraph, CrewAI, and more.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-langfuse",
+      "source": "promptfoo",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send traces, logs or evaluations to Langfuse",
+        "zh": "将链路、日志或评估数据发送到 Langfuse"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/langfuse.md#L3",
+          "summary": {
+            "en": "The official document site/docs/integrations/langfuse.md states: “Integrate Langfuse prompts with Promptfoo for LLM testing.”",
+            "zh": "官方文档 site/docs/integrations/langfuse.md原文：“Integrate Langfuse prompts with Promptfoo for LLM testing.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-langgraph",
+      "source": "promptfoo",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LangGraph",
+        "zh": "与 LangGraph 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L13",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “langgraph testing,”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“langgraph testing,”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-litellm",
+      "source": "promptfoo",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by LiteLLM",
+        "zh": "使用 LiteLLM 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented LiteLLM connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 LiteLLM 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/litellm.md#L4",
+          "summary": {
+            "en": "The official document site/docs/providers/litellm.md states: “Use LiteLLM with promptfoo to evaluate 400+ language models through a unified OpenAI-compatible interface.”",
+            "zh": "官方文档 site/docs/providers/litellm.md原文：“Use LiteLLM with promptfoo to evaluate 400+ language models through a unified OpenAI-compatible interface.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-llamafile",
+      "source": "promptfoo",
+      "target": "llamafile",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Llamafile",
+        "zh": "使用 Llamafile 提供的模型"
+      },
+      "conditions": {
+        "en": "Local, offline testing.",
+        "zh": "本地离线测试。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/llamafile.md#L3",
+          "summary": {
+            "en": "The official document site/docs/providers/llamafile.md states: “Deploy LLMs as portable single-file executables using llamafile for offline testing with OpenAI-compatible API endpoints”",
+            "zh": "官方文档 site/docs/providers/llamafile.md原文：“Deploy LLMs as portable single-file executables using llamafile for offline testing with OpenAI-compatible API endpoints”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-n8n",
+      "source": "promptfoo",
+      "target": "n8n",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Promptfoo evaluations inside n8n workflows",
+        "zh": "在 n8n 工作流中运行 Promptfoo 评估"
+      },
+      "conditions": {
+        "en": "Needs a Promptfoo API key in the n8n credential.",
+        "zh": "需要在 n8n 凭据中配置 Promptfoo API 密钥。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/n8n.md#L4",
+          "summary": {
+            "en": "The official document site/docs/integrations/n8n.md states: “Learn how to integrate Promptfoo's LLM evaluation into your n8n workflows”",
+            "zh": "官方文档 site/docs/integrations/n8n.md原文：“Learn how to integrate Promptfoo's LLM evaluation into your n8n workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-openai-agents-python",
+      "source": "promptfoo",
+      "target": "openai-agents-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with OpenAI Agents (Python)",
+        "zh": "与 OpenAI Agents (Python) 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L18",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “openai agents sdk,”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“openai agents sdk,”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-openclaw",
+      "source": "promptfoo",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use OpenClaw as an eval target",
+        "zh": "将 OpenClaw 作为评估目标"
+      },
+      "conditions": {
+        "en": "Gateway and auth are detected automatically.",
+        "zh": "网关与认证信息自动检测。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/openclaw.md#L5",
+          "summary": {
+            "en": "The official document site/docs/providers/openclaw.md states: “Use OpenClaw, a personal AI assistant framework, as an eval target with auto-detected gateway and auth”",
+            "zh": "官方文档 site/docs/providers/openclaw.md原文：“Use OpenClaw, a personal AI assistant framework, as an eval target with auto-detected gateway and auth”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-opencode",
+      "source": "promptfoo",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the OpenCode SDK as an eval provider",
+        "zh": "将 OpenCode SDK 用作评估提供方"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/opencode-sdk.md#L4",
+          "summary": {
+            "en": "The official document site/docs/providers/opencode-sdk.md states: “Use OpenCode SDK for evals with 75+ providers, built-in tools, and terminal-native AI agent”",
+            "zh": "官方文档 site/docs/providers/opencode-sdk.md原文：“Use OpenCode SDK for evals with 75+ providers, built-in tools, and terminal-native AI agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-pydantic-ai",
+      "source": "promptfoo",
+      "target": "pydantic-ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Pydantic AI",
+        "zh": "与 Pydantic AI 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L17",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “pydantic ai testing,”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“pydantic ai testing,”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-strands-agents",
+      "source": "promptfoo",
+      "target": "strands-agents",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Strands Agents",
+        "zh": "与 Strands Agents 集成"
+      },
+      "conditions": {
+        "en": "Through the Python SDK.",
+        "zh": "通过 Python SDK。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/integrations/python.md#L20",
+          "summary": {
+            "en": "The official document site/docs/integrations/python.md states: “strands agents,”",
+            "zh": "官方文档 site/docs/integrations/python.md原文：“strands agents,”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-text-generation-webui",
+      "source": "promptfoo",
+      "target": "text-generation-webui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by text-generation-webui",
+        "zh": "使用 text-generation-webui 提供的模型"
+      },
+      "conditions": {
+        "en": "Local model hosting.",
+        "zh": "本地模型托管。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/text-generation-webui.md#L3",
+          "summary": {
+            "en": "The official document site/docs/providers/text-generation-webui.md states: “Interface with Oobabooga's text-generation-webui for flexible local model hosting with advanced sampling and generation options”",
+            "zh": "官方文档 site/docs/providers/text-generation-webui.md原文：“Interface with Oobabooga's text-generation-webui for flexible local model hosting with advanced sampling and generation options”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-transformersjs",
+      "source": "promptfoo",
+      "target": "transformersjs",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Transformers.js",
+        "zh": "使用 Transformers.js 提供的模型"
+      },
+      "conditions": {
+        "en": "Local inference without external APIs.",
+        "zh": "本地推理，无需外部 API。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/transformers.md#L3",
+          "summary": {
+            "en": "The official document site/docs/providers/transformers.md states: “Run local LLM inference with Transformers.js for embeddings and text generation without external APIs”",
+            "zh": "官方文档 site/docs/providers/transformers.md原文：“Run local LLM inference with Transformers.js for embeddings and text generation without external APIs”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-vllm",
+      "source": "promptfoo",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by vLLM",
+        "zh": "使用 vLLM 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented vLLM connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 vLLM 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/providers/vllm.md#L3",
+          "summary": {
+            "en": "The official document site/docs/providers/vllm.md states: “Run vLLM's OpenAI-compatible server with promptfoo, including local chat targets, self-hosted judges, and thinking-model grading.”",
+            "zh": "官方文档 site/docs/providers/vllm.md原文：“Run vLLM's OpenAI-compatible server with promptfoo, including local chat targets, self-hosted judges, and thinking-model grading.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "promptfoo-vscode",
+      "source": "promptfoo",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Offer a VS Code extension for Promptfoo",
+        "zh": "为 Promptfoo 提供 VS Code 扩展"
+      },
+      "conditions": {
+        "en": "Code scanning extension.",
+        "zh": "代码扫描扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/promptfoo/promptfoo/blob/b1f554b3e327053cc3bfe2e9c56a3309cb48066e/site/docs/code-scanning/vscode-extension.md#L2",
+          "summary": {
+            "en": "The official document site/docs/code-scanning/vscode-extension.md states: “title: VS Code Extension”",
+            "zh": "官方文档 site/docs/code-scanning/vscode-extension.md原文：“title: VS Code Extension”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "pydantic-ai-boxlite",
       "source": "pydantic-ai",
       "target": "boxlite",
@@ -30562,6 +31900,31 @@
       ]
     },
     {
+      "id": "ray-gymnasium",
+      "source": "ray",
+      "target": "gymnasium",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on Gymnasium at runtime",
+        "zh": "运行时依赖 Gymnasium"
+      },
+      "conditions": {
+        "en": "Needed for the tuned RLlib examples.",
+        "zh": "运行 RLlib 调优示例所需。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ray-project/ray/blob/7ff9fd739a65aeed30d079f6cf14660d6d767975/doc/source/rllib/algorithm-config.md#L133",
+          "summary": {
+            "en": "The official document doc/source/rllib/algorithm-config.md states: “pip install \"gymnasium[atari,accept-rom-license,mujoco]\"”",
+            "zh": "官方文档 doc/source/rllib/algorithm-config.md原文：“pip install \"gymnasium[atari,accept-rom-license,mujoco]\"”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "rea-claude-code",
       "source": "rea",
       "target": "claude-code",
@@ -30581,6 +31944,56 @@
           "summary": {
             "en": "The official document .agents/skills/reverse-engineer-anything/SKILL.md states: “The exception is a Claude Code, Codex, or Cursor Marketplace plugin install”",
             "zh": "官方文档 .agents/skills/reverse-engineer-anything/SKILL.md原文：“The exception is a Claude Code, Codex, or Cursor Marketplace plugin install”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "react-grab-claude-code",
+      "source": "react-grab",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.react-grab.com/",
+          "summary": {
+            "en": "The official source states: “It works in Claude Code, Codex, and Cursor.”",
+            "zh": "官方来源原文：“It works in Claude Code, Codex, and Cursor.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "react-grab-codex",
+      "source": "react-grab",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Codex",
+        "zh": "作为集成在 Codex 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Codex as documented.",
+        "zh": "按文档在 Codex 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.react-grab.com/",
+          "summary": {
+            "en": "The official source states: “It works in Claude Code, Codex, and Cursor.”",
+            "zh": "官方来源原文：“It works in Claude Code, Codex, and Cursor.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -32787,6 +34200,81 @@
       ]
     },
     {
+      "id": "stagewise-llama-cpp",
+      "source": "stagewise",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by llama.cpp",
+        "zh": "使用 llama.cpp 提供的模型"
+      },
+      "conditions": {
+        "en": "Locally hosted models.",
+        "zh": "本地托管的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://ade.stagewise.io/",
+          "summary": {
+            "en": "The official source states: “locally hosted models (Ollama, vLLM, Llama.cpp)”",
+            "zh": "官方来源原文：“locally hosted models (Ollama, vLLM, Llama.cpp)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stagewise-ollama",
+      "source": "stagewise",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Locally hosted models.",
+        "zh": "本地托管的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://ade.stagewise.io/",
+          "summary": {
+            "en": "The official source states: “locally hosted models (Ollama, vLLM, Llama.cpp)”",
+            "zh": "官方来源原文：“locally hosted models (Ollama, vLLM, Llama.cpp)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stagewise-vllm",
+      "source": "stagewise",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by vLLM",
+        "zh": "使用 vLLM 提供的模型"
+      },
+      "conditions": {
+        "en": "Locally hosted models.",
+        "zh": "本地托管的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://ade.stagewise.io/",
+          "summary": {
+            "en": "The official source states: “locally hosted models (Ollama, vLLM, Llama.cpp)”",
+            "zh": "官方来源原文：“locally hosted models (Ollama, vLLM, Llama.cpp)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "stakpak-agent-ollama",
       "source": "stakpak-agent",
       "target": "ollama",
@@ -33706,6 +35194,106 @@
           "summary": {
             "en": "The project README states: “Requires Relay `>=0.10.1, <1.0.0`.”",
             "zh": "项目 README原文：“Requires Relay `>=0.10.1, <1.0.0`.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "symbolicai-firecrawl",
+      "source": "symbolicai",
+      "target": "firecrawl",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Firecrawl",
+        "zh": "与 Firecrawl 集成"
+      },
+      "conditions": {
+        "en": "Scrape engine.",
+        "zh": "抓取引擎。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/extensityai/symbolicai/blob/e5f12ceb12d9776e491d1ef396b5820c8e90bb32/docs/source/ENGINES/scrape_engine.md#L45",
+          "summary": {
+            "en": "The official document docs/source/ENGINES/scrape_engine.md states: “## Firecrawl”",
+            "zh": "官方文档 docs/source/ENGINES/scrape_engine.md原文：“## Firecrawl”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "symbolicai-qdrant",
+      "source": "symbolicai",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Qdrant for vector search and RAG",
+        "zh": "使用 Qdrant 进行向量检索与 RAG"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/extensityai/symbolicai/blob/e5f12ceb12d9776e491d1ef396b5820c8e90bb32/docs/source/ENGINES/indexing_engine.md#L3",
+          "summary": {
+            "en": "The official document docs/source/ENGINES/indexing_engine.md states: “SymbolicAI uses Qdrant for vector search and RAG (Retrieval-Augmented Generation) operations.”",
+            "zh": "官方文档 docs/source/ENGINES/indexing_engine.md原文：“SymbolicAI uses Qdrant for vector search and RAG (Retrieval-Augmented Generation) operations.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "symbolicai-vllm",
+      "source": "symbolicai",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the experimental vLLM backend",
+        "zh": "使用实验性的 vLLM 后端"
+      },
+      "conditions": {
+        "en": "Experimental backend.",
+        "zh": "实验性后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/extensityai/symbolicai/blob/e5f12ceb12d9776e491d1ef396b5820c8e90bb32/docs/source/ENGINES/local_engine.md#L33",
+          "summary": {
+            "en": "The official document docs/source/ENGINES/local_engine.md states: “### vLLM backend (experimental)”",
+            "zh": "官方文档 docs/source/ENGINES/local_engine.md原文：“### vLLM backend (experimental)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "symbolicai-whisper",
+      "source": "symbolicai",
+      "target": "whisper",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with OpenAI Whisper",
+        "zh": "与 OpenAI Whisper 集成"
+      },
+      "conditions": {
+        "en": "Through the whisper extra.",
+        "zh": "通过 whisper extra。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/extensityai/symbolicai/blob/e5f12ceb12d9776e491d1ef396b5820c8e90bb32/docs/source/INSTALLATION.md#L33",
+          "summary": {
+            "en": "The official document docs/source/INSTALLATION.md states: “pip install \"symbolicai[whisper]\"”",
+            "zh": "官方文档 docs/source/INSTALLATION.md原文：“pip install \"symbolicai[whisper]\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -35581,6 +37169,31 @@
           "summary": {
             "en": "The project README states: “You can now use our speech recognition model direc”",
             "zh": "项目 README原文：“You can now use our speech recognition model direc”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "transformers-wandb",
+      "source": "transformers",
+      "target": "wandb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run hyperparameter search with Weights & Biases (W&B)",
+        "zh": "使用 Weights & Biases (W&B) 运行超参数搜索"
+      },
+      "conditions": {
+        "en": "Through the Trainer hyperparameter search API.",
+        "zh": "通过 Trainer 的超参数搜索接口。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/huggingface/transformers/blob/6259c23d4d4c291977077f232114937ed6652a32/docs/source/en/hpo_train.md#L85",
+          "summary": {
+            "en": "The official document docs/source/en/hpo_train.md states: “[Weights & Biases](https://docs.wandb.ai/) is an experiment tracking platform with built-in hyperparameter search.”",
+            "zh": "官方文档 docs/source/en/hpo_train.md原文：“[Weights & Biases](https://docs.wandb.ai/) is an experiment tracking platform with built-in hyperparameter search.”"
           },
           "verifiedOn": "2026-12-04"
         }
