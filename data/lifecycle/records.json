@@ -560,7 +560,7 @@
       "en": "The original maintainer archived the repository and named no successor; the community is attempting to continue the project.",
       "zh": "原维护者归档了仓库，未指定继任者；社区正在尝试延续项目。"
     },
-    "noteSource": "https://github.com/rootsongjc/website/pull/388",
+    "noteSource": "https://github.com/p-e-w/heretic/issues/601",
     "successor": {
       "repo": "https://github.com/Vinay-Umrethe/heretic",
       "en": "Community continuation",
