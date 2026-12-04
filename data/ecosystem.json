@@ -1837,6 +1837,9 @@
     "promptfoo": [
       "evaluation"
     ],
+    "proton": [
+      "data-platform"
+    ],
     "pydantic-ai": [
       "agent-framework"
     ],
@@ -33557,6 +33560,56 @@
           "summary": {
             "en": "The official document site/docs/code-scanning/vscode-extension.md states: “title: VS Code Extension”",
             "zh": "官方文档 site/docs/code-scanning/vscode-extension.md原文：“title: VS Code Extension”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "proton-marimo",
+      "source": "proton",
+      "target": "marimo",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Query streaming data from a Marimo notebook",
+        "zh": "通过 Marimo 笔记本查询流数据"
+      },
+      "conditions": {
+        "en": "Official example notebook (examples/marimo).",
+        "zh": "官方示例笔记本（examples/marimo）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/timeplus-io/proton/blob/fb4a267ff7c5567a24f66bb623b194132602609a/examples/marimo/README.md#L2",
+          "summary": {
+            "en": "The official document examples/marimo/README.md states: “built with [Timeplus](https://github.com/timeplus-io/proton) and [marimo](https://marimo.io)”",
+            "zh": "官方文档 examples/marimo/README.md原文：“built with [Timeplus](https://github.com/timeplus-io/proton) and [marimo](https://marimo.io)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "proton-transformers",
+      "source": "proton",
+      "target": "transformers",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate embeddings with Hugging Face Transformers before loading streams",
+        "zh": "加载数据流前使用 Hugging Face Transformers 生成向量"
+      },
+      "conditions": {
+        "en": "Official example only (examples/real-time-ai).",
+        "zh": "仅限官方示例（examples/real-time-ai）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/timeplus-io/proton/blob/fb4a267ff7c5567a24f66bb623b194132602609a/examples/real-time-ai/README.md#L13",
+          "summary": {
+            "en": "The official document examples/real-time-ai/README.md states: “Create an embedding or list of embeddings for text using”",
+            "zh": "官方文档 examples/real-time-ai/README.md原文：“Create an embedding or list of embeddings for text using”"
           },
           "verifiedOn": "2026-12-04"
         }
