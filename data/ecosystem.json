@@ -327,8 +327,14 @@
     "airbyte": [
       "ingestion"
     ],
+    "akash": [
+      "gpu-cloud"
+    ],
     "alook": [
       "agent-orchestration"
+    ],
+    "amd-gpu-operator": [
+      "scheduling"
     ],
     "amplifier": [
       "engine"
@@ -5065,6 +5071,81 @@
       ]
     },
     {
+      "id": "akash-claude-code",
+      "source": "akash",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Akash deployment skill into Claude Code",
+        "zh": "将 Akash 部署技能安装到 Claude Code"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://akash.network/deploy/",
+          "summary": {
+            "en": "The official source states: “Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”",
+            "zh": "官方来源原文：“Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "akash-codex",
+      "source": "akash",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Akash deployment skill into Codex",
+        "zh": "将 Akash 部署技能安装到 Codex"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Codex as documented.",
+        "zh": "按文档在 Codex 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://akash.network/deploy/",
+          "summary": {
+            "en": "The official source states: “Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”",
+            "zh": "官方来源原文：“Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "akash-opencode",
+      "source": "akash",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Akash deployment skill into OpenCode",
+        "zh": "将 Akash 部署技能安装到 OpenCode"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in OpenCode as documented.",
+        "zh": "按文档在 OpenCode 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://akash.network/deploy/",
+          "summary": {
+            "en": "The official source states: “Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”",
+            "zh": "官方来源原文：“Install the Akash skill in Claude Code, Codex or OpenCode and deploy from a plain-language prompt”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "alook-claude-code",
       "source": "alook",
       "target": "claude-code",
@@ -5134,6 +5215,31 @@
           "summary": {
             "en": "The project README states: “[OpenCode](https://github.com/opencode-ai/opencode)”",
             "zh": "项目 README原文：“[OpenCode](https://github.com/opencode-ai/opencode)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "amd-gpu-operator-slurm",
+      "source": "amd-gpu-operator",
+      "target": "slurm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Report Slurm job metrics from the device metrics exporter",
+        "zh": "从设备指标导出器上报 Slurm 任务指标"
+      },
+      "conditions": {
+        "en": "Metrics exporter feature.",
+        "zh": "指标导出器的功能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ROCm/gpu-operator/blob/daeab79acf733d0c2c8bea101d0f6d9b35ecf589/docs/metrics/exporter.md#L14",
+          "summary": {
+            "en": "The official document docs/metrics/exporter.md states: “Slurm integration support”",
+            "zh": "官方文档 docs/metrics/exporter.md原文：“Slurm integration support”"
           },
           "verifiedOn": "2026-12-04"
         }
