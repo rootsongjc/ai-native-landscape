@@ -897,6 +897,9 @@
     "fluid": [
       "cloud-native"
     ],
+    "flyte": [
+      "workflow-automation"
+    ],
     "freelm": [
       "gateway"
     ],
@@ -965,6 +968,9 @@
     ],
     "gpt-sovits": [
       "speech-audio"
+    ],
+    "gpuhunt": [
+      "gpu-cloud"
     ],
     "gpustack": [
       "platform",
@@ -1548,6 +1554,9 @@
     ],
     "nvidia-gpu-operator": [
       "infrastructure"
+    ],
+    "nvidia-k8s-device-plugin": [
+      "sharing"
     ],
     "nvitop": [
       "gpu-observability"
@@ -14848,6 +14857,306 @@
           "summary": {
             "en": "The official document addons/3fs/dev-guide/nfs-zh_CN.md states: “3FS 接入 ThinRuntime 的简单示例”",
             "zh": "官方文档 addons/3fs/dev-guide/nfs-zh_CN.md原文：“3FS 接入 ThinRuntime 的简单示例”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-claude-agent-sdk-python",
+      "source": "flyte",
+      "target": "claude-agent-sdk-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Claude Agent SDK for Python agents as Flyte tasks",
+        "zh": "以 Flyte 任务运行 Claude Agent SDK for Python 代理"
+      },
+      "conditions": {
+        "en": "Agent integration; the SDK runs in the Claude Code runtime.",
+        "zh": "代理集成，SDK 在 Claude Code 运行时中运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/agents/claude-agent-sdk",
+          "summary": {
+            "en": "The official source states: “Run Claude Agent SDK agents on Flyte, with tools as durable child actions”",
+            "zh": "官方来源原文：“Run Claude Agent SDK agents on Flyte, with tools as durable child actions”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-crewai",
+      "source": "flyte",
+      "target": "crewai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run CrewAI agents as Flyte tasks",
+        "zh": "以 Flyte 任务运行 CrewAI 代理"
+      },
+      "conditions": {
+        "en": "Agent integration.",
+        "zh": "代理集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/agents/crewai",
+          "summary": {
+            "en": "The official source states: “CrewAI drives the loop through”",
+            "zh": "官方来源原文：“CrewAI drives the loop through”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-dask",
+      "source": "flyte",
+      "target": "dask",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Dask jobs as Flyte tasks",
+        "zh": "以 Flyte 任务运行 Dask 作业"
+      },
+      "conditions": {
+        "en": "Dask job tasks only.",
+        "zh": "仅限 Dask 作业任务。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/dask",
+          "summary": {
+            "en": "The official source states: “Run Dask jobs on a transient Kubernetes cluster provisioned per task execution.”",
+            "zh": "官方来源原文：“Run Dask jobs on a transient Kubernetes cluster provisioned per task execution.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-kuberay",
+      "source": "flyte",
+      "target": "kuberay",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on KubeRay at runtime",
+        "zh": "运行时依赖 KubeRay"
+      },
+      "conditions": {
+        "en": "A KubeRay cluster is provisioned when the Ray integration is used.",
+        "zh": "使用 Ray 集成时才会创建 KubeRay 集群。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/ray",
+          "summary": {
+            "en": "The official source states: “Run Ray jobs on a transient KubeRay cluster provisioned per task execution.”",
+            "zh": "官方来源原文：“Run Ray jobs on a transient KubeRay cluster provisioned per task execution.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-langchain",
+      "source": "flyte",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LangChain agents as Flyte tasks",
+        "zh": "以 Flyte 任务运行 LangChain 代理"
+      },
+      "conditions": {
+        "en": "Agent integration.",
+        "zh": "代理集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/agents/langchain",
+          "summary": {
+            "en": "The official source states: “In LangChain 1.x an agent is built with”",
+            "zh": "官方来源原文：“In LangChain 1.x an agent is built with”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-langgraph",
+      "source": "flyte",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LangGraph graphs as Flyte tasks",
+        "zh": "以 Flyte 任务运行 LangGraph 图"
+      },
+      "conditions": {
+        "en": "Agent integration.",
+        "zh": "代理集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/agents/langgraph",
+          "summary": {
+            "en": "The official source states: “Flyte makes each node durable”",
+            "zh": "官方来源原文：“Flyte makes each node durable”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-llama-cpp",
+      "source": "flyte",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve GGUF models with llama.cpp as a Flyte app",
+        "zh": "以 Flyte 应用形式通过 llama.cpp 提供 GGUF 模型服务"
+      },
+      "conditions": {
+        "en": "Flyte app behind an OpenAI-compatible API, on GPU or CPU.",
+        "zh": "作为 Flyte 应用在 OpenAI 兼容 API 之后运行，支持 GPU 或 CPU。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/llamacpp",
+          "summary": {
+            "en": "The official source states: “Serve quantized GGUF models with llama-server as a Flyte app”",
+            "zh": "官方来源原文：“Serve quantized GGUF models with llama-server as a Flyte app”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-mlflow",
+      "source": "flyte",
+      "target": "mlflow",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Track experiments in MLflow from tasks",
+        "zh": "从任务中向 MLflow 记录实验"
+      },
+      "conditions": {
+        "en": "Tasks that use the mlflow_run decorator.",
+        "zh": "使用 mlflow_run 装饰器的任务。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/mlflow",
+          "summary": {
+            "en": "The official source states: “Track experiments with MLflow from inside a task using the”",
+            "zh": "官方来源原文：“Track experiments with MLflow from inside a task using the”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-pydantic-ai",
+      "source": "flyte",
+      "target": "pydantic-ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Pydantic AI agents as Flyte tasks",
+        "zh": "以 Flyte 任务运行 Pydantic AI 代理"
+      },
+      "conditions": {
+        "en": "Agent integration.",
+        "zh": "代理集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/agents/pydantic-ai",
+          "summary": {
+            "en": "The official source states: “Pydantic AI owns the loop through”",
+            "zh": "官方来源原文：“Pydantic AI owns the loop through”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-pytorch",
+      "source": "flyte",
+      "target": "pytorch",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run distributed PyTorch training as Flyte tasks",
+        "zh": "以 Flyte 任务运行分布式 PyTorch 训练"
+      },
+      "conditions": {
+        "en": "Kubernetes deployments that use the Kubeflow Training Operator.",
+        "zh": "使用 Kubeflow Training Operator 的 Kubernetes 部署。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/pytorch",
+          "summary": {
+            "en": "The official source states: “Run distributed PyTorch training on Kubernetes through the Kubeflow Training Operator”",
+            "zh": "官方来源原文：“Run distributed PyTorch training on Kubernetes through the Kubeflow Training Operator”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-ray",
+      "source": "flyte",
+      "target": "ray",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Ray jobs as Flyte tasks",
+        "zh": "以 Flyte 任务运行 Ray 作业"
+      },
+      "conditions": {
+        "en": "Ray job tasks only.",
+        "zh": "仅限 Ray 作业任务。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/ray",
+          "summary": {
+            "en": "The official source states: “Run Ray jobs on a transient KubeRay cluster provisioned per task execution.”",
+            "zh": "官方来源原文：“Run Ray jobs on a transient KubeRay cluster provisioned per task execution.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "flyte-wandb",
+      "source": "flyte",
+      "target": "wandb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Track experiments, metrics and sweeps in Weights & Biases (W&B)",
+        "zh": "在 Weights & Biases (W&B) 中记录实验、指标和超参数扫描"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Weights & Biases (W&B) connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Weights & Biases (W&B) 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.union.ai/docs/v2/flyte/integrations/wandb",
+          "summary": {
+            "en": "The official source states: “run hyperparameter sweeps with Weights and Biases”",
+            "zh": "官方来源原文：“run hyperparameter sweeps with Weights and Biases”"
           },
           "verifiedOn": "2026-12-04"
         }
