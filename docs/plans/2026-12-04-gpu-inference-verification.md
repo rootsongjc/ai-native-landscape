@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-- `npm test`: 47 passed, including ecosystem validation and the existing Tomb/static build regression.
+- `npm test`: 49 passed, including ecosystem validation and the existing Tomb/static build regression.
 - `npm run build`: passed the complete validation, index, export, worker manifest and Astro build pipeline; 765 projects, 2,813 generated pages.
 - `git diff --check`: passed.
 - Existing concentration warning remains: agent-frameworks contains 93/765 projects. No project data or classification was changed.
@@ -47,3 +47,7 @@ Ollama's uncurated state was checked in both languages. With JavaScript disabled
 This is a curated pilot, not automatic relationship discovery or a claim of exhaustive ecosystem coverage. Official source review does not replace running the GPU combinations on hardware. Avatar URLs remain external GitHub resources. Mobile diagrams intentionally scroll inside their own container; cards are the primary mobile representation. Recenterable pilot views are rendered into inert templates for a small fixed dataset; revisit payload strategy before substantially expanding the graph. No runtime graph dependency, production deployment or merge is included.
 
 The task-level `@RTK.md` reference was not present in this worktree or the checked ancestor/config locations. Repository AGENTS.md and the required codebase-memory workflow were followed; excluded scripts were inspected through source fallback.
+
+## Review follow-up
+
+The health-check removal workflow now removes ecosystem nodes and their incoming/outgoing edges alongside deleted catalog projects, so strict validation cannot block the maintenance PR on stale references. Two isolated subprocess tests mock archived and missing repositories, preserve unrelated relationships, and verify that dry runs leave both languages and the dataset unchanged. The complete test and build pipelines passed again after this change.
