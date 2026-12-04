@@ -38,7 +38,7 @@ await browser.close();
 | GPUWorks | Chinese | 1440×1050 | Passed | [Desktop](screenshots/gpuworks-zh-desktop.png) |
 | GPUWorks | Chinese | 390×1050 | Passed | [Mobile](screenshots/gpuworks-zh-mobile.png) |
 
-Each case verifies the selected overview, health placement and all four visible dimensions, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Ollama was checked in both languages for its uncurated state. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
+Each case verifies the selected overview, combined health and facts placement and the keyboard-operated four-dimension disclosure, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Ollama was checked in both languages for its uncurated state. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
 
 Chinese ecosystem screenshots show the [desktop graph](screenshots/hami-zh-ecosystem-desktop.png) and [mobile list](screenshots/hami-zh-ecosystem-mobile.png).
 

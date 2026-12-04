@@ -296,8 +296,24 @@ const relatedProjects = allProjects
       <aside class="detail-sidebar" aria-label={zh ? '项目参考信息' : 'Project reference'}>
         <section class="sidebar-card project-health" aria-labelledby="project-health-title">
           <header class="health-header">
-            <h2 id="project-health-title">{zh ? '项目健康' : 'Project health'}</h2>
-            <a href={localizedPath('/methodology/', lang)}>{zh ? '评分方法' : 'Methodology'}</a>
+            <h2 id="project-health-title">{zh ? '项目健康与基本信息' : 'Health & project facts'}</h2>
+            <details class="health-info" data-health-info>
+              <summary aria-label={zh ? '评分明细' : 'Score breakdown'} title={zh ? '评分明细' : 'Score breakdown'}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>
+                </svg>
+              </summary>
+              <div class="health-info-panel">
+                <strong>{zh ? '评分明细' : 'Score breakdown'}</strong>
+                <div class="health-dimensions">
+                  {dimensions.map(([key, label]) => <div>
+                    <span class="health-dimension-label">{label}</span><strong data-health-value={key}>--</strong>
+                    <div class="health-track" aria-hidden="true"><span data-health-bar={key}></span></div>
+                  </div>)}
+                </div>
+                <a href={localizedPath('/methodology/', lang)}>{zh ? '评分方法' : 'Methodology'}</a>
+              </div>
+            </details>
           </header>
           <div class="detail-score" data-score-repo={repoSlug}>
             <div class="health-number"><strong data-score-value>--</strong> <span>/ 100</span></div>
@@ -306,23 +322,8 @@ const relatedProjects = allProjects
               <span class="score-kicker">{zh ? '项目级别' : 'Project level'} · {levelLabel(project.level, lang)}</span>
             </div>
           </div>
-          <div class="health-dimensions">
-            {dimensions.map(([key, label]) => <div>
-              <span class="health-dimension-label">{label}</span><strong data-health-value={key}>--</strong>
-              <div class="health-track" aria-hidden="true"><span data-health-bar={key}></span></div>
-            </div>)}
-          </div>
           <p class="health-updated" data-health-updated hidden>{zh ? '评分更新于' : 'Score updated'} <time></time></p>
-        </section>
-        {hasEcosystem && <section class="sidebar-card relation-evidence" data-relation-evidence hidden>
-          <h2 tabindex="-1">{zh ? '关系证据' : 'Relationship evidence'}</h2>
-          <p data-evidence-hint>{zh ? '选择图中的关系查看用途、条件和来源。' : 'Select a connection in the graph to see its purpose, conditions and sources.'}</p>
-          <div data-evidence-body></div>
-        </section>}
-        <div class="overview-reference" data-overview-reference>
-        <EcosystemSidebar project={project} allProjects={allProjects} lang={lang} />
-        <section class="sidebar-card project-facts">
-          <h2>{zh ? '基本信息' : 'Project facts'}</h2>
+          <div class="project-facts">
             <div class="detail-highlights" aria-label={copy.projectFacts}>
               <AuthorMetric
                 class:list={['hero-metric', { 'hero-metric--author': Boolean(author) }]}
@@ -350,7 +351,15 @@ const relatedProjects = allProjects
                 <strong data-metric-last-commit>{copy.unknown}</strong>
               </span>
             </div>
+          </div>
         </section>
+        {hasEcosystem && <section class="sidebar-card relation-evidence" data-relation-evidence hidden>
+          <h2 tabindex="-1">{zh ? '关系证据' : 'Relationship evidence'}</h2>
+          <p data-evidence-hint>{zh ? '选择图中的关系查看用途、条件和来源。' : 'Select a connection in the graph to see its purpose, conditions and sources.'}</p>
+          <div data-evidence-body></div>
+        </section>}
+        <div class="overview-reference" data-overview-reference>
+        <EcosystemSidebar project={project} allProjects={allProjects} lang={lang} />
         {project.status === 'tracked' && (
         <div class="sidebar-card github-card">
           <h3>
@@ -1231,7 +1240,8 @@ const relatedProjects = allProjects
   .content-body :global(table) {display:block;max-width:100%;overflow-x:auto;}
   .content-body :global(img) {max-width:100%;height:auto;}
   .sidebar-card { padding:18px;box-shadow:none; }
-  .project-facts h2 {font-size:.95rem;font-weight:600;margin:0 0 14px;}
+  .project-facts { border-top:1px solid var(--border); margin-top:12px; }
+  .project-facts .detail-highlights { margin-top:5px; }
 
 
   .detail-highlights {display:grid;gap:0;margin-top:14px;}
@@ -1265,15 +1275,22 @@ const relatedProjects = allProjects
   .project-tabs a[aria-selected="true"] { color:var(--accent); border-color:var(--accent); }
   .project-tabs,#overview,#ecosystem-panel { scroll-margin-top:88px; }
   .overview-reference { display:grid; gap:16px; }
-  .health-header { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .health-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .health-header h2,.relation-evidence h2 { margin:0; font-size:1rem; }
-  .health-header a { color:var(--accent); font-size:.78rem; }
+  .project-health { overflow:visible; }
+  .health-info { position:relative; }
+  .health-info summary { list-style:none; display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--border); border-radius:8px; color:var(--accent); cursor:pointer; }
+  .health-info summary::-webkit-details-marker { display:none; }
+  .health-info[open] summary,.health-info summary:hover { background:var(--accent-soft); }
+  .health-info-panel { position:absolute; z-index:3; inset-block-start:calc(100% + 8px); inset-inline-end:0; width:min(260px, calc(100vw - 60px)); padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); }
+  .health-info-panel > strong { display:block; font-size:.9rem; }
+  .health-info-panel a { display:inline-block; margin-top:12px; color:var(--accent); font-size:.8rem; }
   .project-health .detail-score { justify-content:space-between; gap:10px 16px; flex-wrap:wrap; margin:8px 0 12px; }
   .health-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
   .health-number strong { font-size:3rem; line-height:1; color:var(--accent); }
   .health-number span,.health-updated { color:var(--muted); font-size:.76rem; }
   .project-health .score-kicker { margin-top:4px; line-height:1.3; }
-  .health-dimensions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin:0; padding-top:12px; border-top:1px solid var(--border); }
+  .health-dimensions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin:10px 0 0; }
   .health-dimensions > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; font-size:.78rem; }
   .health-dimension-label { color:var(--muted); }
   .health-dimensions strong { font-weight:600; }
@@ -1300,6 +1317,19 @@ const relatedProjects = allProjects
 </style>
 
 <script>
+  const healthInfo = document.querySelector<HTMLDetailsElement>('[data-health-info]');
+  if (healthInfo) {
+    document.addEventListener('click', event => {
+      if (healthInfo.open && !healthInfo.contains(event.target as Node)) healthInfo.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && healthInfo.open) {
+        healthInfo.open = false;
+        healthInfo.querySelector('summary')?.focus();
+      }
+    });
+  }
+
   const tabList = document.querySelector('[data-project-tabs]');
   if (tabList) {
     const tabs = [...tabList.querySelectorAll('[data-project-tab]')];

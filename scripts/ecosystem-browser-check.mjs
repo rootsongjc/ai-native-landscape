@@ -29,7 +29,16 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await overviewTab.waitFor({ state: 'visible' });
         assert.equal(await overviewTab.getAttribute('aria-selected'), 'true');
         assert.equal(await ecosystem.isVisible(), false);
+        assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
+        assert.ok(await health.locator('.project-facts').isVisible());
+        const info = health.locator('[data-health-info] summary');
+        await info.focus();
+        await page.keyboard.press('Enter');
         assert.equal(await health.locator('[data-health-value]:visible').count(), 4);
+        assert.equal(await noOverflow(), true);
+        await page.keyboard.press('Escape');
+        assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
+        assert.equal(await info.evaluate(el => el === document.activeElement), true);
         const [articleBox, healthBox, tabsBox] = await Promise.all([
           overview.boundingBox(), health.boundingBox(), overviewTab.boundingBox(),
         ]);
@@ -41,7 +50,8 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await page.locator('[data-show-ecosystem]').click();
         assert.equal(await overview.isVisible(), false);
         assert.equal(await ecosystemTab.getAttribute('aria-selected'), 'true');
-        assert.equal(await health.locator('[data-health-value]:visible').count(), 4);
+        assert.ok(await health.locator('.project-facts').isVisible());
+        assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
         assert.equal(await ecosystem.locator('[data-graph]').isVisible(), !mobile);
         const count = slug === 'hami' ? 6 : 4;
         if (mobile) {
