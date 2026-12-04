@@ -945,6 +945,9 @@
     "google-skills": [
       "mcp-tooling"
     ],
+    "google-workspace-cli": [
+      "developer-tool"
+    ],
     "google-workspace-mcp": [
       "mcp-tooling"
     ],
@@ -1176,6 +1179,9 @@
     ],
     "langgraph": [
       "agent-framework"
+    ],
+    "lark-cli": [
+      "developer-tool"
     ],
     "last30days-skill": [
       "developer-tool"
@@ -2002,6 +2008,9 @@
     "strix": [
       "security-governance"
     ],
+    "sub2api": [
+      "gateway"
+    ],
     "suitenumerique-docs": [
       "productivity"
     ],
@@ -2031,6 +2040,9 @@
     ],
     "swarms": [
       "agent-framework"
+    ],
+    "swe-agent": [
+      "coding-tools"
     ],
     "switchyard": [
       "gateway"
@@ -2149,6 +2161,9 @@
     ],
     "tunix": [
       "fine-tuning"
+    ],
+    "tura": [
+      "coding-tools"
     ],
     "turbovec": [
       "vector-store"
@@ -15915,6 +15930,56 @@
       ]
     },
     {
+      "id": "google-workspace-cli-gemini-cli",
+      "source": "google-workspace-cli",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Give Gemini CLI direct access to the gws commands through an extension",
+        "zh": "通过扩展让 Gemini CLI 直接使用 gws 命令"
+      },
+      "conditions": {
+        "en": "Authenticate the CLI with `gws auth setup` first.",
+        "zh": "需先通过 `gws auth setup` 完成命令行认证。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/README.md#L263",
+          "summary": {
+            "en": "The official document README.md states: “Install the extension into the Gemini CLI”",
+            "zh": "官方文档 README.md原文：“Install the extension into the Gemini CLI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-workspace-cli-openclaw",
+      "source": "google-workspace-cli",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Ship a skill that auto-installs the CLI into OpenClaw",
+        "zh": "提供可自动将命令行安装到 OpenClaw 的技能"
+      },
+      "conditions": {
+        "en": "The shared skill carries an install block.",
+        "zh": "共享技能带有安装块。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/README.md#L251",
+          "summary": {
+            "en": "The official document README.md states: “so OpenClaw auto-installs the CLI via `npm`”",
+            "zh": "官方文档 README.md原文：“so OpenClaw auto-installs the CLI via `npm`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "google-workspace-mcp-claude-code",
       "source": "google-workspace-mcp",
       "target": "claude-code",
@@ -20134,6 +20199,31 @@
           "summary": {
             "en": "The official document llamaindex.mdx states: “title: Observability for LlamaIndex with Langfuse Integration”",
             "zh": "官方文档 llamaindex.mdx原文：“title: Observability for LlamaIndex with Langfuse Integration”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lark-cli-claude-code",
+      "source": "lark-cli",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Ship a harness-specific tool reference for running the creative-design skill in Claude Code",
+        "zh": "提供在 Claude Code 中运行 creative-design 技能所需的专属工具参考"
+      },
+      "conditions": {
+        "en": "Bundled agent skills only.",
+        "zh": "仅限内置的代理技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/larksuite/cli/blob/71f8b946f483575999994023b31453eddf8110e8/skills/lark-apps/creative-design/references/claude.md#L1",
+          "summary": {
+            "en": "The official document skills/lark-apps/creative-design/references/claude.md states: “Claude Code 工具参考”",
+            "zh": "官方文档 skills/lark-apps/creative-design/references/claude.md原文：“Claude Code 工具参考”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -36190,6 +36280,56 @@
       ]
     },
     {
+      "id": "sub2api-claude-code",
+      "source": "sub2api",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Point Claude Code at a Sub2API endpoint",
+        "zh": "将 Claude Code 指向 Sub2API 端点"
+      },
+      "conditions": {
+        "en": "Antigravity account group only; Claude and Antigravity models cannot be mixed in one conversation.",
+        "zh": "仅限 Antigravity 账号分组，同一会话中不能混用 Claude 与 Antigravity 模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Wei-Shaw/sub2api/blob/f7ec8b3ceef2076f2d8ee8e5ec702cbf099149d9/README.md#L894",
+          "summary": {
+            "en": "The official document README.md states: “### Claude Code Configuration”",
+            "zh": "官方文档 README.md原文：“### Claude Code Configuration”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "sub2api-opencode",
+      "source": "sub2api",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate an OpenCode configuration for a Sub2API key",
+        "zh": "为 Sub2API 密钥生成 OpenCode 配置"
+      },
+      "conditions": {
+        "en": "Generated on the API key page; documented for Grok CLI groups.",
+        "zh": "在 API 密钥页面生成，文档中见于 Grok CLI 分组说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Wei-Shaw/sub2api/blob/f7ec8b3ceef2076f2d8ee8e5ec702cbf099149d9/README.md#L819",
+          "summary": {
+            "en": "The official document README.md states: “It also provides an OpenCode configuration on the **OpenCode** tab.”",
+            "zh": "官方文档 README.md原文：“It also provides an OpenCode configuration on the **OpenCode** tab.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "suitenumerique-docs-claude-code",
       "source": "suitenumerique-docs",
       "target": "claude-code",
@@ -36909,6 +37049,56 @@
           "summary": {
             "en": "The project README states: “guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”",
             "zh": "项目 README原文：“guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "swe-agent-litellm",
+      "source": "swe-agent",
+      "target": "litellm",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on LiteLLM at runtime",
+        "zh": "运行时依赖 LiteLLM"
+      },
+      "conditions": {
+        "en": "Model calls and cost tracking.",
+        "zh": "模型调用与成本统计。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/swe-agent/swe-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/config/models.md#L101",
+          "summary": {
+            "en": "The official document docs/config/models.md states: “following the litellm model registry format”",
+            "zh": "官方文档 docs/config/models.md原文：“following the litellm model registry format”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "swe-agent-ollama",
+      "source": "swe-agent",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Ollama connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Ollama 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/swe-agent/swe-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/installation/keys.md#L70",
+          "summary": {
+            "en": "The official document docs/installation/keys.md states: “follow the [litellm instructions](https://docs.litellm.ai/docs/providers/ollama) and set”",
+            "zh": "官方文档 docs/installation/keys.md原文：“follow the [litellm instructions](https://docs.litellm.ai/docs/providers/ollama) and set”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -39184,6 +39374,81 @@
           "summary": {
             "en": "The project README states: “tuning workflows on top of the XLA and JAX infrastructure”",
             "zh": "项目 README原文：“tuning workflows on top of the XLA and JAX infrastructure”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tura-claude-code",
+      "source": "tura",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Log in to a Claude Code subscription as a model provider",
+        "zh": "以 Claude Code 订阅登录并作为模型提供方"
+      },
+      "conditions": {
+        "en": "Provider id `claude-code`; OAuth login or local auth discovery.",
+        "zh": "提供方标识为 `claude-code`，使用 OAuth 登录或本地认证发现。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Tura-AI/tura/blob/a6d1364f0876fd564efee9503c0be8d7cd7a926d/docs/start/providers.md#L40",
+          "summary": {
+            "en": "The official document docs/start/providers.md states: “OAuth login or supported local auth discovery”",
+            "zh": "官方文档 docs/start/providers.md原文：“OAuth login or supported local auth discovery”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tura-codex",
+      "source": "tura",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Log in to a Codex subscription as a model provider",
+        "zh": "以 Codex 订阅登录并作为模型提供方"
+      },
+      "conditions": {
+        "en": "Provider id `codex`; OAuth login.",
+        "zh": "提供方标识为 `codex`，使用 OAuth 登录。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Tura-AI/tura/blob/a6d1364f0876fd564efee9503c0be8d7cd7a926d/docs/start/providers.md#L135",
+          "summary": {
+            "en": "The official document docs/start/providers.md states: “tura provider login codex”",
+            "zh": "官方文档 docs/start/providers.md原文：“tura provider login codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tura-opencode",
+      "source": "tura",
+      "target": "opencode",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Read prompt template commands from OpenCode command directories",
+        "zh": "从 OpenCode 命令目录读取提示词模板命令"
+      },
+      "conditions": {
+        "en": "Prompt templates only; they are not run as commands.",
+        "zh": "仅限提示词模板，不作为命令执行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Tura-AI/tura/blob/a6d1364f0876fd564efee9503c0be8d7cd7a926d/docs/core/commands.md#L143",
+          "summary": {
+            "en": "The official document docs/core/commands.md states: “`.tura/commands` or `.opencode/commands`”",
+            "zh": "官方文档 docs/core/commands.md原文：“`.tura/commands` or `.opencode/commands`”"
           },
           "verifiedOn": "2026-12-04"
         }
