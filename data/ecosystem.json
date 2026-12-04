@@ -21343,7 +21343,7 @@
       },
       "evidence": [
         {
-          "url": "https://docs.letta.com/llms-full.txt",
+          "url": "https://docs.letta.com/llms.txt",
           "summary": {
             "en": "The official source states: “Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”",
             "zh": "官方来源原文：“Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”"
@@ -21368,7 +21368,7 @@
       },
       "evidence": [
         {
-          "url": "https://docs.letta.com/llms-full.txt",
+          "url": "https://docs.letta.com/llms.txt",
           "summary": {
             "en": "The official source states: “Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”",
             "zh": "官方来源原文：“Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”"
