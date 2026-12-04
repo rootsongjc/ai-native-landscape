@@ -1272,6 +1272,9 @@
     "mcp-server-chart": [
       "mcp-tooling"
     ],
+    "mcp-servers": [
+      "mcp-tooling"
+    ],
     "mcp-toolbox": [
       "mcp-tooling"
     ],
@@ -1853,6 +1856,9 @@
     ],
     "spacy": [
       "document-processing"
+    ],
+    "spec-kit": [
+      "coding-tools"
     ],
     "spiceai": [
       "engine"
@@ -11847,10 +11853,10 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/langgenius/dify/blob/main/docker/envs/core-services/shared.env.example",
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/configs/middleware/vdb/milvus_config.py#L11",
           "summary": {
-            "en": "The official Dify Docker configuration exposes the Milvus backend and connection settings.",
-            "zh": "Dify 官方 Docker 配置提供了 Milvus 后端及其连接设置。"
+            "en": "The official document api/configs/middleware/vdb/milvus_config.py states: “description=\"URI for connecting to the Milvus server (e.g., 'http://localhost:19530' or 'https://milvus-instance.example.com:19530')\",”",
+            "zh": "官方文档 api/configs/middleware/vdb/milvus_config.py原文：“description=\"URI for connecting to the Milvus server (e.g., 'http://localhost:19530' or 'https://milvus-instance.example.com:19530')\",”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11872,10 +11878,10 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/langgenius/dify/blob/main/docker/envs/core-services/shared.env.example",
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/configs/middleware/vdb/pgvector_config.py#L11",
           "summary": {
-            "en": "The official Dify Docker configuration exposes the pgvector backend and connection settings.",
-            "zh": "Dify 官方 Docker 配置提供了 pgvector 后端及其连接设置。"
+            "en": "The official document api/configs/middleware/vdb/pgvector_config.py states: “description=\"Hostname or IP address of the PostgreSQL server with PGVector extension (e.g., 'localhost')\",”",
+            "zh": "官方文档 api/configs/middleware/vdb/pgvector_config.py原文：“description=\"Hostname or IP address of the PostgreSQL server with PGVector extension (e.g., 'localhost')\",”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11897,10 +11903,10 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/langgenius/dify/blob/main/docker/README.md",
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L200",
           "summary": {
-            "en": "The official Dify Docker configuration exposes the Qdrant backend and connection settings.",
-            "zh": "Dify 官方 Docker 配置提供了 Qdrant 后端及其连接设置。"
+            "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
+            "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -21634,6 +21640,31 @@
           "summary": {
             "en": "The project README states: “You can also use it in [Dify]”",
             "zh": "项目 README原文：“You can also use it in [Dify]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mcp-servers-modelcontextprotocol",
+      "source": "mcp-servers",
+      "target": "modelcontextprotocol",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve as the reference server implementations of MCP",
+        "zh": "作为 MCP 的参考服务实现"
+      },
+      "conditions": {
+        "en": "Educational reference implementations.",
+        "zh": "用于教学参考的实现。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/README.md#L3",
+          "summary": {
+            "en": "The project README states: “This repository is a collection of *reference implementations* for the [Model Context Protocol]”",
+            "zh": "项目 README原文：“This repository is a collection of *reference implementations* for the [Model Context Protocol]”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -32384,6 +32415,31 @@
           "summary": {
             "en": "The project README states: “Support for custom models in **PyTorch**, **TensorFlow** and other frameworks”",
             "zh": "项目 README原文：“Support for custom models in **PyTorch**, **TensorFlow** and other frameworks”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "spec-kit-copilot-cli",
+      "source": "spec-kit",
+      "target": "copilot-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Start a spec-driven project with GitHub Copilot CLI",
+        "zh": "使用 GitHub Copilot CLI 启动规格驱动项目"
+      },
+      "conditions": {
+        "en": "Run specify init with the matching integration flag.",
+        "zh": "运行 specify init 并传入对应的集成参数。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/github/spec-kit/blob/2a559c5e4517902884f021ca1b0d2cbfd6226c09/README.md#L77",
+          "summary": {
+            "en": "The project README states: “This example uses GitHub Copilot”",
+            "zh": "项目 README原文：“This example uses GitHub Copilot”"
           },
           "verifiedOn": "2026-12-04"
         }
