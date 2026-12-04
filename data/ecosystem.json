@@ -11849,8 +11849,8 @@
         "zh": "使用 Milvus 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
-        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store. Bundled Weaviate defaults stay available when another store is selected. Before switching away from another bundled store, copy the needed settings from its `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，Compose 仅为选中的存储提供连接默认值，内置 Weaviate 的默认值在选中其他存储后仍然可用。切换离开其他内置存储前，需将其 `.defaults` 文件中所需的配置复制到对应的 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
         {
@@ -11890,8 +11890,8 @@
         "zh": "使用 pgvector 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
-        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store. Bundled Weaviate defaults stay available when another store is selected. Before switching away from another bundled store, copy the needed settings from its `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，Compose 仅为选中的存储提供连接默认值，内置 Weaviate 的默认值在选中其他存储后仍然可用。切换离开其他内置存储前，需将其 `.defaults` 文件中所需的配置复制到对应的 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
         {
@@ -11931,8 +11931,8 @@
         "zh": "使用 Qdrant 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
-        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store. Bundled Weaviate defaults stay available when another store is selected. Before switching away from another bundled store, copy the needed settings from its `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，Compose 仅为选中的存储提供连接默认值，内置 Weaviate 的默认值在选中其他存储后仍然可用。切换离开其他内置存储前，需将其 `.defaults` 文件中所需的配置复制到对应的 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
         {
@@ -11989,8 +11989,8 @@
         "zh": "使用 Weaviate 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
-        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store. Bundled Weaviate defaults stay available when another store is selected. Before switching away from another bundled store, copy the needed settings from its `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，Compose 仅为选中的存储提供连接默认值，内置 Weaviate 的默认值在选中其他存储后仍然可用。切换离开其他内置存储前，需将其 `.defaults` 文件中所需的配置复制到对应的 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
         {
