@@ -1,8 +1,8 @@
 # Tomb UI review
 
-The project identity is the primary navigation target: logo, name, repository address and a visible GitHub action share one native link. Historical evidence stays outside that link so dates, notes and successor sources remain independently accessible and selectable. Unavailable destinations have a plain identity block with an explicit unavailable label.
+The project identity is the primary navigation target: logo, name and repository address share one native link, with a small external-link icon beside the name. There is no repeated CTA or button strip. Historical evidence stays outside that link so dates, notes and successor sources remain independently accessible and selectable. Unavailable destinations have a plain identity block with an explicit unavailable label.
 
-The existing IBM Plex Sans typography and theme palette are retained: white `#ffffff`, text `#141c28`, muted `#4f5c6e`, border `#d6dde5`, blue `#17639b`, and archival amber `#8f5a13`, with the site's dark theme equivalents. Larger names and logos establish hierarchy; amber identifies the archived outcome. Three aligned date columns become labeled rows on small screens. Unknown dates are explicit. First catalog flags, catalog removal and upstream archive dates are separate concepts; the records do not supply actual upstream archive dates.
+The existing IBM Plex Sans typography and theme palette are retained: white `#ffffff`, text `#141c28`, muted `#4f5c6e`, border `#d6dde5`, blue `#17639b`, and archival amber `#8f5a13`, with the site's dark theme equivalents. Larger names and logos establish hierarchy; amber identifies the archived outcome. Three aligned date columns become labeled rows on small screens. Icons accompany the short labels Listed / Flagged / Removed and 收录 / 标记 / 移除. Full meanings are available as accessible descriptions and date-link names, with hover titles on the labels. Unknown dates are explicit. First catalog flags, catalog removal and upstream archive dates are separate concepts; the records do not supply actual upstream archive dates.
 
 ## Screenshots
 
@@ -20,7 +20,7 @@ Captured in a real Chromium browser at 1440 × 1000 and 390 × 844.
 ## Verification
 
 - EN and ZH at 320, 390, 768 and 1440 pixels: no horizontal overflow; date links have 44-pixel minimum height.
-- Desktop primary target: 512 × 152 pixels. Native link activation includes the logo, project name and action; no nested links.
+- Desktop primary target: 512 × 96 pixels. Native link activation includes the logo, project name and action; no nested links.
 - Keyboard Tab and Shift+Tab move between the primary link and independent date evidence, with a visible 3-pixel focus outline. Hover highlights the identity area.
 - Click verification records distinct destinations for inclusion evidence and the project repository.
 - Outcome filtering preserves all 26 records, the 17 archived / 5 unavailable / 0 proposed / 4 other counts, and the proposed empty state.

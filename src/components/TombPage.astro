@@ -70,9 +70,9 @@ function logoFor(entry) {
             const unavailable = ['404', 'disabled'].includes(entry.checked?.state) || (entry.outcome === 'gone' && !['available', 'archived'].includes(entry.checked?.state));
             const Identity = unavailable ? 'div' : 'a';
             const dates = [
-              { label: zh ? '收录目录' : 'Catalog inclusion', date: entry.listedDate, source: entry.listedSource },
-              { label: zh ? '首次状态标记' : 'First status flag', date: entry.firstFlag?.date, source: entry.firstFlag?.source },
-              { label: zh ? '移出目录' : 'Catalog removal', date: entry.removedDate, source: entry.removalSource, proposed: entry.outcome === 'proposed' },
+              { label: zh ? '收录' : 'Listed', meaning: zh ? '收录到项目目录的日期' : 'Date added to the catalog', icon: 'M12 5v14M5 12h14', date: entry.listedDate, source: entry.listedSource },
+              { label: zh ? '标记' : 'Flagged', meaning: zh ? '目录首次标记项目状态的日期，不代表上游归档日期' : 'First catalog status flag, not the upstream archive date', icon: 'M5 21V3m0 1h14l-3 4 3 4H5', date: entry.firstFlag?.date, source: entry.firstFlag?.source },
+              { label: zh ? '移除' : 'Removed', meaning: zh ? '从项目目录移除的日期，提议中表示尚未移除' : 'Date removed from the catalog; proposed means not yet removed', icon: 'M5 12h14', date: entry.removedDate, source: entry.removalSource, proposed: entry.outcome === 'proposed' },
             ];
             return <article class="tomb-card">
               <Identity class="tomb-card__top" href={unavailable ? undefined : entry.repo} aria-label={unavailable ? undefined : `${entry.name}: ${zh ? '在 GitHub 查看仓库' : 'View repository on GitHub'}`}>
@@ -81,22 +81,22 @@ function logoFor(entry) {
                   <span class="tomb-card__fallback" hidden={Boolean(logo)} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
                 </div>
                 <div class="tomb-card__identity">
-                  <h3>{entry.name}</h3>
+                  <h3>{entry.name}{!unavailable && <svg class="tomb-card__external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>}</h3>
                   <div class="tomb-card__repo">{repo}</div>
                 </div>
                 <span class:list={['tomb-pill', `tomb-pill--${group.key}`]}><span class="tomb-pill__dot" aria-hidden="true"></span>{group.label}</span>
-                <span class="tomb-card__cta">{unavailable ? (zh ? '仓库不可访问' : 'Repository unavailable') : (zh ? '在 GitHub 查看仓库' : 'View repository on GitHub')}{!unavailable && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>}</span>
+                {unavailable && <span class="tomb-card__unavailable">{zh ? '仓库不可访问' : 'Repository unavailable'}</span>}
               </Identity>
               <div class="tomb-card__body">
               {entry.outcome === 'proposed' && <p class="tomb-card__note">{proposalReasons[entry.proposalReason] || (zh ? '提议：原因未记录。' : 'Proposed: reason not recorded.')}</p>}
               {note && <p class="tomb-card__note">{entry.noteSource && entry.noteSource !== entry.removalSource ? <a href={entry.noteSource}>{note}</a> : note}</p>}
               <dl class="tomb-dates">
                 {dates.map(item => <div>
-                  <dt>{item.label}</dt>
-                  <dd>{item.proposed ? <a href={item.source}>{zh ? '提议中' : 'Proposed'} {proposalSourceLabel(item.source)}</a> : item.date ? (item.source ? <a href={item.source}><time datetime={item.date}>{item.date}</time></a> : <time datetime={item.date}>{item.date}</time>) : item.source ? <a href={item.source}>{zh ? '未记录（来源）' : 'Not recorded (source)'}</a> : <span class="tomb-unknown">{zh ? '未记录' : 'Not recorded'}</span>}</dd>
+                  <dt title={item.meaning}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d={item.icon}/></svg><span aria-hidden="true">{item.label}</span><span class="sr-only">{item.meaning}</span></dt>
+                  <dd>{item.proposed ? <a href={item.source} aria-label={`${item.meaning}: ${item.date || (item.proposed ? (zh ? '提议中' : 'Proposed') : (zh ? '未记录' : 'Not recorded'))}`}>{zh ? '提议中' : 'Proposed'} {proposalSourceLabel(item.source)}</a> : item.date ? (item.source ? <a href={item.source} aria-label={`${item.meaning}: ${item.date || (item.proposed ? (zh ? '提议中' : 'Proposed') : (zh ? '未记录' : 'Not recorded'))}`}><time datetime={item.date}>{item.date}</time></a> : <time datetime={item.date}>{item.date}</time>) : item.source ? <a href={item.source} aria-label={`${item.meaning}: ${item.date || (item.proposed ? (zh ? '提议中' : 'Proposed') : (zh ? '未记录' : 'Not recorded'))}`}>{zh ? '未记录（来源）' : 'Not recorded (source)'}</a> : <span class="tomb-unknown">{zh ? '未记录' : 'Not recorded'}</span>}</dd>
                 </div>)}
               </dl>
-              {(entry.outcome === 'archived' || entry.checked?.state === 'archived' || entry.proposalReason === 'archived') && <p class="tomb-card__archive">{zh ? '上游实际归档日期：未知。状态标记日期不代表归档日期。' : 'Upstream archive date: unknown. A status flag is not the archive date.'}</p>}
+              {(entry.outcome === 'archived' || entry.checked?.state === 'archived' || entry.proposalReason === 'archived') && <p class="tomb-card__archive">{zh ? '上游归档：未知' : 'Upstream archive: unknown'}</p>}
               <div class="tomb-card__meta">
                 {entry.category && <span>{entry.category}</span>}
                 {entry.checked && <span>{zh ? '最近核查' : 'Last checked'}: {entry.checkedDate ? <time datetime={entry.checkedDate}>{entry.checkedDate}</time> : (zh ? '未记录' : 'Not recorded')} · {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</span>}
@@ -163,9 +163,8 @@ function logoFor(entry) {
   .tomb-card__identity { min-width: 0; }
   h3 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.3; }
   .tomb-card__repo { font-size: .9rem; line-height: 1.5; color: var(--muted); }
-  .tomb-card__cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; background: var(--accent-soft); border: 1px solid var(--border); border-radius: 6px; color: var(--accent); font-size: .95rem; font-weight: 600; }
-  div.tomb-card__top .tomb-card__cta { color: var(--muted); background: var(--surface-soft); }
-  .tomb-card__cta svg { width: 18px; height: 18px; flex: none; }
+  .tomb-card__external { display: inline-block; width: 16px; height: 16px; margin-inline-start: 8px; color: var(--accent); vertical-align: baseline; }
+  .tomb-card__unavailable { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
   .tomb-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 600; }
   .tomb-pill__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .tomb-pill--archived { color: var(--warn); }
@@ -176,7 +175,8 @@ function logoFor(entry) {
   .tomb-card__note, .tomb-card__detail { font-size: .95rem; line-height: 1.6; margin: 0 0 16px; }
   .tomb-card__detail { margin: 12px 0 0; }
   .tomb-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 16px 0 8px; border-top: 1px solid var(--border); gap: 8px; }
-  .tomb-dates dt { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+  .tomb-dates dt { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); line-height: 1.4; }
+  .tomb-dates dt svg { width: 16px; height: 16px; flex: none; }
   .tomb-dates dd { margin: 0; font-size: .95rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
   .tomb-dates dd > * { display: inline-flex; align-items: center; min-height: 44px; }
   .tomb-dates a { text-underline-offset: 4px; font-weight: 600; }
