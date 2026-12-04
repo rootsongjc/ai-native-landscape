@@ -32,6 +32,7 @@ for (const [name, mutate, expected] of [
   ['invalid type', d => d.relationships[0].type = 'similar', /type/],
   ['invalid date', d => d.relationships[0].evidence[0].verifiedOn = '2026-02-30', /date/],
   ['missing translation', d => delete d.relationships[0].purpose.zh, /bilingual/],
+  ['unresolved placeholder', d => d.relationships[0].purpose.en = 'Use {T}', /placeholder/],
 ]) test(`reject ${name}`, () => { const copy = structuredClone(fixture); mutate(copy); assert.match(validateEcosystem(copy,fixtureProjects).join('\n'),expected); });
 test('every edge appears at both endpoints with correct direction', () => {
   for(const e of data.relationships) {

@@ -1,4 +1,6 @@
 export const DEFAULT_NEIGHBORS = 6;
+// A detail page embeds at most MAX_INLINE_EDGES relationships. The rest load from /ecosystem/<slug>/<lang>.json when the reader expands the list.
+export const MAX_INLINE_EDGES = 30;
 export const RELATION_TYPES = {
   integration: { en: 'Official integration', zh: '官方集成', directed: true },
   'runtime-dependency': { en: 'Core runtime dependency', zh: '核心运行依赖', directed: true },
@@ -12,6 +14,7 @@ export const ecosystemCopy = (lang) => lang === 'zh' ? {
   more: '展开全部关系', less: '收起更多关系', capabilities: '能力定位', all: '全部能力',
   note: '箭头从集成方或使用方指向目标；无箭头表示对称关系。层级表示能力，不表示依赖。',
   shown: '个直接邻居', reset: '回到当前项目', source: '官方来源',
+  failed: '无法加载该项目的生态视图。', moreFailed: '其余关系加载失败。', retry: '重试', open: '打开项目页面',
 } : {
   title: 'Project ecosystem', intro: 'Who uses it, and what it runs with. Every relationship has official evidence and conditions.',
   empty: 'Ecosystem relationships have not been curated for this project yet.', pilot: 'GPU inference pilot', graph: 'Show graph', list: 'Hide graph',
@@ -19,6 +22,7 @@ export const ecosystemCopy = (lang) => lang === 'zh' ? {
   more: 'Show all relationships', less: 'Show fewer relationships', capabilities: 'Capabilities', all: 'All capabilities',
   note: 'Arrows point from integrator or consumer to target; no arrow means a symmetric relationship. Layers describe capabilities, not dependencies.',
   shown: 'direct neighbors', reset: 'Back to this project', source: 'Official source',
+  failed: 'The ecosystem view for this project could not be loaded.', moreFailed: 'The remaining relationships could not be loaded.', retry: 'Try again', open: 'Open the project page',
 };
 
 export function validateEcosystem(data, projects) {
@@ -50,6 +54,8 @@ export function validateEcosystem(data, projects) {
     if (pairs.has(pair)) errors.push(`${prefix}: duplicate edge`);
     pairs.add(pair);
     if (!bilingual(edge.purpose) || !bilingual(edge.conditions)) errors.push(`${prefix}: bilingual purpose and conditions required`);
+    // Text is published as written, so an unresolved {T} or {S} would reach the page.
+    if (['purpose', 'conditions'].some(field => /\{[TS]\}/.test(`${edge[field]?.en} ${edge[field]?.zh}`))) errors.push(`${prefix}: unresolved project name placeholder`);
     if (!Array.isArray(edge.evidence) || !edge.evidence.length) errors.push(`${prefix}: missing evidence`);
     for (const evidence of edge.evidence || []) {
       try { if (new URL(evidence.url).protocol !== 'https:') throw new Error(); }
@@ -68,6 +74,18 @@ export function relationshipsFor(data, id) {
     ...edge, neighbor: edge.source === id ? edge.target : edge.source,
     orientation: edge.direction === 'undirected' ? 'symmetric' : edge.source === id ? 'outgoing' : 'incoming',
   }));
+}
+
+const ORIENTATION_ORDER = { incoming: 0, outgoing: 1, symmetric: 2 };
+
+export function sortRelationships(edges) {
+  return edges.sort((a, b) => ORIENTATION_ORDER[a.orientation] - ORIENTATION_ORDER[b.orientation]);
+}
+
+// The page and the JSON endpoint take the same tail, so positions match.
+export function splitRelationships(data, id) {
+  const edges = sortRelationships(relationshipsFor(data, id));
+  return { edges, inline: edges.slice(0, MAX_INLINE_EDGES), overflow: edges.slice(MAX_INLINE_EDGES) };
 }
 
 export function neighborhood(data, id, expanded = false) {
