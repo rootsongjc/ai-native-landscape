@@ -1,6 +1,7 @@
 [
   {
     "slug": "acontext",
+    "ownerAvatarId": 180244457,
     "catalogSlug": "acontext",
     "name": "Acontext",
     "repo": "https://github.com/memodb-io/acontext",
@@ -23,6 +24,7 @@
   },
   {
     "slug": "agent-framework",
+    "ownerAvatarId": 6154722,
     "catalogSlug": "agent-framework",
     "name": "Agent Framework",
     "repo": "https://github.com/microsoft/agent-framework",
@@ -45,6 +47,7 @@
   },
   {
     "slug": "airweave",
+    "ownerAvatarId": 192721200,
     "catalogSlug": "airweave",
     "name": "Airweave",
     "repo": "https://github.com/airweave-ai/airweave",
@@ -67,6 +70,7 @@
   },
   {
     "slug": "autogen",
+    "ownerAvatarId": 6154722,
     "catalogSlug": "autogen",
     "name": "AutoGen",
     "repo": "https://github.com/microsoft/autogen",
@@ -89,6 +93,7 @@
   },
   {
     "slug": "daytona",
+    "ownerAvatarId": 130513197,
     "catalogSlug": "daytona",
     "name": "Daytona",
     "repo": "https://github.com/daytonaio/daytona",
@@ -111,6 +116,7 @@
   },
   {
     "slug": "deepseek-reasonix",
+    "ownerAvatarId": 18465053,
     "catalogSlug": "deepseek-reasonix",
     "name": "DeepSeek-Reasonix",
     "repo": "https://github.com/esengine/DeepSeek-Reasonix",
@@ -133,6 +139,7 @@
   },
   {
     "slug": "flowise",
+    "ownerAvatarId": 128289781,
     "catalogSlug": "flowise",
     "name": "Flowise",
     "repo": "https://github.com/flowiseai/flowise",
@@ -155,6 +162,7 @@
   },
   {
     "slug": "free-llm-api-resources",
+    "ownerAvatarId": 818368,
     "catalogSlug": "free-llm-api-resources",
     "name": "Free LLM API resources",
     "repo": "https://github.com/cheahjs/free-llm-api-resources",
@@ -175,6 +183,7 @@
   },
   {
     "slug": "git-worktree-runner",
+    "ownerAvatarId": 132028505,
     "catalogSlug": "git-worktree-runner",
     "name": "gtr — Git Worktree Runner",
     "repo": "https://github.com/coderabbitai/git-worktree-runner",
@@ -197,6 +206,7 @@
   },
   {
     "slug": "hiclaw",
+    "ownerAvatarId": 116630909,
     "catalogSlug": "hiclaw",
     "name": "HiClaw",
     "repo": "https://github.com/higress-group/hiclaw",
@@ -217,6 +227,7 @@
   },
   {
     "slug": "kimi-cli",
+    "ownerAvatarId": 129152888,
     "catalogSlug": "kimi-cli",
     "name": "kimi-cli",
     "repo": "https://github.com/moonshotai/kimi-cli",
@@ -239,6 +250,7 @@
   },
   {
     "slug": "klavis",
+    "ownerAvatarId": 205720652,
     "catalogSlug": "klavis",
     "name": "Klavis",
     "repo": "https://github.com/klavis-ai/klavis",
@@ -261,6 +273,7 @@
   },
   {
     "slug": "ml-intern",
+    "ownerAvatarId": 25720743,
     "catalogSlug": "ml-intern",
     "name": "ML Intern",
     "repo": "https://github.com/huggingface/ml-intern",
@@ -283,6 +296,7 @@
   },
   {
     "slug": "om1",
+    "ownerAvatarId": 468194,
     "catalogSlug": "om1",
     "name": "OM1",
     "repo": "https://github.com/openmind/om1",
@@ -305,6 +319,7 @@
   },
   {
     "slug": "onnxruntime",
+    "ownerAvatarId": 6154722,
     "catalogSlug": "onnxruntime",
     "name": "ONNX Runtime",
     "repo": "https://github.com/microsoft/onnxruntime",
@@ -325,6 +340,7 @@
   },
   {
     "slug": "open-deep-research",
+    "ownerAvatarId": 126733545,
     "catalogSlug": "open-deep-research",
     "name": "Open Deep Research",
     "repo": "https://github.com/langchain-ai/open_deep_research",
@@ -347,6 +363,7 @@
   },
   {
     "slug": "roo-code",
+    "ownerAvatarId": 211522643,
     "catalogSlug": "roo-code",
     "name": "Roo Code",
     "repo": "https://github.com/roocodeinc/roo-code",
@@ -391,6 +408,7 @@
   },
   {
     "slug": "vscode-copilot-chat",
+    "ownerAvatarId": 6154722,
     "catalogSlug": "vscode-copilot-chat",
     "name": "VSCode Copilot Chat",
     "repo": "https://github.com/microsoft/vscode-copilot-chat",
@@ -413,6 +431,7 @@
   },
   {
     "slug": "deepanalyze",
+    "ownerAvatarId": 76154266,
     "catalogSlug": "deepanalyze",
     "name": "DeepAnalyze",
     "repo": "https://github.com/ruc-datalab/deepanalyze",
@@ -436,6 +455,7 @@
   },
   {
     "slug": "gpt-oss",
+    "ownerAvatarId": 14957082,
     "catalogSlug": "gpt-oss",
     "name": "gpt-oss",
     "repo": "https://github.com/openai/gpt-oss",
@@ -459,6 +479,7 @@
   },
   {
     "slug": "memt-1-0",
+    "ownerAvatarId": 210160027,
     "catalogSlug": "memt-1-0",
     "name": "MemT-1.0",
     "repo": "https://github.com/MemTensor/MemT-1.0",
@@ -482,6 +503,7 @@
   },
   {
     "slug": "aworld",
+    "ownerAvatarId": 199075982,
     "catalogSlug": "aworld",
     "name": "AWorld",
     "repo": "https://github.com/inclusionai/aworld",
@@ -500,6 +522,7 @@
   },
   {
     "slug": "beta9",
+    "ownerAvatarId": 126977053,
     "catalogSlug": "beta9",
     "name": "Beta9",
     "repo": "https://github.com/beam-cloud/beta9",
@@ -516,6 +539,7 @@
   },
   {
     "slug": "heretic",
+    "ownerAvatarId": 2702526,
     "catalogSlug": "heretic",
     "name": "Heretic",
     "repo": "https://github.com/p-e-w/heretic",
@@ -545,6 +569,7 @@
   },
   {
     "slug": "phoenix-elixir",
+    "ownerAvatarId": 6510388,
     "catalogSlug": "phoenix",
     "name": "Phoenix",
     "repo": "https://github.com/phoenixframework/phoenix",

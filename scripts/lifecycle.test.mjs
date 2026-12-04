@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 const entries = JSON.parse(fs.readFileSync('data/lifecycle/records.json', 'utf8'));
 const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const noRemovalDate = value => value === null || value === undefined;
+const avatarExceptions = { vanna: 'GitHub user API request failed without an HTTP status on 2026-12-04 UTC' };
 
 test('lifecycle records are sourced, unique, bilingual, dated and separated from the catalog', () => {
   assert.equal(new Set(entries.map(entry => entry.slug)).size, entries.length);
@@ -45,6 +46,17 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
           assert.ok(!fs.existsSync(file), `${file} still exists`);
         }
       }
+    }
+  }
+});
+
+test('removed records have a GitHub owner avatar ID or a documented exception', () => {
+  for (const entry of entries) {
+    if (entry.ownerAvatarId !== undefined) {
+      assert.ok(Number.isSafeInteger(entry.ownerAvatarId) && entry.ownerAvatarId > 0, `${entry.slug} has an invalid owner avatar ID`);
+    } else if (entry.outcome !== 'proposed') {
+      const reason = avatarExceptions[entry.slug];
+      assert.ok(typeof reason === 'string' && reason.trim(), `${entry.slug} needs an owner avatar ID or a documented exception`);
     }
   }
 });
@@ -112,7 +124,7 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
   const casesFixtures = ['en', 'zh'].map(lang => `src/pages/tomb-cases-${lang}-test.astro`);
   const base = { repo: 'https://example.test/repo', category: 'agents', listedDate: '2026-01-01', listedSource: 'https://example.test/listed', removedDate: null, checked: { state: 'available' }, checkedDate: '2026-12-03' };
   const cases = [
-    { ...base, name: 'Archived case', outcome: 'proposed', proposalReason: 'archived', removalSource: 'https://example.test/owner/repo/pull/42' },
+    { ...base, name: 'Archived case', outcome: 'proposed', proposalReason: 'archived', ownerAvatarId: 12345, removalSource: 'https://example.test/owner/repo/pull/42' },
     { ...base, name: 'Gone case', outcome: 'proposed', proposalReason: 'gone', removalSource: 'https://example.test/owner/repo/issues/99?ref=test' },
     { ...base, name: 'Inactive case', outcome: 'proposed', proposalReason: 'inactive', removalSource: 'https://example.test/owner/repo/pull/44/' },
     { ...base, name: 'End case', outcome: 'proposed', proposalReason: 'end-of-life', removalSource: 'https://example.test/owner/repo/pull/45' },
@@ -153,6 +165,8 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
       const article = name => { const result = articles.find(item => item.includes(name)); assert.ok(result, name); return result; };
       assert.ok(article('Archived case').includes(lang === 'zh' ? '仓库已归档' : 'repository archived'), article('Archived case'));
       assert.ok(article('Archived case').includes('#42'));
+      assert.ok(article('Archived case').includes('https://avatars.githubusercontent.com/u/12345?s=96&amp;v=4'));
+      assert.ok(!article('Unknown case').includes('<img'));
       assert.ok(article('Gone case').includes(lang === 'zh' ? '仓库返回 404' : 'repository returned 404'));
       assert.ok(article('Gone case').includes('#99'));
       assert.ok(article('Inactive case').includes(lang === 'zh' ? '项目不活跃' : 'project inactive'));

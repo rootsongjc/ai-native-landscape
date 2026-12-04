@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import records from '../../data/lifecycle/records.json';
-import avatarIds from '../../data/avatars.json';
 import { localizedPath } from '../lib/landscape.mjs';
 
 const { lang = 'en', entries = records } = Astro.props;
@@ -37,9 +36,8 @@ const deathLabels = {
   'technical-line': zh ? '技术路线' : 'Technical line',
 };
 function logoFor(entry) {
-  const owner = new URL(entry.repo).pathname.split('/')[1]?.toLowerCase();
-  const id = owner && avatarIds[owner];
-  return id ? `https://avatars.githubusercontent.com/u/${id}?s=96&v=4` : '';
+  const id = entry.ownerAvatarId;
+  return Number.isSafeInteger(id) && id > 0 ? `https://avatars.githubusercontent.com/u/${id}?s=96&v=4` : '';
 }
 ---
 <BaseLayout title={title} description={description} canonical={localizedPath('/tomb/', lang)} lang={lang}>
