@@ -124,6 +124,7 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
   const casesFixtures = ['en', 'zh'].map(lang => `src/pages/tomb-cases-${lang}-test.astro`);
   const base = { repo: 'https://example.test/repo', category: 'agents', listedDate: '2026-01-01', listedSource: 'https://example.test/listed', removedDate: null, checked: { state: 'available' }, checkedDate: '2026-12-03' };
   const cases = [
+    { ...base, name: 'Missing lifecycle dates and an unusually long project name for responsive wrapping', outcome: 'archived', listedDate: null, removedDate: null, checked: { state: '404' }, removalSource: 'https://example.test/removal-missing' },
     { ...base, name: 'Archived case', outcome: 'proposed', proposalReason: 'archived', ownerAvatarId: 12345, removalSource: 'https://example.test/owner/repo/pull/42' },
     { ...base, name: 'Gone case', outcome: 'proposed', proposalReason: 'gone', removalSource: 'https://example.test/owner/repo/issues/99?ref=test' },
     { ...base, name: 'Inactive case', outcome: 'proposed', proposalReason: 'inactive', removalSource: 'https://example.test/owner/repo/pull/44/' },
@@ -173,6 +174,16 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
       assert.ok(article('End case').includes(lang === 'zh' ? '项目已宣布终止' : 'project announced end of life'));
       assert.ok(article('Unknown case').includes(lang === 'zh' ? '原因未记录' : 'reason not recorded'));
       assert.ok(article('Unknown case').includes(lang === 'zh' ? '提议来源' : 'Proposal source'));
+      const missing = article('Missing lifecycle dates');
+      assert.ok(missing.includes(lang === 'zh' ? '仓库不可访问' : 'Repository unavailable'));
+      assert.ok(missing.includes(lang === 'zh' ? '上游实际归档日期：未知' : 'Upstream archive date: unknown'));
+      assert.equal((missing.match(new RegExp(lang === 'zh' ? '未记录' : 'Not recorded', 'g')) || []).length, 3);
+      assert.ok(!missing.includes('href="https://example.test/repo"'));
+      assert.ok(!missing.includes('datetime="null"'));
+      const primary = article('Archived case').match(/<a\b[^>]*class="tomb-card__top"[\s\S]*?<\/a>/)?.[0];
+      assert.ok(primary?.includes('href="https://example.test/repo"'));
+      assert.equal((primary.match(/<a\b/g) || []).length, 1);
+      assert.ok(primary.includes(lang === 'zh' ? '在 GitHub 查看仓库' : 'View repository on GitHub'));
       const removed = article('Removed case');
       assert.equal((removed.match(/https:\/\/example\.test\/note/g) || []).length, 1);
       assert.equal((removed.match(/https:\/\/example\.test\/removal/g) || []).length, 1);

@@ -67,28 +67,43 @@ function logoFor(entry) {
             const logo = logoFor(entry);
             const repo = new URL(entry.repo).pathname.replace(/^\//, '');
             const note = entry.note?.[lang];
+            const unavailable = ['404', 'disabled'].includes(entry.checked?.state) || (entry.outcome === 'gone' && !['available', 'archived'].includes(entry.checked?.state));
+            const Identity = unavailable ? 'div' : 'a';
+            const dates = [
+              { label: zh ? '收录目录' : 'Catalog inclusion', date: entry.listedDate, source: entry.listedSource },
+              { label: zh ? '首次状态标记' : 'First status flag', date: entry.firstFlag?.date, source: entry.firstFlag?.source },
+              { label: zh ? '移出目录' : 'Catalog removal', date: entry.removedDate, source: entry.removalSource, proposed: entry.outcome === 'proposed' },
+            ];
             return <article class="tomb-card">
-              <div class="tomb-card__top">
+              <Identity class="tomb-card__top" href={unavailable ? undefined : entry.repo} aria-label={unavailable ? undefined : `${entry.name}: ${zh ? '在 GitHub 查看仓库' : 'View repository on GitHub'}`}>
                 <div class="tomb-card__logo">
                   {logo && <img src={logo} alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />}
                   <span class="tomb-card__fallback" hidden={Boolean(logo)} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
                 </div>
                 <div class="tomb-card__identity">
                   <h3>{entry.name}</h3>
-                  <div class="tomb-card__repo">{entry.checked?.state === '404' ? <del>{repo}</del> : <a href={entry.repo}>{repo}</a>}</div>
+                  <div class="tomb-card__repo">{repo}</div>
                 </div>
                 <span class:list={['tomb-pill', `tomb-pill--${group.key}`]}><span class="tomb-pill__dot" aria-hidden="true"></span>{group.label}</span>
-              </div>
+                <span class="tomb-card__cta">{unavailable ? (zh ? '仓库不可访问' : 'Repository unavailable') : (zh ? '在 GitHub 查看仓库' : 'View repository on GitHub')}{!unavailable && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>}</span>
+              </Identity>
+              <div class="tomb-card__body">
               {entry.outcome === 'proposed' && <p class="tomb-card__note">{proposalReasons[entry.proposalReason] || (zh ? '提议：原因未记录。' : 'Proposed: reason not recorded.')}</p>}
               {note && <p class="tomb-card__note">{entry.noteSource && entry.noteSource !== entry.removalSource ? <a href={entry.noteSource}>{note}</a> : note}</p>}
+              <dl class="tomb-dates">
+                {dates.map(item => <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.proposed ? <a href={item.source}>{zh ? '提议中' : 'Proposed'} {proposalSourceLabel(item.source)}</a> : item.date ? (item.source ? <a href={item.source}><time datetime={item.date}>{item.date}</time></a> : <time datetime={item.date}>{item.date}</time>) : item.source ? <a href={item.source}>{zh ? '未记录（来源）' : 'Not recorded (source)'}</a> : <span class="tomb-unknown">{zh ? '未记录' : 'Not recorded'}</span>}</dd>
+                </div>)}
+              </dl>
+              {(entry.outcome === 'archived' || entry.checked?.state === 'archived' || entry.proposalReason === 'archived') && <p class="tomb-card__archive">{zh ? '上游实际归档日期：未知。状态标记日期不代表归档日期。' : 'Upstream archive date: unknown. A status flag is not the archive date.'}</p>}
               <div class="tomb-card__meta">
-                <span>{zh ? '收录' : 'Listed'} <a href={entry.listedSource}>{entry.listedDate}</a> → {entry.removedDate ? <>{zh ? '移除' : 'Removed'} <a href={entry.removalSource}>{entry.removedDate}</a></> : <a href={entry.removalSource}>{zh ? '提议中' : 'Proposed'} {proposalSourceLabel(entry.removalSource)}</a>}</span>
                 {entry.category && <span>{entry.category}</span>}
-                {entry.firstFlag && <span>{zh ? '首次标记' : 'First flagged'} <a href={entry.firstFlag.source}>{entry.firstFlag.date}</a></span>}
-                {entry.checked && entry.checkedDate && <span>GitHub {entry.checkedDate} · {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</span>}
+                {entry.checked && <span>{zh ? '最近核查' : 'Last checked'}: {entry.checkedDate ? <time datetime={entry.checkedDate}>{entry.checkedDate}</time> : (zh ? '未记录' : 'Not recorded')} · {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</span>}
               </div>
               {entry.successor && <p class="tomb-card__detail">{zh ? '继承关系' : 'Successor'}: <a href={entry.successor.repo}>{entry.successor.repo.replace('https://github.com/', '')}</a> · <a href={entry.successor.source}>{entry.successor[lang]}</a></p>}
               {entry.deathType && entry.deathSource && deathLabels[entry.deathType] && <p class="tomb-card__detail">{zh ? '终结类型' : 'End of'}: <a href={entry.deathSource}>{deathLabels[entry.deathType]}</a></p>}
+              </div>
             </article>;
           })}
         </div>
@@ -135,26 +150,48 @@ function logoFor(entry) {
   .tomb-group[hidden], .tomb-empty[hidden], .tomb-card__fallback[hidden] { display: none; }
   h2 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 12px; }
   h2 span { color: var(--muted); font-size: .82rem; font-weight: 500; }
-  .tomb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .tomb-card { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
-  .tomb-card__top { display: flex; align-items: center; gap: 12px; }
-  .tomb-card__logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
+  .tomb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .tomb-card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+  .tomb-card__top { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 20px; border-radius: var(--radius) var(--radius) 0 0; }
+  .tomb-card a.tomb-card__top { color: var(--text); text-decoration: none; }
+  a.tomb-card__top:hover { background: var(--accent-soft); }
+  a.tomb-card__top:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .tomb-page a:focus-visible, .tomb-page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .tomb-card__logo { width: 56px; height: 56px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
   .tomb-card__logo img { width: 100%; height: 100%; object-fit: cover; }
-  .tomb-card__fallback { width: 22px; height: 22px; color: var(--muted); }
-  .tomb-card__identity { min-width: 0; flex: 1; }
-  h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
-  .tomb-card__repo { font-size: .76rem; color: var(--muted); }
-  .tomb-card__repo a { color: var(--muted); }
-  .tomb-pill { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: .76rem; font-weight: 500; }
+  .tomb-card__fallback { width: 28px; height: 28px; color: var(--muted); }
+  .tomb-card__identity { min-width: 0; }
+  h3 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.3; }
+  .tomb-card__repo { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+  .tomb-card__cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; background: var(--accent-soft); border: 1px solid var(--border); border-radius: 6px; color: var(--accent); font-size: .95rem; font-weight: 600; }
+  div.tomb-card__top .tomb-card__cta { color: var(--muted); background: var(--surface-soft); }
+  .tomb-card__cta svg { width: 18px; height: 18px; flex: none; }
+  .tomb-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 600; }
   .tomb-pill__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .tomb-pill--archived { color: var(--warn); }
   .tomb-pill--gone { color: var(--muted); }
   .tomb-pill--removed { color: var(--ok); }
   .tomb-pill--proposed { color: var(--accent); }
-  .tomb-card__note, .tomb-card__detail { font-size: .82rem; line-height: 1.5; margin: 10px 0 0; }
-  .tomb-card__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .tomb-card__body { padding: 0 20px 20px; }
+  .tomb-card__note, .tomb-card__detail { font-size: .95rem; line-height: 1.6; margin: 0 0 16px; }
+  .tomb-card__detail { margin: 12px 0 0; }
+  .tomb-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 16px 0 8px; border-top: 1px solid var(--border); gap: 8px; }
+  .tomb-dates dt { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+  .tomb-dates dd { margin: 0; font-size: .95rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .tomb-dates dd > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .tomb-dates a { text-underline-offset: 4px; font-weight: 600; }
+  .tomb-unknown { color: var(--muted); }
+  .tomb-card__archive { margin: 0 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+  .tomb-card__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; line-height: 1.6; }
   .tomb-card a { color: var(--accent); }
-  .tomb-card__repo a { color: var(--muted); }
+  @media (max-width: 1000px) and (min-width: 721px), (max-width: 420px) {
+    .tomb-card__top { grid-template-columns: 48px minmax(0, 1fr); padding: 16px; }
+    .tomb-card__logo { width: 48px; height: 48px; }
+    .tomb-pill { grid-column: 2; justify-self: start; }
+    .tomb-card__body { padding: 0 16px 16px; }
+    .tomb-dates { grid-template-columns: 1fr; gap: 0; }
+    .tomb-dates > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; }
+  }
   .tomb-empty { color: var(--muted); font-size: .9rem; margin-top: 24px; }
   @media (max-width: 720px) {
     .tomb-page { padding: 20px 16px 48px; }

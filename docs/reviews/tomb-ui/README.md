@@ -1,0 +1,31 @@
+# Tomb UI review
+
+The project identity is the primary navigation target: logo, name, repository address and a visible GitHub action share one native link. Historical evidence stays outside that link so dates, notes and successor sources remain independently accessible and selectable. Unavailable destinations have a plain identity block with an explicit unavailable label.
+
+The existing IBM Plex Sans typography and theme palette are retained: white `#ffffff`, text `#141c28`, muted `#4f5c6e`, border `#d6dde5`, blue `#17639b`, and archival amber `#8f5a13`, with the site's dark theme equivalents. Larger names and logos establish hierarchy; amber identifies the archived outcome. Three aligned date columns become labeled rows on small screens. Unknown dates are explicit. First catalog flags, catalog removal and upstream archive dates are separate concepts; the records do not supply actual upstream archive dates.
+
+## Screenshots
+
+Captured in a real Chromium browser at 1440 × 1000 and 390 × 844.
+
+| View | Before | After |
+| --- | --- | --- |
+| English desktop | [Before](before-en-desktop.png) | [After](after-en-desktop.png) |
+| English mobile | [Before](before-en-mobile.png) | [After](after-en-mobile.png) |
+| Chinese desktop | [Before](before-zh-desktop.png) | [After](after-zh-desktop.png) |
+| Chinese mobile | [Before](before-zh-mobile.png) | [After](after-zh-mobile.png) |
+
+[Keyboard focus](keyboard-focus.png)
+
+## Verification
+
+- EN and ZH at 320, 390, 768 and 1440 pixels: no horizontal overflow; date links have 44-pixel minimum height.
+- Desktop primary target: 512 × 152 pixels. Native link activation includes the logo, project name and action; no nested links.
+- Keyboard Tab and Shift+Tab move between the primary link and independent date evidence, with a visible 3-pixel focus outline. Hover highlights the identity area.
+- Click verification records distinct destinations for inclusion evidence and the project repository.
+- Outcome filtering preserves all 26 records, the 17 archived / 5 unavailable / 0 proposed / 4 other counts, and the proposed empty state.
+- Temporary rendered fixtures exercise missing dates, a long project name and an unbroken identifier in both languages at mobile width. Missing dates remain explicitly unrecorded, and a 404 repository has no primary link.
+- Lifecycle regression suite: 7 passing tests, including bilingual rendering, proposal/source retention, missing dates, unavailable repository semantics and catalog isolation.
+- Full build passes and emits 2,813 static pages.
+
+No lifecycle data, project catalog or project detail components changed.
