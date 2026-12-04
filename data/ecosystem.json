@@ -13838,6 +13838,31 @@
       ]
     },
     {
+      "id": "dstack-gpuhunt",
+      "source": "dstack",
+      "target": "gpuhunt",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on gpuhunt at runtime",
+        "zh": "运行时依赖 gpuhunt"
+      },
+      "conditions": {
+        "en": "Pinned in the Python package requirements.",
+        "zh": "在 Python 包依赖中固定版本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/pyproject.toml#L36",
+          "summary": {
+            "en": "The official document pyproject.toml states: “gpuhunt==0.1.38”",
+            "zh": "官方文档 pyproject.toml原文：“gpuhunt==0.1.38”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "dstack-slurm",
       "source": "dstack",
       "target": "slurm",
@@ -27157,6 +27182,31 @@
           "summary": {
             "en": "The official document examples/README.md states: “vLLM inference with OpenTelemetry (OTLP) metric exporting for BYO Observability.”",
             "zh": "官方文档 examples/README.md原文：“vLLM inference with OpenTelemetry (OTLP) metric exporting for BYO Observability.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-nvidia-k8s-device-plugin",
+      "source": "nvidia-gpu-operator",
+      "target": "nvidia-k8s-device-plugin",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy NVIDIA Device Plugin for Kubernetes as an operator component",
+        "zh": "作为 Operator 组件部署 NVIDIA Device Plugin for Kubernetes"
+      },
+      "conditions": {
+        "en": "Installed and managed by the operator.",
+        "zh": "由 Operator 安装并管理。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nvidia/gpu-operator/blob/5a89347194a552518201eb58d649bd2c0229c4e6/CONTRIBUTING.md#L34",
+          "summary": {
+            "en": "The official document CONTRIBUTING.md states: “(NVIDIA Device Plugin for Kubernetes)”",
+            "zh": "官方文档 CONTRIBUTING.md原文：“(NVIDIA Device Plugin for Kubernetes)”"
           },
           "verifiedOn": "2026-12-04"
         }
