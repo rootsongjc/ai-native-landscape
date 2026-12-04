@@ -1309,6 +1309,9 @@
     "magpie": [
       "gateway"
     ],
+    "mai-ui": [
+      "agent-framework"
+    ],
     "marimo": [
       "productivity"
     ],
@@ -1593,6 +1596,9 @@
     ],
     "open-design": [
       "coding-tools"
+    ],
+    "open-generative-ai": [
+      "image-video-generation"
     ],
     "open-interpreter": [
       "developer-tool"
@@ -2224,6 +2230,9 @@
     ],
     "verl": [
       "training"
+    ],
+    "vertex-ai-creative-studio": [
+      "image-video-generation"
     ],
     "vespa": [
       "retrieval"
@@ -22908,6 +22917,31 @@
       ]
     },
     {
+      "id": "mai-ui-vllm",
+      "source": "mai-ui",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve the MAI-UI model weights through vLLM",
+        "zh": "通过 vLLM 提供 MAI-UI 模型权重服务"
+      },
+      "conditions": {
+        "en": "Evaluation setup only.",
+        "zh": "仅限评测环境。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tongyi-mai/mai-ui/blob/3deabf1d1fcf31964511929938b7c9485589b29c/MAI-UI/README.md#L179",
+          "summary": {
+            "en": "The official document MAI-UI/README.md states: “deploy the API service using vLLM”",
+            "zh": "官方文档 MAI-UI/README.md原文：“deploy the API service using vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "marimo-claude-code",
       "source": "marimo",
       "target": "claude-code",
@@ -27952,6 +27986,31 @@
           "summary": {
             "en": "The project README states: “**Run in any coding agent**”",
             "zh": "项目 README原文：“**Run in any coding agent**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-generative-ai-ltx-2",
+      "source": "open-generative-ai",
+      "target": "ltx-2",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve the LTX-2 distilled video model",
+        "zh": "提供 LTX-2 蒸馏视频模型"
+      },
+      "conditions": {
+        "en": "Video model entry in the model table.",
+        "zh": "模型表中的视频模型条目。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Anil-matcha/Open-Generative-AI/blob/1ff026ce14e7115654293b3a54a52f30e840ab1f/README.md#L259",
+          "summary": {
+            "en": "The official document README.md states: “**LTX-2 Distilled**”",
+            "zh": "官方文档 README.md原文：“**LTX-2 Distilled**”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -41152,6 +41211,131 @@
           "summary": {
             "en": "The project README states: “enabling seamless integration with existing LLM frameworks, such as FSDP, Meg”",
             "zh": "项目 README原文：“enabling seamless integration with existing LLM frameworks, such as FSDP, Meg”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vertex-ai-creative-studio-claude-code",
+      "source": "vertex-ai-creative-studio",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Genmedia plugin into Claude Code",
+        "zh": "将 Genmedia 插件安装到 Claude Code"
+      },
+      "conditions": {
+        "en": "Genmedia plugin under experiments/agent_tools.",
+        "zh": "experiments/agent_tools 下的 Genmedia 插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio/blob/4fd418dd34bdaa56b8f9fe4261b70c3ee484cc3b/experiments/agent_tools/plugins/genmedia/README.md#L94",
+          "summary": {
+            "en": "The official document experiments/agent_tools/plugins/genmedia/README.md states: “Claude Code (validated end to end)”",
+            "zh": "官方文档 experiments/agent_tools/plugins/genmedia/README.md原文：“Claude Code (validated end to end)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vertex-ai-creative-studio-codex",
+      "source": "vertex-ai-creative-studio",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Genmedia MCP servers from Codex",
+        "zh": "从 Codex 中使用 Genmedia MCP 服务器"
+      },
+      "conditions": {
+        "en": "Connect Codex to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 Codex 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio/blob/4fd418dd34bdaa56b8f9fe4261b70c3ee484cc3b/docs-site/src/content/docs/experiments/mcp-genmedia/agents/codex.md#L5",
+          "summary": {
+            "en": "The official document docs-site/src/content/docs/experiments/mcp-genmedia/agents/codex.md states: “Use the MCP Servers for Genmedia with the OpenAI Codex CLI”",
+            "zh": "官方文档 docs-site/src/content/docs/experiments/mcp-genmedia/agents/codex.md原文：“Use the MCP Servers for Genmedia with the OpenAI Codex CLI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vertex-ai-creative-studio-gemini-cli",
+      "source": "vertex-ai-creative-studio",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Ship a sample agent and agent skills for Gemini CLI",
+        "zh": "提供面向 Gemini CLI 的示例代理和代理技能"
+      },
+      "conditions": {
+        "en": "MCP Genmedia experiment only.",
+        "zh": "仅限 MCP Genmedia 实验。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio/blob/4fd418dd34bdaa56b8f9fe4261b70c3ee484cc3b/experiments/mcp-genmedia/README.md#L100",
+          "summary": {
+            "en": "The official document experiments/mcp-genmedia/README.md states: “[geminicli](./sample-agents/geminicli/)”",
+            "zh": "官方文档 experiments/mcp-genmedia/README.md原文：“[geminicli](./sample-agents/geminicli/)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vertex-ai-creative-studio-genkit",
+      "source": "vertex-ai-creative-studio",
+      "target": "genkit",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Ship a sample agent built on Genkit",
+        "zh": "提供基于 Genkit 的示例代理"
+      },
+      "conditions": {
+        "en": "MCP Genmedia experiment only.",
+        "zh": "仅限 MCP Genmedia 实验。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio/blob/4fd418dd34bdaa56b8f9fe4261b70c3ee484cc3b/experiments/mcp-genmedia/README.md#L103",
+          "summary": {
+            "en": "The official document experiments/mcp-genmedia/README.md states: “[Google Firebase Genkit](./sample-agents/genkit/README.md)”",
+            "zh": "官方文档 experiments/mcp-genmedia/README.md原文：“[Google Firebase Genkit](./sample-agents/genkit/README.md)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vertex-ai-creative-studio-opencode",
+      "source": "vertex-ai-creative-studio",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Genmedia MCP servers from OpenCode",
+        "zh": "从 OpenCode 中使用 Genmedia MCP 服务器"
+      },
+      "conditions": {
+        "en": "Connect OpenCode to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 OpenCode 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio/blob/4fd418dd34bdaa56b8f9fe4261b70c3ee484cc3b/docs-site/src/content/docs/experiments/mcp-genmedia/index.md#L162",
+          "summary": {
+            "en": "The official document docs-site/src/content/docs/experiments/mcp-genmedia/index.md states: “[Opencode](./agents/opencode/)”",
+            "zh": "官方文档 docs-site/src/content/docs/experiments/mcp-genmedia/index.md原文：“[Opencode](./agents/opencode/)”"
           },
           "verifiedOn": "2026-12-04"
         }
