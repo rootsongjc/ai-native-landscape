@@ -13,7 +13,7 @@ The contributor proposing a relationship supplies evidence and both translations
 | Add a catalog project | Existing edges remain unchanged; the new detail has an uncurated empty state | Optionally propose directly evidenced relationships to other listed projects |
 | Edit name, repo URL or logo | Detail labels and avatar lookup use current catalog data at build time | Keep the slug; sync avatars after an owner change; check whether the documented integration still applies |
 | Change category or tags | Catalog classification updates; relationship semantics do not change | Review ecosystem capability labels separately; they support multiple roles and are not inferred from taxonomy |
-| Health-check removes an archived/404 project | Both language files, its ecosystem node and all incident edges are removed in the proposed PR | Review the removal, its removed edges and Tomb record before merging |
+| Health-check removes an archived/404 project | Both language files, its ecosystem node and all incident edges are removed in the proposed PR | Review the removal and its removed edges. Add the Tomb record if it is missing, then review it before merging |
 | Manually remove a project | Validation fails if its node or incident edges remain | Delete both language files, remove the node and every incoming/outgoing edge, and record departure on Tomb in the same PR |
 | Rename a slug | Validation rejects old endpoint IDs | Treat as an explicit identity migration: update filenames, frontmatter, ecosystem project key and every endpoint together; review route redirects separately |
 | Change or remove a relationship | Both detail views, visible counts and graph are rebuilt automatically | Update one record only; check both endpoints |

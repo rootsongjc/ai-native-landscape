@@ -82,7 +82,11 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await neighbor.click();
         assert.equal(await ecosystem.locator('.eco-view').getAttribute('data-center'), target);
         assert.equal(await ecosystem.locator('.eco-identity > a').getAttribute('href'), `${prefix}/projects/${target}/`);
+        const heading = ecosystem.locator('#ecosystem-title');
+        const centerName = await ecosystem.locator('[data-center-heading]').innerText();
+        assert.equal(await heading.innerText(), lang === 'zh' ? `${centerName} 的直接关系` : `Direct connections for ${centerName}`);
         await ecosystem.locator('[data-reset]').click();
+        assert.ok((await heading.innerText()).includes(slug === 'hami' ? 'HAMi' : 'GPUWorks'));
 
         await ecosystemTab.focus();
         await page.keyboard.press('ArrowLeft');

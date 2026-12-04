@@ -14,7 +14,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
 }));
 ---
 <section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-ecosystem data-original={project.slug} data-lang={lang}>
-  <header class="eco-header"><h2 id="ecosystem-title">{lang === "zh" ? `${project.name} 的直接关系` : `${project.name} direct connections`}</h2>{hasRelations && <button class="eco-toggle" data-toggle hidden>{copy.graph}</button>}</header>
+  <header class="eco-header"><h2 id="ecosystem-title">{lang === "zh" ? `${project.name} 的直接关系` : `Direct connections for ${project.name}`}</h2>{hasRelations && <button class="eco-toggle" data-toggle hidden>{copy.graph}</button>}</header>
   {hasRelations ? <>
     <p class="eco-intro">{copy.intro}</p>
     <div class="eco-filters" role="group" aria-label={lang === 'zh' ? '关系类型' : 'Relationship type'} hidden data-relation-filters>
@@ -160,8 +160,13 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
         });
         update();
         showEvidence(defaultEdge());
+        const centerHeading = view().querySelector<HTMLElement>('[data-center-heading]')!;
+        const name = centerHeading.textContent;
+        root.querySelector('#ecosystem-title')!.textContent = root.dataset.lang === 'zh'
+          ? `${name} 的直接关系`
+          : `Direct connections for ${name}`;
         root.scrollIntoView({block:'start',behavior:'instant'});
-        view().querySelector<HTMLElement>('[data-center-heading]')!.focus({preventScroll:true});
+        centerHeading.focus({preventScroll:true});
       }
       if(button.dataset.evidence){
         showEvidence(button.dataset.evidence, true);
