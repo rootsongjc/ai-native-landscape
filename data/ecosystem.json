@@ -183,11 +183,23 @@
     }
   },
   "projects": {
+    "3fs": [
+      "data-platform"
+    ],
     "9router": [
       "gateway"
     ],
     "activepieces": [
       "workflow-automation"
+    ],
+    "adala": [
+      "agent-framework"
+    ],
+    "adk-python": [
+      "agent-framework"
+    ],
+    "agent-governance-toolkit": [
+      "security-governance"
     ],
     "agent-infra-sandbox": [
       "sandbox"
@@ -225,11 +237,17 @@
     "aibrix": [
       "platform"
     ],
+    "aicr": [
+      "cloud-native"
+    ],
     "aider": [
       "coding-tools"
     ],
     "aion-ui": [
       "agent-framework"
+    ],
+    "aipyapp": [
+      "data-platform"
     ],
     "airbyte": [
       "ingestion"
@@ -239,6 +257,9 @@
     ],
     "anthropic-cybersecurity-skills": [
       "safety-guardrails"
+    ],
+    "apache-spark": [
+      "data-platform"
     ],
     "areal": [
       "fine-tuning"
@@ -254,6 +275,9 @@
     ],
     "axolotl": [
       "fine-tuning"
+    ],
+    "bailinghub": [
+      "security-governance"
     ],
     "basic-memory": [
       "memory"
@@ -351,11 +375,23 @@
     "crewai": [
       "agent-orchestration"
     ],
+    "csghub": [
+      "deployment"
+    ],
     "cube-sandbox": [
       "sandbox"
     ],
+    "cudf": [
+      "data-platform"
+    ],
     "cutlass": [
       "gpu-kernel"
+    ],
+    "cvat": [
+      "data-platform"
+    ],
+    "dagger": [
+      "workflow-automation"
     ],
     "dagster": [
       "data-platform"
@@ -366,11 +402,20 @@
     "data-prep-kit": [
       "ingestion"
     ],
+    "datachain": [
+      "data-platform"
+    ],
+    "dataflow": [
+      "data-platform"
+    ],
     "datatrove": [
       "ingestion"
     ],
     "db-gpt": [
       "retrieval"
+    ],
+    "dcgm-exporter": [
+      "gpu-observability"
     ],
     "deep-live-cam": [
       "image-video-generation"
@@ -435,8 +480,14 @@
     "doris": [
       "data-platform"
     ],
+    "dra-driver-nvidia-gpu": [
+      "sharing"
+    ],
     "dspy": [
       "agent-framework"
+    ],
+    "dstack": [
+      "gpu-cloud"
     ],
     "duckdb": [
       "data-platform"
@@ -488,6 +539,9 @@
     ],
     "flox": [
       "sandbox"
+    ],
+    "fluid": [
+      "cloud-native"
     ],
     "freelm": [
       "gateway"
@@ -579,11 +633,20 @@
     "hippo-memory": [
       "memory"
     ],
+    "hol-guard": [
+      "security-governance"
+    ],
+    "holmesgpt": [
+      "cloud-native"
+    ],
     "huggingface-diffusers": [
       "image-video-generation"
     ],
     "hyperframes": [
       "image-video-generation"
+    ],
+    "iceberg": [
+      "data-platform"
     ],
     "infinity": [
       "engine"
@@ -594,8 +657,17 @@
     "jupyter-notebook": [
       "data-platform"
     ],
+    "k8sgpt": [
+      "cloud-native"
+    ],
+    "kai-scheduler": [
+      "scheduling"
+    ],
     "kaito": [
       "platform"
+    ],
+    "kepler": [
+      "gpu-observability"
     ],
     "keras": [
       "training"
@@ -608,6 +680,9 @@
     ],
     "kinference": [
       "gateway"
+    ],
+    "kitops": [
+      "deployment"
     ],
     "koordinator": [
       "scheduling"
@@ -629,6 +704,9 @@
     ],
     "kvcached": [
       "platform"
+    ],
+    "label-studio": [
+      "data-platform"
     ],
     "lancedb": [
       "vector-store"
@@ -861,6 +939,9 @@
     "nvidia-gpu-operator": [
       "infrastructure"
     ],
+    "olares": [
+      "cloud-native"
+    ],
     "ollama": [
       "engine"
     ],
@@ -881,6 +962,9 @@
     ],
     "open-memory": [
       "memory"
+    ],
+    "open-metadata": [
+      "data-platform"
     ],
     "open-montage": [
       "image-video-generation"
@@ -905,6 +989,9 @@
     ],
     "opencompass": [
       "evaluation"
+    ],
+    "opencost": [
+      "gpu-observability"
     ],
     "openenv": [
       "training"
@@ -947,6 +1034,9 @@
     ],
     "page-index": [
       "retrieval"
+    ],
+    "pandas": [
+      "data-platform"
     ],
     "paperclip": [
       "agent-orchestration"
@@ -1014,6 +1104,9 @@
     "roll": [
       "training"
     ],
+    "run-ai": [
+      "scheduling"
+    ],
     "sandbase-harness": [
       "sandbox"
     ],
@@ -1025,6 +1118,9 @@
     ],
     "seekdb": [
       "vector-store"
+    ],
+    "semantic-kernel": [
+      "agent-orchestration"
     ],
     "semantic-router": [
       "gateway"
@@ -1071,11 +1167,17 @@
     "strands-agents-box": [
       "sandbox"
     ],
+    "strix": [
+      "security-governance"
+    ],
     "superagent": [
       "gateway"
     ],
     "supermemory": [
       "memory"
+    ],
+    "superset": [
+      "data-platform"
     ],
     "swanlab": [
       "mlops"
@@ -1083,8 +1185,14 @@
     "switchyard": [
       "gateway"
     ],
+    "taugrid": [
+      "cloud-native"
+    ],
     "tencentdb-agent-memory": [
       "memory"
+    ],
+    "tensor-fusion": [
+      "sharing"
     ],
     "tensorflow": [
       "training"
@@ -1153,17 +1261,29 @@
     "understand-anything": [
       "knowledge-graph"
     ],
+    "unifabric": [
+      "gpu-observability"
+    ],
     "unified-ai-system": [
       "gateway"
     ],
+    "unitycatalog": [
+      "data-platform"
+    ],
     "unsloth": [
       "fine-tuning"
+    ],
+    "unstract": [
+      "data-platform"
     ],
     "utopia": [
       "knowledge-graph"
     ],
     "valkey": [
       "vector-store"
+    ],
+    "vast-cli": [
+      "gpu-cloud"
     ],
     "vercel-ai": [
       "sdk-framework"
@@ -1340,6 +1460,256 @@
           "summary": {
             "en": "The project README states: “Connect All AI Code Tools (Claude Code, Cursor, Antigravity, Copilot, Codex, Gemini, OpenCode, Cline, OpenClaw...)”",
             "zh": "项目 README原文：“Connect All AI Code Tools (Claude Code, Cursor, Antigravity, Copilot, Codex, Gemini, OpenCode, Cline, OpenClaw...)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-adk-python",
+      "source": "agent-governance-toolkit",
+      "target": "adk-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern Agent Development Kit (ADK) agents through an adapter",
+        "zh": "通过适配器治理 Agent Development Kit (ADK) 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L324",
+          "summary": {
+            "en": "The project README states: “[Google ADK](https://github.com/google/adk-python)”",
+            "zh": "项目 README原文：“[Google ADK](https://github.com/google/adk-python)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-crewai",
+      "source": "agent-governance-toolkit",
+      "target": "crewai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern CrewAI agents through an adapter",
+        "zh": "通过适配器治理 CrewAI 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L321",
+          "summary": {
+            "en": "The project README states: “| [CrewAI](https://github.com/crewAIInc/crewAI)”",
+            "zh": "项目 README原文：“| [CrewAI](https://github.com/crewAIInc/crewAI)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-dify",
+      "source": "agent-governance-toolkit",
+      "target": "dify",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern Dify agents through a plugin",
+        "zh": "通过插件治理 Dify 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L328",
+          "summary": {
+            "en": "The project README states: “| [Dify](https://github.com/langgenius/dify)”",
+            "zh": "项目 README原文：“| [Dify](https://github.com/langgenius/dify)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-haystack",
+      "source": "agent-governance-toolkit",
+      "target": "haystack",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern Haystack agents at the pipeline level",
+        "zh": "在流水线层面治理 Haystack 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L326",
+          "summary": {
+            "en": "The project README states: “| [Haystack](https://github.com/deepset-ai/haystack)”",
+            "zh": "项目 README原文：“| [Haystack](https://github.com/deepset-ai/haystack)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-langchain",
+      "source": "agent-governance-toolkit",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern LangChain agents through an adapter",
+        "zh": "通过适配器治理 LangChain 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L320",
+          "summary": {
+            "en": "The project README states: “/ [LangChain](https://github.com/langchain-ai/langchain)”",
+            "zh": "项目 README原文：“/ [LangChain](https://github.com/langchain-ai/langchain)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-langgraph",
+      "source": "agent-governance-toolkit",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern LangGraph agents through an adapter",
+        "zh": "通过适配器治理 LangGraph 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L320",
+          "summary": {
+            "en": "The project README states: “| [LangGraph](https://github.com/langchain-ai/langgraph)”",
+            "zh": "项目 README原文：“| [LangGraph](https://github.com/langchain-ai/langgraph)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-llama-index",
+      "source": "agent-governance-toolkit",
+      "target": "llama-index",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern LlamaIndex agents through middleware",
+        "zh": "通过中间件治理 LlamaIndex 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L325",
+          "summary": {
+            "en": "The project README states: “| [LlamaIndex](https://github.com/run-llama/llama_index)”",
+            "zh": "项目 README原文：“| [LlamaIndex](https://github.com/run-llama/llama_index)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-mastra",
+      "source": "agent-governance-toolkit",
+      "target": "mastra",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern Mastra agents through an adapter",
+        "zh": "通过适配器治理 Mastra 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L327",
+          "summary": {
+            "en": "The project README states: “| [Mastra](https://github.com/mastra-ai/mastra)”",
+            "zh": "项目 README原文：“| [Mastra](https://github.com/mastra-ai/mastra)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-openai-agents-python",
+      "source": "agent-governance-toolkit",
+      "target": "openai-agents-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern OpenAI Agents (Python) agents through middleware",
+        "zh": "通过中间件治理 OpenAI Agents (Python) 智能体"
+      },
+      "conditions": {
+        "en": "Integration type as listed in the README table.",
+        "zh": "集成方式见 README 表格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L322",
+          "summary": {
+            "en": "The project README states: “[OpenAI Agents SDK](https://github.com/openai/openai-agents-python)”",
+            "zh": "项目 README原文：“[OpenAI Agents SDK](https://github.com/openai/openai-agents-python)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-governance-toolkit-semantic-kernel",
+      "source": "agent-governance-toolkit",
+      "target": "semantic-kernel",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Govern Semantic Kernel agents through a native integration",
+        "zh": "通过原生集成治理 Semantic Kernel 智能体"
+      },
+      "conditions": {
+        "en": "Native support for .NET and Python.",
+        "zh": "原生支持 .NET 与 Python。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-governance-toolkit/blob/3483c7f18b4dba867557657dd2198da5bfda048b/README.md#L318",
+          "summary": {
+            "en": "The project README states: “| [**Semantic Kernel**](https://github.com/microsoft/semantic-kernel)”",
+            "zh": "项目 README原文：“| [**Semantic Kernel**](https://github.com/microsoft/semantic-kernel)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -1846,6 +2216,131 @@
       ]
     },
     {
+      "id": "aicr-dynamo",
+      "source": "aicr",
+      "target": "dynamo",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run Dynamo on the AI Cluster Runtime",
+        "zh": "在 AI Cluster Runtime 上运行 Dynamo"
+      },
+      "conditions": {
+        "en": "Listed as a supported inference platform.",
+        "zh": "列为支持的推理平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/aicr/blob/f87d69d49aa2edd022b06f84d72d0acc1bdb9e2e/README.md#L86",
+          "summary": {
+            "en": "The project README states: “**Inference platforms** | Dynamo, Grove, NIM Operator, Agent Gateway”",
+            "zh": "项目 README原文：“**Inference platforms** | Dynamo, Grove, NIM Operator, Agent Gateway”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aicr-kai-scheduler",
+      "source": "aicr",
+      "target": "kai-scheduler",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run KAI Scheduler on the AI Cluster Runtime",
+        "zh": "在 AI Cluster Runtime 上运行 KAI Scheduler"
+      },
+      "conditions": {
+        "en": "Listed as a supported training platform.",
+        "zh": "列为支持的训练平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/aicr/blob/f87d69d49aa2edd022b06f84d72d0acc1bdb9e2e/README.md#L85",
+          "summary": {
+            "en": "The project README states: “Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”",
+            "zh": "项目 README原文：“Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aicr-kueue",
+      "source": "aicr",
+      "target": "kueue",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run Kueue on the AI Cluster Runtime",
+        "zh": "在 AI Cluster Runtime 上运行 Kueue"
+      },
+      "conditions": {
+        "en": "Listed as a supported training platform.",
+        "zh": "列为支持的训练平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/aicr/blob/f87d69d49aa2edd022b06f84d72d0acc1bdb9e2e/README.md#L85",
+          "summary": {
+            "en": "The project README states: “Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”",
+            "zh": "项目 README原文：“Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aicr-run-ai",
+      "source": "aicr",
+      "target": "run-ai",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run NVIDIA Run:ai on the AI Cluster Runtime",
+        "zh": "在 AI Cluster Runtime 上运行 NVIDIA Run:ai"
+      },
+      "conditions": {
+        "en": "Listed as a supported platform.",
+        "zh": "列为支持的平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/aicr/blob/f87d69d49aa2edd022b06f84d72d0acc1bdb9e2e/README.md#L100",
+          "summary": {
+            "en": "The project README states: “Dynamo, Kubeflow, Kueue, NIM, Run:ai, Slurm (Slinky)”",
+            "zh": "项目 README原文：“Dynamo, Kubeflow, Kueue, NIM, Run:ai, Slurm (Slinky)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aicr-slurm",
+      "source": "aicr",
+      "target": "slurm",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run Slurm on the AI Cluster Runtime",
+        "zh": "在 AI Cluster Runtime 上运行 Slurm"
+      },
+      "conditions": {
+        "en": "Listed through the Slinky Slurm Operator.",
+        "zh": "通过 Slinky Slurm Operator 列出。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/aicr/blob/f87d69d49aa2edd022b06f84d72d0acc1bdb9e2e/README.md#L85",
+          "summary": {
+            "en": "The project README states: “Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”",
+            "zh": "项目 README原文：“Kubeflow Trainer, Slinky Slurm Operator, KAI Scheduler, Kueue”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "aider-ollama",
       "source": "aider",
       "target": "ollama",
@@ -2015,6 +2510,56 @@
           "summary": {
             "en": "The official document readme.md states: “AionUi auto-detects them and lets you Cowork with all of them”",
             "zh": "官方文档 readme.md原文：“AionUi auto-detects them and lets you Cowork with all of them”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aipyapp-n8n",
+      "source": "aipyapp",
+      "target": "n8n",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Call the Agent Mode API from n8n workflows",
+        "zh": "从 n8n 工作流调用 Agent Mode 接口"
+      },
+      "conditions": {
+        "en": "HTTP API server mode.",
+        "zh": "HTTP API 服务模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/knownsec/aipyapp/blob/49086c0f22ed6e8afd6cb4bbd2364516d92ce3b9/dev/Agent.md#L3",
+          "summary": {
+            "en": "The official document dev/Agent.md states: “enables integration with external systems like n8n workflows”",
+            "zh": "官方文档 dev/Agent.md原文：“enables integration with external systems like n8n workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aipyapp-ollama",
+      "source": "aipyapp",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/knownsec/aipyapp/blob/49086c0f22ed6e8afd6cb4bbd2364516d92ce3b9/dev/CONFIG.md#L58",
+          "summary": {
+            "en": "The official document dev/CONFIG.md states: “Ollama API”",
+            "zh": "官方文档 dev/CONFIG.md原文：“Ollama API”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -2321,6 +2866,56 @@
       ]
     },
     {
+      "id": "apache-spark-iceberg",
+      "source": "apache-spark",
+      "target": "iceberg",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Read and write Iceberg tables",
+        "zh": "读写 Iceberg 表"
+      },
+      "conditions": {
+        "en": "Iceberg lists Spark under multi-engine support.",
+        "zh": "Iceberg 在多引擎支持中列出了 Spark。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apache/iceberg/blob/9cbc9ccf9ac738ddf4eea01e5db916d641e2268e/site/docs/multi-engine-support.md#L64",
+          "summary": {
+            "en": "The official document site/docs/multi-engine-support.md states: “### Apache Spark”",
+            "zh": "官方文档 site/docs/multi-engine-support.md原文：“### Apache Spark”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "apache-spark-pandas",
+      "source": "apache-spark",
+      "target": "pandas",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide the pandas API on Spark",
+        "zh": "在 Spark 上提供 pandas API"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apache/spark/blob/8033ae65875ce5a2e932a36aeedf04fe98408eb1/README.md#L7",
+          "summary": {
+            "en": "The project README states: “pandas API on Spark for pandas workloads”",
+            "zh": "项目 README原文：“pandas API on Spark for pandas workloads”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "areal-sglang",
       "source": "areal",
       "target": "sglang",
@@ -2540,6 +3135,56 @@
           "summary": {
             "en": "The project README states: “with optional quantization for deployment with llama.cpp and Ollama”",
             "zh": "项目 README原文：“with optional quantization for deployment with llama.cpp and Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bailinghub-dify",
+      "source": "bailinghub",
+      "target": "dify",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Expose business capabilities to Dify",
+        "zh": "向 Dify 开放业务能力"
+      },
+      "conditions": {
+        "en": "Connect through the stable Client API or an adapter.",
+        "zh": "通过稳定的 Client API 或适配器接入。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/bailinghub/bailinghub/blob/8ef5407865f55794e8c5454b602bddc3aa0e667a/README.md#L12",
+          "summary": {
+            "en": "The project README states: “Dify / n8n / MCP 等入口”",
+            "zh": "项目 README原文：“Dify / n8n / MCP 等入口”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bailinghub-n8n",
+      "source": "bailinghub",
+      "target": "n8n",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Expose business capabilities to n8n",
+        "zh": "向 n8n 开放业务能力"
+      },
+      "conditions": {
+        "en": "Connect through the stable Client API or an adapter.",
+        "zh": "通过稳定的 Client API 或适配器接入。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/bailinghub/bailinghub/blob/8ef5407865f55794e8c5454b602bddc3aa0e667a/README.md#L12",
+          "summary": {
+            "en": "The project README states: “Dify / n8n / MCP 等入口”",
+            "zh": "项目 README原文：“Dify / n8n / MCP 等入口”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -3871,6 +4516,81 @@
       ]
     },
     {
+      "id": "csghub-duckdb",
+      "source": "csghub",
+      "target": "duckdb",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Dataset management only.",
+        "zh": "仅用于数据集管理。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opencsgs/csghub/blob/049a6412b773d2375b424bf949aa301efb7dbffc/docs/detailed_intro_en.md#L60",
+          "summary": {
+            "en": "The official document docs/detailed_intro_en.md states: “By leveraging Apache Arrow and DuckDB”",
+            "zh": "官方文档 docs/detailed_intro_en.md原文：“By leveraging Apache Arrow and DuckDB”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "csghub-gradio",
+      "source": "csghub",
+      "target": "gradio",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opencsgs/csghub/blob/049a6412b773d2375b424bf949aa301efb7dbffc/docs/detailed_intro_en.md#L14",
+          "summary": {
+            "en": "The official document docs/detailed_intro_en.md states: “Seamless integration with popular SDK (Gradio, Streamlit)”",
+            "zh": "官方文档 docs/detailed_intro_en.md原文：“Seamless integration with popular SDK (Gradio, Streamlit)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "csghub-llama-factory",
+      "source": "csghub",
+      "target": "llama-factory",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Fine-tune with LLaMA Factory",
+        "zh": "使用 LLaMA Factory 微调"
+      },
+      "conditions": {
+        "en": "Shown in the hosted-service fine-tuning guide.",
+        "zh": "见于托管服务微调指南。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opencsgs/csghub/blob/049a6412b773d2375b424bf949aa301efb7dbffc/docs/csghub_saas_en.md#L150",
+          "summary": {
+            "en": "The official document docs/csghub_saas_en.md states: “LLaMA Factory will initiate model finetuning based on your settings”",
+            "zh": "官方文档 docs/csghub_saas_en.md原文：“LLaMA Factory will initiate model finetuning based on your settings”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "cube-sandbox-e2b",
       "source": "cube-sandbox",
       "target": "e2b",
@@ -3890,6 +4610,106 @@
           "summary": {
             "en": "The project README states: “Compatible with E2B SDK interface. Switch from E2B Cloud seamlessly by changing one environment variable”",
             "zh": "项目 README原文：“Compatible with E2B SDK interface. Switch from E2B Cloud seamlessly by changing one environment variable”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cudf-apache-spark",
+      "source": "cudf",
+      "target": "apache-spark",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accelerate Spark with the cuDF plugin",
+        "zh": "使用 cuDF 插件加速 Spark"
+      },
+      "conditions": {
+        "en": "Requires the separate cuDF Spark plugin.",
+        "zh": "需要单独的 cuDF Spark 插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/cudf/blob/df4310c71b1fb35242b57c87450def8ab64a708f/README.md#L23",
+          "summary": {
+            "en": "The project README states: “A GPU accelerator plugin for [Apache Spark](https://spark.apache.org/)”",
+            "zh": "项目 README原文：“A GPU accelerator plugin for [Apache Spark](https://spark.apache.org/)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cudf-dask",
+      "source": "cudf",
+      "target": "dask",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide a GPU backend for Dask DataFrames",
+        "zh": "为 Dask DataFrame 提供 GPU 后端"
+      },
+      "conditions": {
+        "en": "Through dask-cudf.",
+        "zh": "通过 dask-cudf。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/cudf/blob/df4310c71b1fb35242b57c87450def8ab64a708f/README.md#L19",
+          "summary": {
+            "en": "The project README states: “A Python library providing a GPU backend for [Dask](https://www.dask.org/) DataFrames”",
+            "zh": "项目 README原文：“A Python library providing a GPU backend for [Dask](https://www.dask.org/) DataFrames”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cudf-pandas",
+      "source": "cudf",
+      "target": "pandas",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accelerate existing pandas code with cudf.pandas",
+        "zh": "使用 cudf.pandas 加速现有 pandas 代码"
+      },
+      "conditions": {
+        "en": "Zero-code-change mode for pandas code on GPUs.",
+        "zh": "GPU 上 pandas 代码的零改动模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/cudf/blob/df4310c71b1fb35242b57c87450def8ab64a708f/README.md#L17",
+          "summary": {
+            "en": "The project README states: “A zero-code change accelerator, [cudf.pandas](https://docs.nvidia.com/cudf/latest/cudf_pandas/), for existing pandas code”",
+            "zh": "项目 README原文：“A zero-code change accelerator, [cudf.pandas](https://docs.nvidia.com/cudf/latest/cudf_pandas/), for existing pandas code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cudf-ray",
+      "source": "cudf",
+      "target": "ray",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Apply cuDF transforms in Ray Data pipelines",
+        "zh": "在 Ray Data 流水线中应用 cuDF 转换"
+      },
+      "conditions": {
+        "en": "Experimental batch support.",
+        "zh": "实验性的批处理支持。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NVIDIA/cudf/blob/df4310c71b1fb35242b57c87450def8ab64a708f/README.md#L35",
+          "summary": {
+            "en": "The project README states: “Experimental cuDF batch support for GPU transforms in distributed data pipelines”",
+            "zh": "项目 README原文：“Experimental cuDF batch support for GPU transforms in distributed data pipelines”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -4021,6 +4841,56 @@
       ]
     },
     {
+      "id": "cvat-detectron2",
+      "source": "cvat",
+      "target": "detectron2",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Detectron2 RetinaNet detector",
+        "zh": "运行 Detectron2 RetinaNet 检测器"
+      },
+      "conditions": {
+        "en": "One serverless function.",
+        "zh": "其中一个 serverless 函数。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cvat-ai/cvat/blob/ea112aa728914c77dd49a8b8421b94e044d725e5/README.md#L157",
+          "summary": {
+            "en": "The project README states: “detectron2/retinanet_r101”",
+            "zh": "项目 README原文：“detectron2/retinanet_r101”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cvat-pytorch",
+      "source": "cvat",
+      "target": "pytorch",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run serverless models built on PyTorch",
+        "zh": "运行基于 PyTorch 的 serverless 模型"
+      },
+      "conditions": {
+        "en": "Serverless functions only.",
+        "zh": "仅用于 serverless 函数。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cvat-ai/cvat/blob/ea112aa728914c77dd49a8b8421b94e044d725e5/README.md#L155",
+          "summary": {
+            "en": "The project README states: “PyTorch | Interactor |”",
+            "zh": "项目 README原文：“PyTorch | Interactor |”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "data-prep-kit-docling",
       "source": "data-prep-kit",
       "target": "docling",
@@ -4065,6 +4935,106 @@
           "summary": {
             "en": "The project README states: “Python and Ray runtimes for scaling up data processing”",
             "zh": "项目 README原文：“Python and Ray runtimes for scaling up data processing”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "datachain-lerobot",
+      "source": "datachain",
+      "target": "lerobot",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Curate LeRobot episodes",
+        "zh": "整理 LeRobot 情景数据"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/datachain-ai/datachain/blob/6b45f233aa56eda535bc38ea85157424e4cfa7c1/README.md#L21",
+          "summary": {
+            "en": "The project README states: “LeRobot episodes, MCAP time windows and WebDataset samples use the same Python API”",
+            "zh": "项目 README原文：“LeRobot episodes, MCAP time windows and WebDataset samples use the same Python API”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dataflow-label-studio",
+      "source": "dataflow",
+      "target": "label-studio",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Convert annotations into Label Studio tasks",
+        "zh": "将标注转换为 Label Studio 任务"
+      },
+      "conditions": {
+        "en": "PCB defect data extension.",
+        "zh": "PCB 缺陷数据扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opendcai/dataflow/blob/bd91976d78dd088c27efa1cc9ceab0674e7bf13f/README.md#L170",
+          "summary": {
+            "en": "The project README states: “converting existing pixel bounding boxes to Label Studio tasks”",
+            "zh": "项目 README原文：“converting existing pixel bounding boxes to Label Studio tasks”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dataflow-mineru",
+      "source": "dataflow",
+      "target": "mineru",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Extract text with MinerU",
+        "zh": "使用 MinerU 提取文本"
+      },
+      "conditions": {
+        "en": "Credited in the README for PDF and document extraction.",
+        "zh": "README 致谢中注明用于 PDF 与文档提取。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opendcai/dataflow/blob/bd91976d78dd088c27efa1cc9ceab0674e7bf13f/README.md#L606",
+          "summary": {
+            "en": "The project README states: “whose powerful PDF/document text extraction capabilities provided essential support”",
+            "zh": "项目 README原文：“whose powerful PDF/document text extraction capabilities provided essential support”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dataflow-vllm",
+      "source": "dataflow",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run {T} as an inference backend",
+        "zh": "使用 {T} 作为推理后端"
+      },
+      "conditions": {
+        "en": "Optional vllm extra for GPU acceleration.",
+        "zh": "用于 GPU 加速的可选 vllm 扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opendcai/dataflow/blob/bd91976d78dd088c27efa1cc9ceab0674e7bf13f/README.md#L315",
+          "summary": {
+            "en": "The project README states: “uv pip install \"open-dataflow[vllm]\"”",
+            "zh": "项目 README原文：“uv pip install \"open-dataflow[vllm]\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -5371,6 +6341,131 @@
       ]
     },
     {
+      "id": "dra-driver-nvidia-gpu-nvidia-gpu-operator",
+      "source": "dra-driver-nvidia-gpu",
+      "target": "nvidia-gpu-operator",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Follow the GPU Operator install guide for driver settings.",
+        "zh": "驱动配置需遵循 GPU Operator 安装指南。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/blob/7e6200c16fb34eece99fbe497bbf1b80b3c6ab9e/site/content/docs/install.md#L13",
+          "summary": {
+            "en": "The official document site/content/docs/install.md states: “If you have the NVIDIA GPU Operator installed”",
+            "zh": "官方文档 site/content/docs/install.md原文：“If you have the NVIDIA GPU Operator installed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dstack-claude-code",
+      "source": "dstack",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Manage dstack fleets and workloads from Claude Code",
+        "zh": "从 Claude Code 管理 dstack 集群与负载"
+      },
+      "conditions": {
+        "en": "Through the dstack agent skill.",
+        "zh": "通过 dstack 的智能体技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/README.md#L100",
+          "summary": {
+            "en": "The project README states: “AI agents like Claude, Codex, and Cursor can now create and manage fleets and submit workloads on your behalf”",
+            "zh": "项目 README原文：“AI agents like Claude, Codex, and Cursor can now create and manage fleets and submit workloads on your behalf”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dstack-codex",
+      "source": "dstack",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Manage dstack fleets and workloads from Codex",
+        "zh": "从 Codex 管理 dstack 集群与负载"
+      },
+      "conditions": {
+        "en": "Through the dstack agent skill.",
+        "zh": "通过 dstack 的智能体技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/README.md#L100",
+          "summary": {
+            "en": "The project README states: “AI agents like Claude, Codex, and Cursor can now create and manage fleets and submit workloads on your behalf”",
+            "zh": "项目 README原文：“AI agents like Claude, Codex, and Cursor can now create and manage fleets and submit workloads on your behalf”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dstack-dynamo",
+      "source": "dstack",
+      "target": "dynamo",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/README.md#L30",
+          "summary": {
+            "en": "The project README states: “NVIDIA Dynamo integration”",
+            "zh": "项目 README原文：“NVIDIA Dynamo integration”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dstack-slurm",
+      "source": "dstack",
+      "target": "slurm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Submit workloads through the Slurm backend",
+        "zh": "通过 Slurm 后端提交负载"
+      },
+      "conditions": {
+        "en": "Slurm backend only.",
+        "zh": "仅用于 Slurm 后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/README.md#L28",
+          "summary": {
+            "en": "The project README states: “Slurm backend”",
+            "zh": "项目 README原文：“Slurm backend”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "dynamo-gateway-api-inference-extension",
       "source": "dynamo",
       "target": "gateway-api-inference-extension",
@@ -5865,6 +6960,31 @@
           "summary": {
             "en": "The project README states: “Works with Claude Code, Cursor, Copilot, and Codex”",
             "zh": "项目 README原文：“Works with Claude Code, Cursor, Copilot, and Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "fluid-3fs",
+      "source": "fluid",
+      "target": "3fs",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Mount 3FS through a ThinRuntime",
+        "zh": "通过 ThinRuntime 挂载 3FS"
+      },
+      "conditions": {
+        "en": "Example addon.",
+        "zh": "示例 addon。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/fluid-cloudnative/fluid/blob/b8ff60e309c341b58a9e26b085b76e6067e6bb60/addons/3fs/dev-guide/nfs-zh_CN.md#L1",
+          "summary": {
+            "en": "The official document addons/3fs/dev-guide/nfs-zh_CN.md states: “3FS 接入 ThinRuntime 的简单示例”",
+            "zh": "官方文档 addons/3fs/dev-guide/nfs-zh_CN.md原文：“3FS 接入 ThinRuntime 的简单示例”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -8279,6 +9399,206 @@
       ]
     },
     {
+      "id": "hol-guard-claude-code",
+      "source": "hol-guard",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan Claude Code plugins and skills",
+        "zh": "扫描 Claude Code 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hol-guard-cline",
+      "source": "hol-guard",
+      "target": "cline",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan Cline plugins and skills",
+        "zh": "扫描 Cline 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hol-guard-codex",
+      "source": "hol-guard",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan Codex plugins and skills",
+        "zh": "扫描 Codex 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hol-guard-gemini-cli",
+      "source": "hol-guard",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan Gemini CLI plugins and skills",
+        "zh": "扫描 Gemini CLI 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hol-guard-openclaw",
+      "source": "hol-guard",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan OpenClaw plugins and skills",
+        "zh": "扫描 OpenClaw 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hol-guard-opencode",
+      "source": "hol-guard",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Scan OpenCode plugins and skills",
+        "zh": "扫描 OpenCode 的插件与技能"
+      },
+      "conditions": {
+        "en": "Through the Guard adapters.",
+        "zh": "通过 Guard 适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/b1c78267dc6322bd23e4aa849c284e5c36ee47ab/README.md#L385",
+          "summary": {
+            "en": "The project README states: “Guard includes adapters for Codex, Claude Code”",
+            "zh": "项目 README原文：“Guard includes adapters for Codex, Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "holmesgpt-litellm",
+      "source": "holmesgpt",
+      "target": "litellm",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Provider routing only.",
+        "zh": "仅用于提供方路由。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/holmesgpt/holmesgpt/blob/b213f8741f4eee52b5f1a25ef93ab160931c560c/docs/ai-providers/anthropic.md#L72",
+          "summary": {
+            "en": "The official document docs/ai-providers/anthropic.md states: “HolmesGPT uses the LiteLLM API to support Anthropic provider”",
+            "zh": "官方文档 docs/ai-providers/anthropic.md原文：“HolmesGPT uses the LiteLLM API to support Anthropic provider”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "holmesgpt-ollama",
+      "source": "holmesgpt",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Experimental; only LiteLLM-supported Ollama models work, with limited tool calling.",
+        "zh": "实验性支持，仅 LiteLLM 支持的 Ollama 模型可用，工具调用能力有限。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/holmesgpt/holmesgpt/blob/b213f8741f4eee52b5f1a25ef93ab160931c560c/docs/ai-providers/ollama.md#L3",
+          "summary": {
+            "en": "The official document docs/ai-providers/ollama.md states: “Configure HolmesGPT to use local models with Ollama.”",
+            "zh": "官方文档 docs/ai-providers/ollama.md原文：“Configure HolmesGPT to use local models with Ollama.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "hyperframes-claude-code",
       "source": "hyperframes",
       "target": "claude-code",
@@ -8373,6 +9693,81 @@
           "summary": {
             "en": "The project README states: “The XLA compiler takes models from popular ML frameworks such as PyTorch”",
             "zh": "项目 README原文：“The XLA compiler takes models from popular ML frameworks such as PyTorch”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "k8sgpt-litellm",
+      "source": "k8sgpt",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to {T}",
+        "zh": "将请求路由到 {T}"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/k8sgpt-ai/k8sgpt/blob/3184cdd9b40f97adac94ffff4c2fb46877bfee4c/README.md#L502",
+          "summary": {
+            "en": "The project README states: “Using LiteLLM (route to 100+ providers through one proxy)”",
+            "zh": "项目 README原文：“Using LiteLLM (route to 100+ providers through one proxy)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kai-scheduler-kuberay",
+      "source": "kai-scheduler",
+      "target": "kuberay",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Schedule KubeRay RayWorkloads with KAI Scheduler",
+        "zh": "使用 KAI Scheduler 调度 KubeRay 的 Ray 工作负载"
+      },
+      "conditions": {
+        "en": "Requires the KubeRay integration documented by Ray.",
+        "zh": "需要 Ray 文档所述的 KubeRay 集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kai-scheduler/KAI-Scheduler/blob/80fdef6373cedf3cec052b2942b8da82bce576db/README.md#L29",
+          "summary": {
+            "en": "The project README states: “KAI Scheduler is now natively integrated for [Ray workloads on Kubernetes]”",
+            "zh": "项目 README原文：“KAI Scheduler is now natively integrated for [Ray workloads on Kubernetes]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kai-scheduler-nvidia-gpu-operator",
+      "source": "kai-scheduler",
+      "target": "nvidia-gpu-operator",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Required for workloads that request GPU resources.",
+        "zh": "请求 GPU 资源的负载需要。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kai-scheduler/KAI-Scheduler/blob/80fdef6373cedf3cec052b2942b8da82bce576db/README.md#L66",
+          "summary": {
+            "en": "The project README states: “installed in order to schedule workloads that request GPU resources”",
+            "zh": "项目 README原文：“installed in order to schedule workloads that request GPU resources”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -8504,6 +9899,56 @@
       ]
     },
     {
+      "id": "kepler-dcgm-exporter",
+      "source": "kepler",
+      "target": "dcgm-exporter",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "MIG GPU power attribution only.",
+        "zh": "仅用于 MIG GPU 的功耗归属。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/sustainable-computing-io/kepler/blob/981aa8a456ddf5c86038e4dd210f34e170b931ce/docs/user/configuration.md#L637",
+          "summary": {
+            "en": "The official document docs/user/configuration.md states: “DCGM_FI_PROF_GR_ENGINE_ACTIVE”",
+            "zh": "官方文档 docs/user/configuration.md原文：“DCGM_FI_PROF_GR_ENGINE_ACTIVE”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kepler-nvidia-gpu-operator",
+      "source": "kepler",
+      "target": "nvidia-gpu-operator",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Export GPU power metrics on GPU Operator clusters",
+        "zh": "在 GPU Operator 集群上导出 GPU 功耗指标"
+      },
+      "conditions": {
+        "en": "Requires enabling GPU power monitoring as documented.",
+        "zh": "需按文档启用 GPU 功耗监控。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/sustainable-computing-io/kepler/blob/981aa8a456ddf5c86038e4dd210f34e170b931ce/docs/user/installation.md#L106",
+          "summary": {
+            "en": "The official document docs/user/installation.md states: “To export GPU power metrics on clusters with the [NVIDIA GPU Operator]”",
+            "zh": "官方文档 docs/user/installation.md原文：“To export GPU power metrics on clusters with the [NVIDIA GPU Operator]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "keras-openvino",
       "source": "keras",
       "target": "openvino",
@@ -8623,6 +10068,56 @@
           "summary": {
             "en": "The project README states: “The inference control plane for Kubernetes and vLLM”",
             "zh": "项目 README原文：“The inference control plane for Kubernetes and vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kitops-dagger",
+      "source": "kitops",
+      "target": "dagger",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use ModelKits in Dagger pipelines",
+        "zh": "在 Dagger 流水线中使用 ModelKit"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kitops-ml/kitops/blob/f3121d2dde2e8d69179a32b8b4c1ebeb5a320e1a/README.md#L155",
+          "summary": {
+            "en": "The project README states: “GitHub Actions, Dagger, and other pipeline tools”",
+            "zh": "项目 README原文：“GitHub Actions, Dagger, and other pipeline tools”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kitops-kserve",
+      "source": "kitops",
+      "target": "kserve",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve models directly from ModelKits on KServe",
+        "zh": "在 KServe 上直接以 ModelKit 提供模型服务"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kitops-ml/kitops/blob/f3121d2dde2e8d69179a32b8b4c1ebeb5a320e1a/README.md#L157",
+          "summary": {
+            "en": "The project README states: “Serve models directly from ModelKits”",
+            "zh": "项目 README原文：“Serve models directly from ModelKits”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -8823,6 +10318,31 @@
           "summary": {
             "en": "The project README states: “kvcached can be installed as a plugin with existing SGLang or vLLM environment.”",
             "zh": "项目 README原文：“kvcached can be installed as a plugin with existing SGLang or vLLM environment.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "label-studio-adala",
+      "source": "label-studio",
+      "target": "adala",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Prompts feature only.",
+        "zh": "仅用于 Prompts 功能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/humansignal/label-studio/blob/39de0b14fd903b0cefa607fd56b21e05cd4cbd51/docs/source/guide/install_prompts.md#L15",
+          "summary": {
+            "en": "The official document docs/source/guide/install_prompts.md states: “requires installing Adala, our data labeling agent microservice”",
+            "zh": "官方文档 docs/source/guide/install_prompts.md原文：“requires installing Adala, our data labeling agent microservice”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -12379,6 +13899,31 @@
       ]
     },
     {
+      "id": "olares-dify",
+      "source": "olares",
+      "target": "dify",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/beclab/Olares/blob/0d8a85ff880bb4de0352009ec47ed689bc287d83/README.md#L155",
+          "summary": {
+            "en": "The project README states: “The Olares project has incorporated numerous third-party open-source projects”",
+            "zh": "项目 README原文：“The Olares project has incorporated numerous third-party open-source projects”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "olmocr-vllm",
       "source": "olmocr",
       "target": "vllm",
@@ -12823,6 +14368,31 @@
           "summary": {
             "en": "The project README states: “**Session porter** for Claude Code, Codex, OpenCode, Gemini CLI, Copilot Chat, Cline”",
             "zh": "项目 README原文：“**Session porter** for Claude Code, Codex, OpenCode, Gemini CLI, Copilot Chat, Cline”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-metadata-langchain",
+      "source": "open-metadata",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/open-metadata/openmetadata/blob/24cfb13f2df2f61c7bbfe1302b0951305fbd41e9/README.md#L244",
+          "summary": {
+            "en": "The project README states: “Works with LangChain and OpenAI function calling out of the box”",
+            "zh": "项目 README原文：“Works with LangChain and OpenAI function calling out of the box”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -13373,6 +14943,56 @@
           "summary": {
             "en": "The project README states: “multiple inference backends such as HuggingFace, LMDeploy, and vLLM”",
             "zh": "项目 README原文：“multiple inference backends such as HuggingFace, LMDeploy, and vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "opencost-llm-d",
+      "source": "opencost",
+      "target": "llm-d",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Track cost for llm-d deployments",
+        "zh": "跟踪 llm-d 部署的成本"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opencost/opencost/blob/43494d26d599caaaff61f67727e3cc61cc418e75/README.md#L28",
+          "summary": {
+            "en": "The project README states: “AI inference cost tracking”",
+            "zh": "项目 README原文：“AI inference cost tracking”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "opencost-vllm",
+      "source": "opencost",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Track cost for vLLM deployments",
+        "zh": "跟踪 vLLM 部署的成本"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/opencost/opencost/blob/43494d26d599caaaff61f67727e3cc61cc418e75/README.md#L28",
+          "summary": {
+            "en": "The project README states: “AI inference cost tracking”",
+            "zh": "项目 README原文：“AI inference cost tracking”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15204,6 +16824,131 @@
       ]
     },
     {
+      "id": "run-ai-kai-scheduler",
+      "source": "run-ai",
+      "target": "kai-scheduler",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/e377e2ed5dbdd82c7c7ca235e19002f83528d213/README.md#L59",
+          "summary": {
+            "en": "The project README states: “ships the [KAI Scheduler](https://github.com/kai-scheduler/kai-scheduler)”",
+            "zh": "项目 README原文：“ships the [KAI Scheduler](https://github.com/kai-scheduler/kai-scheduler)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "run-ai-kserve",
+      "source": "run-ai",
+      "target": "kserve",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Manage inference workloads with KServe",
+        "zh": "结合 KServe 管理推理负载"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/e377e2ed5dbdd82c7c7ca235e19002f83528d213/README.md#L62",
+          "summary": {
+            "en": "The project README states: “NVIDIA Run:ai integrates with these to manage workspaces, training, distributed training, and inference”",
+            "zh": "项目 README原文：“NVIDIA Run:ai integrates with these to manage workspaces, training, distributed training, and inference”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "run-ai-nvidia-gpu-operator",
+      "source": "run-ai",
+      "target": "nvidia-gpu-operator",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Provision GPUs alongside Run:ai scheduling",
+        "zh": "在 Run:ai 调度的同时配置 GPU"
+      },
+      "conditions": {
+        "en": "Complementary components.",
+        "zh": "互补的组件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/e377e2ed5dbdd82c7c7ca235e19002f83528d213/README.md#L60",
+          "summary": {
+            "en": "The project README states: “Complementary: these expose and configure GPUs on nodes”",
+            "zh": "项目 README原文：“Complementary: these expose and configure GPUs on nodes”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "run-ai-ray",
+      "source": "run-ai",
+      "target": "ray",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Submit Ray workloads to Run:ai governed capacity",
+        "zh": "向 Run:ai 管理的算力提交 Ray 负载"
+      },
+      "conditions": {
+        "en": "Complementary for Kubernetes-based deployments.",
+        "zh": "对基于 Kubernetes 的部署互补。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/e377e2ed5dbdd82c7c7ca235e19002f83528d213/README.md#L61",
+          "summary": {
+            "en": "The project README states: “they submit workloads, NVIDIA Run:ai schedules and governs the GPU capacity”",
+            "zh": "项目 README原文：“they submit workloads, NVIDIA Run:ai schedules and governs the GPU capacity”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "run-ai-slurm",
+      "source": "run-ai",
+      "target": "slurm",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Submit Slurm jobs to Run:ai governed capacity",
+        "zh": "向 Run:ai 管理的算力提交 Slurm 任务"
+      },
+      "conditions": {
+        "en": "Complementary for Kubernetes-based deployments.",
+        "zh": "对基于 Kubernetes 的部署互补。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/e377e2ed5dbdd82c7c7ca235e19002f83528d213/README.md#L61",
+          "summary": {
+            "en": "The project README states: “they submit workloads, NVIDIA Run:ai schedules and governs the GPU capacity”",
+            "zh": "项目 README原文：“they submit workloads, NVIDIA Run:ai schedules and governs the GPU capacity”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "sandbase-harness-deepseek-harness",
       "source": "sandbase-harness",
       "target": "deepseek-harness",
@@ -16004,6 +17749,81 @@
       ]
     },
     {
+      "id": "strix-claude-code",
+      "source": "strix",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Strix from Claude Code",
+        "zh": "在 Claude Code 中运行 Strix"
+      },
+      "conditions": {
+        "en": "Install the Strix skill for the agent.",
+        "zh": "为智能体安装 Strix 技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/usestrix/strix/blob/7995bcf9cd253c814e8044cc8f27d49b23397136/README.md#L142",
+          "summary": {
+            "en": "The project README states: “Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests”",
+            "zh": "项目 README原文：“Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "strix-codex",
+      "source": "strix",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Strix from Codex",
+        "zh": "在 Codex 中运行 Strix"
+      },
+      "conditions": {
+        "en": "Install the Strix skill for the agent.",
+        "zh": "为智能体安装 Strix 技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/usestrix/strix/blob/7995bcf9cd253c814e8044cc8f27d49b23397136/README.md#L142",
+          "summary": {
+            "en": "The project README states: “Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests”",
+            "zh": "项目 README原文：“Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "strix-litellm",
+      "source": "strix",
+      "target": "litellm",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/usestrix/strix/blob/7995bcf9cd253c814e8044cc8f27d49b23397136/README.md#L386",
+          "summary": {
+            "en": "The project README states: “Strix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm)”",
+            "zh": "项目 README原文：“Strix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "superagent-claude-code",
       "source": "superagent",
       "target": "claude-code",
@@ -16279,6 +18099,81 @@
       ]
     },
     {
+      "id": "superset-apache-spark",
+      "source": "superset",
+      "target": "apache-spark",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect to Spark SQL as a database",
+        "zh": "将 Spark SQL 作为数据库连接"
+      },
+      "conditions": {
+        "en": "Requires the matching database driver.",
+        "zh": "需要对应的数据库驱动。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apache/superset/blob/06378452626e5aeb17e1469a8776678eb885ab2a/README.md#L127",
+          "summary": {
+            "en": "The project README states: “docs/databases/supported/apache-spark-sql”",
+            "zh": "项目 README原文：“docs/databases/supported/apache-spark-sql”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "superset-doris",
+      "source": "superset",
+      "target": "doris",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect to Apache Doris as a database",
+        "zh": "将 Apache Doris 作为数据库连接"
+      },
+      "conditions": {
+        "en": "Requires the matching database driver.",
+        "zh": "需要对应的数据库驱动。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apache/superset/blob/06378452626e5aeb17e1469a8776678eb885ab2a/README.md#L119",
+          "summary": {
+            "en": "The project README states: “docs/databases/supported/apache-doris”",
+            "zh": "项目 README原文：“docs/databases/supported/apache-doris”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "superset-duckdb",
+      "source": "superset",
+      "target": "duckdb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect to DuckDB as a database",
+        "zh": "将 DuckDB 作为数据库连接"
+      },
+      "conditions": {
+        "en": "Requires the matching database driver.",
+        "zh": "需要对应的数据库驱动。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apache/superset/blob/06378452626e5aeb17e1469a8776678eb885ab2a/README.md#L141",
+          "summary": {
+            "en": "The project README states: “docs/databases/supported/duckdb”",
+            "zh": "项目 README原文：“docs/databases/supported/duckdb”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "swanlab-llama-factory",
       "source": "swanlab",
       "target": "llama-factory",
@@ -16404,6 +18299,81 @@
       ]
     },
     {
+      "id": "taugrid-kuberay",
+      "source": "taugrid",
+      "target": "kuberay",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Azure/taugrid/blob/ba667f4da7b1ea5568b18b3af1012f7dc47e0709/README.md#L15",
+          "summary": {
+            "en": "The project README states: “Ray cluster orchestration with **KubeRay**”",
+            "zh": "项目 README原文：“Ray cluster orchestration with **KubeRay**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "taugrid-kueue",
+      "source": "taugrid",
+      "target": "kueue",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Azure/taugrid/blob/ba667f4da7b1ea5568b18b3af1012f7dc47e0709/README.md#L15",
+          "summary": {
+            "en": "The project README states: “workload queueing and admission with **Kueue**”",
+            "zh": "项目 README原文：“workload queueing and admission with **Kueue**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "taugrid-ray",
+      "source": "taugrid",
+      "target": "ray",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Azure/taugrid/blob/ba667f4da7b1ea5568b18b3af1012f7dc47e0709/README.md#L260",
+          "summary": {
+            "en": "The project README states: “including Kubernetes, Kueue, KubeRay, Ray”",
+            "zh": "项目 README原文：“including Kubernetes, Kueue, KubeRay, Ray”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "tencentdb-agent-memory-codegraph",
       "source": "tencentdb-agent-memory",
       "target": "codegraph",
@@ -16473,6 +18443,131 @@
           "summary": {
             "en": "The project README states: “OpenClaw-%3E=2026.3.13-orange”",
             "zh": "项目 README原文：“OpenClaw-%3E=2026.3.13-orange”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tensor-fusion-llama-cpp",
+      "source": "tensor-fusion",
+      "target": "llama-cpp",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Through the documented onboarding path.",
+        "zh": "通过文档所述的接入方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NexusGPU/tensor-fusion/blob/14f9c94f2ccccee9792f189456bafe23c7bdfeee/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”",
+            "zh": "项目 README原文：“Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tensor-fusion-pytorch",
+      "source": "tensor-fusion",
+      "target": "pytorch",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Through the documented onboarding path.",
+        "zh": "通过文档所述的接入方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NexusGPU/tensor-fusion/blob/14f9c94f2ccccee9792f189456bafe23c7bdfeee/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”",
+            "zh": "项目 README原文：“Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tensor-fusion-sglang",
+      "source": "tensor-fusion",
+      "target": "sglang",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Through the documented onboarding path.",
+        "zh": "通过文档所述的接入方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NexusGPU/tensor-fusion/blob/14f9c94f2ccccee9792f189456bafe23c7bdfeee/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”",
+            "zh": "项目 README原文：“Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tensor-fusion-tensorflow",
+      "source": "tensor-fusion",
+      "target": "tensorflow",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Through the documented onboarding path.",
+        "zh": "通过文档所述的接入方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NexusGPU/tensor-fusion/blob/14f9c94f2ccccee9792f189456bafe23c7bdfeee/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”",
+            "zh": "项目 README原文：“Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tensor-fusion-vllm",
+      "source": "tensor-fusion",
+      "target": "vllm",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Through the documented onboarding path.",
+        "zh": "通过文档所述的接入方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/NexusGPU/tensor-fusion/blob/14f9c94f2ccccee9792f189456bafe23c7bdfeee/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”",
+            "zh": "项目 README原文：“Seamless onboarding experience for PyTorch, TensorFlow, llama.cpp, vLLM, TensorRT, SGLang”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -17779,6 +19874,81 @@
       ]
     },
     {
+      "id": "unifabric-kai-scheduler",
+      "source": "unifabric",
+      "target": "kai-scheduler",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Feed topology labels to KAI Scheduler scheduling",
+        "zh": "向 KAI Scheduler 调度提供拓扑标签"
+      },
+      "conditions": {
+        "en": "Topology-aware scheduling only.",
+        "zh": "仅用于拓扑感知调度。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/unifabric-io/unifabric/blob/ed780238c9db9dff384519246cd100aa5066f930/README.md#L163",
+          "summary": {
+            "en": "The project README states: “Topology-aware scheduling”",
+            "zh": "项目 README原文：“Topology-aware scheduling”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unifabric-kueue",
+      "source": "unifabric",
+      "target": "kueue",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Feed topology labels to Kueue scheduling",
+        "zh": "向 Kueue 调度提供拓扑标签"
+      },
+      "conditions": {
+        "en": "Topology-aware scheduling only.",
+        "zh": "仅用于拓扑感知调度。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/unifabric-io/unifabric/blob/ed780238c9db9dff384519246cd100aa5066f930/README.md#L163",
+          "summary": {
+            "en": "The project README states: “Topology-aware scheduling”",
+            "zh": "项目 README原文：“Topology-aware scheduling”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unifabric-volcano",
+      "source": "unifabric",
+      "target": "volcano",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Feed topology labels to Volcano scheduling",
+        "zh": "向 Volcano 调度提供拓扑标签"
+      },
+      "conditions": {
+        "en": "Topology-aware scheduling only.",
+        "zh": "仅用于拓扑感知调度。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/unifabric-io/unifabric/blob/ed780238c9db9dff384519246cd100aa5066f930/README.md#L163",
+          "summary": {
+            "en": "The project README states: “Topology-aware scheduling”",
+            "zh": "项目 README原文：“Topology-aware scheduling”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "unified-ai-system-claude-code",
       "source": "unified-ai-system",
       "target": "claude-code",
@@ -18104,6 +20274,31 @@
       ]
     },
     {
+      "id": "unitycatalog-iceberg",
+      "source": "unitycatalog",
+      "target": "iceberg",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "REST catalog compatibility.",
+        "zh": "REST catalog 兼容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/unitycatalog/unitycatalog/blob/1aa431eec0069545febdb590527dd806f0dfd014/README.md#L11",
+          "summary": {
+            "en": "The project README states: “compatible with Apache Hive”",
+            "zh": "项目 README原文：“compatible with Apache Hive”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "unsloth-claude-code",
       "source": "unsloth",
       "target": "claude-code",
@@ -18179,6 +20374,156 @@
       ]
     },
     {
+      "id": "unstract-llama-index",
+      "source": "unstract",
+      "target": "llama-index",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Parse documents with LlamaIndex Parse",
+        "zh": "使用 LlamaIndex Parse 解析文档"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L198",
+          "summary": {
+            "en": "The project README states: “LlamaIndex Parse”",
+            "zh": "项目 README原文：“LlamaIndex Parse”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unstract-milvus",
+      "source": "unstract",
+      "target": "milvus",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use {T} as a pluggable backend",
+        "zh": "将 {T} 用作可插拔后端"
+      },
+      "conditions": {
+        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
+        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L190",
+          "summary": {
+            "en": "The project README states: “| Milvus | ✅ |”",
+            "zh": "项目 README原文：“| Milvus | ✅ |”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unstract-n8n",
+      "source": "unstract",
+      "target": "n8n",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Call Unstract from n8n workflows",
+        "zh": "从 n8n 工作流调用 Unstract"
+      },
+      "conditions": {
+        "en": "Requires the Unstract n8n custom node.",
+        "zh": "需要 Unstract 的 n8n 自定义节点。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L66",
+          "summary": {
+            "en": "The project README states: “**n8n Node**”",
+            "zh": "项目 README原文：“**n8n Node**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unstract-ollama",
+      "source": "unstract",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Plug in any provider (OpenAI, Anthropic, Bedrock, Ollama)”",
+            "zh": "项目 README原文：“Plug in any provider (OpenAI, Anthropic, Bedrock, Ollama)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unstract-qdrant",
+      "source": "unstract",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use {T} as a pluggable backend",
+        "zh": "将 {T} 用作可插拔后端"
+      },
+      "conditions": {
+        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
+        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L188",
+          "summary": {
+            "en": "The project README states: “| Qdrant | ✅ | Pinecone | ✅ |”",
+            "zh": "项目 README原文：“| Qdrant | ✅ | Pinecone | ✅ |”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "unstract-weaviate",
+      "source": "unstract",
+      "target": "weaviate",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use {T} as a pluggable backend",
+        "zh": "将 {T} 用作可插拔后端"
+      },
+      "conditions": {
+        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
+        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zipstack/unstract/blob/222075d91976fd655e37d705cf556d86d13e649b/README.md#L189",
+          "summary": {
+            "en": "The project README states: “| Weaviate | ✅ | PostgreSQL | ✅ |”",
+            "zh": "项目 README原文：“| Weaviate | ✅ | PostgreSQL | ✅ |”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "utopia-ollama",
       "source": "utopia",
       "target": "ollama",
@@ -18248,6 +20593,56 @@
           "summary": {
             "en": "The project README states: “Any OpenAI-compatible endpoint”",
             "zh": "项目 README原文：“Any OpenAI-compatible endpoint”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vast-cli-claude-code",
+      "source": "vast-cli",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Vast.ai skill in Claude Code",
+        "zh": "在 Claude Code 中安装 Vast.ai 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/vast-ai/vast-cli/blob/82627776075044e48a49e1966f94744dafa05700/README.md#L102",
+          "summary": {
+            "en": "The project README states: “Vast.ai has a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, etc.)”",
+            "zh": "项目 README原文：“Vast.ai has a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, etc.)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vast-cli-codex",
+      "source": "vast-cli",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Vast.ai skill in Codex",
+        "zh": "在 Codex 中安装 Vast.ai 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/vast-ai/vast-cli/blob/82627776075044e48a49e1966f94744dafa05700/README.md#L102",
+          "summary": {
+            "en": "The project README states: “Vast.ai has a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, etc.)”",
+            "zh": "项目 README原文：“Vast.ai has a skill for AI coding agents (Claude Code, Cursor, Windsurf, Codex, etc.)”"
           },
           "verifiedOn": "2026-12-04"
         }
