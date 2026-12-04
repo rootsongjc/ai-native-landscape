@@ -57,6 +57,8 @@ const verifiedIds = new Set(data.relationships.flatMap(edge => [edge.source, edg
 const candidates = [];
 const categories = {};
 const readmeStatuses = {read: 0, missingOrUnavailable: 0, truncated: 0, notScanned: 0};
+// Named so that an unavailable source can be chased up; a count alone cannot.
+const unavailableSources = [];
 
 for (const project of projects) {
   const category = categories[project.category] ||= {total: 0, withEvidence: 0};
@@ -70,10 +72,12 @@ for (const project of projects) {
   const readme = repo?.readme;
   if (readme?.isTruncated) {
     readmeStatuses.truncated++;
+    unavailableSources.push({slug: project.slug, repo: project.repo, reason: 'truncated'});
     continue;
   }
   if (typeof readme?.text !== 'string') {
     readmeStatuses.missingOrUnavailable++;
+    unavailableSources.push({slug: project.slug, repo: project.repo, reason: 'missing or unavailable'});
     continue;
   }
   readmeStatuses.read++;
@@ -87,14 +91,21 @@ for (const project of projects) {
   }
   for (const target of [...hits].sort()) candidates.push({source: project.slug, target, sourceUrl});
 }
+// Uncurated projects by category, so the exception list can be checked against the catalog.
+const uncuratedByCategory = {};
+for (const project of projects) {
+  if (!verifiedIds.has(project.slug)) (uncuratedByCategory[project.category] ||= []).push(project.slug);
+}
 const projectsWithCandidates = new Set(candidates.flatMap(candidate => [candidate.source, candidate.target]));
 console.log(JSON.stringify({
   projects: projects.length,
   withEvidence: verifiedIds.size,
   uncurated: projects.length - verifiedIds.size,
+  uncuratedByCategory,
   relationships: data.relationships.length,
   categories,
   readmeStatuses,
+  unavailableSources,
   candidateReferences: candidates.length,
   projectsWithCandidates: projectsWithCandidates.size,
   candidates,

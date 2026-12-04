@@ -61,6 +61,8 @@ Acceptance for that automation: deterministic fixture tests for add/delete/renam
 
 ## Catalog coverage and candidate review
 
-Run `node scripts/ecosystem-coverage.mjs` for current catalog and curated relationship counts. With an authenticated GitHub CLI, add `--scan-readmes` and redirect stdout to a JSON file to also collect links between exact catalog repositories from official Markdown READMEs. The read-only report lists unavailable sources and separates raw references from published graph data. A direct repository link can be a dependency clue, comparison, credit or mention. Review its context and an official implementation or guide before adding a relationship.
+Run `node scripts/ecosystem-coverage.mjs` for current catalog and curated relationship counts. By default it is an offline summary: totals, a per-category breakdown, and the projects without a curated relationship. It makes no network requests.
+
+To also collect links between exact catalog repositories from official Markdown READMEs, run it with an authenticated GitHub CLI, add `--scan-readmes`, and redirect stdout to a JSON file. That report lists each unavailable source by project and repository, and separates raw references from published graph data. A direct repository link can be a dependency clue, comparison, credit or mention. Review its context and an official implementation or guide before adding a relationship.
 
 The [first catalog-wide report](plans/2026-12-04-ecosystem-expansion.md) records scan exposure and remaining gaps. The [candidate queue](reviews/ecosystem-readme-candidates.tsv) is for editorial review and is never imported by the site.
