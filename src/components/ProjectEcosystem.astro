@@ -199,6 +199,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       for (const [group, staged] of built.staged) group.querySelector('.eco-card-grid')!.append(staged);
       target.dataset.overflowLoaded = '1';
       target.dataset.overflow = '0';
+      target.dataset.overflowCounts = '';
       update();
     }
     const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;
@@ -303,7 +304,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       const visibleEdges = new Set(visible.map(card => card.dataset.card));
       root.querySelectorAll<HTMLButtonElement>('[data-relation-filter]').forEach(button => {
         const type = button.dataset.relationFilter;
-        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !counts.has(type);
+        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !(Number(counts.get(type)) > 0);
         button.setAttribute('aria-pressed', String(type === relationType));
       });
       cards.forEach(card=>card.hidden=!visible.includes(card));
