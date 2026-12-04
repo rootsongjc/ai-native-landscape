@@ -195,14 +195,32 @@
     "adala": [
       "agent-framework"
     ],
+    "addyosmani-agent-skills": [
+      "agent-framework"
+    ],
+    "aden-hive": [
+      "agent-framework"
+    ],
+    "adk-go": [
+      "agent-framework"
+    ],
     "adk-python": [
       "agent-framework"
+    ],
+    "adk-web": [
+      "developer-tool"
+    ],
+    "ag-ui": [
+      "mcp-tooling"
     ],
     "agent-governance-toolkit": [
       "security-governance"
     ],
     "agent-infra-sandbox": [
       "sandbox"
+    ],
+    "agent-lightning": [
+      "agent-framework"
     ],
     "agent-os": [
       "workflow-automation"
@@ -219,11 +237,17 @@
     "agent-substrate": [
       "cloud-native"
     ],
+    "agent-zero": [
+      "agent-framework"
+    ],
     "agenta": [
       "evaluation"
     ],
     "agentenv": [
       "sandbox"
+    ],
+    "agentfield": [
+      "agent-framework"
     ],
     "agentic-context-engine": [
       "memory"
@@ -234,10 +258,25 @@
     "agentmemory": [
       "memory"
     ],
+    "agents": [
+      "agent-orchestration"
+    ],
+    "agents-towards-production": [
+      "agent-framework"
+    ],
+    "agentscope": [
+      "agent-framework"
+    ],
     "agentset": [
       "retrieval"
     ],
+    "agentskit": [
+      "agent-framework"
+    ],
     "agno": [
+      "agent-framework"
+    ],
+    "agor": [
       "agent-framework"
     ],
     "ai-chatbot": [
@@ -267,11 +306,17 @@
     "airbyte": [
       "ingestion"
     ],
+    "alook": [
+      "agent-orchestration"
+    ],
     "amplifier": [
       "engine"
     ],
     "anthropic-cybersecurity-skills": [
       "safety-guardrails"
+    ],
+    "anthropic-skills": [
+      "agent-framework"
     ],
     "anythingllm": [
       "application"
@@ -287,6 +332,18 @@
     ],
     "astrbot": [
       "application"
+    ],
+    "astron-agent": [
+      "agent-framework"
+    ],
+    "astron-rpa": [
+      "agent-framework"
+    ],
+    "auto-claude-code-research-in-sleep": [
+      "agent-orchestration"
+    ],
+    "autogpt": [
+      "agent-framework"
     ],
     "ax": [
       "sandbox"
@@ -312,6 +369,9 @@
     "bisheng": [
       "retrieval"
     ],
+    "bmad-method": [
+      "agent-framework"
+    ],
     "boxlite": [
       "sandbox"
     ],
@@ -327,11 +387,20 @@
     "buildingai": [
       "low-code-builder"
     ],
+    "bun": [
+      "developer-tool"
+    ],
     "buzz": [
       "application"
     ],
     "cactus": [
       "edge-inference"
+    ],
+    "cagent": [
+      "agent-framework"
+    ],
+    "camel": [
+      "agent-framework"
     ],
     "candle": [
       "engine"
@@ -344,6 +413,9 @@
     ],
     "chatbox": [
       "application"
+    ],
+    "chatdev": [
+      "agent-framework"
     ],
     "cherry-studio": [
       "application"
@@ -362,6 +434,9 @@
     ],
     "claude-code-router": [
       "gateway"
+    ],
+    "claude-flow": [
+      "agent-framework"
     ],
     "claude-mem": [
       "memory"
@@ -411,6 +486,9 @@
     "comfyui": [
       "image-video-generation"
     ],
+    "composio": [
+      "agent-framework"
+    ],
     "conductor-oss": [
       "workflow-automation"
     ],
@@ -420,8 +498,17 @@
     "copaw": [
       "productivity"
     ],
+    "copilotkit": [
+      "agent-framework"
+    ],
     "cosyvoice": [
       "speech-audio"
+    ],
+    "coze-loop": [
+      "agent-framework"
+    ],
+    "coze-studio": [
+      "agent-framework"
     ],
     "crawl4ai": [
       "ingestion"
@@ -432,11 +519,17 @@
     "csghub": [
       "deployment"
     ],
+    "cua": [
+      "agent-framework"
+    ],
     "cube-sandbox": [
       "sandbox"
     ],
     "cudf": [
       "data-platform"
+    ],
+    "cuga-agent": [
+      "agent-framework"
     ],
     "cutlass": [
       "gpu-kernel"
@@ -480,8 +573,14 @@
     "deep-research": [
       "retrieval"
     ],
+    "deepagents": [
+      "agent-framework"
+    ],
     "deepchat": [
       "application"
+    ],
+    "deepcode": [
+      "agent-orchestration"
     ],
     "deepep": [
       "training"
@@ -518,6 +617,9 @@
     ],
     "dexio": [
       "memory"
+    ],
+    "dexter": [
+      "agent-framework"
     ],
     "dify": [
       "application"
@@ -567,6 +669,21 @@
     "easyedit": [
       "evaluation"
     ],
+    "ecc": [
+      "agent-framework"
+    ],
+    "eigent": [
+      "agent-orchestration"
+    ],
+    "eino": [
+      "agent-framework"
+    ],
+    "eliza": [
+      "agent-orchestration"
+    ],
+    "everywhere": [
+      "agent-framework"
+    ],
     "evidently": [
       "evaluation"
     ],
@@ -576,8 +693,14 @@
     "faiss": [
       "vector-store"
     ],
+    "fast-agent": [
+      "agent-framework"
+    ],
     "fastgpt": [
       "retrieval"
+    ],
+    "feynman": [
+      "agent-framework"
     ],
     "fingpt": [
       "fine-tuning"
@@ -624,6 +747,9 @@
     "gemini-cli": [
       "coding-tools"
     ],
+    "genai-agents": [
+      "agent-framework"
+    ],
     "genesis": [
       "simulation-optimization"
     ],
@@ -632,6 +758,9 @@
     ],
     "goose": [
       "coding-tools"
+    ],
+    "gpt-researcher": [
+      "agent-orchestration"
     ],
     "gpt-sovits": [
       "speech-audio"
@@ -671,6 +800,9 @@
     ],
     "harnessrouter": [
       "gateway"
+    ],
+    "hashbrown": [
+      "agent-framework"
     ],
     "haystack": [
       "agent-framework"
@@ -717,6 +849,9 @@
     "infinity": [
       "engine"
     ],
+    "inkeep-agents": [
+      "agent-framework"
+    ],
     "jan": [
       "application"
     ],
@@ -734,6 +869,9 @@
     ],
     "k8sgpt": [
       "cloud-native"
+    ],
+    "kagent": [
+      "agent-framework"
     ],
     "kai-scheduler": [
       "scheduling"
@@ -822,6 +960,9 @@
     "light-ocr": [
       "document-processing"
     ],
+    "lightagent": [
+      "agent-framework"
+    ],
     "lighteval": [
       "evaluation"
     ],
@@ -888,6 +1029,9 @@
     "lobe-chat": [
       "application"
     ],
+    "local-deep-researcher": [
+      "agent-framework"
+    ],
     "localagi": [
       "agent-framework"
     ],
@@ -915,6 +1059,9 @@
     "marker": [
       "document-processing"
     ],
+    "masfactory": [
+      "agent-framework"
+    ],
     "mastra": [
       "agent-framework"
     ],
@@ -923,6 +1070,9 @@
     ],
     "maxtext": [
       "training"
+    ],
+    "mcp-agent": [
+      "agent-framework"
     ],
     "mcp-scanner": [
       "safety-guardrails"
@@ -951,17 +1101,26 @@
     "memvid": [
       "retrieval"
     ],
+    "metagpt": [
+      "agent-orchestration"
+    ],
     "mgrep": [
       "retrieval"
     ],
     "milvus": [
       "vector-store"
     ],
+    "mindcraft": [
+      "agent-framework"
+    ],
     "mineru": [
       "document-processing"
     ],
     "mini-sglang": [
       "engine"
+    ],
+    "mirothinker": [
+      "agent-framework"
     ],
     "mistral-rs": [
       "engine"
@@ -1002,6 +1161,9 @@
     "n8n": [
       "workflow-automation"
     ],
+    "nanobot": [
+      "agent-framework"
+    ],
     "nanoclaw": [
       "agent-framework"
     ],
@@ -1023,6 +1185,9 @@
     "nemo-rl": [
       "training"
     ],
+    "nemoclaw": [
+      "agent-framework"
+    ],
     "new-term-radar": [
       "productivity"
     ],
@@ -1040,6 +1205,9 @@
     ],
     "no-scribe": [
       "speech-audio"
+    ],
+    "nofx": [
+      "agent-framework"
     ],
     "nvidia-gpu-operator": [
       "infrastructure"
@@ -1107,6 +1275,9 @@
     "open-webui": [
       "application"
     ],
+    "openagents": [
+      "agent-framework"
+    ],
     "openai-agents-python": [
       "agent-orchestration"
     ],
@@ -1125,6 +1296,9 @@
     "openenv": [
       "training"
     ],
+    "openfang": [
+      "agent-framework"
+    ],
     "openhands": [
       "coding-tools"
     ],
@@ -1136,6 +1310,9 @@
     ],
     "openllmetry": [
       "observability"
+    ],
+    "openmaic": [
+      "agent-orchestration"
     ],
     "openmausbot": [
       "application"
@@ -1155,11 +1332,20 @@
     "opik": [
       "observability"
     ],
+    "orca": [
+      "agent-orchestration"
+    ],
+    "ordewell": [
+      "agent-orchestration"
+    ],
     "orkas": [
       "application"
     ],
     "outlines": [
       "engine"
+    ],
+    "owl": [
+      "agent-orchestration"
     ],
     "paddleocr": [
       "document-processing"
@@ -1175,6 +1361,12 @@
     ],
     "paperclip": [
       "agent-orchestration"
+    ],
+    "parlant": [
+      "agent-framework"
+    ],
+    "pdfplumber": [
+      "document-processing"
     ],
     "peft": [
       "training"
@@ -1194,7 +1386,13 @@
     "pi-mono": [
       "developer-tool"
     ],
+    "picoclaw": [
+      "agent-framework"
+    ],
     "pipecat": [
+      "agent-framework"
+    ],
+    "pipelex": [
       "agent-framework"
     ],
     "planning-with-files": [
@@ -1224,6 +1422,9 @@
     "qdrant": [
       "vector-store"
     ],
+    "qwen-agent": [
+      "agent-framework"
+    ],
     "rag-anything": [
       "retrieval"
     ],
@@ -1239,6 +1440,9 @@
     "ray": [
       "distributed"
     ],
+    "reef": [
+      "agent-orchestration"
+    ],
     "refly": [
       "low-code-builder"
     ],
@@ -1250,6 +1454,9 @@
     ],
     "rowboat": [
       "application"
+    ],
+    "ruflo": [
+      "agent-orchestration"
     ],
     "run-ai": [
       "scheduling"
@@ -1290,6 +1497,9 @@
     "shapash": [
       "evaluation"
     ],
+    "shepherd": [
+      "agent-orchestration"
+    ],
     "sie": [
       "platform"
     ],
@@ -1317,6 +1527,12 @@
     "spiceai": [
       "engine"
     ],
+    "spring-ai-alibaba": [
+      "agent-framework"
+    ],
+    "strands-agents": [
+      "agent-framework"
+    ],
     "strands-agents-box": [
       "sandbox"
     ],
@@ -1332,14 +1548,23 @@
     "supermemory": [
       "memory"
     ],
+    "superpowers": [
+      "agent-framework"
+    ],
     "superset": [
       "data-platform"
     ],
     "swanlab": [
       "mlops"
     ],
+    "swarms": [
+      "agent-framework"
+    ],
     "switchyard": [
       "gateway"
+    ],
+    "tale": [
+      "agent-orchestration"
     ],
     "taugrid": [
       "cloud-native"
@@ -1361,6 +1586,9 @@
     ],
     "text-generation-webui": [
       "application"
+    ],
+    "text-to-cad": [
+      "agent-framework"
     ],
     "threadlines": [
       "application"
@@ -1417,6 +1645,9 @@
     "trl": [
       "training"
     ],
+    "trpc-agent-go": [
+      "agent-framework"
+    ],
     "tunix": [
       "fine-tuning"
     ],
@@ -1452,6 +1683,9 @@
     ],
     "valkey": [
       "vector-store"
+    ],
+    "valuecell": [
+      "agent-orchestration"
     ],
     "vast-cli": [
       "gpu-cloud"
@@ -1528,6 +1762,9 @@
     "xorbits-inference": [
       "platform"
     ],
+    "youtu-agent": [
+      "agent-framework"
+    ],
     "yylo": [
       "agent-orchestration"
     ],
@@ -1542,6 +1779,9 @@
     ],
     "zenml": [
       "mlops"
+    ],
+    "zeroclaw": [
+      "agent-framework"
     ]
   },
   "relationships": [
@@ -1640,6 +1880,156 @@
           "summary": {
             "en": "The project README states: “Connect All AI Code Tools (Claude Code, Cursor, Antigravity, Copilot, Codex, Gemini, OpenCode, Cline, OpenClaw...)”",
             "zh": "项目 README原文：“Connect All AI Code Tools (Claude Code, Cursor, Antigravity, Copilot, Codex, Gemini, OpenCode, Cline, OpenClaw...)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "addyosmani-agent-skills-claude-code",
+      "source": "addyosmani-agent-skills",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the skills into Claude Code with the skills CLI",
+        "zh": "使用 skills CLI 将技能安装到 Claude Code"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md#L49",
+          "summary": {
+            "en": "The project README states: “installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”",
+            "zh": "项目 README原文：“installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "addyosmani-agent-skills-cline",
+      "source": "addyosmani-agent-skills",
+      "target": "cline",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the skills into Cline with the skills CLI",
+        "zh": "使用 skills CLI 将技能安装到 Cline"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md#L49",
+          "summary": {
+            "en": "The project README states: “installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”",
+            "zh": "项目 README原文：“installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "addyosmani-agent-skills-codex",
+      "source": "addyosmani-agent-skills",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the skills into Codex with the skills CLI",
+        "zh": "使用 skills CLI 将技能安装到 Codex"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md#L49",
+          "summary": {
+            "en": "The project README states: “installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”",
+            "zh": "项目 README原文：“installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aden-hive-litellm",
+      "source": "aden-hive",
+      "target": "litellm",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Provider routing only.",
+        "zh": "仅用于提供方路由。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/aden-hive/hive/blob/8e66eca033227cd868f1d84e8f461ccfda8a50c9/README.md#L139",
+          "summary": {
+            "en": "The project README states: “Anything [LiteLLM](https://docs.litellm.ai/docs/providers) supports”",
+            "zh": "项目 README原文：“Anything [LiteLLM](https://docs.litellm.ai/docs/providers) supports”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "adk-go-adk-python",
+      "source": "adk-go",
+      "target": "adk-python",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Use alongside Agent Development Kit (ADK)",
+        "zh": "与 Agent Development Kit (ADK) 配合使用"
+      },
+      "conditions": {
+        "en": "Companion ADK implementation.",
+        "zh": "配套的 ADK 实现。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google/adk-go/blob/f28d6cff60f436297043782471b14ccc07aa93eb/README.md#L20",
+          "summary": {
+            "en": "The project README states: “Python ADK</a>”",
+            "zh": "项目 README原文：“Python ADK</a>”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "adk-go-adk-web",
+      "source": "adk-go",
+      "target": "adk-web",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Use alongside Agent Development Kit Web (ADK Web)",
+        "zh": "与 Agent Development Kit Web (ADK Web) 配合使用"
+      },
+      "conditions": {
+        "en": "Companion ADK tooling.",
+        "zh": "配套的 ADK 工具。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google/adk-go/blob/f28d6cff60f436297043782471b14ccc07aa93eb/README.md#L24",
+          "summary": {
+            "en": "The project README states: “ADK Web</a>”",
+            "zh": "项目 README原文：“ADK Web</a>”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -1946,6 +2336,56 @@
       ]
     },
     {
+      "id": "agent-lightning-verl",
+      "source": "agent-lightning",
+      "target": "verl",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "RL training trainer only.",
+        "zh": "仅用于 RL 训练的 trainer。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-lightning/blob/6d7f272806d0f210f6c98b32081adeccdeb343f7/README.md#L50",
+          "summary": {
+            "en": "The project README states: “**Trainer:** Runs `verl` and vLLM”",
+            "zh": "项目 README原文：“**Trainer:** Runs `verl` and vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-lightning-vllm",
+      "source": "agent-lightning",
+      "target": "vllm",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "RL training rollout only.",
+        "zh": "仅用于 RL 训练的样本生成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/agent-lightning/blob/6d7f272806d0f210f6c98b32081adeccdeb343f7/README.md#L50",
+          "summary": {
+            "en": "The project README states: “**Trainer:** Runs `verl` and vLLM”",
+            "zh": "项目 README原文：“**Trainer:** Runs `verl` and vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "agent-os-claude-code",
       "source": "agent-os",
       "target": "claude-code",
@@ -2065,6 +2505,81 @@
           "summary": {
             "en": "The official document examples/agent-sandbox-rl/README.md states: “It plugs into any RL stack (R2E-Gym, tunix, TorchRL, SkyRL)”",
             "zh": "官方文档 examples/agent-sandbox-rl/README.md原文：“It plugs into any RL stack (R2E-Gym, tunix, TorchRL, SkyRL)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-zero-claude-code",
+      "source": "agent-zero",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import chats from Claude Code",
+        "zh": "从 Claude Code 导入对话"
+      },
+      "conditions": {
+        "en": "Uses the Migrate Agents feature.",
+        "zh": "使用 Migrate Agents 功能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent0ai/agent-zero/blob/a6e41ca5330af21371f15fc62798f09f0393eedb/README.md#L127",
+          "summary": {
+            "en": "The project README states: “Bring chats from **Pi, Hermes Agent, or Claude Code** into Agent Zero”",
+            "zh": "项目 README原文：“Bring chats from **Pi, Hermes Agent, or Claude Code** into Agent Zero”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-zero-codex",
+      "source": "agent-zero",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Uses an OpenAI Codex plan.",
+        "zh": "使用 OpenAI Codex 订阅。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent0ai/agent-zero/blob/a6e41ca5330af21371f15fc62798f09f0393eedb/README.md#L89",
+          "summary": {
+            "en": "The project README states: “The [Codex guide](./docs/guides/codex.md) covers ChatGPT account sign-in”",
+            "zh": "项目 README原文：“The [Codex guide](./docs/guides/codex.md) covers ChatGPT account sign-in”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agent-zero-hermes-agent",
+      "source": "agent-zero",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import chats from Hermes Agent",
+        "zh": "从 Hermes Agent 导入对话"
+      },
+      "conditions": {
+        "en": "Uses the Migrate Agents feature.",
+        "zh": "使用 Migrate Agents 功能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent0ai/agent-zero/blob/a6e41ca5330af21371f15fc62798f09f0393eedb/README.md#L127",
+          "summary": {
+            "en": "The project README states: “Bring chats from **Pi, Hermes Agent, or Claude Code** into Agent Zero”",
+            "zh": "项目 README原文：“Bring chats from **Pi, Hermes Agent, or Claude Code** into Agent Zero”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -2221,6 +2736,106 @@
       ]
     },
     {
+      "id": "agentfield-claude-code",
+      "source": "agentfield",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build AgentField systems from Claude Code",
+        "zh": "从 Claude Code 构建 AgentField 系统"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent-field/agentfield/blob/f8508a215e53f12b7c47ed703d9d8fe0db2d82b2/README.md#L37",
+          "summary": {
+            "en": "The project README states: “Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”",
+            "zh": "项目 README原文：“Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentfield-codex",
+      "source": "agentfield",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build AgentField systems from Codex",
+        "zh": "从 Codex 构建 AgentField 系统"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent-field/agentfield/blob/f8508a215e53f12b7c47ed703d9d8fe0db2d82b2/README.md#L37",
+          "summary": {
+            "en": "The project README states: “Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”",
+            "zh": "项目 README原文：“Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentfield-gemini-cli",
+      "source": "agentfield",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build AgentField systems from Gemini CLI",
+        "zh": "从 Gemini CLI 构建 AgentField 系统"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent-field/agentfield/blob/f8508a215e53f12b7c47ed703d9d8fe0db2d82b2/README.md#L37",
+          "summary": {
+            "en": "The project README states: “Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”",
+            "zh": "项目 README原文：“Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentfield-opencode",
+      "source": "agentfield",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build AgentField systems from OpenCode",
+        "zh": "从 OpenCode 构建 AgentField 系统"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agent-field/agentfield/blob/f8508a215e53f12b7c47ed703d9d8fe0db2d82b2/README.md#L37",
+          "summary": {
+            "en": "The project README states: “Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”",
+            "zh": "项目 README原文：“Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "agentic-context-engine-claude-code",
       "source": "agentic-context-engine",
       "target": "claude-code",
@@ -2371,6 +2986,281 @@
       ]
     },
     {
+      "id": "agents-claude-code",
+      "source": "agents",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the shared collection in Claude Code",
+        "zh": "在 Claude Code 中运行共享合集"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wshobson/agents/blob/e66c24f24d475dff3d34cc3042038b4003ced44e/README.md#L8",
+          "summary": {
+            "en": "The project README states: “Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”",
+            "zh": "项目 README原文：“Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-codex",
+      "source": "agents",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the shared collection in Codex",
+        "zh": "在 Codex 中运行共享合集"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wshobson/agents/blob/e66c24f24d475dff3d34cc3042038b4003ced44e/README.md#L8",
+          "summary": {
+            "en": "The project README states: “Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”",
+            "zh": "项目 README原文：“Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-opencode",
+      "source": "agents",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the shared collection in OpenCode",
+        "zh": "在 OpenCode 中运行共享合集"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wshobson/agents/blob/e66c24f24d475dff3d34cc3042038b4003ced44e/README.md#L8",
+          "summary": {
+            "en": "The project README states: “Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”",
+            "zh": "项目 README原文：“Use one collection of plugins, agents, skills, and commands across Claude Code, OpenAI Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-towards-production-mem0",
+      "source": "agents-towards-production",
+      "target": "mem0",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Build agent memory with Mem0 in a tutorial",
+        "zh": "在教程中使用 Mem0 构建智能体记忆"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md#L156",
+          "summary": {
+            "en": "The project README states: “Open Mem0 tutorial”",
+            "zh": "项目 README原文：“Open Mem0 tutorial”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-towards-production-ollama",
+      "source": "agents-towards-production",
+      "target": "ollama",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Deploy on-premises models with Ollama in a tutorial",
+        "zh": "在教程中使用 Ollama 部署本地模型"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md#L482",
+          "summary": {
+            "en": "The project README states: “On-Prem LLM Deployment with Ollama”",
+            "zh": "项目 README原文：“On-Prem LLM Deployment with Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-towards-production-peft",
+      "source": "agents-towards-production",
+      "target": "peft",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Fine-tune with PEFT in a tutorial",
+        "zh": "在教程中使用 PEFT 微调"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md#L597",
+          "summary": {
+            "en": "The project README states: “(Hugging Face TRL + PEFT)”",
+            "zh": "项目 README原文：“(Hugging Face TRL + PEFT)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agents-towards-production-trl",
+      "source": "agents-towards-production",
+      "target": "trl",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Fine-tune with TRL in a tutorial",
+        "zh": "在教程中使用 TRL 微调"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md#L597",
+          "summary": {
+            "en": "The project README states: “(Hugging Face TRL + PEFT)”",
+            "zh": "项目 README原文：“(Hugging Face TRL + PEFT)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentscope-e2b",
+      "source": "agentscope",
+      "target": "e2b",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run isolated tool and code execution in E2B",
+        "zh": "在 E2B 中隔离执行工具与代码"
+      },
+      "conditions": {
+        "en": "One of several workspace backends.",
+        "zh": "多个工作区后端之一。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agentscope-ai/agentscope/blob/f5a5fb096b4122a00ab524ca80c0efe127d8f5c6/README.md#L136",
+          "summary": {
+            "en": "The project README states: “Isolated tool & code execution”",
+            "zh": "项目 README原文：“Isolated tool & code execution”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentscope-mem0",
+      "source": "agentscope",
+      "target": "mem0",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use {T} as a pluggable backend",
+        "zh": "将 {T} 用作可插拔后端"
+      },
+      "conditions": {
+        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
+        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agentscope-ai/agentscope/blob/f5a5fb096b4122a00ab524ca80c0efe127d8f5c6/README.md#L135",
+          "summary": {
+            "en": "The project README states: “Agentic memory with switchable backends (ReMe, Mem0)”",
+            "zh": "项目 README原文：“Agentic memory with switchable backends (ReMe, Mem0)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentscope-ollama",
+      "source": "agentscope",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agentscope-ai/agentscope/blob/f5a5fb096b4122a00ab524ca80c0efe127d8f5c6/README.md#L130",
+          "summary": {
+            "en": "The project README states: “LLM, embedding, and TTS across major providers”",
+            "zh": "项目 README原文：“LLM, embedding, and TTS across major providers”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentscope-open-sandbox",
+      "source": "agentscope",
+      "target": "open-sandbox",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run isolated tool and code execution in OpenSandbox",
+        "zh": "在 OpenSandbox 中隔离执行工具与代码"
+      },
+      "conditions": {
+        "en": "One of several workspace backends.",
+        "zh": "多个工作区后端之一。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/agentscope-ai/agentscope/blob/f5a5fb096b4122a00ab524ca80c0efe127d8f5c6/README.md#L136",
+          "summary": {
+            "en": "The project README states: “Isolated tool & code execution”",
+            "zh": "项目 README原文：“Isolated tool & code execution”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "agentset-trigger-dev",
       "source": "agentset",
       "target": "trigger-dev",
@@ -2390,6 +3280,131 @@
           "summary": {
             "en": "The project README states: “Built with TypeScript, Next.js, AI SDK, Prisma, Supabase, and Trigger.dev”",
             "zh": "项目 README原文：“Built with TypeScript, Next.js, AI SDK, Prisma, Supabase, and Trigger.dev”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentskit-ollama",
+      "source": "agentskit",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Beta adapter.",
+        "zh": "测试版适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/AgentsKit-io/agentskit/blob/f8a33a2dc5c1a91c689523f00911a29a6df65e44/README.md#L219",
+          "summary": {
+            "en": "The project README states: “Provider adapters (OpenAI, Anthropic, Gemini, Ollama, DeepSeek, Grok”",
+            "zh": "项目 README原文：“Provider adapters (OpenAI, Anthropic, Gemini, Ollama, DeepSeek, Grok”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agor-claude-code",
+      "source": "agor",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Claude Code sessions in the Agor workspace",
+        "zh": "在 Agor 工作区中运行 Claude Code 会话"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/preset-io/agor/blob/cccaafdcbc8e1fc4ab7662887e2664e873672eb5/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”",
+            "zh": "项目 README原文：“Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agor-codex",
+      "source": "agor",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Codex sessions in the Agor workspace",
+        "zh": "在 Agor 工作区中运行 Codex 会话"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/preset-io/agor/blob/cccaafdcbc8e1fc4ab7662887e2664e873672eb5/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”",
+            "zh": "项目 README原文：“Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agor-gemini-cli",
+      "source": "agor",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Gemini CLI sessions in the Agor workspace",
+        "zh": "在 Agor 工作区中运行 Gemini CLI 会话"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/preset-io/agor/blob/cccaafdcbc8e1fc4ab7662887e2664e873672eb5/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”",
+            "zh": "项目 README原文：“Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agor-opencode",
+      "source": "agor",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run OpenCode sessions in the Agor workspace",
+        "zh": "在 Agor 工作区中运行 OpenCode 会话"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/preset-io/agor/blob/cccaafdcbc8e1fc4ab7662887e2664e873672eb5/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”",
+            "zh": "项目 README原文：“Claude Code, Codex, Gemini, OpenCode, Copilot, and Cursor (beta) are”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -3046,6 +4061,81 @@
       ]
     },
     {
+      "id": "alook-claude-code",
+      "source": "alook",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Claude Code as a supported harness",
+        "zh": "将 Claude Code 用作受支持的 harness"
+      },
+      "conditions": {
+        "en": "Listed as supported in the README table.",
+        "zh": "README 表格中列为支持。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/alookai/alook/blob/b913ebaafe817a64ea63908ee37463abc9ddd00f/README.md#L86",
+          "summary": {
+            "en": "The project README states: “[Claude Code](https://docs.anthropic.com/en/docs/claude-code)”",
+            "zh": "项目 README原文：“[Claude Code](https://docs.anthropic.com/en/docs/claude-code)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "alook-codex",
+      "source": "alook",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Codex as a supported harness",
+        "zh": "将 Codex 用作受支持的 harness"
+      },
+      "conditions": {
+        "en": "Listed as supported in the README table.",
+        "zh": "README 表格中列为支持。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/alookai/alook/blob/b913ebaafe817a64ea63908ee37463abc9ddd00f/README.md#L87",
+          "summary": {
+            "en": "The project README states: “[Codex](https://openai.com/index/introducing-codex/)”",
+            "zh": "项目 README原文：“[Codex](https://openai.com/index/introducing-codex/)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "alook-opencode",
+      "source": "alook",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use OpenCode as a supported harness",
+        "zh": "将 OpenCode 用作受支持的 harness"
+      },
+      "conditions": {
+        "en": "Listed as supported in the README table.",
+        "zh": "README 表格中列为支持。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/alookai/alook/blob/b913ebaafe817a64ea63908ee37463abc9ddd00f/README.md#L89",
+          "summary": {
+            "en": "The project README states: “[OpenCode](https://github.com/opencode-ai/opencode)”",
+            "zh": "项目 README原文：“[OpenCode](https://github.com/opencode-ai/opencode)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "amplifier-litellm",
       "source": "amplifier",
       "target": "litellm",
@@ -3290,6 +4380,31 @@
           "summary": {
             "en": "The project README states: “Works immediately with Claude Code, GitHub Copilot, OpenAI Codex CLI, Cursor, Gemini CLI”",
             "zh": "项目 README原文：“Works immediately with Claude Code, GitHub Copilot, OpenAI Codex CLI, Cursor, Gemini CLI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-skills-claude-code",
+      "source": "anthropic-skills",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/README.md#L34",
+          "summary": {
+            "en": "The project README states: “You can register this repository as a Claude Code Plugin marketplace”",
+            "zh": "项目 README原文：“You can register this repository as a Claude Code Plugin marketplace”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -3590,6 +4705,106 @@
           "summary": {
             "en": "The project README states: “per-session computer-use sandbox for its agent assistant”",
             "zh": "项目 README原文：“per-session computer-use sandbox for its agent assistant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "astron-agent-astron-rpa",
+      "source": "astron-agent",
+      "target": "astron-rpa",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Call RPA workflow nodes from AstronRPA",
+        "zh": "调用 AstronRPA 的 RPA 工作流节点"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/iflytek/astron-agent/blob/934151b40a0905bcc04c12872e9a654f0f5e61ec/README.md#L158",
+          "summary": {
+            "en": "The project README states: “Call RPA workflow nodes directly inside Astron Agent”",
+            "zh": "项目 README原文：“Call RPA workflow nodes directly inside Astron Agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "astron-agent-skillhub",
+      "source": "astron-agent",
+      "target": "skillhub",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Load skill packages from SkillHub",
+        "zh": "从 SkillHub 加载技能包"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/iflytek/astron-agent/blob/934151b40a0905bcc04c12872e9a654f0f5e61ec/README.md#L157",
+          "summary": {
+            "en": "The project README states: “load and run them from Astron Agent”",
+            "zh": "项目 README原文：“load and run them from Astron Agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "auto-claude-code-research-in-sleep-claude-code",
+      "source": "auto-claude-code-research-in-sleep",
+      "target": "claude-code",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Execution backbone of the workflow.",
+        "zh": "工作流的执行主干。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/README.md#L1819",
+          "summary": {
+            "en": "The project README states: “[Claude Code](https://docs.anthropic.com/en/docs/claude-code) (execution backbone)”",
+            "zh": "项目 README原文：“[Claude Code](https://docs.anthropic.com/en/docs/claude-code) (execution backbone)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "auto-claude-code-research-in-sleep-codex",
+      "source": "auto-claude-code-research-in-sleep",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve {T} as an MCP server",
+        "zh": "作为 MCP 服务为 {T} 提供能力"
+      },
+      "conditions": {
+        "en": "Review skills only; Codex CLI is configured as an MCP server.",
+        "zh": "仅用于评审技能，Codex CLI 配置为 MCP 服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/README.md#L1819",
+          "summary": {
+            "en": "The project README states: “[Codex CLI](https://github.com/openai/codex) (cross-model review via MCP)”",
+            "zh": "项目 README原文：“[Codex CLI](https://github.com/openai/codex) (cross-model review via MCP)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -3971,6 +5186,56 @@
       ]
     },
     {
+      "id": "bmad-method-claude-code",
+      "source": "bmad-method",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Claude Code as the AI coding tool for BMad",
+        "zh": "将 Claude Code 作为 BMad 的 AI 编码工具"
+      },
+      "conditions": {
+        "en": "Requires a coding tool that supports skills.",
+        "zh": "需要支持技能的编码工具。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/bmad-code-org/bmad-method/blob/c978bf8542c3f13f734dc70356266d40514c3a94/README.md#L35",
+          "summary": {
+            "en": "The project README states: “You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”",
+            "zh": "项目 README原文：“You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bmad-method-codex",
+      "source": "bmad-method",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Codex as the AI coding tool for BMad",
+        "zh": "将 Codex 作为 BMad 的 AI 编码工具"
+      },
+      "conditions": {
+        "en": "Requires a coding tool that supports skills.",
+        "zh": "需要支持技能的编码工具。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/bmad-code-org/bmad-method/blob/c978bf8542c3f13f734dc70356266d40514c3a94/README.md#L35",
+          "summary": {
+            "en": "The project README states: “You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”",
+            "zh": "项目 README原文：“You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "brightdata-mcp-claude-code",
       "source": "brightdata-mcp",
       "target": "claude-code",
@@ -4171,6 +5436,81 @@
       ]
     },
     {
+      "id": "cagent-claude-code",
+      "source": "cagent",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Delegate to the Claude Code coding CLI",
+        "zh": "将任务委托给 Claude Code 编码 CLI"
+      },
+      "conditions": {
+        "en": "Optional harness setting.",
+        "zh": "可选的 harness 配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/docker/docker-agent/blob/4c400c9cfd7ab9289854a39a5df00610a733976f/docs/configuration/agents/index.md#L77",
+          "summary": {
+            "en": "The official document docs/configuration/agents/index.md states: “Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”",
+            "zh": "官方文档 docs/configuration/agents/index.md原文：“Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cagent-codex",
+      "source": "cagent",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Delegate to the Codex coding CLI",
+        "zh": "将任务委托给 Codex 编码 CLI"
+      },
+      "conditions": {
+        "en": "Optional harness setting.",
+        "zh": "可选的 harness 配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/docker/docker-agent/blob/4c400c9cfd7ab9289854a39a5df00610a733976f/docs/configuration/agents/index.md#L77",
+          "summary": {
+            "en": "The official document docs/configuration/agents/index.md states: “Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”",
+            "zh": "官方文档 docs/configuration/agents/index.md原文：“Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cagent-opencode",
+      "source": "cagent",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Delegate to the OpenCode coding CLI",
+        "zh": "将任务委托给 OpenCode 编码 CLI"
+      },
+      "conditions": {
+        "en": "Optional harness setting.",
+        "zh": "可选的 harness 配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/docker/docker-agent/blob/4c400c9cfd7ab9289854a39a5df00610a733976f/docs/configuration/agents/index.md#L77",
+          "summary": {
+            "en": "The official document docs/configuration/agents/index.md states: “Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”",
+            "zh": "官方文档 docs/configuration/agents/index.md原文：“Optional: delegate to an external coding CLI (Claude Code, Codex, opencode, pi, Command Code)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "candle-whisper",
       "source": "candle",
       "target": "whisper",
@@ -4290,6 +5630,31 @@
           "summary": {
             "en": "The project README states: “**Apps and frameworks**”",
             "zh": "项目 README原文：“**Apps and frameworks**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "chatdev-openclaw",
+      "source": "chatdev",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run ChatDev with OpenClaw",
+        "zh": "配合 OpenClaw 运行 ChatDev"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openbmb/chatdev/blob/464a681ba7bda869db97a50c5fa707c9a0fb57a0/README.md#L185",
+          "summary": {
+            "en": "The project README states: “Run with OpenClaw”",
+            "zh": "项目 README原文：“Run with OpenClaw”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -4490,6 +5855,31 @@
           "summary": {
             "en": "The project README states: “The Sandbox Runtime is a research preview developed for [Claude Code](https://www.claude.com/product/claude-code)”",
             "zh": "项目 README原文：“The Sandbox Runtime is a research preview developed for [Claude Code](https://www.claude.com/product/claude-code)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "claude-flow-ollama",
+      "source": "claude-flow",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ruvnet/claude-flow/blob/c61201eb94c4c47dae03239f0f6da2de43cba23d/README.md#L240",
+          "summary": {
+            "en": "The project README states: “Ollama with smart routing”",
+            "zh": "项目 README原文：“Ollama with smart routing”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -5271,6 +6661,206 @@
       ]
     },
     {
+      "id": "composio-claude-agent-sdk-python",
+      "source": "composio",
+      "target": "claude-agent-sdk-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for Claude Agent SDK for Python",
+        "zh": "为 Claude Agent SDK for Python 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-crewai",
+      "source": "composio",
+      "target": "crewai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for CrewAI",
+        "zh": "为 CrewAI 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-langchain",
+      "source": "composio",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for LangChain",
+        "zh": "为 LangChain 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L34",
+          "summary": {
+            "en": "The project README states: “- **Provider adapters** for OpenAI Agents, Claude Agent SDK, Vercel AI SDK, LangChain, and [more](#providers)”",
+            "zh": "项目 README原文：“- **Provider adapters** for OpenAI Agents, Claude Agent SDK, Vercel AI SDK, LangChain, and [more](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-langgraph",
+      "source": "composio",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for LangGraph",
+        "zh": "为 LangGraph 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-llama-index",
+      "source": "composio",
+      "target": "llama-index",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for LlamaIndex",
+        "zh": "为 LlamaIndex 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-mastra",
+      "source": "composio",
+      "target": "mastra",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for Mastra",
+        "zh": "为 Mastra 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-openai-agents-python",
+      "source": "composio",
+      "target": "openai-agents-python",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for OpenAI Agents (Python)",
+        "zh": "为 OpenAI Agents (Python) 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L155",
+          "summary": {
+            "en": "The project README states: “[provider adapters](#providers)”",
+            "zh": "项目 README原文：“[provider adapters](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "composio-vercel-ai",
+      "source": "composio",
+      "target": "vercel-ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Provide provider adapters for Vercel AI",
+        "zh": "为 Vercel AI 提供提供方适配器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/composiohq/composio/blob/b111f13b90c022ab696a03d1aa5898a90fda93d4/README.md#L34",
+          "summary": {
+            "en": "The project README states: “- **Provider adapters** for OpenAI Agents, Claude Agent SDK, Vercel AI SDK, LangChain, and [more](#providers)”",
+            "zh": "项目 README原文：“- **Provider adapters** for OpenAI Agents, Claude Agent SDK, Vercel AI SDK, LangChain, and [more](#providers)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "conductor-oss-claude-code",
       "source": "conductor-oss",
       "target": "claude-code",
@@ -5415,6 +7005,156 @@
           "summary": {
             "en": "The official document plugins/apps/qwenpaw-creator/README_zh.md states: “DashScope Qwen3-ASR 或 OpenAI Whisper”",
             "zh": "官方文档 plugins/apps/qwenpaw-creator/README_zh.md原文：“DashScope Qwen3-ASR 或 OpenAI Whisper”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "copilotkit-ag-ui",
+      "source": "copilotkit",
+      "target": "ag-ui",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/copilotkit/copilotkit/blob/bc070aec45d37456b923afca6db34ed786d50ce3/README.md#L135",
+          "summary": {
+            "en": "The project README states: “over AG-UI, to your agents on LangGraph, CrewAI, Ma”",
+            "zh": "项目 README原文：“over AG-UI, to your agents on LangGraph, CrewAI, Ma”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "copilotkit-crewai",
+      "source": "copilotkit",
+      "target": "crewai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect CrewAI agents to CopilotKit",
+        "zh": "将 CrewAI 智能体接入 CopilotKit"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/copilotkit/copilotkit/blob/bc070aec45d37456b923afca6db34ed786d50ce3/README.md#L135",
+          "summary": {
+            "en": "The project README states: “over AG-UI, to your agents on LangGraph, CrewAI, Ma”",
+            "zh": "项目 README原文：“over AG-UI, to your agents on LangGraph, CrewAI, Ma”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "copilotkit-langgraph",
+      "source": "copilotkit",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect LangGraph agents to CopilotKit",
+        "zh": "将 LangGraph 智能体接入 CopilotKit"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/copilotkit/copilotkit/blob/bc070aec45d37456b923afca6db34ed786d50ce3/README.md#L135",
+          "summary": {
+            "en": "The project README states: “over AG-UI, to your agents on LangGraph, CrewAI, Ma”",
+            "zh": "项目 README原文：“over AG-UI, to your agents on LangGraph, CrewAI, Ma”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "copilotkit-mastra",
+      "source": "copilotkit",
+      "target": "mastra",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect Mastra agents to CopilotKit",
+        "zh": "将 Mastra 智能体接入 CopilotKit"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/copilotkit/copilotkit/blob/bc070aec45d37456b923afca6db34ed786d50ce3/README.md#L135",
+          "summary": {
+            "en": "The project README states: “over AG-UI, to your agents on LangGraph, CrewAI, Ma”",
+            "zh": "项目 README原文：“over AG-UI, to your agents on LangGraph, CrewAI, Ma”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "coze-loop-eino",
+      "source": "coze-loop",
+      "target": "eino",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Model integration only.",
+        "zh": "仅用于模型集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/coze-dev/coze-loop/blob/36b9796878604bc87e0fadd047dc27e89dfe8c26/README.md#L132",
+          "summary": {
+            "en": "The project README states: “supports various LLM models through the Eino framework”",
+            "zh": "项目 README原文：“supports various LLM models through the Eino framework”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "coze-studio-eino",
+      "source": "coze-studio",
+      "target": "eino",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/README.md#L129",
+          "summary": {
+            "en": "The project README states: “providing powerful support for Coze Studio”",
+            "zh": "项目 README原文：“providing powerful support for Coze Studio”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -5596,6 +7336,81 @@
       ]
     },
     {
+      "id": "cua-claude-code",
+      "source": "cua",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect Claude Code to the Cua driver",
+        "zh": "将 Claude Code 连接到 Cua driver"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/trycua/cua/blob/3ba6c9dff63e38084324306f23fd27513381f1be/README.md#L113",
+          "summary": {
+            "en": "The project README states: “Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”",
+            "zh": "项目 README原文：“Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cua-codex",
+      "source": "cua",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect Codex to the Cua driver",
+        "zh": "将 Codex 连接到 Cua driver"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/trycua/cua/blob/3ba6c9dff63e38084324306f23fd27513381f1be/README.md#L113",
+          "summary": {
+            "en": "The project README states: “Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”",
+            "zh": "项目 README原文：“Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cua-openclaw",
+      "source": "cua",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect OpenClaw to the Cua driver",
+        "zh": "将 OpenClaw 连接到 Cua driver"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/trycua/cua/blob/3ba6c9dff63e38084324306f23fd27513381f1be/README.md#L113",
+          "summary": {
+            "en": "The project README states: “Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”",
+            "zh": "项目 README原文：“Using Claude Code, Codex, Cursor, OpenClaw, or another agent? [Find your integration]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "cube-sandbox-e2b",
       "source": "cube-sandbox",
       "target": "e2b",
@@ -5715,6 +7530,31 @@
           "summary": {
             "en": "The project README states: “Experimental cuDF batch support for GPU transforms in distributed data pipelines”",
             "zh": "项目 README原文：“Experimental cuDF batch support for GPU transforms in distributed data pipelines”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cuga-agent-langflow",
+      "source": "cuga-agent",
+      "target": "langflow",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build low-code workflows with Langflow",
+        "zh": "使用 Langflow 构建低代码工作流"
+      },
+      "conditions": {
+        "en": "Example only.",
+        "zh": "仅为示例。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cuga-project/cuga-agent/blob/518aba0795e7a2a01e7bcf632762fa1e7174ff16/README.md#L277",
+          "summary": {
+            "en": "The project README states: “Low-code workflows”",
+            "zh": "项目 README原文：“Low-code workflows”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -6371,6 +8211,81 @@
       ]
     },
     {
+      "id": "deepagents-langgraph",
+      "source": "deepagents",
+      "target": "langgraph",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/deepagents/blob/d21552740b84e7e19dd78d51fd0cc212d2d0bf8a/README.md#L31",
+          "summary": {
+            "en": "The project README states: “built on LangGraph (streaming, persistence, checkpointing)”",
+            "zh": "项目 README原文：“built on LangGraph (streaming, persistence, checkpointing)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "deepagents-ollama",
+      "source": "deepagents",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Requires a tool-calling model.",
+        "zh": "需要支持工具调用的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/deepagents/blob/d21552740b84e7e19dd78d51fd0cc212d2d0bf8a/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Any model that supports tool calling works”",
+            "zh": "项目 README原文：“Any model that supports tool calling works”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "deepagents-vllm",
+      "source": "deepagents",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Requires a tool-calling model.",
+        "zh": "需要支持工具调用的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/deepagents/blob/d21552740b84e7e19dd78d51fd0cc212d2d0bf8a/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Any model that supports tool calling works”",
+            "zh": "项目 README原文：“Any model that supports tool calling works”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "deepchat-claude-code",
       "source": "deepchat",
       "target": "claude-code",
@@ -6490,6 +8405,56 @@
           "summary": {
             "en": "The project README states: “Kiro, Antigravity, OpenCode, Goose, Kilo Code”",
             "zh": "项目 README原文：“Kiro, Antigravity, OpenCode, Goose, Kilo Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "deepcode-ollama",
+      "source": "deepcode",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "The model must support tool calling.",
+        "zh": "模型需支持工具调用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hkuds/deepcode/blob/f5a236b0cb34107e543802587dd3e5fe38fa62a5/README.md#L366",
+          "summary": {
+            "en": "The project README states: “a local Ollama or vLLM server”",
+            "zh": "项目 README原文：“a local Ollama or vLLM server”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "deepcode-vllm",
+      "source": "deepcode",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "The model must support tool calling.",
+        "zh": "模型需支持工具调用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hkuds/deepcode/blob/f5a236b0cb34107e543802587dd3e5fe38fa62a5/README.md#L366",
+          "summary": {
+            "en": "The project README states: “a local Ollama or vLLM server”",
+            "zh": "项目 README原文：“a local Ollama or vLLM server”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -6965,6 +8930,56 @@
           "summary": {
             "en": "The project README states: “Claude, ChatGPT, Claude Code, Codex, Cursor, Hermes and OpenClaw, and any client that”",
             "zh": "项目 README原文：“Claude, ChatGPT, Claude Code, Codex, Cursor, Hermes and OpenClaw, and any client that”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dexter-bun",
+      "source": "dexter",
+      "target": "bun",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Requires Bun 1.0 or higher.",
+        "zh": "需要 Bun 1.0 或更高版本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L50",
+          "summary": {
+            "en": "The project README states: “[Bun](https://bun.com) runtime (v1.0 or higher)”",
+            "zh": "项目 README原文：“[Bun](https://bun.com) runtime (v1.0 or higher)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dexter-ollama",
+      "source": "dexter",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Optional local server.",
+        "zh": "可选的本地服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L102",
+          "summary": {
+            "en": "The project README states: “(Optional) If using Ollama locally”",
+            "zh": "项目 README原文：“(Optional) If using Ollama locally”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -7996,6 +10011,231 @@
       ]
     },
     {
+      "id": "ecc-claude-code",
+      "source": "ecc",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the ECC plugin for Claude Code",
+        "zh": "为 Claude Code 安装 ECC 插件"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md#L143",
+          "summary": {
+            "en": "The project README states: “It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”",
+            "zh": "项目 README原文：“It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ecc-codex",
+      "source": "ecc",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the ECC plugin for Codex",
+        "zh": "为 Codex 安装 ECC 插件"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md#L143",
+          "summary": {
+            "en": "The project README states: “It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”",
+            "zh": "项目 README原文：“It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ecc-opencode",
+      "source": "ecc",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the ECC plugin for OpenCode",
+        "zh": "为 OpenCode 安装 ECC 插件"
+      },
+      "conditions": {
+        "en": "Capability-limited adapter.",
+        "zh": "能力受限的适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md#L143",
+          "summary": {
+            "en": "The project README states: “It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”",
+            "zh": "项目 README原文：“It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ecc-zed",
+      "source": "ecc",
+      "target": "zed",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the ECC plugin for Zed",
+        "zh": "为 Zed 安装 ECC 插件"
+      },
+      "conditions": {
+        "en": "Capability-limited adapter.",
+        "zh": "能力受限的适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md#L143",
+          "summary": {
+            "en": "The project README states: “It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”",
+            "zh": "项目 README原文：“It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "eigent-ollama",
+      "source": "eigent",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/README.md#L103",
+          "summary": {
+            "en": "The project README states: “Local model integration (vLLM, Ollama, LM Studio, etc.)”",
+            "zh": "项目 README原文：“Local model integration (vLLM, Ollama, LM Studio, etc.)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "eigent-vllm",
+      "source": "eigent",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/README.md#L103",
+          "summary": {
+            "en": "The project README states: “Local model integration (vLLM, Ollama, LM Studio, etc.)”",
+            "zh": "项目 README原文：“Local model integration (vLLM, Ollama, LM Studio, etc.)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "eino-ollama",
+      "source": "eino",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cloudwego/eino/blob/4a4b7186693d9805539c7f0c36db7d03a3485c6a/README.md#L136",
+          "summary": {
+            "en": "The project README states: “with official implementations for OpenAI, Claude, Gemini, Ark, Ollama”",
+            "zh": "项目 README原文：“with official implementations for OpenAI, Claude, Gemini, Ark, Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "eliza-pgvector",
+      "source": "eliza",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store local embedding vectors in pgvector",
+        "zh": "将本地嵌入向量存入 pgvector"
+      },
+      "conditions": {
+        "en": "Loaded only with local embeddings.",
+        "zh": "仅在使用本地嵌入时加载。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/elizaos/eliza/blob/1e8d2209bb283cb7b963cd4603ec2987e88ddc7c/spec/agent/plugins/bundle.md#L167",
+          "summary": {
+            "en": "The official document spec/agent/plugins/bundle.md states: “pgvector loads only with local embeddings”",
+            "zh": "官方文档 spec/agent/plugins/bundle.md原文：“pgvector loads only with local embeddings”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "everywhere-ollama",
+      "source": "everywhere",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Local deployment option.",
+        "zh": "本地部署选项。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Sylinko/Everywhere/blob/eb6c04885e1c9cc39c97150d36396b5e9a0e33b6/README.md#L106",
+          "summary": {
+            "en": "The project README states: “Local Deployment (Ollama)”",
+            "zh": "项目 README原文：“Local Deployment (Ollama)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "exo-mlx",
       "source": "exo",
       "target": "mlx",
@@ -8021,6 +10261,81 @@
       ]
     },
     {
+      "id": "fast-agent-codex",
+      "source": "fast-agent",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Uses the OpenAI Codex plan.",
+        "zh": "使用 OpenAI Codex 订阅。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/evalstate/fast-agent/blob/29ec0b2851cc4eb8286bee96d8ee1e691616cc77/README.md#L23",
+          "summary": {
+            "en": "The project README states: “or use your OpenAI Codex plan”",
+            "zh": "项目 README原文：“or use your OpenAI Codex plan”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "fast-agent-mcp-agent",
+      "source": "fast-agent",
+      "target": "mcp-agent",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/evalstate/fast-agent/blob/29ec0b2851cc4eb8286bee96d8ee1e691616cc77/README.md#L712",
+          "summary": {
+            "en": "The project README states: “builds on the [`mcp-agent`](https://github.com/lastmile-ai/mcp-agent) project”",
+            "zh": "项目 README原文：“builds on the [`mcp-agent`](https://github.com/lastmile-ai/mcp-agent) project”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "fast-agent-ollama",
+      "source": "fast-agent",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Through a supported provider such as TensorZero.",
+        "zh": "通过 TensorZero 等受支持的提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/evalstate/fast-agent/blob/29ec0b2851cc4eb8286bee96d8ee1e691616cc77/README.md#L78",
+          "summary": {
+            "en": "The project README states: “Azure, Ollama, Deepseek and dozens of others via TensorZero”",
+            "zh": "项目 README原文：“Azure, Ollama, Deepseek and dozens of others via TensorZero”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "fastgpt-xorbits-inference",
       "source": "fastgpt",
       "target": "xorbits-inference",
@@ -8040,6 +10355,56 @@
           "summary": {
             "en": "The project README states: “[FastGPT](https://doc.fastgpt.io/en/self-host/custom-models/xinference)”",
             "zh": "项目 README原文：“[FastGPT](https://doc.fastgpt.io/en/self-host/custom-models/xinference)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "feynman-codex",
+      "source": "feynman",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Skills-only bundle.",
+        "zh": "仅技能包。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/companion-inc/feynman/blob/a9f5f41cac6030b8b8482d8086538dbbfe275848/README.md#L35",
+          "summary": {
+            "en": "The project README states: “skills-only bundle for Codex and OpenCode”",
+            "zh": "项目 README原文：“skills-only bundle for Codex and OpenCode”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "feynman-opencode",
+      "source": "feynman",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Skills-only bundle.",
+        "zh": "仅技能包。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/companion-inc/feynman/blob/a9f5f41cac6030b8b8482d8086538dbbfe275848/README.md#L35",
+          "summary": {
+            "en": "The project README states: “skills-only bundle for Codex and OpenCode”",
+            "zh": "项目 README原文：“skills-only bundle for Codex and OpenCode”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -8896,6 +11261,106 @@
       ]
     },
     {
+      "id": "genai-agents-chroma",
+      "source": "genai-agents",
+      "target": "chroma",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Store tutorial agent vectors in Chroma",
+        "zh": "在 Chroma 中存储教程智能体的向量"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/README.md#L768",
+          "summary": {
+            "en": "The project README states: “Chroma for local”",
+            "zh": "项目 README原文：“Chroma for local”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "genai-agents-crewai",
+      "source": "genai-agents",
+      "target": "crewai",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Build tutorial agents with CrewAI",
+        "zh": "在教程中使用 CrewAI 构建智能体"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/README.md#L247",
+          "summary": {
+            "en": "The project README states: “CrewAI”",
+            "zh": "项目 README原文：“CrewAI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "genai-agents-langgraph",
+      "source": "genai-agents",
+      "target": "langgraph",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Build tutorial agents with LangGraph",
+        "zh": "在教程中使用 LangGraph 构建智能体"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/README.md#L255",
+          "summary": {
+            "en": "The project README states: “LangGraph + Ollama”",
+            "zh": "项目 README原文：“LangGraph + Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "genai-agents-ollama",
+      "source": "genai-agents",
+      "target": "ollama",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run local models in tutorial agents",
+        "zh": "在教程智能体中运行本地模型"
+      },
+      "conditions": {
+        "en": "Tutorial content only.",
+        "zh": "仅为教程内容。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/README.md#L255",
+          "summary": {
+            "en": "The project README states: “LangGraph + Ollama”",
+            "zh": "项目 README原文：“LangGraph + Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "genesis-pytorch",
       "source": "genesis",
       "target": "pytorch",
@@ -8915,6 +11380,56 @@
           "summary": {
             "en": "The project README states: “Install **PyTorch** first following the [official instructions](https://pytorch.org/get-started/locally/)”",
             "zh": "项目 README原文：“Install **PyTorch** first following the [official instructions](https://pytorch.org/get-started/locally/)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpt-researcher-langchain",
+      "source": "gpt-researcher",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Multi-agent assistants only.",
+        "zh": "仅用于多智能体助手。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/README.md#L310",
+          "summary": {
+            "en": "The project README states: “multi-agent assistants built with [LangGraph](https://python.langchain.com/v0.1/docs/langgrap”",
+            "zh": "项目 README原文：“multi-agent assistants built with [LangGraph](https://python.langchain.com/v0.1/docs/langgrap”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpt-researcher-langgraph",
+      "source": "gpt-researcher",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Multi-agent assistants only.",
+        "zh": "仅用于多智能体助手。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/README.md#L310",
+          "summary": {
+            "en": "The project README states: “multi-agent assistants built with [LangGraph](https://python.langchain.com/v0.1/docs/langgrap”",
+            "zh": "项目 README原文：“multi-agent assistants built with [LangGraph](https://python.langchain.com/v0.1/docs/langgrap”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -9798,6 +12313,31 @@
           "summary": {
             "en": "The project README states: “Codex, Claude Code, Hermes, Pi, DeepSeek Harness, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Cline, Oh My Pi, goose, Kimi Code CLI, MiniMax Code, Aider, OpenHands”",
             "zh": "项目 README原文：“Codex, Claude Code, Hermes, Pi, DeepSeek Harness, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Cline, Oh My Pi, goose, Kimi Code CLI, MiniMax Code, Aider, OpenHands”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hashbrown-ollama",
+      "source": "hashbrown",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Uses the @hashbrownai/ollama package.",
+        "zh": "使用 @hashbrownai/ollama 包。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/liveloveapp/hashbrown/blob/201344360ab8fb5f211e1e503760b6e69cbc7f0e/README.md#L207",
+          "summary": {
+            "en": "The project README states: “`@hashbrownai/ollama`”",
+            "zh": "项目 README原文：“`@hashbrownai/ollama`”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11029,6 +13569,31 @@
       ]
     },
     {
+      "id": "inkeep-agents-vercel-ai",
+      "source": "inkeep-agents",
+      "target": "vercel-ai",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/inkeep/agents/blob/80faf044ec1a22af82ea6bf59b427fef71dbfdfe/README.md#L82",
+          "summary": {
+            "en": "The project README states: “the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”",
+            "zh": "项目 README原文：“the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "jan-llama-cpp",
       "source": "jan",
       "target": "llama-cpp",
@@ -11148,6 +13713,81 @@
           "summary": {
             "en": "The project README states: “Using LiteLLM (route to 100+ providers through one proxy)”",
             "zh": "项目 README原文：“Using LiteLLM (route to 100+ providers through one proxy)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kagent-claude-code",
+      "source": "kagent",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Claude Code as an agent harness",
+        "zh": "将 Claude Code 用作智能体 harness"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kagent-dev/kagent/blob/4cb8e888f250f8fa82d41e320b5392bf031b7ae8/README.md#L73",
+          "summary": {
+            "en": "The project README states: “Kagent supports its own Go and Python ADKs, Codex, Claude, and custom runtimes”",
+            "zh": "项目 README原文：“Kagent supports its own Go and Python ADKs, Codex, Claude, and custom runtimes”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kagent-codex",
+      "source": "kagent",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Codex as an agent harness",
+        "zh": "将 Codex 用作智能体 harness"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kagent-dev/kagent/blob/4cb8e888f250f8fa82d41e320b5392bf031b7ae8/README.md#L73",
+          "summary": {
+            "en": "The project README states: “Kagent supports its own Go and Python ADKs, Codex, Claude, and custom runtimes”",
+            "zh": "项目 README原文：“Kagent supports its own Go and Python ADKs, Codex, Claude, and custom runtimes”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kagent-ollama",
+      "source": "kagent",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kagent-dev/kagent/blob/4cb8e888f250f8fa82d41e320b5392bf031b7ae8/README.md#L74",
+          "summary": {
+            "en": "The project README states: “Kagent supports multiple LLM providers”",
+            "zh": "项目 README原文：“Kagent supports multiple LLM providers”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -12529,6 +15169,131 @@
       ]
     },
     {
+      "id": "lightagent-langfuse",
+      "source": "lightagent",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send traces, logs or evaluations to {T}",
+        "zh": "将链路、日志或评估数据发送到 {T}"
+      },
+      "conditions": {
+        "en": "Optional langfuse extra.",
+        "zh": "可选的 langfuse 扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanxingai/LightAgent/blob/f8083ab03badffe3331bfc0d35e3ac6dab6812c8/README.md#L340",
+          "summary": {
+            "en": "The project README states: “`langfuse` (external tracing), `litellm` (model routing)”",
+            "zh": "项目 README原文：“`langfuse` (external tracing), `litellm` (model routing)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightagent-litellm",
+      "source": "lightagent",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to {T}",
+        "zh": "将请求路由到 {T}"
+      },
+      "conditions": {
+        "en": "Optional extra.",
+        "zh": "可选扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanxingai/LightAgent/blob/f8083ab03badffe3331bfc0d35e3ac6dab6812c8/README.md#L340",
+          "summary": {
+            "en": "The project README states: “`langfuse` (external tracing), `litellm` (model routing)”",
+            "zh": "项目 README原文：“`langfuse` (external tracing), `litellm` (model routing)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightagent-llama-cpp",
+      "source": "lightagent",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanxingai/LightAgent/blob/f8083ab03badffe3331bfc0d35e3ac6dab6812c8/README.md#L75",
+          "summary": {
+            "en": "The project README states: “vLLM, llama.cpp, and other OpenAI-compatible endpoints”",
+            "zh": "项目 README原文：“vLLM, llama.cpp, and other OpenAI-compatible endpoints”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightagent-mem0",
+      "source": "lightagent",
+      "target": "mem0",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the mem0 memory module",
+        "zh": "使用 mem0 记忆模块"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanxingai/LightAgent/blob/f8083ab03badffe3331bfc0d35e3ac6dab6812c8/README.md#L863",
+          "summary": {
+            "en": "The project README states: “for providing the memory module”",
+            "zh": "项目 README原文：“for providing the memory module”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightagent-vllm",
+      "source": "lightagent",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/wanxingai/LightAgent/blob/f8083ab03badffe3331bfc0d35e3ac6dab6812c8/README.md#L75",
+          "summary": {
+            "en": "The project README states: “vLLM, llama.cpp, and other OpenAI-compatible endpoints”",
+            "zh": "项目 README原文：“vLLM, llama.cpp, and other OpenAI-compatible endpoints”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "lighteval-sglang",
       "source": "lighteval",
       "target": "sglang",
@@ -13829,6 +16594,56 @@
       ]
     },
     {
+      "id": "local-deep-researcher-langgraph",
+      "source": "local-deep-researcher",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run with LangGraph Studio",
+        "zh": "配合 LangGraph Studio 运行"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507/README.md#L77",
+          "summary": {
+            "en": "The project README states: “### Running with LangGraph Studio”",
+            "zh": "项目 README原文：“### Running with LangGraph Studio”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "local-deep-researcher-ollama",
+      "source": "local-deep-researcher",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langchain-ai/local-deep-researcher/blob/96555649619b9c482442f2cba043312bd7692507/README.md#L3",
+          "summary": {
+            "en": "The project README states: “uses any LLM hosted by [Ollama](https://ollama.com/search)”",
+            "zh": "项目 README原文：“uses any LLM hosted by [Ollama](https://ollama.com/search)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "localagi-localrecall",
       "source": "localagi",
       "target": "localrecall",
@@ -14273,6 +17088,56 @@
           "summary": {
             "en": "The project README states: “--mode vllm”",
             "zh": "项目 README原文：“--mode vllm”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "masfactory-dify",
+      "source": "masfactory",
+      "target": "dify",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import Dify workflows",
+        "zh": "导入 Dify 工作流"
+      },
+      "conditions": {
+        "en": "Through DifyCompileOptions.",
+        "zh": "通过 DifyCompileOptions。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/BUPT-GAMMA/MASFactory/blob/7e5beb2e5a2093963ee9a5babfffc2cc22784f45/README.md#L234",
+          "summary": {
+            "en": "The project README states: “can be imported with `DifyCompileOptions(model_factory=litellm_model_from_dify)`”",
+            "zh": "项目 README原文：“can be imported with `DifyCompileOptions(model_factory=litellm_model_from_dify)`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "masfactory-litellm",
+      "source": "masfactory",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Reach providers through the LiteLLM SDK adapter",
+        "zh": "通过 LiteLLM SDK 适配器访问提供方"
+      },
+      "conditions": {
+        "en": "Optional install.",
+        "zh": "可选安装。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/BUPT-GAMMA/MASFactory/blob/7e5beb2e5a2093963ee9a5babfffc2cc22784f45/README.md#L221",
+          "summary": {
+            "en": "The project README states: “through one adapter with the [LiteLLM](https://github.com/BerriAI/litellm) SDK”",
+            "zh": "项目 README原文：“through one adapter with the [LiteLLM](https://github.com/BerriAI/litellm) SDK”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -14804,6 +17669,31 @@
       ]
     },
     {
+      "id": "metagpt-ollama",
+      "source": "metagpt",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Set api_type to ollama.",
+        "zh": "需将 api_type 设为 ollama。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/foundationagents/metagpt/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/README.md#L80",
+          "summary": {
+            "en": "The project README states: “api_type: \"openai\"”",
+            "zh": "项目 README原文：“api_type: \"openai\"”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "mgrep-claude-code",
       "source": "mgrep",
       "target": "claude-code",
@@ -14823,6 +17713,31 @@
           "summary": {
             "en": "The project README states: “mgrep install-claude-code”",
             "zh": "项目 README原文：“mgrep install-claude-code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mindcraft-ollama",
+      "source": "mindcraft",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/mindcraft-bots/mindcraft/blob/e1c1fc3ffa481506c2445fc639e16dba504b5920/README.md#L83",
+          "summary": {
+            "en": "The project README states: “For local models we support [ollama](https://ollama.com/)”",
+            "zh": "项目 README原文：“For local models we support [ollama](https://ollama.com/)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -14923,6 +17838,81 @@
           "summary": {
             "en": "The project README states: “Integrates **FlashAttention** and **FlashInfer** for maximum efficiency.”",
             "zh": "项目 README原文：“Integrates **FlashAttention** and **FlashInfer** for maximum efficiency.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mirothinker-e2b",
+      "source": "mirothinker",
+      "target": "e2b",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the code tool in E2B",
+        "zh": "在 E2B 中运行代码工具"
+      },
+      "conditions": {
+        "en": "Default code tool.",
+        "zh": "默认的代码工具。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/miromindai/mirothinker/blob/1c4253f6774bf40314271a827304b842100e054c/README.md#L342",
+          "summary": {
+            "en": "The project README states: “except for the code tool [E2B](https://github.com/e2b-dev/E2B)”",
+            "zh": "项目 README原文：“except for the code tool [E2B](https://github.com/e2b-dev/E2B)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mirothinker-sglang",
+      "source": "mirothinker",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run {T} as an inference backend",
+        "zh": "使用 {T} 作为推理后端"
+      },
+      "conditions": {
+        "en": "Recommended serving option.",
+        "zh": "推荐的服务方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/miromindai/mirothinker/blob/1c4253f6774bf40314271a827304b842100e054c/README.md#L610",
+          "summary": {
+            "en": "The project README states: “#### Option 1 (Recommended): Serve with SGLang or vLLM”",
+            "zh": "项目 README原文：“#### Option 1 (Recommended): Serve with SGLang or vLLM”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "mirothinker-vllm",
+      "source": "mirothinker",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run {T} as an inference backend",
+        "zh": "使用 {T} 作为推理后端"
+      },
+      "conditions": {
+        "en": "Recommended serving option.",
+        "zh": "推荐的服务方式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/miromindai/mirothinker/blob/1c4253f6774bf40314271a827304b842100e054c/README.md#L610",
+          "summary": {
+            "en": "The project README states: “#### Option 1 (Recommended): Serve with SGLang or vLLM”",
+            "zh": "项目 README原文：“#### Option 1 (Recommended): Serve with SGLang or vLLM”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15554,6 +18544,81 @@
       ]
     },
     {
+      "id": "nanobot-codex",
+      "source": "nanobot",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Through an OpenAI Codex OAuth subscription.",
+        "zh": "通过 OpenAI Codex 的 OAuth 订阅。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hkuds/nanobot/blob/18da11327b024c92d209c155c97a2d1e306dea75/README.md#L46",
+          "summary": {
+            "en": "The project README states: “OAuth subscription (OpenAI Codex”",
+            "zh": "项目 README原文：“OAuth subscription (OpenAI Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nanobot-ollama",
+      "source": "nanobot",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hkuds/nanobot/blob/18da11327b024c92d209c155c97a2d1e306dea75/README.md#L46",
+          "summary": {
+            "en": "The project README states: “or local server (Ollama”",
+            "zh": "项目 README原文：“or local server (Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nanobot-vllm",
+      "source": "nanobot",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hkuds/nanobot/blob/18da11327b024c92d209c155c97a2d1e306dea75/README.md#L46",
+          "summary": {
+            "en": "The project README states: “or local server (Ollama”",
+            "zh": "项目 README原文：“or local server (Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "nanogpt-pytorch",
       "source": "nanogpt",
       "target": "pytorch",
@@ -15673,6 +18738,81 @@
           "summary": {
             "en": "The project README states: “benefit from dedicated accelerated backends (Transformer Engine”",
             "zh": "项目 README原文：“benefit from dedicated accelerated backends (Transformer Engine”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nemoclaw-deepagents",
+      "source": "nemoclaw",
+      "target": "deepagents",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LangChain Deep Agents Code as the agent runtime",
+        "zh": "将 LangChain Deep Agents Code 用作智能体运行时"
+      },
+      "conditions": {
+        "en": "Interactive setup choice.",
+        "zh": "交互式安装中的可选项。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nvidia/nemoclaw/blob/1455b5cfbc3088508a27aea02c544fdd845d1c0c/README.md#L44",
+          "summary": {
+            "en": "The project README states: “if you want to choose Hermes or LangChain Deep Agents Code”",
+            "zh": "项目 README原文：“if you want to choose Hermes or LangChain Deep Agents Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nemoclaw-openclaw",
+      "source": "nemoclaw",
+      "target": "openclaw",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run in the OpenClaw, OpenShell and NemoClaw stack",
+        "zh": "在 OpenClaw、OpenShell 与 NemoClaw 技术栈中运行"
+      },
+      "conditions": {
+        "en": "Stack roles are described in the linked ecosystem guide.",
+        "zh": "各层职责见所链接的生态指南。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nvidia/nemoclaw/blob/1455b5cfbc3088508a27aea02c544fdd845d1c0c/README.md#L61",
+          "summary": {
+            "en": "The project README states: “How OpenClaw, OpenShell, and NemoClaw form a stack”",
+            "zh": "项目 README原文：“How OpenClaw, OpenShell, and NemoClaw form a stack”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nemoclaw-openshell",
+      "source": "nemoclaw",
+      "target": "openshell",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run in the OpenClaw, OpenShell and NemoClaw stack",
+        "zh": "在 OpenClaw、OpenShell 与 NemoClaw 技术栈中运行"
+      },
+      "conditions": {
+        "en": "Stack roles are described in the linked ecosystem guide.",
+        "zh": "各层职责见所链接的生态指南。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nvidia/nemoclaw/blob/1455b5cfbc3088508a27aea02c544fdd845d1c0c/README.md#L61",
+          "summary": {
+            "en": "The project README states: “How OpenClaw, OpenShell, and NemoClaw form a stack”",
+            "zh": "项目 README原文：“How OpenClaw, OpenShell, and NemoClaw form a stack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16023,6 +19163,31 @@
           "summary": {
             "en": "The project README states: “It is standing on the shoulders of giants: [Whisper from OpenAI](https://github.com/openai/whisper)”",
             "zh": "项目 README原文：“It is standing on the shoulders of giants: [Whisper from OpenAI](https://github.com/openai/whisper)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nofx-ollama",
+      "source": "nofx",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nofxaios/nofx/blob/65e9037b452707c216d9746ea2c942fd1843badc/docs/getting-started/custom-api.en.md#L8",
+          "summary": {
+            "en": "The official document docs/getting-started/custom-api.en.md states: “Locally deployed models (Ollama, LM Studio, etc.)”",
+            "zh": "官方文档 docs/getting-started/custom-api.en.md原文：“Locally deployed models (Ollama, LM Studio, etc.)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -17579,6 +20744,106 @@
       ]
     },
     {
+      "id": "openagents-claude-code",
+      "source": "openagents",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import sessions from Claude Code",
+        "zh": "从 Claude Code 导入会话"
+      },
+      "conditions": {
+        "en": "Local session import only.",
+        "zh": "仅用于导入本地会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openagents-org/openagents/blob/b85a49eca89a3ade0435fcf60b2a7d94bdf9ebf1/README.md#L82",
+          "summary": {
+            "en": "The project README states: “import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”",
+            "zh": "项目 README原文：“import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openagents-codex",
+      "source": "openagents",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import sessions from Codex",
+        "zh": "从 Codex 导入会话"
+      },
+      "conditions": {
+        "en": "Local session import only.",
+        "zh": "仅用于导入本地会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openagents-org/openagents/blob/b85a49eca89a3ade0435fcf60b2a7d94bdf9ebf1/README.md#L82",
+          "summary": {
+            "en": "The project README states: “import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”",
+            "zh": "项目 README原文：“import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openagents-hermes-agent",
+      "source": "openagents",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import sessions from Hermes Agent",
+        "zh": "从 Hermes Agent 导入会话"
+      },
+      "conditions": {
+        "en": "Local session import only.",
+        "zh": "仅用于导入本地会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openagents-org/openagents/blob/b85a49eca89a3ade0435fcf60b2a7d94bdf9ebf1/README.md#L82",
+          "summary": {
+            "en": "The project README states: “import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”",
+            "zh": "项目 README原文：“import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openagents-opencode",
+      "source": "openagents",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import sessions from OpenCode",
+        "zh": "从 OpenCode 导入会话"
+      },
+      "conditions": {
+        "en": "Local session import only.",
+        "zh": "仅用于导入本地会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openagents-org/openagents/blob/b85a49eca89a3ade0435fcf60b2a7d94bdf9ebf1/README.md#L82",
+          "summary": {
+            "en": "The project README states: “import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”",
+            "zh": "项目 README原文：“import a local Claude Code, Codex, OpenCode, or Hermes session into a private workspace thread”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "openclaw-higress",
       "source": "openclaw",
       "target": "higress",
@@ -17998,6 +21263,81 @@
           "summary": {
             "en": "The project README states: “Train with your framework.”",
             "zh": "项目 README原文：“Train with your framework.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openfang-autogpt",
+      "source": "openfang",
+      "target": "autogpt",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Migrate from AutoGPT with the migration engine",
+        "zh": "使用迁移引擎从 AutoGPT 迁移"
+      },
+      "conditions": {
+        "en": "Through the openfang-migrate command.",
+        "zh": "通过 openfang-migrate 命令。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
+          "summary": {
+            "en": "The project README states: “migration engine”",
+            "zh": "项目 README原文：“migration engine”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openfang-langchain",
+      "source": "openfang",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Migrate from LangChain with the migration engine",
+        "zh": "使用迁移引擎从 LangChain 迁移"
+      },
+      "conditions": {
+        "en": "Through the openfang-migrate command.",
+        "zh": "通过 openfang-migrate 命令。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
+          "summary": {
+            "en": "The project README states: “migration engine”",
+            "zh": "项目 README原文：“migration engine”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openfang-openclaw",
+      "source": "openfang",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Migrate from OpenClaw with the migration engine",
+        "zh": "使用迁移引擎从 OpenClaw 迁移"
+      },
+      "conditions": {
+        "en": "Through the openfang-migrate command.",
+        "zh": "通过 openfang-migrate 命令。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
+          "summary": {
+            "en": "The project README states: “migration engine”",
+            "zh": "项目 README原文：“migration engine”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18529,6 +21869,106 @@
       ]
     },
     {
+      "id": "openmaic-codex",
+      "source": "openmaic",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thu-maic/openmaic/blob/0ec55e460d43a5d01d46735962ba140c31c108e2/README.md#L93",
+          "summary": {
+            "en": "The project README states: “The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”",
+            "zh": "项目 README原文：“The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openmaic-deepseek-harness",
+      "source": "openmaic",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thu-maic/openmaic/blob/0ec55e460d43a5d01d46735962ba140c31c108e2/README.md#L93",
+          "summary": {
+            "en": "The project README states: “The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”",
+            "zh": "项目 README原文：“The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openmaic-mineru",
+      "source": "openmaic",
+      "target": "mineru",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Official API or self-hosted MinerU.",
+        "zh": "可使用官方接口或自托管 MinerU。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thu-maic/openmaic/blob/0ec55e460d43a5d01d46735962ba140c31c108e2/README.md#L479",
+          "summary": {
+            "en": "The project README states: “provides enhanced parsing for complex tables, formulas, and OCR”",
+            "zh": "项目 README原文：“provides enhanced parsing for complex tables, formulas, and OCR”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openmaic-openclaw",
+      "source": "openmaic",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thu-maic/openmaic/blob/0ec55e460d43a5d01d46735962ba140c31c108e2/README.md#L93",
+          "summary": {
+            "en": "The project README states: “The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”",
+            "zh": "项目 README原文：“The OpenMAIC Skill supports OpenClaw, Codex, DeepSeek, WorkBuddy, and more”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "openmausbot-codex",
       "source": "openmausbot",
       "target": "codex",
@@ -18954,6 +22394,231 @@
       ]
     },
     {
+      "id": "orca-claude-code",
+      "source": "orca",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Claude Code as the agent in Orca",
+        "zh": "在 Orca 中以 Claude Code 作为智能体运行"
+      },
+      "conditions": {
+        "en": "Bring your own agent installation.",
+        "zh": "使用你自己安装的智能体。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/stablyai/orca/blob/2ae9d27ed53a2a6ef4e106d97e6658f694136bbd/README.md#L21",
+          "summary": {
+            "en": "The project README states: “Bring your own everything: your Claude Code or Codex”",
+            "zh": "项目 README原文：“Bring your own everything: your Claude Code or Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "orca-codex",
+      "source": "orca",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Codex as the agent in Orca",
+        "zh": "在 Orca 中以 Codex 作为智能体运行"
+      },
+      "conditions": {
+        "en": "Bring your own agent installation.",
+        "zh": "使用你自己安装的智能体。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/stablyai/orca/blob/2ae9d27ed53a2a6ef4e106d97e6658f694136bbd/README.md#L21",
+          "summary": {
+            "en": "The project README states: “Bring your own everything: your Claude Code or Codex”",
+            "zh": "项目 README原文：“Bring your own everything: your Claude Code or Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-claude-code",
+      "source": "ordewell",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on Claude Code",
+        "zh": "在 Claude Code 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L68",
+          "summary": {
+            "en": "The project README states: “Every task picks its own agent.”",
+            "zh": "项目 README原文：“Every task picks its own agent.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-cline",
+      "source": "ordewell",
+      "target": "cline",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on Cline",
+        "zh": "在 Cline 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L69",
+          "summary": {
+            "en": "The project README states: “Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”",
+            "zh": "项目 README原文：“Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-codex",
+      "source": "ordewell",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on Codex",
+        "zh": "在 Codex 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L68",
+          "summary": {
+            "en": "The project README states: “Every task picks its own agent.”",
+            "zh": "项目 README原文：“Every task picks its own agent.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-deepseek-harness",
+      "source": "ordewell",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on DeepSeek Harness",
+        "zh": "在 DeepSeek Harness 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L69",
+          "summary": {
+            "en": "The project README states: “Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”",
+            "zh": "项目 README原文：“Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-gemini-cli",
+      "source": "ordewell",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on Gemini CLI",
+        "zh": "在 Gemini CLI 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L69",
+          "summary": {
+            "en": "The project README states: “Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”",
+            "zh": "项目 README原文：“Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-goose",
+      "source": "ordewell",
+      "target": "goose",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on goose",
+        "zh": "在 goose 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L69",
+          "summary": {
+            "en": "The project README states: “Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”",
+            "zh": "项目 README原文：“Copilot CLI, Qwen Code, Cline, Gemini CLI, Cursor, goose, Antigravity CLI, DeepSeek Harness, Grok Build and Kimi Code mix freely in one plan”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-opencode",
+      "source": "ordewell",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run tasks on OpenCode",
+        "zh": "在 OpenCode 上运行任务"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ordewell/ordewell/blob/8eca0b15d0adce5313fe7e916395b593ad09d28f/README.md#L68",
+          "summary": {
+            "en": "The project README states: “Every task picks its own agent.”",
+            "zh": "项目 README原文：“Every task picks its own agent.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "orkas-claude-code",
       "source": "orkas",
       "target": "claude-code",
@@ -19129,6 +22794,31 @@
       ]
     },
     {
+      "id": "owl-camel",
+      "source": "owl",
+      "target": "camel",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/camel-ai/owl/blob/64f042cde0d33922325972c1c5a1d031045bd326/README.md#L48",
+          "summary": {
+            "en": "The project README states: “built on top of the [CAMEL-AI Framework](https://github.com/camel-ai/camel)”",
+            "zh": "项目 README原文：“built on top of the [CAMEL-AI Framework](https://github.com/camel-ai/camel)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "paddleocr-openvino",
       "source": "paddleocr",
       "target": "openvino",
@@ -19279,6 +22969,31 @@
       ]
     },
     {
+      "id": "parlant-claude-code",
+      "source": "parlant",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build Parlant agents from Claude Code",
+        "zh": "在 Claude Code 中构建 Parlant 智能体"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/emcie-co/parlant/blob/81f79b7bb4df47569cb70d429bbe5c32d2631925/README.md#L46",
+          "summary": {
+            "en": "The project README states: “Everything runs from Claude Code (or any equivalent agent)”",
+            "zh": "项目 README原文：“Everything runs from Claude Code (or any equivalent agent)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "peft-deepspeed",
       "source": "peft",
       "target": "deepspeed",
@@ -19348,6 +23063,156 @@
           "summary": {
             "en": "The project README states: “Web search powered by SearxNG”",
             "zh": "项目 README原文：“Web search powered by SearxNG”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "picoclaw-ollama",
+      "source": "picoclaw",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/sipeed/picoclaw/blob/bbf6893ca7afad27f1d00a0f5a45982a549c6ed6/README.md#L426",
+          "summary": {
+            "en": "The project README states: “Local models, self-hosted”",
+            "zh": "项目 README原文：“Local models, self-hosted”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pipelex-claude-code",
+      "source": "pipelex",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipelex/pipelex/blob/25cb49bf7fbe32ce60fad0349d2ce89df2359b48/README.md#L212",
+          "summary": {
+            "en": "The project README states: “The Pipelex plugin for Claude Code and Codex”",
+            "zh": "项目 README原文：“The Pipelex plugin for Claude Code and Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pipelex-codex",
+      "source": "pipelex",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipelex/pipelex/blob/25cb49bf7fbe32ce60fad0349d2ce89df2359b48/README.md#L212",
+          "summary": {
+            "en": "The project README states: “The Pipelex plugin for Claude Code and Codex”",
+            "zh": "项目 README原文：“The Pipelex plugin for Claude Code and Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pipelex-llama-cpp",
+      "source": "pipelex",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "No API key required for local AI.",
+        "zh": "本地 AI 无需 API 密钥。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipelex/pipelex/blob/25cb49bf7fbe32ce60fad0349d2ce89df2359b48/README.md#L128",
+          "summary": {
+            "en": "The project README states: “**Local AI**”",
+            "zh": "项目 README原文：“**Local AI**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pipelex-ollama",
+      "source": "pipelex",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "No API key required for local AI.",
+        "zh": "本地 AI 无需 API 密钥。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipelex/pipelex/blob/25cb49bf7fbe32ce60fad0349d2ce89df2359b48/README.md#L128",
+          "summary": {
+            "en": "The project README states: “**Local AI**”",
+            "zh": "项目 README原文：“**Local AI**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pipelex-vllm",
+      "source": "pipelex",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "No API key required for local AI.",
+        "zh": "本地 AI 无需 API 密钥。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipelex/pipelex/blob/25cb49bf7fbe32ce60fad0349d2ce89df2359b48/README.md#L128",
+          "summary": {
+            "en": "The project README states: “**Local AI**”",
+            "zh": "项目 README原文：“**Local AI**”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19729,6 +23594,56 @@
       ]
     },
     {
+      "id": "qwen-agent-ollama",
+      "source": "qwen-agent",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/qwenlm/qwen-agent/blob/31a4d36d123688581a9e9744427272b33ce940e0/README.md#L132",
+          "summary": {
+            "en": "The project README states: “compatible with the OpenAI API, such as vLLM or Ollama”",
+            "zh": "项目 README原文：“compatible with the OpenAI API, such as vLLM or Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "qwen-agent-vllm",
+      "source": "qwen-agent",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/qwenlm/qwen-agent/blob/31a4d36d123688581a9e9744427272b33ce940e0/README.md#L132",
+          "summary": {
+            "en": "The project README states: “compatible with the OpenAI API, such as vLLM or Ollama”",
+            "zh": "项目 README原文：“compatible with the OpenAI API, such as vLLM or Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "rag-anything-docling",
       "source": "rag-anything",
       "target": "docling",
@@ -19873,6 +23788,56 @@
           "summary": {
             "en": "The project README states: “the process running the model (llama.cpp or vLLM)”",
             "zh": "项目 README原文：“the process running the model (llama.cpp or vLLM)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "reef-semantic-router",
+      "source": "reef",
+      "target": "semantic-router",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Split traffic through vLLM Semantic Router",
+        "zh": "通过 vLLM Semantic Router 分流"
+      },
+      "conditions": {
+        "en": "Documented in the November 2026 release note.",
+        "zh": "见于 2026 年 11 月的发布说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Human-Agent-Society/reef/blob/a6f32a1caaae306d0debbc1ed67ff3e39df9b55b/README.md#L41",
+          "summary": {
+            "en": "The project README states: “also through [Semantic Router]”",
+            "zh": "项目 README原文：“also through [Semantic Router]”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "reef-sglang",
+      "source": "reef",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve artifacts on SGLang",
+        "zh": "在 SGLang 上提供产物服务"
+      },
+      "conditions": {
+        "en": "Listed as an inference engine in the architecture overview.",
+        "zh": "在架构概览中列为推理引擎。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Human-Agent-Society/reef/blob/a6f32a1caaae306d0debbc1ed67ff3e39df9b55b/README.md#L399",
+          "summary": {
+            "en": "The project README states: “high-performance inference”",
+            "zh": "项目 README原文：“high-performance inference”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -20073,6 +24038,56 @@
           "summary": {
             "en": "The project README states: “Start Hermes or OpenClaw in a click, or connect the agents you already run, like Claude Code”",
             "zh": "项目 README原文：“Start Hermes or OpenClaw in a click, or connect the agents you already run, like Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ruflo-claude-code",
+      "source": "ruflo",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install ruflo agents and hooks into Claude Code",
+        "zh": "将 ruflo 智能体与钩子安装到 Claude Code"
+      },
+      "conditions": {
+        "en": "Run ruflo init in the project.",
+        "zh": "在项目中运行 ruflo init。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ruvnet/ruflo/blob/c61201eb94c4c47dae03239f0f6da2de43cba23d/README.md#L60",
+          "summary": {
+            "en": "The project README states: “agents, hooks, memory and MCP server to the project, and Claude Code picks them up”",
+            "zh": "项目 README原文：“agents, hooks, memory and MCP server to the project, and Claude Code picks them up”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ruflo-codex",
+      "source": "ruflo",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve {T} as an MCP server",
+        "zh": "作为 MCP 服务为 {T} 提供能力"
+      },
+      "conditions": {
+        "en": "Start the ruflo MCP server and point the client at it.",
+        "zh": "启动 ruflo MCP 服务并将客户端指向它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ruvnet/ruflo/blob/c61201eb94c4c47dae03239f0f6da2de43cba23d/README.md#L60",
+          "summary": {
+            "en": "The project README states: “Codex and other MCP clients work too”",
+            "zh": "项目 README原文：“Codex and other MCP clients work too”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -20548,6 +24563,56 @@
           "summary": {
             "en": "The project README states: “It is compatible with numerous models: *Catboost*, *Xgboost*, *LightGBM*”",
             "zh": "项目 README原文：“It is compatible with numerous models: *Catboost*, *Xgboost*, *LightGBM*”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "shepherd-claude-code",
+      "source": "shepherd",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run with a Claude Code subscription login",
+        "zh": "使用 Claude Code 订阅登录运行"
+      },
+      "conditions": {
+        "en": "Requires a Claude Code subscription.",
+        "zh": "需要 Claude Code 订阅。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/shepherd-agents/shepherd/blob/d34d5ca334871dfcb5a3dc76dd78045829fa4e56/README.md#L187",
+          "summary": {
+            "en": "The project README states: “Claude Code subscription login with headless Opus”",
+            "zh": "项目 README原文：“Claude Code subscription login with headless Opus”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "shepherd-pdfplumber",
+      "source": "shepherd",
+      "target": "pdfplumber",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/shepherd-agents/shepherd/blob/d34d5ca334871dfcb5a3dc76dd78045829fa4e56/README.md#L187",
+          "summary": {
+            "en": "The project README states: “It uses pdfplumber and Claude Code subscription login with headless Opus”",
+            "zh": "项目 README原文：“It uses pdfplumber and Claude Code subscription login with headless Opus”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -21129,6 +25194,31 @@
       ]
     },
     {
+      "id": "spring-ai-alibaba-agentscope",
+      "source": "spring-ai-alibaba",
+      "target": "agentscope",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Let AgentScope Java implement specialist nodes",
+        "zh": "由 AgentScope Java 实现专家节点"
+      },
+      "conditions": {
+        "en": "Graph engineering example only.",
+        "zh": "仅用于图工程示例。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/alibaba/spring-ai-alibaba/blob/5ee65c44a805bff78481d991370fa9ef764f43e8/README.md#L69",
+          "summary": {
+            "en": "The project README states: “while AgentScope Java implements specialist nodes”",
+            "zh": "项目 README原文：“while AgentScope Java implements specialist nodes”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "strands-agents-box-claude-code",
       "source": "strands-agents-box",
       "target": "claude-code",
@@ -21173,6 +25263,81 @@
           "summary": {
             "en": "The project README states: “you run a coding agent such as Claude Code, Codex, Kiro CLI, or pi in a box”",
             "zh": "项目 README原文：“you run a coding agent such as Claude Code, Codex, Kiro CLI, or pi in a box”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "strands-agents-claude-code",
+      "source": "strands-agents",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Strands plugin in Claude Code",
+        "zh": "在 Claude Code 中安装 Strands 插件"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/strands-agents/harness-sdk/blob/dba4d02af141c08a77134cccd3cbabfa973564b9/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Install the Strands plugin for Claude Code, Codex, or Cursor”",
+            "zh": "项目 README原文：“Install the Strands plugin for Claude Code, Codex, or Cursor”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "strands-agents-codex",
+      "source": "strands-agents",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Strands plugin in Codex",
+        "zh": "在 Codex 中安装 Strands 插件"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/strands-agents/harness-sdk/blob/dba4d02af141c08a77134cccd3cbabfa973564b9/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Install the Strands plugin for Claude Code, Codex, or Cursor”",
+            "zh": "项目 README原文：“Install the Strands plugin for Claude Code, Codex, or Cursor”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "strands-agents-ollama",
+      "source": "strands-agents",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/strands-agents/harness-sdk/blob/dba4d02af141c08a77134cccd3cbabfa973564b9/README.md#L127",
+          "summary": {
+            "en": "The project README states: “configuring providers (Amazon Bedrock, Anthropic, OpenAI, Gemini, Ollama, and more)”",
+            "zh": "项目 README原文：“configuring providers (Amazon Bedrock, Anthropic, OpenAI, Gemini, Ollama, and more)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -21579,6 +25744,106 @@
       ]
     },
     {
+      "id": "superpowers-claude-code",
+      "source": "superpowers",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install Superpowers in Claude Code",
+        "zh": "在 Claude Code 中安装 Superpowers"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md#L56",
+          "summary": {
+            "en": "The project README states: “### Claude Code”",
+            "zh": "项目 README原文：“### Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "superpowers-codex",
+      "source": "superpowers",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install Superpowers in Codex",
+        "zh": "在 Codex 中安装 Superpowers"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md#L13",
+          "summary": {
+            "en": "The project README states: “- [Codex CLI](#codex-cli)”",
+            "zh": "项目 README原文：“- [Codex CLI](#codex-cli)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "superpowers-gemini-cli",
+      "source": "superpowers",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install Superpowers in Gemini CLI",
+        "zh": "在 Gemini CLI 中安装 Superpowers"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md#L17",
+          "summary": {
+            "en": "The project README states: “- [Gemini CLI](#gemini-cli)”",
+            "zh": "项目 README原文：“- [Gemini CLI](#gemini-cli)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "superpowers-opencode",
+      "source": "superpowers",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install Superpowers in OpenCode",
+        "zh": "在 OpenCode 中安装 Superpowers"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md#L21",
+          "summary": {
+            "en": "The project README states: “- [OpenCode](#opencode)”",
+            "zh": "项目 README原文：“- [OpenCode](#opencode)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "superset-apache-spark",
       "source": "superset",
       "target": "apache-spark",
@@ -21754,6 +26019,56 @@
       ]
     },
     {
+      "id": "swarms-claude-code",
+      "source": "swarms",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Guide Claude Code with the Swarms agent guides",
+        "zh": "以 Swarms 智能体指南辅助 Claude Code"
+      },
+      "conditions": {
+        "en": "Repository guide files only.",
+        "zh": "仅为仓库中的指南文件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kyegomez/swarms/blob/c895eabbef8520062f2f013094e4fd73aec0b649/README.md#L657",
+          "summary": {
+            "en": "The project README states: “guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”",
+            "zh": "项目 README原文：“guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "swarms-codex",
+      "source": "swarms",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Guide Codex with the Swarms agent guides",
+        "zh": "以 Swarms 智能体指南辅助 Codex"
+      },
+      "conditions": {
+        "en": "Repository guide files only.",
+        "zh": "仅为仓库中的指南文件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kyegomez/swarms/blob/c895eabbef8520062f2f013094e4fd73aec0b649/README.md#L657",
+          "summary": {
+            "en": "The project README states: “guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”",
+            "zh": "项目 README原文：“guides that teach AI coding assistants (Claude Code, Cursor, Codex, Copilot and others) how to build with Swarm”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "switchyard-nemo-relay",
       "source": "switchyard",
       "target": "nemo-relay",
@@ -21773,6 +26088,131 @@
           "summary": {
             "en": "The project README states: “Requires Relay `>=0.10.1, <1.0.0`.”",
             "zh": "项目 README原文：“Requires Relay `>=0.10.1, <1.0.0`.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tale-claude-code",
+      "source": "tale",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Claude Code as an agent runtime in Tale",
+        "zh": "在 Tale 中以 Claude Code 作为智能体运行时"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tale-project/tale/blob/75f420f2e36af1fd0a6e3d001ff8a591c8806209/README.md#L80",
+          "summary": {
+            "en": "The project README states: “Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”",
+            "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tale-codex",
+      "source": "tale",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Codex as an agent runtime in Tale",
+        "zh": "在 Tale 中以 Codex 作为智能体运行时"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tale-project/tale/blob/75f420f2e36af1fd0a6e3d001ff8a591c8806209/README.md#L80",
+          "summary": {
+            "en": "The project README states: “Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”",
+            "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tale-gemini-cli",
+      "source": "tale",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Gemini CLI as an agent runtime in Tale",
+        "zh": "在 Tale 中以 Gemini CLI 作为智能体运行时"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tale-project/tale/blob/75f420f2e36af1fd0a6e3d001ff8a591c8806209/README.md#L80",
+          "summary": {
+            "en": "The project README states: “Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”",
+            "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tale-openclaw",
+      "source": "tale",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run OpenClaw as an agent runtime in Tale",
+        "zh": "在 Tale 中以 OpenClaw 作为智能体运行时"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tale-project/tale/blob/75f420f2e36af1fd0a6e3d001ff8a591c8806209/README.md#L80",
+          "summary": {
+            "en": "The project README states: “Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”",
+            "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tale-opencode",
+      "source": "tale",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run OpenCode as an agent runtime in Tale",
+        "zh": "在 Tale 中以 OpenCode 作为智能体运行时"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tale-project/tale/blob/75f420f2e36af1fd0a6e3d001ff8a591c8806209/README.md#L80",
+          "summary": {
+            "en": "The project README states: “Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”",
+            "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -22298,6 +26738,206 @@
           "summary": {
             "en": "The project README states: “- **Multiple backends**: [llama.cpp](https://github.com/ggerganov/llama.cpp)”",
             "zh": "项目 README原文：“- **Multiple backends**: [llama.cpp](https://github.com/ggerganov/llama.cpp)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-claude-code",
+      "source": "text-to-cad",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Claude Code",
+        "zh": "在 Claude Code 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L42",
+          "summary": {
+            "en": "The project README states: “It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”",
+            "zh": "项目 README原文：“It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-cline",
+      "source": "text-to-cad",
+      "target": "cline",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Cline",
+        "zh": "在 Cline 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”",
+            "zh": "项目 README原文：“Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-codex",
+      "source": "text-to-cad",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Codex",
+        "zh": "在 Codex 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L42",
+          "summary": {
+            "en": "The project README states: “It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”",
+            "zh": "项目 README原文：“It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-gemini-cli",
+      "source": "text-to-cad",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Gemini CLI",
+        "zh": "在 Gemini CLI 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L42",
+          "summary": {
+            "en": "The project README states: “It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”",
+            "zh": "项目 README原文：“It works in Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-hermes-agent",
+      "source": "text-to-cad",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Hermes Agent",
+        "zh": "在 Hermes Agent 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”",
+            "zh": "项目 README原文：“Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-kilocode",
+      "source": "text-to-cad",
+      "target": "kilocode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in Kilo Code",
+        "zh": "在 Kilo Code 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”",
+            "zh": "项目 README原文：“Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-openclaw",
+      "source": "text-to-cad",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in OpenClaw",
+        "zh": "在 OpenClaw 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”",
+            "zh": "项目 README原文：“Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "text-to-cad-opencode",
+      "source": "text-to-cad",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Text-to-CAD skill in OpenCode",
+        "zh": "在 OpenCode 中运行 Text-to-CAD 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/earthtojake/text-to-cad/blob/5b6f37afd5619b95b931b6967fa02f90900dc17b/README.md#L44",
+          "summary": {
+            "en": "The project README states: “Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”",
+            "zh": "项目 README原文：“Cline, Goose, Hermes Agent, Kilo Code, Kiro CLI, OpenClaw, OpenCode, Roo Code”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -23173,6 +27813,31 @@
           "summary": {
             "en": "The guide describes validating QLoRA and PEFT with official TRL SFT scripts.",
             "zh": "指南说明使用 TRL 官方 SFT 脚本验证 QLoRA 和 PEFT。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "trpc-agent-go-langfuse",
+      "source": "trpc-agent-go",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Evaluate with Langfuse Remote Experiments",
+        "zh": "使用 Langfuse Remote Experiments 进行评估"
+      },
+      "conditions": {
+        "en": "Through the server/evaluation/langfuse package.",
+        "zh": "通过 server/evaluation/langfuse 包。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/trpc-group/trpc-agent-go/blob/f6eea5c79b0af59b0ea02355248b1e1588627652/docs/mkdocs/en/evaluation/server.md#L66",
+          "summary": {
+            "en": "The official document docs/mkdocs/en/evaluation/server.md states: “provides an integration layer for Langfuse Remote Experiments”",
+            "zh": "官方文档 docs/mkdocs/en/evaluation/server.md原文：“provides an integration layer for Langfuse Remote Experiments”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -24223,6 +28888,56 @@
           "summary": {
             "en": "The project README states: “Any OpenAI-compatible endpoint”",
             "zh": "项目 README原文：“Any OpenAI-compatible endpoint”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "valuecell-agno",
+      "source": "valuecell",
+      "target": "agno",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect Agno agents through A2A",
+        "zh": "通过 A2A 接入 Agno 智能体"
+      },
+      "conditions": {
+        "en": "Protocol-based integration.",
+        "zh": "基于协议的集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/valuecell-ai/valuecell/blob/9793e9c0563fbf56fc096757d8bb80e209ac7aab/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Support Langchain, Agno by A2A Protocol”",
+            "zh": "项目 README原文：“Support Langchain, Agno by A2A Protocol”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "valuecell-langchain",
+      "source": "valuecell",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect LangChain agents through A2A",
+        "zh": "通过 A2A 接入 LangChain 智能体"
+      },
+      "conditions": {
+        "en": "Protocol-based integration.",
+        "zh": "基于协议的集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/valuecell-ai/valuecell/blob/9793e9c0563fbf56fc096757d8bb80e209ac7aab/README.md#L86",
+          "summary": {
+            "en": "The project README states: “Support Langchain, Agno by A2A Protocol”",
+            "zh": "项目 README原文：“Support Langchain, Agno by A2A Protocol”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -25604,6 +30319,31 @@
       ]
     },
     {
+      "id": "youtu-agent-openai-agents-python",
+      "source": "youtu-agent",
+      "target": "openai-agents-python",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tencentcloudadp/youtu-agent/blob/631ee33fcb0796e8ff4327251d56929f0cd675a5/README.md#L34",
+          "summary": {
+            "en": "The project README states: “Built on [openai-agents](https://github.com/openai/openai-agents-python)”",
+            "zh": "项目 README原文：“Built on [openai-agents](https://github.com/openai/openai-agents-python)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "yylo-benchmark-pi",
       "source": "yylo-benchmark",
       "target": "pi",
@@ -25773,6 +30513,56 @@
           "summary": {
             "en": "The project README states: “Keep using `scikit-learn`, PyTorch, LangGraph, LlamaIndex, or raw API calls”",
             "zh": "项目 README原文：“Keep using `scikit-learn`, PyTorch, LangGraph, LlamaIndex, or raw API calls”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-codex",
+      "source": "zeroclaw",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Uses the OpenAI Codex subscription provider.",
+        "zh": "使用 OpenAI Codex 订阅提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zeroclaw-labs/zeroclaw/blob/c55cd3ac7d8870ff4ae8baff66a7cf9d6d668dcc/README.md#L101",
+          "summary": {
+            "en": "The project README states: “--import ”",
+            "zh": "项目 README原文：“--import ”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-ollama",
+      "source": "zeroclaw",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zeroclaw-labs/zeroclaw/blob/c55cd3ac7d8870ff4ae8baff66a7cf9d6d668dcc/README.md#L79",
+          "summary": {
+            "en": "The project README states: “Configure Anthropic, OpenAI, local Ollama, or any OpenAI-compatible endpoint”",
+            "zh": "项目 README原文：“Configure Anthropic, OpenAI, local Ollama, or any OpenAI-compatible endpoint”"
           },
           "verifiedOn": "2026-12-04"
         }
