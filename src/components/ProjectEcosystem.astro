@@ -203,6 +203,14 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       update();
     }
     const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;
+    // Expands the list after a load, unless the center or the filter changed in the meantime.
+    const expandAfterLoad = (target: HTMLElement, stamp: number) => (loaded: boolean) => {
+      if (!loaded || view() !== target || stamp !== interaction) return;
+      expanded = true;
+      // A list longer than the graph can hold is easier to read as cards.
+      if (cardCount(target) > 2 * GRAPH_MAX_ROWS) graphVisible = false;
+      update();
+    };
     // Resolves to whether the remaining relationships are on the page. A repeated call shares the request in flight.
     const inFlight = new WeakMap<HTMLElement, Promise<boolean>>();
     const loadOverflow = (target: HTMLElement) => {
@@ -226,7 +234,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           overflowCache.delete(url);
           if (target.isConnected) showError(copy.moreFailed, () => {
             const stamp = interaction;
-            void loadOverflow(target).then(loaded => { if (loaded && view() === target && stamp === interaction) { expanded = true; update(); } });
+            void loadOverflow(target).then(expandAfterLoad(target, stamp));
           });
           return false;
         })
@@ -371,15 +379,9 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           update();
           showEvidence(defaultEdge());
         } else {
-          // A list longer than the graph can hold is easier to read as cards.
           const target = view();
           const stamp = interaction;
-          void loadOverflow(target).then(loaded => {
-            if (!loaded || view() !== target || stamp !== interaction) return;
-            expanded = true;
-            if (cardCount(view()) > 2 * GRAPH_MAX_ROWS) graphVisible = false;
-            update();
-          });
+          void loadOverflow(target).then(expandAfterLoad(target, stamp));
         }
       }
       if (button.dataset.relationFilter) {

@@ -127,6 +127,39 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
     await empty.waitFor({state: 'visible'});
     assert.ok((await empty.innerText()).match(/not been curated|尚未整理/));
   }
+  // Hub project: 30 relationships are embedded, the rest load on demand.
+  await page.setViewportSize({ width: 1440, height: 1050 });
+  await page.goto(`${baseURL}/projects/claude-code/`);
+  await page.locator('[data-show-ecosystem]').click();
+  await page.locator('[data-ecosystem][data-enhanced]').waitFor();
+  const hub = page.locator('#ecosystem-panel');
+  assert.equal(await hub.locator('[data-card]').count(), 30, 'only the leading relationships are embedded');
+  await hub.locator('[data-expand]').click();
+  await hub.locator('[data-card]:visible').nth(100).waitFor();
+  const total = await hub.locator('[data-card]').count();
+  assert.ok(total > 100, 'the rest load on demand');
+  assert.equal(await hub.locator('[data-edge]').count(), total, 'one line per relationship');
+  assert.equal(await hub.locator('[data-card]').evaluateAll(cards => new Set(cards.map(card => card.dataset.card)).size), total, 'no duplicate relationships');
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  // A response that cannot be built leaves the page unchanged; a retry then completes the list.
+  let broken = true;
+  await page.route('**/ecosystem/**', async route => {
+    if (!broken) return route.continue();
+    const response = await route.fetch();
+    const json = await response.json();
+    json.relationships[5].evidence[0].url = 'not a url';
+    await route.fulfill({ response, json });
+  });
+  const retry = page.locator('#ecosystem-panel');
+  await retry.locator('[data-expand]').click();
+  await retry.locator('[data-eco-error]').waitFor({ state: 'visible' });
+  assert.equal(await retry.locator('[data-card]').count(), 30, 'a failed build attaches nothing');
+  broken = false;
+  await retry.locator('.eco-retry').click();
+  await retry.locator('[data-card]').nth(100).waitFor();
+  assert.equal(await retry.locator('[data-card]').count(), total, 'retry completes the list');
+  assert.equal(await retry.locator('[data-card]').evaluateAll(cards => new Set(cards.map(card => card.dataset.card)).size), total, 'retry adds no duplicates');
   const noJs = await page.context().browser().newContext({ javaScriptEnabled: false });
   const fallback = await noJs.newPage();
   await fallback.goto(`${baseURL}/projects/hami/`);
