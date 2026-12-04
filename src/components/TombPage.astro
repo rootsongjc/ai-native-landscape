@@ -150,56 +150,49 @@ function logoFor(entry) {
   .tomb-group[hidden], .tomb-empty[hidden], .tomb-card__fallback[hidden] { display: none; }
   h2 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 12px; }
   h2 span { color: var(--muted); font-size: .82rem; font-weight: 500; }
-  .tomb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .tomb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
   .tomb-card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
-  .tomb-card__top { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 20px; border-radius: var(--radius) var(--radius) 0 0; }
+  .tomb-card__top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; border-radius: var(--radius) var(--radius) 0 0; }
   .tomb-card a.tomb-card__top { color: var(--text); text-decoration: none; }
   a.tomb-card__top:hover { background: var(--accent-soft); }
   a.tomb-card__top:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .tomb-page a:focus-visible, .tomb-page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .tomb-card__logo { width: 56px; height: 56px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+  .tomb-card__logo { width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
   .tomb-card__logo img { width: 100%; height: 100%; object-fit: cover; }
-  .tomb-card__fallback { width: 28px; height: 28px; color: var(--muted); }
+  .tomb-card__fallback { width: 24px; height: 24px; color: var(--muted); }
   .tomb-card__identity { min-width: 0; }
-  h3 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.3; }
-  .tomb-card__repo { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+  h3 { margin: 0 0 2px; font-size: 1.15rem; line-height: 1.3; }
+  .tomb-card__repo { font-size: .8rem; line-height: 1.4; color: var(--muted); }
   .tomb-card__external { display: inline-block; width: 16px; height: 16px; margin-inline-start: 8px; color: var(--accent); vertical-align: baseline; }
   .tomb-card__unavailable { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
-  .tomb-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .tomb-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; border: 1px solid currentColor; border-radius: 999px; font-size: .75rem; font-weight: 600; }
   .tomb-pill__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .tomb-pill--archived { color: var(--warn); }
   .tomb-pill--gone { color: var(--muted); }
   .tomb-pill--removed { color: var(--ok); }
   .tomb-pill--proposed { color: var(--accent); }
-  .tomb-card__body { padding: 0 20px 20px; }
-  .tomb-card__note, .tomb-card__detail { font-size: .95rem; line-height: 1.6; margin: 0 0 16px; }
-  .tomb-card__detail { margin: 12px 0 0; }
-  .tomb-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 16px 0 8px; border-top: 1px solid var(--border); gap: 8px; }
-  .tomb-dates dt { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); line-height: 1.4; }
-  .tomb-dates dt svg { width: 16px; height: 16px; flex: none; }
-  .tomb-dates dd { margin: 0; font-size: .95rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  .tomb-dates dd > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .tomb-card__body { padding: 0 12px 12px; }
+  .tomb-card__note, .tomb-card__detail { font-size: .9rem; line-height: 1.45; margin: 0 0 8px; }
+  .tomb-card__detail { margin: 8px 0 0; }
+  .tomb-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 8px 0 4px; border-top: 1px solid var(--border); gap: 4px; }
+  .tomb-dates dt { display: flex; align-items: center; gap: 4px; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+  .tomb-dates dt svg { width: 14px; height: 14px; flex: none; }
+  .tomb-dates dd { margin: 0; font-size: .875rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .tomb-dates dd > * { display: inline-flex; align-items: center; min-height: 32px; }
+  .tomb-dates time { white-space: nowrap; font-family: Arial, sans-serif; }
   .tomb-dates a { text-underline-offset: 4px; font-weight: 600; }
   .tomb-unknown { color: var(--muted); }
-  .tomb-card__archive { margin: 0 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
-  .tomb-card__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; line-height: 1.6; }
+  .tomb-card__archive { margin: 0 0 6px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+  .tomb-card__meta { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--muted); font-size: .8rem; line-height: 1.4; }
   .tomb-card a { color: var(--accent); }
-  @media (max-width: 1000px) and (min-width: 721px), (max-width: 420px) {
-    .tomb-card__top { grid-template-columns: 48px minmax(0, 1fr); padding: 16px; }
-    .tomb-card__logo { width: 48px; height: 48px; }
-    .tomb-pill { grid-column: 2; justify-self: start; }
-    .tomb-card__body { padding: 0 16px 16px; }
-    .tomb-dates { grid-template-columns: 1fr; gap: 0; }
-    .tomb-dates > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; }
-  }
   .tomb-empty { color: var(--muted); font-size: .9rem; margin-top: 24px; }
   @media (max-width: 720px) {
-    .tomb-page { padding: 20px 16px 48px; }
+    .tomb-page { padding: 16px 8px 44px; }
     .tomb-icon { width: 24px; height: 24px; }
     h1 { font-size: 1.35rem; }
     .tomb-stats { gap: 6px; margin-top: 12px; }
     .tomb-stats a { min-height: 44px; padding: 8px 10px; }
-    .tomb-group { margin-top: 24px; }
+    .tomb-group { margin-top: 20px; }
     .tomb-cards { grid-template-columns: 1fr; }
   }
 </style>
