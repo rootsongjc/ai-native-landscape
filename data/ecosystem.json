@@ -4429,10 +4429,10 @@
       },
       "evidence": [
         {
-          "url": "https://aider.chat/docs/llms/ollama.html",
+          "url": "https://github.com/aider-ai/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/ollama.md#L8",
           "summary": {
-            "en": "The official Aider guide documents a dedicated Ollama setup.",
-            "zh": "Aider 官方指南介绍了专门的 Ollama 配置。"
+            "en": "The official document ollama.md states: “Aider can connect to local Ollama models.”",
+            "zh": "官方文档 ollama.md原文：“Aider can connect to local Ollama models.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -9554,10 +9554,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.continue.dev/customize/model-providers/top-level/ollama",
+          "url": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/docs/customize/model-providers/top-level/ollama.mdx#L2",
           "summary": {
-            "en": "The official Continue guide documents a dedicated Ollama setup.",
-            "zh": "Continue 官方指南介绍了专门的 Ollama 配置。"
+            "en": "The official document ollama.mdx states: “title: \"How to Configure Ollama with Continue\"”",
+            "zh": "官方文档 ollama.mdx原文：“title: \"How to Configure Ollama with Continue\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11998,14 +11998,6 @@
           "summary": {
             "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
             "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
-          },
-          "verifiedOn": "2026-12-04"
-        },
-        {
-          "url": "https://github.com/langgenius/dify/blob/main/docker/README.md",
-          "summary": {
-            "en": "The official Dify Docker configuration exposes the Weaviate backend and connection settings.",
-            "zh": "Dify 官方 Docker 配置提供了 Weaviate 后端及其连接设置。"
           },
           "verifiedOn": "2026-12-04"
         },
@@ -14985,10 +14977,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.gpustack.ai/latest/architecture/",
+          "url": "https://github.com/gpustack/gpustack/blob/6ba225afa117ff903c260aef34ac048d39a1d131/docs/architecture.md#L43",
           "summary": {
-            "en": "GPUStack bootstraps Ray clusters on demand for distributed vLLM.",
-            "zh": "GPUStack 按需启动 Ray 集群运行分布式 vLLM。"
+            "en": "The official document architecture.md states: “[Ray](https://ray.io) is a distributed computing framework that GPUStack utilizes to run distributed vLLM. GPUStack bootstraps Ray cluster on-demand to run distributed vLLM across multiple workers.”",
+            "zh": "官方文档 architecture.md原文：“[Ray](https://ray.io) is a distributed computing framework that GPUStack utilizes to run distributed vLLM. GPUStack bootstraps Ray cluster on-demand to run distributed vLLM across multiple workers.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15010,10 +15002,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.gpustack.ai/latest/user-guide/built-in-inference-backends/",
+          "url": "https://github.com/gpustack/gpustack/blob/6ba225afa117ff903c260aef34ac048d39a1d131/docs/user-guide/built-in-inference-backends.md#L145",
           "summary": {
-            "en": "SGLang is a built-in backend with deployment images.",
-            "zh": "SGLang 是提供部署镜像的内置后端。"
+            "en": "The official document built-in-inference-backends.md states: “SGLang Diffusion is a high-performance inference engine designed specifically for diffusion models, aiming to accelerate the generation process of images and videos.”",
+            "zh": "官方文档 built-in-inference-backends.md原文：“SGLang Diffusion is a high-performance inference engine designed specifically for diffusion models, aiming to accelerate the generation process of images and videos.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15035,10 +15027,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.gpustack.ai/latest/user-guide/built-in-inference-backends/",
+          "url": "https://github.com/gpustack/gpustack/blob/6ba225afa117ff903c260aef34ac048d39a1d131/docs/user-guide/built-in-inference-backends.md#L26",
           "summary": {
-            "en": "vLLM is a built-in backend with deployment images.",
-            "zh": "vLLM 是提供部署镜像的内置后端。"
+            "en": "The official document built-in-inference-backends.md states: “vLLM seamlessly supports most state-of-the-art open-source models, including:”",
+            "zh": "官方文档 built-in-inference-backends.md原文：“vLLM seamlessly supports most state-of-the-art open-source models, including:”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15060,10 +15052,10 @@
       },
       "evidence": [
         {
-          "url": "https://gpuworks.readthedocs.io/stable/en/how-to/connect-kubernetes/",
+          "url": "https://github.com/flitai-io/gpuworks/blob/60e857769209bfd39c7dcf06f8b6b16e9070a930/docs-en/how-to/connect-kubernetes.md#L25",
           "summary": {
-            "en": "A placeholder Pod asks hami-scheduler for a named whole card and validates its allocation annotation.",
-            "zh": "占位 Pod 向 hami-scheduler 申请指定整卡并核对分配注解。"
+            "en": "The official document connect-kubernetes.md states: “- **The cluster's GPU components stay as they are.** gpuworks works with the device plugin, HAMi, or ACK GPU sharing already installed; none of them has to be turned off, replaced, or uninstalled.”",
+            "zh": "官方文档 connect-kubernetes.md原文：“- **The cluster's GPU components stay as they are.** gpuworks works with the device plugin, HAMi, or ACK GPU sharing already installed; none of them has to be turned off, replaced, or uninstalled.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15085,10 +15077,10 @@
       },
       "evidence": [
         {
-          "url": "https://gpuworks.readthedocs.io/stable/en/explanation/dgpu/",
+          "url": "https://github.com/flitai-io/gpuworks/blob/60e857769209bfd39c7dcf06f8b6b16e9070a930/docs-en/explanation/dgpu.md#L6",
           "summary": {
-            "en": "The NVIDIA dGPU backend uses HAMi-core and CUDA environment variables.",
-            "zh": "NVIDIA dGPU 后端使用 HAMi-core 和 CUDA 环境变量。"
+            "en": "The official document dgpu.md states: “Implementations and upstreams per backend: NVIDIA uses [HAMi-core](https://github.com/Project-HAMi/HAMi-core) (`libvgpu.so`); Ascend uses vcann-rt from openEuler [ubs-virt](https://atomgit.com/openeuler/ubs-virt) (`libvruntime.so`), a software-level logical quota rather than the driver-level vNPU partitioning of Ascend `npu-smi`; PPU and AMD use ppu-slicing-shim (hooking the PPU HGGC runtime and HGML) and rocm-slicing-shim (`libvrocm.so`); Hygon uses native driver vdevs. Pinned upstream revisions and this repository's patches are listed in `build/runtime-assets/manifest.json`.”",
+            "zh": "官方文档 dgpu.md原文：“Implementations and upstreams per backend: NVIDIA uses [HAMi-core](https://github.com/Project-HAMi/HAMi-core) (`libvgpu.so`); Ascend uses vcann-rt from openEuler [ubs-virt](https://atomgit.com/openeuler/ubs-virt) (`libvruntime.so`), a software-level logical quota rather than the driver-level vNPU partitioning of Ascend `npu-smi`; PPU and AMD use ppu-slicing-shim (hooking the PPU HGGC runtime and HGML) and rocm-slicing-shim (`libvrocm.so`); Hygon uses native driver vdevs. Pinned upstream revisions and this repository's patches are listed in `build/runtime-assets/manifest.json`.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15110,10 +15102,10 @@
       },
       "evidence": [
         {
-          "url": "https://gpuworks.readthedocs.io/stable/en/reference/image-families/",
+          "url": "https://github.com/flitai-io/gpuworks/blob/60e857769209bfd39c7dcf06f8b6b16e9070a930/docs-en/reference/image-families.md#L53",
           "summary": {
-            "en": "The image catalog defines a SGLang engine and its launch command.",
-            "zh": "镜像目录定义了 SGLang 引擎及其启动命令。"
+            "en": "The official document image-families.md states: “| SGLang · CUDA | NVIDIA / cuda | `sglang` | `gpuworks/gpuworks-runner:cuda13.0-sglang0.5.21-r2` | multi |”",
+            "zh": "官方文档 image-families.md原文：“| SGLang · CUDA | NVIDIA / cuda | `sglang` | `gpuworks/gpuworks-runner:cuda13.0-sglang0.5.21-r2` | multi |”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15135,10 +15127,10 @@
       },
       "evidence": [
         {
-          "url": "https://gpuworks.readthedocs.io/stable/en/reference/image-families/",
+          "url": "https://github.com/flitai-io/gpuworks/blob/60e857769209bfd39c7dcf06f8b6b16e9070a930/docs-en/reference/image-families.md#L51",
           "summary": {
-            "en": "The image catalog defines a vLLM engine and its launch command.",
-            "zh": "镜像目录定义了 vLLM 引擎及其启动命令。"
+            "en": "The official document image-families.md states: “| vLLM · CUDA | NVIDIA / cuda | `vllm` | `gpuworks/gpuworks-runner:cuda13.0-vllm0.30.0-r4` | multi |”",
+            "zh": "官方文档 image-families.md原文：“| vLLM · CUDA | NVIDIA / cuda | `vllm` | `gpuworks/gpuworks-runner:cuda13.0-vllm0.30.0-r4` | multi |”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15510,10 +15502,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/docs/faq",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/docs/developers/hami-core-design.md#L5",
           "summary": {
-            "en": "HAMi injects libvgpu.so to intercept CUDA allocations.",
-            "zh": "HAMi 注入 libvgpu.so 拦截 CUDA 分配。"
+            "en": "The official document hami-core-design.md states: “HAMi-core is a hook library designed for the CUDA environment. It functions as an in-container GPU resource controller and has been adopted by projects like [HAMi](https://github.com/Project-HAMi/HAMi) and [Volcano](https://github.com/volcano-sh/devices).”",
+            "zh": "官方文档 hami-core-design.md原文：“HAMi-core is a hook library designed for the CUDA environment. It functions as an in-container GPU resource controller and has been adopted by projects like [HAMi](https://github.com/Project-HAMi/HAMi) and [Volcano](https://github.com/volcano-sh/devices).”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15535,10 +15527,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/kserve-hami-dra",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/tutorials/labs/kserve-hami-dra.md#L3",
           "summary": {
-            "en": "The lab runs two KServe predictors using native HAMi DRA claims on one T4.",
-            "zh": "实验通过原生 HAMi DRA 声明在一张 T4 上运行两个 KServe Predictor。"
+            "en": "The official document kserve-hami-dra.md states: “description: \"Deploy a KServe Standard vLLM service and run two Predictor replicas on one NVIDIA GPU through native HAMi DRA claims.\"”",
+            "zh": "官方文档 kserve-hami-dra.md原文：“description: \"Deploy a KServe Standard vLLM service and run two Predictor replicas on one NVIDIA GPU through native HAMi DRA claims.\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15560,10 +15552,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/kueue-hami-vgpu",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/docs/userguide/kueue/how-to-use-kueue.md#L5",
           "summary": {
-            "en": "Kueue accounts for HAMi slice requests before admitting Jobs.",
-            "zh": "Kueue 在任务准入前计算 HAMi 切片请求的配额占用。"
+            "en": "The official document how-to-use-kueue.md states: “This guide will help you use Kueue to manage HAMi vGPU resources, including enabling Deployment support, configuring ResourceTransformation, and creating workloads that request vGPU resources.”",
+            "zh": "官方文档 how-to-use-kueue.md原文：“This guide will help you use Kueue to manage HAMi vGPU resources, including enabling Deployment support, configuring ResourceTransformation, and creating workloads that request vGPU resources.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15585,10 +15577,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/docs/faq#is-hami-compatible-with-nvidia-gpu-operator-and-dcgm-metrics",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/docs/faq/faq.md#L218",
           "summary": {
-            "en": "The FAQ documents coexistence with the Operator device plugin disabled.",
-            "zh": "FAQ 说明禁用 Operator 设备插件后的共存配置。"
+            "en": "The official document faq.md states: “Is HAMi compatible with NVIDIA GPU Operator and DCGM metrics?”",
+            "zh": "官方文档 faq.md原文：“Is HAMi compatible with NVIDIA GPU Operator and DCGM metrics?”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15610,10 +15602,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/hami-sglang",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/tutorials/labs/hami-sglang.md#L3",
           "summary": {
-            "en": "The lab runs SGLang with HAMi resource limits and verifies its API and memory ceiling.",
-            "zh": "实验使用 HAMi 资源限制运行 SGLang，并验证 API 和显存上限。"
+            "en": "The official document hami-sglang.md states: “description: \"Install HAMi on a GPU cluster and schedule SGLang inference services with GPU partitioning.\"”",
+            "zh": "官方文档 hami-sglang.md原文：“description: \"Install HAMi on a GPU cluster and schedule SGLang inference services with GPU partitioning.\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15635,18 +15627,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/hami-vllm",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/tutorials/labs/hami-vllm.md#L3",
           "summary": {
-            "en": "The lab deploys vLLM Pods with HAMi GPU and memory requests.",
-            "zh": "实验通过 HAMi GPU 和显存请求部署 vLLM Pod。"
-          },
-          "verifiedOn": "2026-12-04"
-        },
-        {
-          "url": "https://project-hami.io/docs/faq#does-hami-work-with-vllm-and-what-are-the-known-limitations-for-multi-gpu-tensor-parallelism",
-          "summary": {
-            "en": "The FAQ specifies the multi-GPU version constraint.",
-            "zh": "FAQ 给出多 GPU 版本限制。"
+            "en": "The official document hami-vllm.md states: “description: \"Install HAMi on a GPU cluster and schedule vLLM inference services with GPU partitioning.\"”",
+            "zh": "官方文档 hami-vllm.md原文：“description: \"Install HAMi on a GPU cluster and schedule vLLM inference services with GPU partitioning.\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15943,10 +15927,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/chroma-documentstore.md#L14",
           "summary": {
-            "en": "The official integration directory lists a deepset-maintained Chroma document store.",
-            "zh": "官方集成目录列出了由 deepset 维护的 Chroma 文档存储。"
+            "en": "The official document chroma-documentstore.md states: “pypi: https://pypi.org/project/chroma-haystack”",
+            "zh": "官方文档 chroma-documentstore.md原文：“pypi: https://pypi.org/project/chroma-haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15968,10 +15952,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/cognee.md#L4",
           "summary": {
-            "en": "The directory lists Cognee as a maintained memory store.",
-            "zh": "官方目录列出了维护中的 Cognee 记忆存储。"
+            "en": "The official document cognee.md states: “description: Add persistent, knowledge-graph-backed memory to your Haystack agents and pipelines with Cognee”",
+            "zh": "官方文档 cognee.md原文：“description: Add persistent, knowledge-graph-backed memory to your Haystack agents and pipelines with Cognee”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15993,10 +15977,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/docling.md#L4",
           "summary": {
-            "en": "The directory lists the maintained local Docling integration.",
-            "zh": "官方目录列出了维护中的本地 Docling 集成。"
+            "en": "The official document docling.md states: “description: Use Docling to locally parse and chunk PDF, DOCX, and other document types in Haystack”",
+            "zh": "官方文档 docling.md原文：“description: Use Docling to locally parse and chunk PDF, DOCX, and other document types in Haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16018,10 +16002,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/faiss.md#L14",
           "summary": {
-            "en": "The official integration directory lists a deepset-maintained FAISS document store.",
-            "zh": "官方集成目录列出了由 deepset 维护的 FAISS 文档存储。"
+            "en": "The official document faiss.md states: “pypi: https://pypi.org/project/faiss-haystack”",
+            "zh": "官方文档 faiss.md原文：“pypi: https://pypi.org/project/faiss-haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16043,10 +16027,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/firecrawl.md#L11",
           "summary": {
-            "en": "The directory lists a maintained Firecrawl data ingestion component.",
-            "zh": "官方目录列出了维护中的 Firecrawl 数据接入组件。"
+            "en": "The official document firecrawl.md states: “pypi: https://pypi.org/project/firecrawl-haystack”",
+            "zh": "官方文档 firecrawl.md原文：“pypi: https://pypi.org/project/firecrawl-haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16068,10 +16052,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/lancedb.md#L4",
           "summary": {
-            "en": "The official directory documents a LanceDB-backed DocumentStore.",
-            "zh": "官方目录列出了基于 LanceDB 的 DocumentStore。"
+            "en": "The official document lancedb.md states: “description: A DocumentStore backed by LanceDB”",
+            "zh": "官方文档 lancedb.md原文：“description: A DocumentStore backed by LanceDB”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16093,10 +16077,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/llamafile.md#L4",
           "summary": {
-            "en": "The official directory lists the maintained llamafile model provider.",
-            "zh": "官方目录列出了维护中的 llamafile 模型提供方。"
+            "en": "The official document llamafile.md states: “description: Run LLMs locally with llamafile”",
+            "zh": "官方文档 llamafile.md原文：“description: Run LLMs locally with llamafile”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16118,10 +16102,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/mem0.md#L4",
           "summary": {
-            "en": "The directory lists Mem0 as a maintained memory store.",
-            "zh": "官方目录列出了维护中的 Mem0 记忆存储。"
+            "en": "The official document mem0.md states: “description: Add persistent, user-specific memory to your Haystack agents and pipelines with Mem0”",
+            "zh": "官方文档 mem0.md原文：“description: Add persistent, user-specific memory to your Haystack agents and pipelines with Mem0”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16143,10 +16127,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/milvus-document-store.md#L4",
           "summary": {
-            "en": "The official directory documents a Milvus-backed document store.",
-            "zh": "官方目录列出了基于 Milvus 的文档存储。"
+            "en": "The official document milvus-document-store.md states: “description: Use the Milvus vector database with Haystack”",
+            "zh": "官方文档 milvus-document-store.md原文：“description: Use the Milvus vector database with Haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16168,10 +16152,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/ollama.md#L4",
           "summary": {
-            "en": "The official directory lists the maintained Ollama model provider.",
-            "zh": "官方目录列出了维护中的 Ollama 模型提供方。"
+            "en": "The official document ollama.md states: “description: Use Ollama models with Haystack. Ollama allows you to get up and running with large language models, locally.”",
+            "zh": "官方文档 ollama.md原文：“description: Use Ollama models with Haystack. Ollama allows you to get up and running with large language models, locally.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16193,10 +16177,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/openwebui.md#L4",
           "summary": {
-            "en": "The directory documents the Open WebUI chat frontend through Hayhooks.",
-            "zh": "官方目录记录了通过 Hayhooks 接入 Open WebUI 的聊天前端。"
+            "en": "The official document openwebui.md states: “description: Use Open WebUI as a chat frontend for your Haystack apps through Hayhooks”",
+            "zh": "官方文档 openwebui.md原文：“description: Use Open WebUI as a chat frontend for your Haystack apps through Hayhooks”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16218,10 +16202,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/opik.md#L4",
           "summary": {
-            "en": "The official directory describes Opik trace and evaluation support.",
-            "zh": "官方目录记录了 Opik 的追踪与评估支持。"
+            "en": "The official document opik.md states: “description: Trace and evaluate your Haystack pipelines with Opik”",
+            "zh": "官方文档 opik.md原文：“description: Trace and evaluate your Haystack pipelines with Opik”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16243,10 +16227,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/pgvector-documentstore.md#L11",
           "summary": {
-            "en": "The official integration directory lists a deepset-maintained pgvector document store.",
-            "zh": "官方集成目录列出了由 deepset 维护的 pgvector 文档存储。"
+            "en": "The official document pgvector-documentstore.md states: “pypi: https://pypi.org/project/pgvector-haystack/”",
+            "zh": "官方文档 pgvector-documentstore.md原文：“pypi: https://pypi.org/project/pgvector-haystack/”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16268,10 +16252,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/Arize-ai/phoenix/blob/68a6c6bc249bf5ac4ea5ec0938088f53d31f434c/docs/phoenix/integrations/python/haystack.mdx#L2",
           "summary": {
-            "en": "The official directory lists Arize Phoenix pipeline tracing.",
-            "zh": "官方目录列出了使用 Arize Phoenix 追踪流水线的方案。"
+            "en": "The official document haystack.mdx states: “title: \"Haystack\"”",
+            "zh": "官方文档 haystack.mdx原文：“title: \"Haystack\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16293,10 +16277,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/qdrant-document-store.md#L4",
           "summary": {
-            "en": "The official integration directory lists a deepset-maintained Qdrant document store.",
-            "zh": "官方集成目录列出了由 deepset 维护的 Qdrant 文档存储。"
+            "en": "The official document qdrant-document-store.md states: “description: Use the Qdrant vector database with Haystack”",
+            "zh": "官方文档 qdrant-document-store.md原文：“description: Use the Qdrant vector database with Haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16318,10 +16302,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/ragas.md#L9",
           "summary": {
-            "en": "The official directory links an integration for Ragas evaluation metrics.",
-            "zh": "官方目录链接了使用 Ragas 评估指标的集成。"
+            "en": "The official document ragas.md states: “pypi: https://pypi.org/project/ragas-haystack”",
+            "zh": "官方文档 ragas.md原文：“pypi: https://pypi.org/project/ragas-haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16343,10 +16327,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack-integrations/blob/3be30f66e941a5d460837cc2c6e19fab0e88d6b8/integrations/ray.md#L4",
           "summary": {
-            "en": "The official directory documents a Ray integration for distributed pipelines.",
-            "zh": "官方目录记录了通过 Ray 分布式运行流水线的集成。"
+            "en": "The official document ray.md states: “description: Run and scale Haystack Pipelines with Ray in distributed manner”",
+            "zh": "官方文档 ray.md原文：“description: Run and scale Haystack Pipelines with Ray in distributed manner”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16368,10 +16352,10 @@
       },
       "evidence": [
         {
-          "url": "https://haystack.deepset.ai/integrations",
+          "url": "https://github.com/deepset-ai/haystack/blob/bbbe97129e763498e3a2bef380f170cab942374d/docs-website/reference/integrations-api/transformers.md#L4",
           "summary": {
-            "en": "The directory lists a maintained local Hugging Face Transformers integration.",
-            "zh": "官方目录列出了维护中的 Hugging Face Transformers 本地集成。"
+            "en": "The official document transformers.md states: “description: \"Transformers integration for Haystack\"”",
+            "zh": "官方文档 transformers.md原文：“description: \"Transformers integration for Haystack\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18118,10 +18102,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/kserve-hami-dra",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/tutorials/labs/kserve-hami-dra.md#L3",
           "summary": {
-            "en": "The documented KServe Standard service uses vLLM for inference.",
-            "zh": "文档中的 KServe Standard 服务使用 vLLM 推理。"
+            "en": "The official document kserve-hami-dra.md states: “description: \"Deploy a KServe Standard vLLM service and run two Predictor replicas on one NVIDIA GPU through native HAMi DRA claims.\"”",
+            "zh": "官方文档 kserve-hami-dra.md原文：“description: \"Deploy a KServe Standard vLLM service and run two Predictor replicas on one NVIDIA GPU through native HAMi DRA claims.\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18218,10 +18202,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.ray.io/en/latest/cluster/kubernetes/index.html",
+          "url": "https://github.com/ray-project/ray/blob/7ff9fd739a65aeed30d079f6cf14660d6d767975/doc/source/cluster/kubernetes.md#L4",
           "summary": {
-            "en": "Ray documentation describes the KubeRay operator and its Ray workload resources.",
-            "zh": "Ray 文档介绍了 KubeRay operator 及其 Ray 工作负载资源。"
+            "en": "The official document kubernetes.md states: “description: \"Run Ray on Kubernetes with KubeRay, the officially supported operator, and find KubeRay guides that apply more broadly, such as storage, image pull latency, and scheduling.\"”",
+            "zh": "官方文档 kubernetes.md原文：“description: \"Run Ray on Kubernetes with KubeRay, the officially supported operator, and find KubeRay guides that apply more broadly, such as storage, image pull latency, and scheduling.\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18318,10 +18302,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/chroma.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists langchain-chroma for Chroma.",
-            "zh": "LangChain Python 向量存储指南列出了用于 Chroma 的适配器。"
+            "en": "The official document chroma.mdx states: “title: Chroma integration”",
+            "zh": "官方文档 chroma.mdx原文：“title: Chroma integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18393,10 +18377,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/milvus.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists langchain-milvus for Milvus.",
-            "zh": "LangChain Python 向量存储指南列出了用于 Milvus 的适配器。"
+            "en": "The official document milvus.mdx states: “title: Milvus integration”",
+            "zh": "官方文档 milvus.mdx原文：“title: Milvus integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18418,10 +18402,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/chat",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/chat/ollama.mdx#L2",
           "summary": {
-            "en": "The chat model table names ChatOllama as an integration.",
-            "zh": "对话模型集成表列出了 ChatOllama。"
+            "en": "The official document ollama.mdx states: “title: ChatOllama integration”",
+            "zh": "官方文档 ollama.mdx原文：“title: ChatOllama integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18443,10 +18427,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/pgvector.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists langchain-postgres for pgvector.",
-            "zh": "LangChain Python 向量存储指南列出了用于 pgvector 的适配器。"
+            "en": "The official document pgvector.mdx states: “title: PGVector integration”",
+            "zh": "官方文档 pgvector.mdx原文：“title: PGVector integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18468,10 +18452,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/qdrant.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists langchain-qdrant for Qdrant.",
-            "zh": "LangChain Python 向量存储指南列出了用于 Qdrant 的适配器。"
+            "en": "The official document qdrant.mdx states: “title: Qdrant integration”",
+            "zh": "官方文档 qdrant.mdx原文：“title: Qdrant integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18518,10 +18502,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/valkey.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists the Valkey vector store adapter for Valkey.",
-            "zh": "LangChain Python 向量存储指南列出了用于 Valkey 的适配器。"
+            "en": "The official document valkey.mdx states: “title: Valkey”",
+            "zh": "官方文档 valkey.mdx原文：“title: Valkey”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18543,10 +18527,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "url": "https://github.com/langchain-ai/docs/blob/1fb124559d2e796be7a7064b84cc7ff4fe3664aa/src/oss/python/integrations/vectorstores/weaviate.mdx#L2",
           "summary": {
-            "en": "The LangChain Python vector store guide lists langchain-weaviate for Weaviate.",
-            "zh": "LangChain Python 向量存储指南列出了用于 Weaviate 的适配器。"
+            "en": "The official document weaviate.mdx states: “title: Weaviate integration”",
+            "zh": "官方文档 weaviate.mdx原文：“title: Weaviate integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18593,10 +18577,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.langchain4j.dev/integrations/language-models/ollama/",
+          "url": "https://github.com/langchain4j/langchain4j/blob/d38685c929b06d8516653272c5e8bb0eddaabf7e/docs/docs/integrations/language-models/ollama.md#L55",
           "summary": {
-            "en": "The official LangChain4j guide documents a dedicated Ollama setup.",
-            "zh": "LangChain4j 官方指南介绍了专门的 Ollama 配置。"
+            "en": "The official document ollama.md states: “import dev.langchain4j.model.ollama.OllamaChatModel;”",
+            "zh": "官方文档 ollama.md原文：“import dev.langchain4j.model.ollama.OllamaChatModel;”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18668,10 +18652,10 @@
       },
       "evidence": [
         {
-          "url": "https://langfuse.com/integrations/frameworks/langchain",
+          "url": "https://github.com/langfuse/langfuse-docs/blob/079629af8f642d7ced49566f999ca0dc2bb63400/content/integrations/frameworks/langchain.mdx#L2",
           "summary": {
-            "en": "The Langfuse guide explicitly covers tracing LangChain through callbacks.",
-            "zh": "Langfuse 指南明确说明如何通过回调追踪 LangChain。"
+            "en": "The official document langchain.mdx states: “title: LangChain Tracing & LangGraph Integration”",
+            "zh": "官方文档 langchain.mdx原文：“title: LangChain Tracing & LangGraph Integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18693,10 +18677,10 @@
       },
       "evidence": [
         {
-          "url": "https://langfuse.com/integrations/frameworks/langchain",
+          "url": "https://github.com/langfuse/langfuse-docs/blob/079629af8f642d7ced49566f999ca0dc2bb63400/content/integrations/frameworks/langchain.mdx#L2",
           "summary": {
-            "en": "The Langfuse guide explicitly covers tracing LangGraph through callbacks.",
-            "zh": "Langfuse 指南明确说明如何通过回调追踪 LangGraph。"
+            "en": "The official document langchain.mdx states: “title: LangChain Tracing & LangGraph Integration”",
+            "zh": "官方文档 langchain.mdx原文：“title: LangChain Tracing & LangGraph Integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18718,10 +18702,10 @@
       },
       "evidence": [
         {
-          "url": "https://langfuse.com/integrations/frameworks/llamaindex",
+          "url": "https://github.com/langfuse/langfuse-docs/blob/079629af8f642d7ced49566f999ca0dc2bb63400/content/integrations/frameworks/llamaindex.mdx#L3",
           "summary": {
-            "en": "The guide configures LlamaIndex instrumentation to emit spans to Langfuse.",
-            "zh": "指南展示了如何配置 LlamaIndex 插桩并向 Langfuse 发送 span。"
+            "en": "The official document llamaindex.mdx states: “title: Observability for LlamaIndex with Langfuse Integration”",
+            "zh": "官方文档 llamaindex.mdx原文：“title: Observability for LlamaIndex with Langfuse Integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19593,10 +19577,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/infinity.md#L15",
           "summary": {
-            "en": "The official provider directory lists Infinity under self-hosted and local providers.",
-            "zh": "官方提供方目录将 Infinity 列为自托管或本地提供方。"
+            "en": "The official document infinity.md states: “| Provider Route on LiteLLM | `infinity/`                                                                                                |”",
+            "zh": "官方文档 infinity.md原文：“| Provider Route on LiteLLM | `infinity/`                                                                                                |”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19618,10 +19602,10 @@
       },
       "evidence": [
         {
-          "url": "https://langfuse.com/integrations/gateways/litellm",
+          "url": "https://github.com/langfuse/langfuse-docs/blob/079629af8f642d7ced49566f999ca0dc2bb63400/content/integrations/gateways/litellm.mdx#L2",
           "summary": {
-            "en": "The official guide shows the langfuse_otel callback and proxy setup.",
-            "zh": "官方指南给出了 langfuse_otel 回调和代理配置。"
+            "en": "The official document litellm.mdx states: “title: LiteLLM Proxy Integration”",
+            "zh": "官方文档 litellm.mdx原文：“title: LiteLLM Proxy Integration”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19643,10 +19627,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/langgraph.md#L12",
           "summary": {
-            "en": "The provider directory lists LangGraph under agent providers.",
-            "zh": "官方目录在智能体提供方一栏列出了 LangGraph。"
+            "en": "The official document langgraph.md states: “Call LangGraph agents through LiteLLM using the OpenAI chat completions format.”",
+            "zh": "官方文档 langgraph.md原文：“Call LangGraph agents through LiteLLM using the OpenAI chat completions format.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19668,10 +19652,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/llamafile.md#L12",
           "summary": {
-            "en": "The official provider directory lists llamafile under self-hosted and local providers.",
-            "zh": "官方提供方目录将 llamafile 列为自托管或本地提供方。"
+            "en": "The official document llamafile.md states: “LiteLLM supports all models on Llamafile.”",
+            "zh": "官方文档 llamafile.md原文：“LiteLLM supports all models on Llamafile.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19693,10 +19677,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/milvus_vector_stores.md#L2",
           "summary": {
-            "en": "The provider directory explicitly lists Milvus under vector stores.",
-            "zh": "官方提供方目录在向量存储一栏明确列出了 Milvus。"
+            "en": "The official document milvus_vector_stores.md states: “title: \"Milvus Vector Store with LiteLLM\"”",
+            "zh": "官方文档 milvus_vector_stores.md原文：“title: \"Milvus Vector Store with LiteLLM\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19718,10 +19702,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/ollama.md#L2",
           "summary": {
-            "en": "The official provider directory lists Ollama under self-hosted and local providers.",
-            "zh": "官方提供方目录将 Ollama 列为自托管或本地提供方。"
+            "en": "The official document ollama.md states: “title: \"Ollama with LiteLLM: OpenAI-Compatible API\"”",
+            "zh": "官方文档 ollama.md原文：“title: \"Ollama with LiteLLM: OpenAI-Compatible API\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19743,10 +19727,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/ragflow.md#L2",
           "summary": {
-            "en": "The provider directory explicitly lists RAGFlow under vector stores.",
-            "zh": "官方提供方目录在向量存储一栏明确列出了 RAGFlow。"
+            "en": "The official document ragflow.md states: “title: \"RAGFlow API with LiteLLM: Chat and Agents\"”",
+            "zh": "官方文档 ragflow.md原文：“title: \"RAGFlow API with LiteLLM: Chat and Agents\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19768,10 +19752,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/triton-inference-server.md#L17",
           "summary": {
-            "en": "The official provider directory lists NVIDIA Triton Inference Server under self-hosted and local providers.",
-            "zh": "官方提供方目录将 NVIDIA Triton Inference Server 列为自托管或本地提供方。"
+            "en": "The official document triton-inference-server.md states: “| Provider Route on LiteLLM | `triton/` |”",
+            "zh": "官方文档 triton-inference-server.md原文：“| Provider Route on LiteLLM | `triton/` |”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19793,10 +19777,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/valkey_vector_stores.md#L2",
           "summary": {
-            "en": "The provider directory explicitly lists Valkey under vector stores.",
-            "zh": "官方提供方目录在向量存储一栏明确列出了 Valkey。"
+            "en": "The official document valkey_vector_stores.md states: “title: \"Valkey Vector Store with LiteLLM\"”",
+            "zh": "官方文档 valkey_vector_stores.md原文：“title: \"Valkey Vector Store with LiteLLM\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -19818,10 +19802,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.litellm.ai/docs/providers",
+          "url": "https://github.com/BerriAI/litellm-docs/blob/b0dc754762efb46273107625e0e08e9eaebd6471/docs/providers/vllm.md#L17",
           "summary": {
-            "en": "The official provider directory lists vLLM under self-hosted and local providers.",
-            "zh": "官方提供方目录将 vLLM 列为自托管或本地提供方。"
+            "en": "The official document vllm.md states: “| Provider Route on LiteLLM | `hosted_vllm/` (for OpenAI compatible server), `vllm/` ([DEPRECATED] for vLLM sdk usage) |”",
+            "zh": "官方文档 vllm.md原文：“| Provider Route on LiteLLM | `hosted_vllm/` (for OpenAI compatible server), `vllm/` ([DEPRECATED] for vLLM sdk usage) |”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26168,10 +26152,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openwebui.com/features/chat-conversations/rag/document-extraction/docling/",
+          "url": "https://github.com/open-webui/docs/blob/4368d45ea3696a184fa71c518c253cd11d3e0084/docs/features/chat-conversations/rag/document-extraction/docling.md#L3",
           "summary": {
-            "en": "The extraction guide specifies how to connect Open WebUI to Docling Serve.",
-            "zh": "文档提取指南说明了如何从 Open WebUI 连接 Docling Serve。"
+            "en": "The official document docling.md states: “title: \"Docling Document Extraction\"”",
+            "zh": "官方文档 docling.md原文：“title: \"Docling Document Extraction\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26193,10 +26177,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-llama-cpp/",
+          "url": "https://github.com/open-webui/docs/blob/4368d45ea3696a184fa71c518c253cd11d3e0084/docs/getting-started/quick-start/connect-a-provider/starting-with-llama-cpp.mdx#L3",
           "summary": {
-            "en": "Open WebUI provides a connection guide specifically for llama.cpp.",
-            "zh": "Open WebUI 为 llama.cpp 提供了专门的连接指南。"
+            "en": "The official document starting-with-llama-cpp.mdx states: “title: \"Llama.cpp\"”",
+            "zh": "官方文档 starting-with-llama-cpp.mdx原文：“title: \"Llama.cpp\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26218,10 +26202,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
+          "url": "https://github.com/open-webui/docs/blob/4368d45ea3696a184fa71c518c253cd11d3e0084/docs/getting-started/quick-start/connect-a-provider/starting-with-ollama.mdx#L3",
           "summary": {
-            "en": "Open WebUI provides a connection guide specifically for Ollama.",
-            "zh": "Open WebUI 为 Ollama 提供了专门的连接指南。"
+            "en": "The official document starting-with-ollama.mdx states: “title: \"Ollama\"”",
+            "zh": "官方文档 starting-with-ollama.mdx原文：“title: \"Ollama\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26243,10 +26227,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-vllm/",
+          "url": "https://github.com/open-webui/docs/blob/4368d45ea3696a184fa71c518c253cd11d3e0084/docs/getting-started/quick-start/connect-a-provider/starting-with-vllm.mdx#L3",
           "summary": {
-            "en": "Open WebUI provides a connection guide specifically for vLLM.",
-            "zh": "Open WebUI 为 vLLM 提供了专门的连接指南。"
+            "en": "The official document starting-with-vllm.mdx states: “title: \"vLLM\"”",
+            "zh": "官方文档 starting-with-vllm.mdx原文：“title: \"vLLM\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26468,10 +26452,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openclaw.ai/providers/ollama",
+          "url": "https://github.com/openclaw/openclaw/blob/fc1600937b4c047d6f3e449b0324b298678d655d/docs/providers/ollama.md#L2",
           "summary": {
-            "en": "The official OpenClaw guide documents a dedicated Ollama setup.",
-            "zh": "OpenClaw 官方指南介绍了专门的 Ollama 配置。"
+            "en": "The official document ollama.md states: “summary: \"Run OpenClaw with Ollama (cloud and local models)\"”",
+            "zh": "官方文档 ollama.md原文：“summary: \"Run OpenClaw with Ollama (cloud and local models)\"”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26493,10 +26477,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openclaw.ai/concepts/model-providers/custom-providers",
+          "url": "https://github.com/openclaw/openclaw/blob/fc1600937b4c047d6f3e449b0324b298678d655d/docs/concepts/model-providers/custom-providers.md#L6",
           "summary": {
-            "en": "The OpenClaw guide names a bundled SGLang provider plugin.",
-            "zh": "OpenClaw 指南列出了捆绑的 SGLang 提供方插件。"
+            "en": "The official document custom-providers.md states: “- You are running llama.cpp, LM Studio, Ollama, vLLM, or SGLang”",
+            "zh": "官方文档 custom-providers.md原文：“- You are running llama.cpp, LM Studio, Ollama, vLLM, or SGLang”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26518,10 +26502,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.openclaw.ai/concepts/model-providers/custom-providers",
+          "url": "https://github.com/openclaw/openclaw/blob/fc1600937b4c047d6f3e449b0324b298678d655d/docs/concepts/model-providers/custom-providers.md#L6",
           "summary": {
-            "en": "The OpenClaw guide names a bundled vLLM provider plugin.",
-            "zh": "OpenClaw 指南列出了捆绑的 vLLM 提供方插件。"
+            "en": "The official document custom-providers.md states: “- You are running llama.cpp, LM Studio, Ollama, vLLM, or SGLang”",
+            "zh": "官方文档 custom-providers.md原文：“- You are running llama.cpp, LM Studio, Ollama, vLLM, or SGLang”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26593,10 +26577,10 @@
       },
       "evidence": [
         {
-          "url": "https://opencode.ai/docs/models/",
+          "url": "https://github.com/anomalyco/opencode/blob/3fed2773f14e5985c36dbfaacff08177ecf29a69/services/site/src/docs/content/models.mdx#L397",
           "summary": {
-            "en": "The official OpenCode guide documents a dedicated Ollama setup.",
-            "zh": "OpenCode 官方指南介绍了专门的 Ollama 配置。"
+            "en": "The official document models.mdx states: “OpenCode automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also”",
+            "zh": "官方文档 models.mdx原文：“OpenCode automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -26618,10 +26602,10 @@
       },
       "evidence": [
         {
-          "url": "https://opencode.ai/docs/providers",
+          "url": "https://github.com/anomalyco/opencode/blob/3fed2773f14e5985c36dbfaacff08177ecf29a69/services/site/src/docs/content/providers.mdx#L582",
           "summary": {
-            "en": "OpenCode documents built-in health checks and model discovery for vLLM.",
-            "zh": "OpenCode 文档说明了内置的 vLLM 健康检查和模型发现。"
+            "en": "The official document providers.mdx states: “LM Studio and vLLM also have built-in local discovery. Their default endpoints are”",
+            "zh": "官方文档 providers.mdx原文：“LM Studio and vLLM also have built-in local discovery. Their default endpoints are”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -29268,10 +29252,10 @@
       },
       "evidence": [
         {
-          "url": "https://huggingface.co/docs/peft/accelerate/deepspeed",
+          "url": "https://github.com/huggingface/peft/blob/26d926a3353b6cea05be12a2ff457d352c5bc3b2/docs/source/accelerate/deepspeed.md#L13",
           "summary": {
-            "en": "The PEFT guide shows DeepSpeed configurations for adapter fine-tuning.",
-            "zh": "PEFT 指南给出了使用 DeepSpeed 进行适配器微调的配置。"
+            "en": "The official document deepspeed.md states: “Below is a table that summarizes the compatibility between PEFT's LoRA, [`bitsandbytes`](https://github.com/TimDettmers/bitsandbytes) library and DeepSpeed Zero stages with respect to fine-tuning. DeepSpeed Zero-1 and 2 will have no effect at inference as stage 1 shards the optimizer states and stage 2 shards the optimizer states and gradients:”",
+            "zh": "官方文档 deepspeed.md原文：“Below is a table that summarizes the compatibility between PEFT's LoRA, [`bitsandbytes`](https://github.com/TimDettmers/bitsandbytes) library and DeepSpeed Zero stages with respect to fine-tuning. DeepSpeed Zero-1 and 2 will have no effect at inference as stage 1 shards the optimizer states and stage 2 shards the optimizer states and gradients:”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -35543,10 +35527,10 @@
       },
       "evidence": [
         {
-          "url": "https://huggingface.co/docs/transformers/en/main_classes/trainer",
+          "url": "https://github.com/huggingface/transformers/blob/057c9b44d4400ed4e54ab868482c785e033b787d/docs/source/en/deepspeed.md#L56",
           "summary": {
-            "en": "The Trainer reference specifies the deepspeed configuration option.",
-            "zh": "Trainer 参考说明列出了 deepspeed 配置项。"
+            "en": "The official document deepspeed.md states: “[`Trainer`] integrates DeepSpeed through the [`~TrainingArguments#deepspeed`] argument, which accepts a JSON config file. Alternatively, use an [Accelerate config file](./accelerate#accelerate-config-file) instead of [`TrainingArguments`].”",
+            "zh": "官方文档 deepspeed.md原文：“[`Trainer`] integrates DeepSpeed through the [`~TrainingArguments#deepspeed`] argument, which accepts a JSON config file. Alternatively, use an [Accelerate config file](./accelerate#accelerate-config-file) instead of [`TrainingArguments`].”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -35568,10 +35552,10 @@
       },
       "evidence": [
         {
-          "url": "https://huggingface.co/docs/transformers/peft",
+          "url": "https://github.com/huggingface/transformers/blob/057c9b44d4400ed4e54ab868482c785e033b787d/docs/source/en/peft.md#L14",
           "summary": {
-            "en": "Transformers documents PeftAdapterMixin for loading, switching and training adapters.",
-            "zh": "Transformers 文档说明了通过 PeftAdapterMixin 加载、切换和训练适配器。"
+            "en": "The official document peft.md states: “[Parameter-efficient fine-tuning (PEFT)](https://huggingface.co/docs/peft/index) methods only fine-tune a small number of extra model parameters (adapters) on top of a pretrained model. Because only adapter parameters are updated, the optimizer tracks far fewer gradients and states, reducing memory usage significantly. Adapters are lightweight, making them convenient to share, store, and load.”",
+            "zh": "官方文档 peft.md原文：“[Parameter-efficient fine-tuning (PEFT)](https://huggingface.co/docs/peft/index) methods only fine-tune a small number of extra model parameters (adapters) on top of a pretrained model. Because only adapter parameters are updated, the optimizer tracks far fewer gradients and states, reducing memory usage significantly. Adapters are lightweight, making them convenient to share, store, and load.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -35718,10 +35702,10 @@
       },
       "evidence": [
         {
-          "url": "https://huggingface.co/docs/peft/accelerate/deepspeed",
+          "url": "https://github.com/huggingface/trl/blob/a5b7dabdff51378eb53e9fc690233f7fd3482308/docs/source/peft_integration.md#L3",
           "summary": {
-            "en": "The guide describes validating QLoRA and PEFT with official TRL SFT scripts.",
-            "zh": "指南说明使用 TRL 官方 SFT 脚本验证 QLoRA 和 PEFT。"
+            "en": "The official document peft_integration.md states: “TRL supports [PEFT](https://github.com/huggingface/peft) (Parameter-Efficient Fine-Tuning) methods for memory-efficient model training. PEFT enables fine-tuning large language models by training only a small number of additional parameters while keeping the base model frozen, significantly reducing computational costs and memory requirements.”",
+            "zh": "官方文档 peft_integration.md原文：“TRL supports [PEFT](https://github.com/huggingface/peft) (Parameter-Efficient Fine-Tuning) methods for memory-efficient model training. PEFT enables fine-tuning large language models by training only a small number of additional parameters while keeping the base model frozen, significantly reducing computational costs and memory requirements.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37643,10 +37627,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.vllm.ai/en/v0.34.0/examples/disaggregated/lmcache/",
+          "url": "https://github.com/vllm-project/vllm/blob/276401aa81037b7630dca04a20fe7e4606363b58/examples/disaggregated/lmcache/README.md#L1",
           "summary": {
-            "en": "The examples show in-process and standalone-server LMCache connectors.",
-            "zh": "官方示例展示了进程内和独立服务两种 LMCache 连接器。"
+            "en": "The official document README.md states: “LMCache Examples”",
+            "zh": "官方文档 README.md原文：“LMCache Examples”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37718,10 +37702,10 @@
       },
       "evidence": [
         {
-          "url": "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/",
+          "url": "https://github.com/vllm-project/vllm/blob/276401aa81037b7630dca04a20fe7e4606363b58/docs/serving/parallelism_scaling.md#L33",
           "summary": {
-            "en": "The scaling guide names Ray as an optional distributed executor.",
-            "zh": "扩展指南将 Ray 列为可选分布式执行器。"
+            "en": "The official document parallelism_scaling.md states: “The default distributed runtimes are [Ray](https://github.com/ray-project/ray) for multi-node inference and native Python `multiprocessing` for single-node inference. You can override the defaults by setting `distributed_executor_backend` in the `LLM` class or `--distributed-executor-backend` in the API server. Use `mp` for `multiprocessing` or `ray` for Ray.”",
+            "zh": "官方文档 parallelism_scaling.md原文：“The default distributed runtimes are [Ray](https://github.com/ray-project/ray) for multi-node inference and native Python `multiprocessing` for single-node inference. You can override the defaults by setting `distributed_executor_backend` in the `LLM` class or `--distributed-executor-backend` in the API server. Use `mp` for `multiprocessing` or `ray` for Ray.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37918,10 +37902,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/docs/faq#integration-with-other-open-source-tools",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/docs/faq/faq.md#L45",
           "summary": {
-            "en": "HAMi documents its volcano-vgpu-device-plugin integration with Volcano.",
-            "zh": "HAMi 文档记录 volcano-vgpu-device-plugin 与 Volcano 的集成。"
+            "en": "The official document faq.md states: “HAMi's built-in two-level priority is for runtime preemption on a single GPU (e.g., an urgent task pausing a less critical one on the same card). For scheduling a queue of jobs based on multiple user-defined priorities, integrate HAMi with a scheduler like **Volcano**, which supports multi-level queue priorities for job allocation and preemption.”",
+            "zh": "官方文档 faq.md原文：“HAMi's built-in two-level priority is for runtime preemption on a single GPU (e.g., an urgent task pausing a less critical one on the same card). For scheduling a queue of jobs based on multiple user-defined priorities, integrate HAMi with a scheduler like **Volcano**, which supports multi-level queue priorities for job allocation and preemption.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37943,10 +37927,10 @@
       },
       "evidence": [
         {
-          "url": "https://project-hami.io/tutorials/labs/volcano-vgpu-gang-queue",
+          "url": "https://github.com/Project-HAMi/website/blob/61d2f3f688c3792f6076265602dd63cf00932dac/docs/developers/hami-core-design.md#L5",
           "summary": {
-            "en": "HAMi-core applies container memory and compute settings in the Volcano vGPU path.",
-            "zh": "HAMi-core 在 Volcano vGPU 路径中执行容器显存与计算配置。"
+            "en": "The official document hami-core-design.md states: “HAMi-core is a hook library designed for the CUDA environment. It functions as an in-container GPU resource controller and has been adopted by projects like [HAMi](https://github.com/Project-HAMi/HAMi) and [Volcano](https://github.com/volcano-sh/devices).”",
+            "zh": "官方文档 hami-core-design.md原文：“HAMi-core is a hook library designed for the CUDA environment. It functions as an in-container GPU resource controller and has been adopted by projects like [HAMi](https://github.com/Project-HAMi/HAMi) and [Volcano](https://github.com/volcano-sh/devices).”"
           },
           "verifiedOn": "2026-12-04"
         }
