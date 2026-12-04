@@ -90,6 +90,7 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         const neighbor = ecosystem.locator('[data-node]:visible [data-recenter]').first();
         const target = await neighbor.getAttribute('data-recenter');
         await neighbor.click();
+        await ecosystem.locator(`.eco-view[data-center="${target}"]`).waitFor({state:'visible'});
         assert.equal(await ecosystem.locator('.eco-view').getAttribute('data-center'), target);
         assert.equal(await ecosystem.locator('.eco-identity > a').getAttribute('href'), `${prefix}/projects/${target}/`);
         const heading = ecosystem.locator('#ecosystem-title');
@@ -115,9 +116,11 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
   }
 
   for (const prefix of ['', '/zh']) {
-    await page.goto(`${baseURL}${prefix}/projects/ollama/`);
-    assert.equal(await page.locator('[data-project-tabs]').count(), 0);
-    assert.ok((await page.locator('.ecosystem-sidebar').innerText()).match(/not been curated|尚未整理/));
+    const uncurated = `${baseURL}${prefix}/projects/alook/`;
+    await page.goto(uncurated);
+    assert.equal(await page.locator('#tab-overview').getAttribute('aria-selected'), 'true');
+    await page.locator('#tab-ecosystem').click();
+    assert.ok((await page.locator('.eco-empty').innerText()).match(/not been curated|尚未整理/));
   }
   const noJs = await page.context().browser().newContext({ javaScriptEnabled: false });
   const fallback = await noJs.newPage();

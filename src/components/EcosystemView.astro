@@ -21,7 +21,7 @@ const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label
       <div class="eco-hub"><img src={center.logo} alt="" width="48" height="48" /><strong>{center.name}</strong><small>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</small></div>
       {edges.map((edge,i) => { const node=nodes[edge.neighbor]; return (
         <div class="eco-node" data-orientation={edge.orientation} data-node={edge.id} data-index={i} hidden={i>=DEFAULT_NEIGHBORS}>
-          <button class="eco-node-main" data-recenter={node.id} title={`${copy.center}: ${node.name}`} aria-label={`${copy.center}: ${node.name}`}><img src={node.logo} alt="" width="30" height="30" /><strong>{node.name}</strong></button>
+          <button class="eco-node-main" data-recenter={node.id} data-center-url={node.href} title={`${copy.center}: ${node.name}`} aria-label={`${copy.center}: ${node.name}`}><img src={node.logo} alt="" width="30" height="30" /><strong>{node.name}</strong></button>
           <button class="eco-edge-key" data-evidence={edge.id} aria-label={`${copy.evidence}: ${center.name}, ${node.name}`}>{i+1}</button>
         </div>
       ); })}
@@ -35,7 +35,7 @@ const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label
         <div class="eco-card-grid">
           {group.edges.map(edge=>{ const node=nodes[edge.neighbor];const index=edges.findIndex(e=>e.id===edge.id);return (
             <article class="eco-card" data-type={group.type} data-relation-type={group.label} data-card={edge.id} data-index={index}>
-              <div class="eco-card-head"><span class="eco-number">{index+1}</span><img src={node.logo} alt="" width="32" height="32"/><a href={node.href}>{node.name}</a><button data-recenter={node.id} title={copy.center} aria-label={`${copy.center}: ${node.name}`}>◎</button></div>
+              <div class="eco-card-head"><span class="eco-number">{index+1}</span><img src={node.logo} alt="" width="32" height="32"/><a href={node.href}>{node.name}</a><button data-recenter={node.id} data-center-url={node.href} title={copy.center} aria-label={`${copy.center}: ${node.name}`}>◎</button></div>
               <p class="eco-direction" data-edge-label>{nodes[edge.source].name} {edge.direction==='directed'?'→':'↔'} {nodes[edge.target].name}</p>
               <p class="eco-purpose" data-edge-purpose>{edge.purpose[lang]}</p>
               <details data-proof={edge.id}>

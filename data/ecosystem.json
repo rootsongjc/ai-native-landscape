@@ -24,6 +24,46 @@
     "distributed": {
       "en": "Distributed execution",
       "zh": "分布式执行"
+    },
+    "agent-framework": {
+      "en": "Agent frameworks",
+      "zh": "智能体框架"
+    },
+    "vector-store": {
+      "en": "Vector stores",
+      "zh": "向量存储"
+    },
+    "gateway": {
+      "en": "Model gateways",
+      "zh": "模型网关"
+    },
+    "application": {
+      "en": "AI applications",
+      "zh": "AI 应用"
+    },
+    "ingestion": {
+      "en": "Data ingestion",
+      "zh": "数据接入"
+    },
+    "observability": {
+      "en": "Observability & evaluation",
+      "zh": "可观测性与评估"
+    },
+    "memory": {
+      "en": "Agent memory",
+      "zh": "智能体记忆"
+    },
+    "training": {
+      "en": "Model training",
+      "zh": "模型训练"
+    },
+    "cache": {
+      "en": "Inference caching",
+      "zh": "推理缓存"
+    },
+    "coding-tools": {
+      "en": "Coding assistants",
+      "zh": "编码助手"
     }
   },
   "projects": {
@@ -65,6 +105,127 @@
     ],
     "nvidia-gpu-operator": [
       "infrastructure"
+    ],
+    "langchain": [
+      "agent-framework"
+    ],
+    "langgraph": [
+      "agent-framework"
+    ],
+    "llama-index": [
+      "agent-framework"
+    ],
+    "haystack": [
+      "agent-framework"
+    ],
+    "chroma": [
+      "vector-store"
+    ],
+    "qdrant": [
+      "vector-store"
+    ],
+    "milvus": [
+      "vector-store"
+    ],
+    "weaviate": [
+      "vector-store"
+    ],
+    "pgvector": [
+      "vector-store"
+    ],
+    "faiss": [
+      "vector-store"
+    ],
+    "lancedb": [
+      "vector-store"
+    ],
+    "valkey": [
+      "vector-store"
+    ],
+    "litellm": [
+      "gateway"
+    ],
+    "dify": [
+      "application"
+    ],
+    "open-webui": [
+      "application"
+    ],
+    "ragflow": [
+      "application"
+    ],
+    "docling": [
+      "ingestion"
+    ],
+    "firecrawl": [
+      "ingestion"
+    ],
+    "langfuse": [
+      "observability"
+    ],
+    "opik": [
+      "observability"
+    ],
+    "ragas": [
+      "observability"
+    ],
+    "phoenix": [
+      "observability"
+    ],
+    "mem0": [
+      "memory"
+    ],
+    "cognee": [
+      "memory"
+    ],
+    "transformers": [
+      "training",
+      "engine"
+    ],
+    "peft": [
+      "training"
+    ],
+    "deepspeed": [
+      "training"
+    ],
+    "trl": [
+      "training"
+    ],
+    "lmcache": [
+      "cache"
+    ],
+    "ollama": [
+      "engine"
+    ],
+    "llama-cpp": [
+      "engine"
+    ],
+    "llamafile": [
+      "engine"
+    ],
+    "triton-inference-server": [
+      "engine"
+    ],
+    "infinity": [
+      "engine"
+    ],
+    "kuberay": [
+      "platform"
+    ],
+    "aider": [
+      "coding-tools"
+    ],
+    "continue": [
+      "coding-tools"
+    ],
+    "opencode": [
+      "coding-tools"
+    ],
+    "openclaw": [
+      "agent-framework"
+    ],
+    "langchain4j": [
+      "agent-framework"
     ]
   },
   "relationships": [
@@ -496,6 +657,1556 @@
           "summary": {
             "en": "Koordinator deploys HAMi-core on nodes for GPU isolation.",
             "zh": "Koordinator 在节点部署 HAMi-core 以隔离 GPU。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-chroma",
+      "source": "langchain",
+      "target": "chroma",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using Chroma",
+        "zh": "通过 Chroma 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists langchain-chroma for Chroma.",
+            "zh": "LangChain Python 向量存储指南列出了用于 Chroma 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-qdrant",
+      "source": "langchain",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using Qdrant",
+        "zh": "通过 Qdrant 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists langchain-qdrant for Qdrant.",
+            "zh": "LangChain Python 向量存储指南列出了用于 Qdrant 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-milvus",
+      "source": "langchain",
+      "target": "milvus",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using Milvus",
+        "zh": "通过 Milvus 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists langchain-milvus for Milvus.",
+            "zh": "LangChain Python 向量存储指南列出了用于 Milvus 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-weaviate",
+      "source": "langchain",
+      "target": "weaviate",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using Weaviate",
+        "zh": "通过 Weaviate 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists langchain-weaviate for Weaviate.",
+            "zh": "LangChain Python 向量存储指南列出了用于 Weaviate 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-pgvector",
+      "source": "langchain",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using pgvector",
+        "zh": "通过 pgvector 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists langchain-postgres for pgvector.",
+            "zh": "LangChain Python 向量存储指南列出了用于 pgvector 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-valkey",
+      "source": "langchain",
+      "target": "valkey",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store and retrieve embeddings using Valkey",
+        "zh": "通过 Valkey 存储和检索向量"
+      },
+      "conditions": {
+        "en": "Applies when the vector store adapter is installed and configured.",
+        "zh": "适用于安装并配置相应向量存储适配器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+          "summary": {
+            "en": "The LangChain Python vector store guide lists the Valkey vector store adapter for Valkey.",
+            "zh": "LangChain Python 向量存储指南列出了用于 Valkey 的适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-ollama",
+      "source": "langchain",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Call local chat models via Ollama",
+        "zh": "通过 Ollama 调用本地对话模型"
+      },
+      "conditions": {
+        "en": "Requires the Ollama integration and a running Ollama instance.",
+        "zh": "需安装 Ollama 集成并运行 Ollama 实例。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/integrations/chat",
+          "summary": {
+            "en": "The chat model table names ChatOllama as an integration.",
+            "zh": "对话模型集成表列出了 ChatOllama。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain-langgraph",
+      "source": "langchain",
+      "target": "langgraph",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LangChain agents with LangGraph primitives",
+        "zh": "使用 LangGraph 原语运行 LangChain 智能体"
+      },
+      "conditions": {
+        "en": "Applies to LangChain agent implementations.",
+        "zh": "适用于 LangChain 的智能体实现。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/oss/python/learn",
+          "summary": {
+            "en": "The Learn guide says LangChain agents use LangGraph primitives.",
+            "zh": "学习指南说明 LangChain 智能体使用 LangGraph 原语。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-chroma",
+      "source": "haystack",
+      "target": "chroma",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Chroma as a Haystack document store",
+        "zh": "将 Chroma 用作 Haystack 文档存储"
+      },
+      "conditions": {
+        "en": "Requires the corresponding document store integration.",
+        "zh": "需安装对应的文档存储集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official integration directory lists a deepset-maintained Chroma document store.",
+            "zh": "官方集成目录列出了由 deepset 维护的 Chroma 文档存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-qdrant",
+      "source": "haystack",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Qdrant as a Haystack document store",
+        "zh": "将 Qdrant 用作 Haystack 文档存储"
+      },
+      "conditions": {
+        "en": "Requires the corresponding document store integration.",
+        "zh": "需安装对应的文档存储集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official integration directory lists a deepset-maintained Qdrant document store.",
+            "zh": "官方集成目录列出了由 deepset 维护的 Qdrant 文档存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-faiss",
+      "source": "haystack",
+      "target": "faiss",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use FAISS as a Haystack document store",
+        "zh": "将 FAISS 用作 Haystack 文档存储"
+      },
+      "conditions": {
+        "en": "Requires the corresponding document store integration.",
+        "zh": "需安装对应的文档存储集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official integration directory lists a deepset-maintained FAISS document store.",
+            "zh": "官方集成目录列出了由 deepset 维护的 FAISS 文档存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-pgvector",
+      "source": "haystack",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use pgvector as a Haystack document store",
+        "zh": "将 pgvector 用作 Haystack 文档存储"
+      },
+      "conditions": {
+        "en": "Requires the corresponding document store integration.",
+        "zh": "需安装对应的文档存储集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official integration directory lists a deepset-maintained pgvector document store.",
+            "zh": "官方集成目录列出了由 deepset 维护的 pgvector 文档存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-milvus",
+      "source": "haystack",
+      "target": "milvus",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Store Haystack documents in Milvus",
+        "zh": "将 Haystack 文档存入 Milvus"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory documents a Milvus-backed document store.",
+            "zh": "官方目录列出了基于 Milvus 的文档存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-lancedb",
+      "source": "haystack",
+      "target": "lancedb",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Store Haystack documents in LanceDB",
+        "zh": "将 Haystack 文档存入 LanceDB"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory documents a LanceDB-backed DocumentStore.",
+            "zh": "官方目录列出了基于 LanceDB 的 DocumentStore。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-ray",
+      "source": "haystack",
+      "target": "ray",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Run Haystack pipelines across Ray workers",
+        "zh": "通过 Ray 分布式运行 Haystack 流水线"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory documents a Ray integration for distributed pipelines.",
+            "zh": "官方目录记录了通过 Ray 分布式运行流水线的集成。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-ragas",
+      "source": "haystack",
+      "target": "ragas",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Evaluate Haystack pipelines using Ragas",
+        "zh": "用 Ragas 评估 Haystack 流水线"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory links an integration for Ragas evaluation metrics.",
+            "zh": "官方目录链接了使用 Ragas 评估指标的集成。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-opik",
+      "source": "haystack",
+      "target": "opik",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Trace and evaluate Haystack pipelines in Opik",
+        "zh": "通过 Opik 追踪和评估 Haystack 流水线"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory describes Opik trace and evaluation support.",
+            "zh": "官方目录记录了 Opik 的追踪与评估支持。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-phoenix",
+      "source": "haystack",
+      "target": "phoenix",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Trace Haystack pipelines in Arize Phoenix",
+        "zh": "通过 Arize Phoenix 追踪 Haystack 流水线"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory lists Arize Phoenix pipeline tracing.",
+            "zh": "官方目录列出了使用 Arize Phoenix 追踪流水线的方案。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-ollama",
+      "source": "haystack",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run local models through Ollama",
+        "zh": "通过 Ollama 运行本地模型"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory lists the maintained Ollama model provider.",
+            "zh": "官方目录列出了维护中的 Ollama 模型提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-llamafile",
+      "source": "haystack",
+      "target": "llamafile",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate text with locally served llamafile models",
+        "zh": "使用 llamafile 本地模型生成文本"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The official directory lists the maintained llamafile model provider.",
+            "zh": "官方目录列出了维护中的 llamafile 模型提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-transformers",
+      "source": "haystack",
+      "target": "transformers",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Transformers models locally in Haystack",
+        "zh": "在 Haystack 中本地运行 Transformers 模型"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory lists a maintained local Hugging Face Transformers integration.",
+            "zh": "官方目录列出了维护中的 Hugging Face Transformers 本地集成。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-docling",
+      "source": "haystack",
+      "target": "docling",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Parse and chunk documents with local Docling",
+        "zh": "通过本地 Docling 解析并分块文档"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory lists the maintained local Docling integration.",
+            "zh": "官方目录列出了维护中的本地 Docling 集成。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-firecrawl",
+      "source": "haystack",
+      "target": "firecrawl",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import crawled and extracted web content",
+        "zh": "导入抓取和提取的网页内容"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory lists a maintained Firecrawl data ingestion component.",
+            "zh": "官方目录列出了维护中的 Firecrawl 数据接入组件。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-mem0",
+      "source": "haystack",
+      "target": "mem0",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Retain user-specific memory in Haystack pipelines",
+        "zh": "为 Haystack 流水线保留用户记忆"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory lists Mem0 as a maintained memory store.",
+            "zh": "官方目录列出了维护中的 Mem0 记忆存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-cognee",
+      "source": "haystack",
+      "target": "cognee",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add knowledge-graph-backed memory to Haystack agents",
+        "zh": "为 Haystack 智能体接入知识图谱记忆"
+      },
+      "conditions": {
+        "en": "Applies to the component and setup in the linked integration entry.",
+        "zh": "适用于所链接集成条目中的组件及配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory lists Cognee as a maintained memory store.",
+            "zh": "官方目录列出了维护中的 Cognee 记忆存储。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "haystack-open-webui",
+      "source": "haystack",
+      "target": "open-webui",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Use Open WebUI as a chat frontend for Haystack",
+        "zh": "用 Open WebUI 作为 Haystack 聊天前端"
+      },
+      "conditions": {
+        "en": "Requires serving the Haystack app through Hayhooks.",
+        "zh": "需通过 Hayhooks 提供 Haystack 应用服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://haystack.deepset.ai/integrations",
+          "summary": {
+            "en": "The directory documents the Open WebUI chat frontend through Hayhooks.",
+            "zh": "官方目录记录了通过 Hayhooks 接入 Open WebUI 的聊天前端。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-webui-ollama",
+      "source": "open-webui",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect Ollama as a model provider",
+        "zh": "配置 Ollama 作为模型提供方"
+      },
+      "conditions": {
+        "en": "Requires an accessible running model server and a configured connection.",
+        "zh": "需运行可访问的模型服务并配置连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
+          "summary": {
+            "en": "Open WebUI provides a connection guide specifically for Ollama.",
+            "zh": "Open WebUI 为 Ollama 提供了专门的连接指南。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-webui-vllm",
+      "source": "open-webui",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect vLLM as a model provider",
+        "zh": "配置 vLLM 作为模型提供方"
+      },
+      "conditions": {
+        "en": "Requires an accessible running model server and a configured connection.",
+        "zh": "需运行可访问的模型服务并配置连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-vllm/",
+          "summary": {
+            "en": "Open WebUI provides a connection guide specifically for vLLM.",
+            "zh": "Open WebUI 为 vLLM 提供了专门的连接指南。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-webui-llama-cpp",
+      "source": "open-webui",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect llama.cpp as a model provider",
+        "zh": "配置 llama.cpp 作为模型提供方"
+      },
+      "conditions": {
+        "en": "Requires an accessible running model server and a configured connection.",
+        "zh": "需运行可访问的模型服务并配置连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-llama-cpp/",
+          "summary": {
+            "en": "Open WebUI provides a connection guide specifically for llama.cpp.",
+            "zh": "Open WebUI 为 llama.cpp 提供了专门的连接指南。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-webui-docling",
+      "source": "open-webui",
+      "target": "docling",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Extract uploaded documents for retrieval",
+        "zh": "提取上传文档内容以供检索"
+      },
+      "conditions": {
+        "en": "Select the Docling extraction engine and configure Docling Serve.",
+        "zh": "选择 Docling 提取引擎并配置 Docling Serve。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openwebui.com/features/chat-conversations/rag/document-extraction/docling/",
+          "summary": {
+            "en": "The extraction guide specifies how to connect Open WebUI to Docling Serve.",
+            "zh": "文档提取指南说明了如何从 Open WebUI 连接 Docling Serve。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-ollama",
+      "source": "litellm",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to Ollama",
+        "zh": "将模型请求路由至 Ollama"
+      },
+      "conditions": {
+        "en": "Configure the listed provider and a reachable server. Request types depend on the provider.",
+        "zh": "需配置对应提供方和可访问的服务地址。支持的请求类型因提供方而异。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The official provider directory lists Ollama under self-hosted and local providers.",
+            "zh": "官方提供方目录将 Ollama 列为自托管或本地提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-vllm",
+      "source": "litellm",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to vLLM",
+        "zh": "将模型请求路由至 vLLM"
+      },
+      "conditions": {
+        "en": "Configure the listed provider and a reachable server. Request types depend on the provider.",
+        "zh": "需配置对应提供方和可访问的服务地址。支持的请求类型因提供方而异。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The official provider directory lists vLLM under self-hosted and local providers.",
+            "zh": "官方提供方目录将 vLLM 列为自托管或本地提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-llamafile",
+      "source": "litellm",
+      "target": "llamafile",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to llamafile",
+        "zh": "将模型请求路由至 llamafile"
+      },
+      "conditions": {
+        "en": "Configure the listed provider and a reachable server. Request types depend on the provider.",
+        "zh": "需配置对应提供方和可访问的服务地址。支持的请求类型因提供方而异。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The official provider directory lists llamafile under self-hosted and local providers.",
+            "zh": "官方提供方目录将 llamafile 列为自托管或本地提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-triton-inference-server",
+      "source": "litellm",
+      "target": "triton-inference-server",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to NVIDIA Triton Inference Server",
+        "zh": "将模型请求路由至 NVIDIA Triton Inference Server"
+      },
+      "conditions": {
+        "en": "Configure the listed provider and a reachable server. Request types depend on the provider.",
+        "zh": "需配置对应提供方和可访问的服务地址。支持的请求类型因提供方而异。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The official provider directory lists NVIDIA Triton Inference Server under self-hosted and local providers.",
+            "zh": "官方提供方目录将 NVIDIA Triton Inference Server 列为自托管或本地提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-infinity",
+      "source": "litellm",
+      "target": "infinity",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to Infinity",
+        "zh": "将模型请求路由至 Infinity"
+      },
+      "conditions": {
+        "en": "Configure the listed provider and a reachable server. Request types depend on the provider.",
+        "zh": "需配置对应提供方和可访问的服务地址。支持的请求类型因提供方而异。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The official provider directory lists Infinity under self-hosted and local providers.",
+            "zh": "官方提供方目录将 Infinity 列为自托管或本地提供方。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-milvus",
+      "source": "litellm",
+      "target": "milvus",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Expose Milvus through the vector-store API",
+        "zh": "通过向量存储 API 接入 Milvus"
+      },
+      "conditions": {
+        "en": "Configure the corresponding vector-store backend.",
+        "zh": "需配置对应的向量存储后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The provider directory explicitly lists Milvus under vector stores.",
+            "zh": "官方提供方目录在向量存储一栏明确列出了 Milvus。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-valkey",
+      "source": "litellm",
+      "target": "valkey",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Expose Valkey through the vector-store API",
+        "zh": "通过向量存储 API 接入 Valkey"
+      },
+      "conditions": {
+        "en": "Configure the corresponding vector-store backend.",
+        "zh": "需配置对应的向量存储后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The provider directory explicitly lists Valkey under vector stores.",
+            "zh": "官方提供方目录在向量存储一栏明确列出了 Valkey。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-ragflow",
+      "source": "litellm",
+      "target": "ragflow",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Expose RAGFlow through the vector-store API",
+        "zh": "通过向量存储 API 接入 RAGFlow"
+      },
+      "conditions": {
+        "en": "Configure the corresponding vector-store backend.",
+        "zh": "需配置对应的向量存储后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The provider directory explicitly lists RAGFlow under vector stores.",
+            "zh": "官方提供方目录在向量存储一栏明确列出了 RAGFlow。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-langgraph",
+      "source": "litellm",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route chat requests to a LangGraph agent deployment",
+        "zh": "将对话请求路由到 LangGraph 智能体部署"
+      },
+      "conditions": {
+        "en": "Requires configuring LangGraph as an agent provider.",
+        "zh": "需将 LangGraph 配置为智能体提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/providers",
+          "summary": {
+            "en": "The provider directory lists LangGraph under agent providers.",
+            "zh": "官方目录在智能体提供方一栏列出了 LangGraph。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-langfuse",
+      "source": "litellm",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send LiteLLM Proxy request traces to Langfuse",
+        "zh": "将 LiteLLM Proxy 请求追踪发送至 Langfuse"
+      },
+      "conditions": {
+        "en": "Enable the documented callback and configure Langfuse credentials.",
+        "zh": "启用文档列出的回调并配置 Langfuse 凭据。"
+      },
+      "evidence": [
+        {
+          "url": "https://langfuse.com/integrations/gateways/litellm",
+          "summary": {
+            "en": "The official guide shows the langfuse_otel callback and proxy setup.",
+            "zh": "官方指南给出了 langfuse_otel 回调和代理配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langfuse-langchain",
+      "source": "langfuse",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Capture LangChain execution traces",
+        "zh": "采集 LangChain 执行追踪"
+      },
+      "conditions": {
+        "en": "Use the Langfuse Python callback handler with the framework.",
+        "zh": "需在对应框架中配置 Langfuse Python 回调处理器。"
+      },
+      "evidence": [
+        {
+          "url": "https://langfuse.com/integrations/frameworks/langchain",
+          "summary": {
+            "en": "The Langfuse guide explicitly covers tracing LangChain through callbacks.",
+            "zh": "Langfuse 指南明确说明如何通过回调追踪 LangChain。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langfuse-langgraph",
+      "source": "langfuse",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Capture LangGraph execution traces",
+        "zh": "采集 LangGraph 执行追踪"
+      },
+      "conditions": {
+        "en": "Use the Langfuse Python callback handler with the framework.",
+        "zh": "需在对应框架中配置 Langfuse Python 回调处理器。"
+      },
+      "evidence": [
+        {
+          "url": "https://langfuse.com/integrations/frameworks/langchain",
+          "summary": {
+            "en": "The Langfuse guide explicitly covers tracing LangGraph through callbacks.",
+            "zh": "Langfuse 指南明确说明如何通过回调追踪 LangGraph。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langfuse-llama-index",
+      "source": "langfuse",
+      "target": "llama-index",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Observe LlamaIndex operations in Langfuse",
+        "zh": "在 Langfuse 中观察 LlamaIndex 操作"
+      },
+      "conditions": {
+        "en": "The documented route uses third-party OpenTelemetry instrumentation.",
+        "zh": "文档方案使用第三方 OpenTelemetry 插桩。"
+      },
+      "evidence": [
+        {
+          "url": "https://langfuse.com/integrations/frameworks/llamaindex",
+          "summary": {
+            "en": "The guide configures LlamaIndex instrumentation to emit spans to Langfuse.",
+            "zh": "指南展示了如何配置 LlamaIndex 插桩并向 Langfuse 发送 span。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dify-qdrant",
+      "source": "dify",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Qdrant for knowledge-base vector storage",
+        "zh": "使用 Qdrant 存储知识库向量"
+      },
+      "conditions": {
+        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
+        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/main/docker/README.md",
+          "summary": {
+            "en": "The official Dify Docker configuration exposes the Qdrant backend and connection settings.",
+            "zh": "Dify 官方 Docker 配置提供了 Qdrant 后端及其连接设置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dify-weaviate",
+      "source": "dify",
+      "target": "weaviate",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Weaviate for knowledge-base vector storage",
+        "zh": "使用 Weaviate 存储知识库向量"
+      },
+      "conditions": {
+        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
+        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/main/docker/README.md",
+          "summary": {
+            "en": "The official Dify Docker configuration exposes the Weaviate backend and connection settings.",
+            "zh": "Dify 官方 Docker 配置提供了 Weaviate 后端及其连接设置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dify-milvus",
+      "source": "dify",
+      "target": "milvus",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Milvus for knowledge-base vector storage",
+        "zh": "使用 Milvus 存储知识库向量"
+      },
+      "conditions": {
+        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
+        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/main/docker/envs/core-services/shared.env.example",
+          "summary": {
+            "en": "The official Dify Docker configuration exposes the Milvus backend and connection settings.",
+            "zh": "Dify 官方 Docker 配置提供了 Milvus 后端及其连接设置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "dify-pgvector",
+      "source": "dify",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use pgvector for knowledge-base vector storage",
+        "zh": "使用 pgvector 存储知识库向量"
+      },
+      "conditions": {
+        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
+        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/main/docker/envs/core-services/shared.env.example",
+          "summary": {
+            "en": "The official Dify Docker configuration exposes the pgvector backend and connection settings.",
+            "zh": "Dify 官方 Docker 配置提供了 pgvector 后端及其连接设置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vllm-ray",
+      "source": "vllm",
+      "target": "ray",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Distribute vLLM execution across Ray workers",
+        "zh": "通过 Ray 工作节点分布式运行 vLLM"
+      },
+      "conditions": {
+        "en": "Applies when the Ray executor is selected. Other execution backends exist.",
+        "zh": "仅适用于选择 Ray 执行器的场景。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/",
+          "summary": {
+            "en": "The scaling guide names Ray as an optional distributed executor.",
+            "zh": "扩展指南将 Ray 列为可选分布式执行器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vllm-lmcache",
+      "source": "vllm",
+      "target": "lmcache",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Offload or share the inference KV cache",
+        "zh": "卸载或共享推理 KV 缓存"
+      },
+      "conditions": {
+        "en": "Applies to vLLM v1 with a documented LMCache connector.",
+        "zh": "适用于配置了文档所列 LMCache 连接器的 vLLM v1。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.vllm.ai/en/v0.34.0/examples/disaggregated/lmcache/",
+          "summary": {
+            "en": "The examples show in-process and standalone-server LMCache connectors.",
+            "zh": "官方示例展示了进程内和独立服务两种 LMCache 连接器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kuberay-ray",
+      "source": "kuberay",
+      "target": "ray",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy and manage Ray clusters on Kubernetes",
+        "zh": "在 Kubernetes 上部署和管理 Ray 集群"
+      },
+      "conditions": {
+        "en": "Requires a Kubernetes cluster and the KubeRay operator.",
+        "zh": "需运行 Kubernetes 集群和 KubeRay operator。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.ray.io/en/latest/cluster/kubernetes/index.html",
+          "summary": {
+            "en": "Ray documentation describes the KubeRay operator and its Ray workload resources.",
+            "zh": "Ray 文档介绍了 KubeRay operator 及其 Ray 工作负载资源。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "transformers-peft",
+      "source": "transformers",
+      "target": "peft",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Load and train parameter-efficient adapters",
+        "zh": "加载和训练参数高效微调适配器"
+      },
+      "conditions": {
+        "en": "The documented integration requires PEFT 0.20.0 or later and covers non-prompt-learning adapters.",
+        "zh": "文档所列集成需要 PEFT 0.20.0 或更新版本，适用于非提示学习型适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/transformers/peft",
+          "summary": {
+            "en": "Transformers documents PeftAdapterMixin for loading, switching and training adapters.",
+            "zh": "Transformers 文档说明了通过 PeftAdapterMixin 加载、切换和训练适配器。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "transformers-deepspeed",
+      "source": "transformers",
+      "target": "deepspeed",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Enable DeepSpeed distributed training in Trainer",
+        "zh": "在 Trainer 中启用 DeepSpeed 分布式训练"
+      },
+      "conditions": {
+        "en": "Requires an optional DeepSpeed configuration in TrainingArguments.",
+        "zh": "需在 TrainingArguments 中启用可选的 DeepSpeed 配置。"
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/transformers/en/main_classes/trainer",
+          "summary": {
+            "en": "The Trainer reference specifies the deepspeed configuration option.",
+            "zh": "Trainer 参考说明列出了 deepspeed 配置项。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "peft-deepspeed",
+      "source": "peft",
+      "target": "deepspeed",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Combine LoRA fine-tuning with DeepSpeed",
+        "zh": "将 LoRA 微调与 DeepSpeed 配合使用"
+      },
+      "conditions": {
+        "en": "The guide uses Accelerate and documents compatibility by ZeRO stage.",
+        "zh": "指南使用 Accelerate，并按 ZeRO 阶段说明兼容条件。"
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/peft/accelerate/deepspeed",
+          "summary": {
+            "en": "The PEFT guide shows DeepSpeed configurations for adapter fine-tuning.",
+            "zh": "PEFT 指南给出了使用 DeepSpeed 进行适配器微调的配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "trl-peft",
+      "source": "trl",
+      "target": "peft",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Fine-tune with QLoRA using TRL SFTTrainer",
+        "zh": "通过 TRL SFTTrainer 使用 QLoRA 微调"
+      },
+      "conditions": {
+        "en": "Applies to the SFT example using PEFT, bitsandbytes and Accelerate.",
+        "zh": "适用于结合 PEFT、bitsandbytes 和 Accelerate 的 SFT 示例。"
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/peft/accelerate/deepspeed",
+          "summary": {
+            "en": "The guide describes validating QLoRA and PEFT with official TRL SFT scripts.",
+            "zh": "指南说明使用 TRL 官方 SFT 脚本验证 QLoRA 和 PEFT。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "aider-ollama",
+      "source": "aider",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Configure the ollama_chat model provider and an Ollama API endpoint.",
+        "zh": "配置ollama_chat 模型提供方和 Ollama API 地址。"
+      },
+      "evidence": [
+        {
+          "url": "https://aider.chat/docs/llms/ollama.html",
+          "summary": {
+            "en": "The official Aider guide documents a dedicated Ollama setup.",
+            "zh": "Aider 官方指南介绍了专门的 Ollama 配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "continue-ollama",
+      "source": "continue",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Configure provider: ollama and a configured model.",
+        "zh": "配置provider: ollama 和相应模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.continue.dev/customize/model-providers/top-level/ollama",
+          "summary": {
+            "en": "The official Continue guide documents a dedicated Ollama setup.",
+            "zh": "Continue 官方指南介绍了专门的 Ollama 配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "opencode-ollama",
+      "source": "opencode",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Configure the discovered ollama provider or a custom Ollama endpoint.",
+        "zh": "配置自动发现的 ollama 提供方，或自定义 Ollama 地址。"
+      },
+      "evidence": [
+        {
+          "url": "https://opencode.ai/docs/models/",
+          "summary": {
+            "en": "The official OpenCode guide documents a dedicated Ollama setup.",
+            "zh": "OpenCode 官方指南介绍了专门的 Ollama 配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-ollama",
+      "source": "openclaw",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Configure the native Ollama API for a local or network deployment.",
+        "zh": "配置本地或网络部署的原生 Ollama API。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openclaw.ai/providers/ollama",
+          "summary": {
+            "en": "The official OpenClaw guide documents a dedicated Ollama setup.",
+            "zh": "OpenClaw 官方指南介绍了专门的 Ollama 配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "langchain4j-ollama",
+      "source": "langchain4j",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Configure the langchain4j-ollama module with a reachable Ollama endpoint.",
+        "zh": "配置langchain4j-ollama 模块和可访问的 Ollama 地址。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain4j.dev/integrations/language-models/ollama/",
+          "summary": {
+            "en": "The official LangChain4j guide documents a dedicated Ollama setup.",
+            "zh": "LangChain4j 官方指南介绍了专门的 Ollama 配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "opencode-vllm",
+      "source": "opencode",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Discover and use models hosted by vLLM",
+        "zh": "发现并使用 vLLM 托管的模型"
+      },
+      "conditions": {
+        "en": "Requires a running vLLM endpoint. Discovered models start with tool support disabled.",
+        "zh": "需运行 vLLM 服务。自动发现的模型默认禁用工具调用。"
+      },
+      "evidence": [
+        {
+          "url": "https://opencode.ai/docs/providers",
+          "summary": {
+            "en": "OpenCode documents built-in health checks and model discovery for vLLM.",
+            "zh": "OpenCode 文档说明了内置的 vLLM 健康检查和模型发现。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-vllm",
+      "source": "openclaw",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use vLLM as a self-hosted model provider",
+        "zh": "将 vLLM 用作自托管模型提供方"
+      },
+      "conditions": {
+        "en": "Enable and configure the bundled provider for the corresponding server.",
+        "zh": "启用并配置捆绑的提供方插件以连接对应服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openclaw.ai/concepts/model-providers/custom-providers",
+          "summary": {
+            "en": "The OpenClaw guide names a bundled vLLM provider plugin.",
+            "zh": "OpenClaw 指南列出了捆绑的 vLLM 提供方插件。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-sglang",
+      "source": "openclaw",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use SGLang as a self-hosted model provider",
+        "zh": "将 SGLang 用作自托管模型提供方"
+      },
+      "conditions": {
+        "en": "Enable and configure the bundled provider for the corresponding server.",
+        "zh": "启用并配置捆绑的提供方插件以连接对应服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.openclaw.ai/concepts/model-providers/custom-providers",
+          "summary": {
+            "en": "The OpenClaw guide names a bundled SGLang provider plugin.",
+            "zh": "OpenClaw 指南列出了捆绑的 SGLang 提供方插件。"
           },
           "verifiedOn": "2026-12-04"
         }

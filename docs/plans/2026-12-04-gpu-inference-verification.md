@@ -38,13 +38,13 @@ await browser.close();
 | GPUWorks | Chinese | 1440×1050 | Passed | [Desktop](screenshots/gpuworks-zh-desktop.png) |
 | GPUWorks | Chinese | 390×1050 | Passed | [Mobile](screenshots/gpuworks-zh-mobile.png) |
 
-Each case verifies the selected overview, combined health and facts placement and the keyboard-operated four-dimension disclosure, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Ollama was checked in both languages for its uncurated state. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
+Each case verifies the selected overview, combined health and facts placement and the keyboard-operated four-dimension disclosure, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Alook was checked in both languages for its uncurated ecosystem tab. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
 
 Chinese ecosystem screenshots show the [desktop graph](screenshots/hami-zh-ecosystem-desktop.png) and [mobile list](screenshots/hami-zh-ecosystem-mobile.png).
 
 ## Scope and remaining limits
 
-This is a curated pilot, not automatic relationship discovery or a claim of exhaustive ecosystem coverage. Official source review does not replace running the GPU combinations on hardware. Avatar URLs remain external GitHub resources. Mobile diagrams intentionally scroll inside their own container; cards are the primary mobile representation. Recenterable pilot views are rendered into inert templates for a small fixed dataset; revisit payload strategy before substantially expanding the graph. No runtime graph dependency, production deployment or merge is included.
+This is a curated pilot, not automatic relationship discovery or a claim of exhaustive ecosystem coverage. Official source review does not replace running the GPU combinations on hardware. Avatar URLs remain external GitHub resources. Mobile diagrams intentionally scroll inside their own container; cards are the primary mobile representation. After the expansion, the first view renders only the current project's direct relations. Recenter fetches the selected project's view on demand. No runtime graph dependency, production deployment or merge is included.
 
 The task-level `@RTK.md` reference was not present in this worktree or the checked ancestor/config locations. Repository AGENTS.md and the required codebase-memory workflow were followed; excluded scripts were inspected through source fallback.
 

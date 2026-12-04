@@ -125,10 +125,10 @@ const relatedProjects = allProjects
         </div>
       </section>
 
-      {hasEcosystem && <nav class="project-tabs" aria-label={zh ? '项目详情' : 'Project details'} data-project-tabs>
+      <nav class="project-tabs" aria-label={zh ? '项目详情' : 'Project details'} data-project-tabs>
         <a href="#overview" id="tab-overview" data-project-tab="overview">{zh ? '项目概览' : 'Overview'}</a>
         <a href="#ecosystem" id="tab-ecosystem" data-project-tab="ecosystem">{zh ? '项目生态' : 'Ecosystem'}</a>
-      </nav>}
+      </nav>
       <article class="content-card" id="overview" aria-label={zh ? '项目介绍' : 'About this project'}>
         <div class="content-body markdown" set:html={html} />
 
@@ -289,9 +289,9 @@ const relatedProjects = allProjects
         </div>
       </div>
 
-      {hasEcosystem && <div class="ecosystem-panel" id="ecosystem-panel">
+      <div class="ecosystem-panel" id="ecosystem-panel">
         <ProjectEcosystem project={project} allProjects={allProjects} lang={lang} />
-      </div>}
+      </div>
 
       <aside class="detail-sidebar" aria-label={zh ? '项目参考信息' : 'Project reference'}>
         <section class="sidebar-card project-health" aria-labelledby="project-health-title">
@@ -1359,7 +1359,7 @@ const relatedProjects = allProjects
         if (focus && selected) tab.focus();
       }
       references.hidden = name !== 'overview';
-      evidence.hidden = name !== 'ecosystem';
+      if (evidence) evidence.hidden = name !== 'ecosystem';
     }
     function changeTab(name) {
       const hash = name === 'ecosystem' ? '#ecosystem' : '#overview';

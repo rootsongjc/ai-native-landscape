@@ -6,8 +6,11 @@ import { ecosystemCopy, RELATION_TYPES, relationshipsFor } from '../lib/ecosyste
 import EcosystemView from './EcosystemView.astro';
 const { project, allProjects, lang } = Astro.props;
 const copy = ecosystemCopy(lang);
-const hasRelations = relationshipsFor(data,project.slug).length > 0;
-const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projects[p.slug]).map(p=> {
+const edges = relationshipsFor(data, project.slug);
+const hasRelations = edges.length > 0;
+const nearbyIds = new Set([project.slug, ...edges.map(edge => edge.neighbor)]);
+const nearbyCapabilities = new Set([...nearbyIds].flatMap(id => data.projects[id] || []));
+const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.has(p.slug) && data.projects[p.slug]).map(p=> {
   const owner=p.repoSlug?.split('/')[0]?.toLowerCase();
   const avatar=avatars[owner];
   return [p.slug,{id:p.slug,name:p.name,href:localizedPath(`/projects/${p.slug}/`,lang),logo:avatar?`https://avatars.githubusercontent.com/u/${avatar}?s=96&v=4`:projectIconUrl(p),capabilities:data.projects[p.slug]}];
@@ -22,16 +25,15 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
       {Object.entries(RELATION_TYPES).map(([type, label]) => <button data-relation-filter={type} aria-pressed="false">{label[lang]}</button>)}
     </div>
     <nav class="eco-capabilities" aria-label={copy.capabilities}>
-      {Object.entries(data.capabilities).map(([id,label])=><button data-capability={id} data-current={data.projects[project.slug].includes(id)} aria-pressed="false" hidden>{label[lang]}</button>)}
+      {Object.entries(data.capabilities).filter(([id]) => nearbyCapabilities.has(id)).map(([id,label])=><button data-capability={id} data-current={data.projects[project.slug].includes(id)} aria-pressed="false" hidden>{label[lang]}</button>)}
     </nav>
     <div class="eco-browse" data-browse hidden>
-      {Object.values(nodes).map(node=><button data-recenter={node.id} data-layers={node.capabilities.join(' ')}><img src={node.logo} alt="" width="22" height="22" />{node.name}</button>)}
+      {Object.values(nodes).map(node=><button data-recenter={node.id} data-center-url={node.href} data-layers={node.capabilities.join(' ')}><img src={node.logo} alt="" width="22" height="22" />{node.name}</button>)}
     </div>
     <button class="eco-reset" data-reset data-recenter={project.slug} hidden>{copy.reset}</button>
     <div data-view><EcosystemView center={nodes[project.slug]} nodes={nodes} data={data} lang={lang} /></div>
     <div class="eco-legend" aria-label={lang==='zh'?'图例':'Legend'}>{Object.entries(RELATION_TYPES).map(([type,label])=><span><i class="eco-swatch" data-type={type}></i>{label[lang]} {label.directed?'→':'↔'}</span>)}</div>
     <p class="eco-note">{copy.note}</p>
-    {Object.values(nodes).map(center=><template data-center-template={center.id}><EcosystemView center={center} nodes={nodes} data={data} lang={lang}/></template>)}
   </> : <p class="eco-empty">{copy.empty}</p>}
 </section>
 
@@ -80,6 +82,66 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
     const toggle=root.querySelector<HTMLButtonElement>('[data-toggle]')!;
     const view=()=>mount.querySelector<HTMLElement>('.eco-view')!;
     const current=()=>view().dataset.center!;
+    const browse = root.querySelector<HTMLElement>('[data-browse]')!;
+    const capabilities = root.querySelector<HTMLElement>('.eco-capabilities')!;
+    const original = view().cloneNode(true);
+    const initialBrowse = browse.cloneNode(true) as HTMLElement;
+    const initialCapabilities = capabilities.cloneNode(true) as HTMLElement;
+    let centerRequest: AbortController | undefined;
+
+    async function recenter(id: string, href?: string) {
+      centerRequest?.abort();
+      const request = new AbortController();
+      centerRequest = request;
+      root.setAttribute('aria-busy', 'true');
+      try {
+        let nextView = original;
+        let nextBrowse = initialBrowse;
+        let nextCapabilities = initialCapabilities;
+        if (id !== root.dataset.original) {
+          if (!href) return;
+          const targetUrl = new URL(href, location.href);
+          if (targetUrl.origin !== location.origin) return;
+          const response = await fetch(targetUrl, {signal: request.signal});
+          if (!response.ok) throw new Error('Unable to load project');
+          const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const next = doc.querySelector('[data-view] .eco-view');
+          const available = doc.querySelector<HTMLElement>('[data-browse]');
+          const filters = doc.querySelector<HTMLElement>('.eco-capabilities');
+          if (!next || !available || !filters || next.getAttribute('data-center') !== id) {
+            throw new Error('Project ecosystem is unavailable');
+          }
+          nextView = next;
+          nextBrowse = available;
+          nextCapabilities = filters;
+        }
+        if (request.signal.aborted) return;
+        mount.replaceChildren(nextView.cloneNode(true));
+        browse.replaceChildren(...Array.from(nextBrowse.children, child => child.cloneNode(true)));
+        browse.hidden = true;
+        capabilities.replaceChildren(...Array.from(nextCapabilities.children, child => child.cloneNode(true)));
+        capabilities.querySelectorAll<HTMLButtonElement>('button').forEach(button => button.hidden = false);
+        expanded = false;
+        relationType = 'all';
+        update();
+        showEvidence(defaultEdge());
+        const centerHeading = view().querySelector<HTMLElement>('[data-center-heading]')!;
+        const name = centerHeading.textContent;
+        root.querySelector('#ecosystem-title')!.textContent = root.dataset.lang === 'zh'
+          ? `${name} 的直接关系`
+          : `Direct connections for ${name}`;
+        if (root.getClientRects().length) {
+          root.scrollIntoView({block:'start',behavior:'instant'});
+          centerHeading.focus({preventScroll:true});
+        }
+      } catch {
+        if (!request.signal.aborted && href && root.getClientRects().length) {
+          location.assign(href + '#ecosystem');
+        }
+      } finally {
+        if (centerRequest === request) root.removeAttribute('aria-busy');
+      }
+    }
     const update=()=>{
       const active=view();
       const cards=[...active.querySelectorAll<HTMLElement>('[data-card]')];
@@ -150,23 +212,8 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
         update();
         showEvidence(defaultEdge());
       }
-      if(button.dataset.recenter){
-        const template=root.querySelector<HTMLTemplateElement>(`template[data-center-template="${button.dataset.recenter}"]`);
-        if(!template) return;
-        mount.replaceChildren(template.content.cloneNode(true));expanded=false;relationType='all';
-        root.querySelectorAll<HTMLElement>('[data-capability]').forEach(cap=>{
-          const browseNode=root.querySelector<HTMLElement>(`[data-browse] [data-recenter="${current()}"]`);
-          cap.dataset.current=String(browseNode?.dataset.layers?.split(' ').includes(cap.dataset.capability!));
-        });
-        update();
-        showEvidence(defaultEdge());
-        const centerHeading = view().querySelector<HTMLElement>('[data-center-heading]')!;
-        const name = centerHeading.textContent;
-        root.querySelector('#ecosystem-title')!.textContent = root.dataset.lang === 'zh'
-          ? `${name} 的直接关系`
-          : `Direct connections for ${name}`;
-        root.scrollIntoView({block:'start',behavior:'instant'});
-        centerHeading.focus({preventScroll:true});
+      if (button.dataset.recenter) {
+        void recenter(button.dataset.recenter, button.dataset.centerUrl);
       }
       if(button.dataset.evidence){
         showEvidence(button.dataset.evidence, true);
@@ -174,7 +221,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
       if(button.dataset.capability){
         const selected=button.getAttribute('aria-pressed')!=='true';
         root.querySelectorAll('[data-capability]').forEach(b=>b.setAttribute('aria-pressed',String(b===button && selected)));
-        const browse=root.querySelector<HTMLElement>('[data-browse]')!;browse.hidden=!selected;
+        browse.hidden=!selected;
         browse.querySelectorAll<HTMLElement>('[data-layers]').forEach(node=>node.hidden=!node.dataset.layers!.split(' ').includes(button.dataset.capability!));
       }
     });
@@ -184,6 +231,10 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projec
         showEvidence(proof.dataset.proof);
       }
     }, true);
+    const panel = root.closest('#ecosystem-panel');
+    if (panel) new MutationObserver(() => {
+      if (panel.hasAttribute('hidden')) centerRequest?.abort();
+    }).observe(panel, {attributes:true, attributeFilter:['hidden']});
     // Failed external avatars retain a readable project name instead of a broken-image icon.
     root.addEventListener('error',event=>{if(event.target instanceof HTMLImageElement)event.target.hidden=true;},true);
     update();

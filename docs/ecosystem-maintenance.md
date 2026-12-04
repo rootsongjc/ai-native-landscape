@@ -57,3 +57,10 @@ Once the pilot expands, add a read-only maintenance report before automatic disc
 4. Prioritize removals/deprecations, then stale high-degree edges, then new candidates. Track the number of overdue and unverified candidates to keep maintenance bounded.
 
 Acceptance for that automation: deterministic fixture tests for add/delete/rename impact, retry tests for 403/404/429/timeouts, no network dependency in the ordinary build, no automatic claim publication or verification-date bumps, and no production write without a reviewed PR.
+
+
+## Catalog coverage and candidate review
+
+Run `node scripts/ecosystem-coverage.mjs` for current catalog and curated relationship counts. With an authenticated GitHub CLI, add `--scan-readmes` and redirect stdout to a JSON file to also collect links between exact catalog repositories from official Markdown READMEs. The read-only report lists unavailable sources and separates raw references from published graph data. A direct repository link can be a dependency clue, comparison, credit or mention. Review its context and an official implementation or guide before adding a relationship.
+
+The [first catalog-wide report](plans/2026-12-04-ecosystem-expansion.md) records scan exposure and remaining gaps. The [candidate queue](reviews/ecosystem-readme-candidates.tsv) is for editorial review and is never imported by the site.
