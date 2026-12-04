@@ -138,8 +138,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
     }
     function appendOverflow(target: HTMLElement, edges: OverflowEdge[]) {
       if (!edges.length || target.dataset.overflowLoaded === '1') return;
-      target.dataset.overflowLoaded = '1';
-      target.dataset.overflow = '0';
+      // Everything is built first and attached in one step, so a failed build leaves the view unchanged and a retry starts clean.
+      const built = { paths: [] as SVGPathElement[], nodes: [] as HTMLElement[], cards: document.createDocumentFragment(), groups: new Map<string, HTMLElement>() };
       const centerName = target.querySelector('[data-center-heading]')!.textContent ?? '';
       const first = target.querySelectorAll('[data-card]').length;
       const diagram = target.querySelector<HTMLElement>('[data-diagram]')!;
@@ -153,8 +153,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         const logo = entry?.querySelector('img')?.getAttribute('src') ?? '';
         const label = `${copy.center}: ${name}`;
         const type = RELATION_TYPES[edge.type][root.dataset.lang!];
-        svg.append(element<SVGPathElement>('path', { 'data-edge': edge.id, 'data-type': edge.type, 'data-orientation': edge.orientation }));
-        diagram.append(element('div', { class: 'eco-node', 'data-orientation': edge.orientation, 'data-node': edge.id, 'data-index': position, hidden: '' },
+        built.paths.push(element<SVGPathElement>('path', { 'data-edge': edge.id, 'data-type': edge.type, 'data-orientation': edge.orientation }));
+        built.nodes.push(element('div', { class: 'eco-node', 'data-orientation': edge.orientation, 'data-node': edge.id, 'data-index': position, hidden: '' },
           element('button', { class: 'eco-node-main', 'data-recenter': edge.neighbor, 'data-center-url': href, title: label, 'aria-label': label },
             element('img', { src: logo, alt: '', width: '30', height: '30' }), element('strong', {}, name)),
           element('button', { class: 'eco-edge-key', 'data-evidence': edge.id, 'aria-label': `${copy.evidence}: ${centerName}, ${name}` }, String(first + offset + 1))));
@@ -176,13 +176,25 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           element('p', { class: 'eco-direction', 'data-edge-label': '' }, `${edge.from} ${edge.orientation === 'symmetric' ? '↔' : '→'} ${edge.to}`),
           element('p', { class: 'eco-purpose', 'data-edge-purpose': '' }, edge.purpose),
           details);
-        const group = [...groups.querySelectorAll<HTMLElement>('[data-group]')]
-          .find(candidate => candidate.querySelector('h4 [data-type]')?.getAttribute('data-type') === edge.type);
+        let group = built.groups.get(edge.type);
+        if (!group) {
+          group = [...groups.querySelectorAll<HTMLElement>('[data-group]')]
+            .find(candidate => candidate.querySelector('h4 [data-type]')?.getAttribute('data-type') === edge.type);
+        }
         if (group) group.querySelector('.eco-card-grid')!.append(card);
-        else groups.append(element('section', { class: 'eco-group', 'data-group': '' },
-          element('h4', {}, element('span', { class: 'eco-swatch', 'data-type': edge.type }), type),
-          element('div', { class: 'eco-card-grid' }, card)));
+        else {
+          group = element<HTMLElement>('section', { class: 'eco-group', 'data-group': '' },
+            element('h4', {}, element('span', { class: 'eco-swatch', 'data-type': edge.type }), type),
+            element('div', { class: 'eco-card-grid' }, card));
+          built.groups.set(edge.type, group);
+          built.cards.append(group);
+        }
       }
+      svg.append(...built.paths);
+      diagram.append(...built.nodes);
+      groups.append(built.cards);
+      target.dataset.overflowLoaded = '1';
+      target.dataset.overflow = '0';
       update();
     }
     const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;

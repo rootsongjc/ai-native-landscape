@@ -44,7 +44,7 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
           health.locator('.detail-hero__main').boundingBox(), health.locator('.detail-hero__side').boundingBox(), overviewTab.boundingBox(),
         ]);
         const beside = sideBox.x >= mainBox.x + mainBox.width && sideBox.y < mainBox.y + mainBox.height && sideBox.y + sideBox.height > mainBox.y;
-        const below = sideBox.y >= mainBox.y + mainBox.height && sideBox.y < tabsBox.y;
+        const below = sideBox.y >= mainBox.y + mainBox.height && sideBox.y + sideBox.height <= tabsBox.y;
         assert.ok(mobile ? below : beside, mobile ? 'health aside stacks below the main column' : 'health aside sits beside the main column');
         assert.equal(await noOverflow(), true);
         const filename = `${slug}-${lang}-${mobile ? 'mobile' : 'desktop'}.png`;
