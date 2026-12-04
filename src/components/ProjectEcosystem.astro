@@ -1,0 +1,120 @@
+---
+import data from '../../data/ecosystem.json';
+import avatars from '../../data/avatars.json';
+import { localizedPath, projectIconUrl } from '../lib/landscape.mjs';
+import { ecosystemCopy, RELATION_TYPES, relationshipsFor } from '../lib/ecosystem.mjs';
+import EcosystemView from './EcosystemView.astro';
+const { project, allProjects, lang } = Astro.props;
+const copy = ecosystemCopy(lang);
+const hasRelations = relationshipsFor(data,project.slug).length > 0;
+const nodes = Object.fromEntries([project, ...allProjects].filter(p=>data.projects[p.slug]).map(p=> {
+  const owner=p.repoSlug?.split('/')[0]?.toLowerCase();
+  const avatar=avatars[owner];
+  return [p.slug,{id:p.slug,name:p.name,href:localizedPath(`/projects/${p.slug}/`,lang),logo:avatar?`https://avatars.githubusercontent.com/u/${avatar}?s=96&v=4`:projectIconUrl(p),capabilities:data.projects[p.slug]}];
+}));
+---
+<section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-ecosystem data-original={project.slug} data-lang={lang}>
+  <header class="eco-header"><div><span class="eco-kicker">{copy.pilot}</span><h2 id="ecosystem-title">{copy.title}</h2></div>{hasRelations && <button class="eco-toggle" data-toggle hidden>{copy.graph}</button>}</header>
+  {hasRelations ? <>
+    <p class="eco-intro">{copy.intro}</p>
+    <nav class="eco-capabilities" aria-label={copy.capabilities}>
+      {Object.entries(data.capabilities).map(([id,label])=><button data-capability={id} data-current={data.projects[project.slug].includes(id)} aria-pressed="false" hidden>{label[lang]}</button>)}
+    </nav>
+    <div class="eco-browse" data-browse hidden>
+      {Object.values(nodes).map(node=><button data-recenter={node.id} data-layers={node.capabilities.join(' ')}><img src={node.logo} alt="" width="22" height="22" />{node.name}</button>)}
+    </div>
+    <button class="eco-reset" data-reset data-recenter={project.slug} hidden>{copy.reset}</button>
+    <div data-view><EcosystemView center={nodes[project.slug]} nodes={nodes} data={data} lang={lang} /></div>
+    <div class="eco-legend" aria-label={lang==='zh'?'图例':'Legend'}>{Object.entries(RELATION_TYPES).map(([type,label])=><span><i class="eco-swatch" data-type={type}></i>{label[lang]} {label.directed?'→':'↔'}</span>)}</div>
+    <p class="eco-note">{copy.note}</p>
+    {Object.values(nodes).map(center=><template data-center-template={center.id}><EcosystemView center={center} nodes={nodes} data={data} lang={lang}/></template>)}
+  </> : <p class="eco-empty">{copy.empty}</p>}
+</section>
+
+<script>
+  import { ecosystemCopy, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
+  document.querySelectorAll<HTMLElement>('[data-ecosystem]').forEach(root=>{
+    const mount=root.querySelector<HTMLElement>('[data-view]');
+    if(!mount) return;
+    const copy=ecosystemCopy(root.dataset.lang);
+    let expanded=false;
+    let graphVisible=!matchMedia('(max-width: 680px)').matches;
+    const toggle=root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const view=()=>mount.querySelector<HTMLElement>('.eco-view')!;
+    const current=()=>view().dataset.center!;
+    const update=()=>{
+      const active=view();
+      const cards=[...active.querySelectorAll<HTMLElement>('[data-card]')];
+      const visible=cards.filter(card=>expanded || Number(card.dataset.index)<DEFAULT_NEIGHBORS);
+      cards.forEach(card=>card.hidden=!visible.includes(card));
+      active.querySelectorAll<HTMLElement>('[data-group]').forEach(group=>group.hidden=![...group.querySelectorAll<HTMLElement>('[data-card]')].some(card=>!card.hidden));
+      active.querySelector('[data-visible-count]')!.textContent=String(visible.length);
+      const expand=active.querySelector<HTMLButtonElement>('[data-expand]');
+      if(expand){expand.hidden=false;expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?copy.less:`${copy.more} (+${cards.length-DEFAULT_NEIGHBORS})`;}
+      const rows=Math.ceil(visible.length/2);
+      const h=Math.max(230,rows*100+30);
+      const diagram=active.querySelector<HTMLElement>('[data-diagram]')!;
+      diagram.style.height=`${h}px`;
+      diagram.querySelector('svg')!.setAttribute('viewBox',`0 0 1000 ${h}`);
+      active.querySelectorAll<HTMLElement>('[data-node]').forEach(node=>{
+        const i=Number(node.dataset.index), left=i%2===0, y=(h-rows*100)/2+20+Math.floor(i/2)*100;
+        node.hidden=!expanded && i>=DEFAULT_NEIGHBORS;
+        node.style.left=left?'2%':'76%';node.style.top=`${y}px`;
+        const path=active.querySelector<SVGPathElement>(`[data-edge="${node.dataset.node}"]`)!;
+        path.style.display=node.hidden?'none':'';
+        const sx=left?400:600, tx=left?240:760;
+        path.setAttribute('d',`M ${sx} ${h/2} C ${left?310:690} ${h/2}, ${left?310:690} ${y+30}, ${tx} ${y+30}`);
+        path.removeAttribute('marker-start');path.removeAttribute('marker-end');
+        if(path.dataset.orientation!=='symmetric')path.setAttribute(path.dataset.orientation==='incoming'?'marker-start':'marker-end',`url(#arrow-${current()})`);
+      });
+      active.querySelector<HTMLElement>('[data-graph]')!.hidden=!graphVisible;
+      toggle.hidden=false;toggle.textContent=graphVisible?copy.list:copy.graph;toggle.setAttribute('aria-expanded',String(graphVisible));
+      root.querySelector<HTMLElement>('[data-reset]')!.hidden=current()===root.dataset.original;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-capability]').forEach(button=>button.hidden=false);
+    root.addEventListener('click',event=>{
+      const button=(event.target as Element).closest<HTMLButtonElement>('button');
+      if(!button) return;
+      if(button.hasAttribute('data-toggle')){graphVisible=!graphVisible;update();}
+      if(button.hasAttribute('data-expand')){expanded=!expanded;update();}
+      if(button.dataset.recenter){
+        const template=root.querySelector<HTMLTemplateElement>(`template[data-center-template="${button.dataset.recenter}"]`);
+        if(!template) return;
+        mount.replaceChildren(template.content.cloneNode(true));expanded=false;
+        root.querySelectorAll<HTMLElement>('[data-capability]').forEach(cap=>{
+          const browseNode=root.querySelector<HTMLElement>(`[data-browse] [data-recenter="${current()}"]`);
+          cap.dataset.current=String(browseNode?.dataset.layers?.split(' ').includes(cap.dataset.capability!));
+        });
+        update();
+        root.scrollIntoView({block:'start',behavior:'instant'});
+        view().querySelector<HTMLElement>('[data-center-heading]')!.focus({preventScroll:true});
+      }
+      if(button.dataset.evidence){
+        const proof=view().querySelector<HTMLDetailsElement>(`[data-proof="${button.dataset.evidence}"]`)!;
+        proof.open=true;proof.scrollIntoView({block:'nearest',behavior:'smooth'});proof.querySelector('summary')!.focus({preventScroll:true});
+      }
+      if(button.dataset.capability){
+        const selected=button.getAttribute('aria-pressed')!=='true';
+        root.querySelectorAll('[data-capability]').forEach(b=>b.setAttribute('aria-pressed',String(b===button && selected)));
+        const browse=root.querySelector<HTMLElement>('[data-browse]')!;browse.hidden=!selected;
+        browse.querySelectorAll<HTMLElement>('[data-layers]').forEach(node=>node.hidden=!node.dataset.layers!.split(' ').includes(button.dataset.capability!));
+      }
+    });
+    // Failed external avatars retain a readable project name instead of a broken-image icon.
+    root.addEventListener('error',event=>{if(event.target instanceof HTMLImageElement)event.target.hidden=true;},true);
+    update();
+  });
+</script>
+
+<style>
+.ecosystem{scroll-margin-top:85px;grid-area:ecosystem;min-width:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:24px;box-shadow:var(--shadow)}
+.eco-header{display:flex;justify-content:space-between;align-items:center;gap:16px}.eco-header h2{margin:3px 0 0;font-size:1.4rem}.eco-kicker{font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.eco-intro,.eco-empty{color:var(--muted);font-size:.9rem;margin:12px 0 18px}
+.ecosystem :global(button){font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px}.ecosystem :global(button:hover){border-color:var(--accent);background:var(--accent-soft)}.ecosystem :global(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.ecosystem :global(a){color:var(--accent);text-decoration:none}.ecosystem :global(a:hover){text-decoration:underline}.ecosystem :global(img){object-fit:contain;flex-shrink:0;border-radius:7px;background:#fff}
+.eco-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.eco-capabilities button{font-size:.75rem}.eco-capabilities button[data-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}.eco-capabilities button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.eco-browse{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--surface-soft);border-radius:8px;margin-bottom:12px}.eco-browse button{display:flex;align-items:center;gap:7px;font-size:.8rem}.eco-reset{margin-bottom:12px}
+.ecosystem :global(.eco-identity){display:flex;align-items:center;gap:13px;padding:16px;background:var(--surface-soft);border-radius:10px}.ecosystem :global(.eco-identity h3){font-size:1.2rem;margin:0}.ecosystem :global(.eco-identity p){margin:3px 0 0;color:var(--muted);font-size:.8rem}.ecosystem :global(.eco-identity>a){margin-left:auto;font-size:.8rem;white-space:nowrap}
+.ecosystem :global(.eco-graph-scroll){overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.ecosystem :global(.eco-graph){position:relative;min-width:740px;height:330px}.ecosystem :global(.eco-lines){position:absolute;width:100%;height:100%;inset:0}.ecosystem :global(.eco-lines>path){fill:none;stroke:var(--accent);stroke-width:2}.ecosystem :global(.eco-lines>path[data-type=runtime-dependency]){stroke:var(--ok);stroke-width:3}.ecosystem :global(.eco-lines>path[data-type=compatibility]){stroke:var(--warn);stroke-dasharray:3 4}.ecosystem :global(.eco-lines>path[data-type=co-use]){stroke:var(--muted);stroke-dasharray:8 5}
+.ecosystem :global(.eco-hub){position:absolute;left:40%;width:20%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 8px;border:2px solid var(--accent);border-radius:14px;background:var(--surface);text-align:center}.ecosystem :global(.eco-hub small){font-size:.65rem;color:var(--muted)}.ecosystem :global(.eco-node){position:absolute;display:flex;align-items:center;gap:5px;width:22%;height:60px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow)}.ecosystem :global(.eco-node-main){display:flex;align-items:center;gap:8px;min-width:0;flex:1;border:0;padding:3px}.ecosystem :global(.eco-node-main strong){font-size:.75rem;overflow-wrap:anywhere;text-align:left}.ecosystem :global(.eco-edge-key){padding:4px 6px;font-size:.7rem;color:var(--accent)}
+.ecosystem :global(.eco-count){font-size:.75rem;color:var(--muted);margin:12px 0}.ecosystem :global(.eco-groups){display:grid;gap:18px}.ecosystem :global(.eco-group h4){display:flex;align-items:center;gap:8px;font-size:.85rem;margin:0 0 9px}.ecosystem :global(.eco-card-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ecosystem :global(.eco-card){border:1px solid var(--border);border-radius:10px;padding:13px;min-width:0}.ecosystem :global(.eco-card-head){display:flex;align-items:center;gap:9px}.ecosystem :global(.eco-card-head>a){font-weight:650;font-size:.9rem;overflow-wrap:anywhere}.ecosystem :global(.eco-card-head button){margin-left:auto;padding:4px 9px}.ecosystem :global(.eco-number){font-size:.7rem;color:var(--muted)}.ecosystem :global(.eco-direction){font-size:.7rem;color:var(--muted);margin:10px 0 5px}.ecosystem :global(.eco-purpose){font-size:.85rem;margin:0 0 10px}.ecosystem :global(.eco-card details){font-size:.8rem}.ecosystem :global(.eco-card summary){cursor:pointer;color:var(--accent);padding:3px 0}.ecosystem :global(.eco-card details p){line-height:1.55}.ecosystem :global(.eco-evidence){border-top:1px solid var(--border);padding-top:10px;margin-top:12px;overflow-wrap:anywhere}.ecosystem :global(.eco-evidence small){color:var(--muted);font-size:.7rem}.ecosystem :global(.eco-evidence a small){display:block}.ecosystem :global(.eco-expand){display:block;margin:18px auto 0;color:var(--accent);font-weight:600}
+.eco-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted)}.eco-legend span{display:flex;align-items:center;gap:6px}.ecosystem :global(.eco-swatch){display:inline-block;width:22px;border-top:2px solid var(--accent)}.ecosystem :global(.eco-swatch[data-type=runtime-dependency]){border-top:3px solid var(--ok)}.ecosystem :global(.eco-swatch[data-type=compatibility]){border-top:2px dotted var(--warn)}.ecosystem :global(.eco-swatch[data-type=co-use]){border-top:2px dashed var(--muted)}.eco-note{font-size:.72rem;color:var(--muted);margin-bottom:0;line-height:1.5}
+@media(max-width:680px){.ecosystem{padding:16px}.eco-header{align-items:flex-start}.eco-toggle{font-size:.75rem!important;white-space:nowrap}.ecosystem :global(.eco-card-grid){grid-template-columns:1fr}.ecosystem :global(.eco-identity){flex-wrap:wrap;padding:12px}.ecosystem :global(.eco-identity>a){margin-left:69px}.eco-legend{gap:10px}.eco-intro{line-height:1.5}.ecosystem :global(.eco-identity p){max-width:210px}}
+</style>

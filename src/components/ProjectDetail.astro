@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectEcosystem from './ProjectEcosystem.astro';
 import {
   categoryName,
   getCategories,
@@ -212,6 +213,8 @@ const relatedProjects = allProjects
           </div>
         </aside>
       </section>
+
+      <ProjectEcosystem project={project} allProjects={allProjects} lang={lang} />
 
       <article class="content-card">
         <div class="content-body markdown" set:html={html} />
@@ -515,6 +518,7 @@ const relatedProjects = allProjects
     grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 340px);
     grid-template-areas:
       "hero hero"
+      "ecosystem ecosystem"
       "content sidebar";
     gap: 20px;
     align-items: start;
@@ -1221,6 +1225,7 @@ const relatedProjects = allProjects
       grid-template-columns: 1fr;
       grid-template-areas:
         "hero"
+        "ecosystem"
         "content"
         "sidebar";
     }

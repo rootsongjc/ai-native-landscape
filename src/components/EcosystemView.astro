@@ -1,0 +1,52 @@
+---
+import { ecosystemCopy, RELATION_TYPES, relationshipsFor, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
+const { center, nodes, data, lang } = Astro.props;
+const copy = ecosystemCopy(lang);
+const edges = relationshipsFor(data, center.id);
+const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label:label[lang],edges:edges.filter(e=>e.type===type)})).filter(g=>g.edges.length);
+---
+<div class="eco-view" data-center={center.id}>
+  <div class="eco-identity">
+    <img src={center.logo} alt="" width="56" height="56" />
+    <div><h3 tabindex="-1" data-center-heading>{center.name}</h3><p>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</p></div>
+    <a href={center.href}>{copy.details} ↗</a>
+  </div>
+  <div class="eco-graph-scroll" data-graph hidden tabindex="0" aria-label={lang === 'zh' ? '关系图谱，可横向滚动' : 'Relationship graph, scroll horizontally'}>
+    <div class="eco-graph" data-diagram role="group" aria-label={`${center.name}: ${copy.title}`}>
+      <svg class="eco-lines" aria-hidden="true" viewBox="0 0 1000 330" preserveAspectRatio="none">
+        <defs><marker id={`arrow-${center.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" /></marker></defs>
+        {edges.map((edge,i)=> <path data-edge={edge.id} data-type={edge.type} data-orientation={edge.orientation} d="" />)}
+      </svg>
+      <div class="eco-hub"><img src={center.logo} alt="" width="48" height="48" /><strong>{center.name}</strong><small>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</small></div>
+      {edges.map((edge,i) => { const node=nodes[edge.neighbor]; return (
+        <div class="eco-node" data-node={edge.id} data-index={i} hidden={i>=DEFAULT_NEIGHBORS}>
+          <button class="eco-node-main" data-recenter={node.id} title={`${copy.center}: ${node.name}`} aria-label={`${copy.center}: ${node.name}`}><img src={node.logo} alt="" width="30" height="30" /><strong>{node.name}</strong></button>
+          <button class="eco-edge-key" data-evidence={edge.id} aria-label={`${copy.evidence}: ${center.name}, ${node.name}`}>{i+1}</button>
+        </div>
+      ); })}
+    </div>
+  </div>
+  <p class="eco-count" aria-live="polite"><span data-visible-count>{edges.length}</span> / {edges.length} {copy.shown}</p>
+  <div class="eco-groups" data-cards>
+    {groups.map(group => (
+      <section class="eco-group" data-group>
+        <h4><span class="eco-swatch" data-type={group.type}></span>{group.label}</h4>
+        <div class="eco-card-grid">
+          {group.edges.map(edge=>{ const node=nodes[edge.neighbor];const index=edges.findIndex(e=>e.id===edge.id);return (
+            <article class="eco-card" data-card={edge.id} data-index={index}>
+              <div class="eco-card-head"><span class="eco-number">{index+1}</span><img src={node.logo} alt="" width="32" height="32"/><a href={node.href}>{node.name}</a><button data-recenter={node.id} title={copy.center} aria-label={`${copy.center}: ${node.name}`}>◎</button></div>
+              <p class="eco-direction">{nodes[edge.source].name} {edge.direction==='directed'?'→':'↔'} {nodes[edge.target].name}</p>
+              <p class="eco-purpose">{edge.purpose[lang]}</p>
+              <details data-proof={edge.id}>
+                <summary>{copy.evidence}</summary>
+                <p><strong>{copy.conditions}</strong><br />{edge.conditions[lang]}</p>
+                {edge.evidence.map((evidence,j)=>(<div class="eco-evidence"><a href={evidence.url} target="_blank" rel="noopener noreferrer">{copy.source} {j+1} ↗ <small>{new URL(evidence.url).hostname}</small></a><p>{evidence.summary[lang]}</p><small>{copy.verified}: <time datetime={evidence.verifiedOn}>{evidence.verifiedOn}</time></small></div>))}
+              </details>
+            </article>
+          );})}
+        </div>
+      </section>
+    ))}
+  </div>
+  {edges.length>DEFAULT_NEIGHBORS && <button class="eco-expand" data-expand aria-expanded="false" hidden>{copy.more} (+{edges.length-DEFAULT_NEIGHBORS})</button>}
+</div>

@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "capabilities": {
+    "platform": {
+      "en": "Deployment platforms",
+      "zh": "部署平台"
+    },
+    "engine": {
+      "en": "Inference engines",
+      "zh": "推理引擎"
+    },
+    "scheduling": {
+      "en": "Scheduling & admission",
+      "zh": "调度与准入"
+    },
+    "sharing": {
+      "en": "GPU sharing runtime",
+      "zh": "GPU 共享运行时"
+    },
+    "infrastructure": {
+      "en": "GPU infrastructure",
+      "zh": "GPU 基础设施"
+    },
+    "distributed": {
+      "en": "Distributed execution",
+      "zh": "分布式执行"
+    }
+  },
+  "projects": {
+    "hami": [
+      "scheduling",
+      "sharing"
+    ],
+    "hami-core": [
+      "sharing"
+    ],
+    "gpuworks": [
+      "platform",
+      "scheduling"
+    ],
+    "gpustack": [
+      "platform",
+      "scheduling"
+    ],
+    "vllm": [
+      "engine"
+    ],
+    "sglang": [
+      "engine"
+    ],
+    "volcano": [
+      "scheduling"
+    ],
+    "kserve": [
+      "platform"
+    ],
+    "ray": [
+      "distributed"
+    ],
+    "kueue": [
+      "scheduling"
+    ],
+    "koordinator": [
+      "scheduling"
+    ],
+    "nvidia-gpu-operator": [
+      "infrastructure"
+    ]
+  },
+  "relationships": [
+    {
+      "id": "hami-hami-core",
+      "source": "hami",
+      "target": "hami-core",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Enforce NVIDIA GPU shares",
+        "zh": "执行 NVIDIA GPU 配额"
+      },
+      "conditions": {
+        "en": "NVIDIA HAMi-core mode only; not MIG or every vendor backend.",
+        "zh": "仅 NVIDIA HAMi-core 模式，不涵盖 MIG 或所有厂商后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/docs/faq",
+          "summary": {
+            "en": "HAMi injects libvgpu.so to intercept CUDA allocations.",
+            "zh": "HAMi 注入 libvgpu.so 拦截 CUDA 分配。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpuworks-hami-core",
+      "source": "gpuworks",
+      "target": "hami-core",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Enforce NVIDIA dGPU memory budgets",
+        "zh": "执行 NVIDIA dGPU 显存预算"
+      },
+      "conditions": {
+        "en": "Feature-scoped dependency. Compute throttling does not cover vLLM CUDA graphs and cuBLAS; not hardware partitioning.",
+        "zh": "仅此功能依赖。计算节流不覆盖 vLLM CUDA graphs 和 cuBLAS，不是硬件分区。"
+      },
+      "evidence": [
+        {
+          "url": "https://gpuworks.readthedocs.io/stable/en/explanation/dgpu/",
+          "summary": {
+            "en": "The NVIDIA dGPU backend uses HAMi-core and CUDA environment variables.",
+            "zh": "NVIDIA dGPU 后端使用 HAMi-core 和 CUDA 环境变量。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpuworks-hami",
+      "source": "gpuworks",
+      "target": "hami",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Borrow whole GPUs from HAMi clusters",
+        "zh": "从 HAMi 集群借用整卡"
+      },
+      "conditions": {
+        "en": "Kubernetes connector only; instances use GPUWorks dGPU after borrowing, not HAMi slice requests.",
+        "zh": "仅 Kubernetes 连接模式；借卡后实例使用 GPUWorks dGPU，不请求 HAMi 切片。"
+      },
+      "evidence": [
+        {
+          "url": "https://gpuworks.readthedocs.io/stable/en/how-to/connect-kubernetes/",
+          "summary": {
+            "en": "A placeholder Pod asks hami-scheduler for a named whole card and validates its allocation annotation.",
+            "zh": "占位 Pod 向 hami-scheduler 申请指定整卡并核对分配注解。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpuworks-vllm",
+      "source": "gpuworks",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy vLLM inference engines",
+        "zh": "部署 vLLM 推理引擎"
+      },
+      "conditions": {
+        "en": "Use a supported image, accelerator and model combination from the image catalog.",
+        "zh": "使用镜像目录支持的镜像、加速器和模型组合。"
+      },
+      "evidence": [
+        {
+          "url": "https://gpuworks.readthedocs.io/stable/en/reference/image-families/",
+          "summary": {
+            "en": "The image catalog defines a vLLM engine and its launch command.",
+            "zh": "镜像目录定义了 vLLM 引擎及其启动命令。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpustack-vllm",
+      "source": "gpustack",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Orchestrate vLLM model servers",
+        "zh": "编排 vLLM 模型服务"
+      },
+      "conditions": {
+        "en": "Backend choice is per deployment; hardware and model support depend on the backend image.",
+        "zh": "每次部署选择后端；硬件和模型支持取决于后端镜像。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.gpustack.ai/latest/user-guide/built-in-inference-backends/",
+          "summary": {
+            "en": "vLLM is a built-in backend with deployment images.",
+            "zh": "vLLM 是提供部署镜像的内置后端。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpuworks-sglang",
+      "source": "gpuworks",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy SGLang inference engines",
+        "zh": "部署 SGLang 推理引擎"
+      },
+      "conditions": {
+        "en": "Use a supported image, accelerator and model combination from the image catalog.",
+        "zh": "使用镜像目录支持的镜像、加速器和模型组合。"
+      },
+      "evidence": [
+        {
+          "url": "https://gpuworks.readthedocs.io/stable/en/reference/image-families/",
+          "summary": {
+            "en": "The image catalog defines a SGLang engine and its launch command.",
+            "zh": "镜像目录定义了 SGLang 引擎及其启动命令。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpustack-sglang",
+      "source": "gpustack",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Orchestrate SGLang model servers",
+        "zh": "编排 SGLang 模型服务"
+      },
+      "conditions": {
+        "en": "Backend choice is per deployment; hardware and model support depend on the backend image.",
+        "zh": "每次部署选择后端；硬件和模型支持取决于后端镜像。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.gpustack.ai/latest/user-guide/built-in-inference-backends/",
+          "summary": {
+            "en": "SGLang is a built-in backend with deployment images.",
+            "zh": "SGLang 是提供部署镜像的内置后端。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "gpustack-ray",
+      "source": "gpustack",
+      "target": "ray",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run distributed vLLM across workers",
+        "zh": "跨 Worker 运行分布式 vLLM"
+      },
+      "conditions": {
+        "en": "Ray execution path only; not required for every GPUStack deployment.",
+        "zh": "仅 Ray 执行路径，并非所有 GPUStack 部署都需要。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.gpustack.ai/latest/architecture/",
+          "summary": {
+            "en": "GPUStack bootstraps Ray clusters on demand for distributed vLLM.",
+            "zh": "GPUStack 按需启动 Ray 集群运行分布式 vLLM。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hami-vllm",
+      "source": "hami",
+      "target": "vllm",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Serve models on shared NVIDIA GPUs",
+        "zh": "在共享 NVIDIA GPU 上服务模型"
+      },
+      "conditions": {
+        "en": "NVIDIA Kubernetes setup. Multi-GPU vLLM >0.18 needs HAMi >=2.9.0; see the linked FAQ.",
+        "zh": "NVIDIA Kubernetes 环境。多 GPU vLLM >0.18 需要 HAMi >=2.9.0，见附加 FAQ。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/hami-vllm",
+          "summary": {
+            "en": "The lab deploys vLLM Pods with HAMi GPU and memory requests.",
+            "zh": "实验通过 HAMi GPU 和显存请求部署 vLLM Pod。"
+          },
+          "verifiedOn": "2026-12-04"
+        },
+        {
+          "url": "https://project-hami.io/docs/faq#does-hami-work-with-vllm-and-what-are-the-known-limitations-for-multi-gpu-tensor-parallelism",
+          "summary": {
+            "en": "The FAQ specifies the multi-GPU version constraint.",
+            "zh": "FAQ 给出多 GPU 版本限制。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hami-sglang",
+      "source": "hami",
+      "target": "sglang",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Serve SGLang within GPU memory quotas",
+        "zh": "在 GPU 显存配额内运行 SGLang"
+      },
+      "conditions": {
+        "en": "NVIDIA Kubernetes; example uses an H100 80GB. Adjust memory and model sizing to the actual GPU.",
+        "zh": "NVIDIA Kubernetes；示例使用 H100 80GB。按实际 GPU 调整显存和模型大小。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/hami-sglang",
+          "summary": {
+            "en": "The lab runs SGLang with HAMi resource limits and verifies its API and memory ceiling.",
+            "zh": "实验使用 HAMi 资源限制运行 SGLang，并验证 API 和显存上限。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hami-kserve",
+      "source": "hami",
+      "target": "kserve",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Share GPUs between KServe predictors",
+        "zh": "在 KServe Predictor 间共享 GPU"
+      },
+      "conditions": {
+        "en": "KServe 0.18.0, HAMi-DRA 0.2.1, Kubernetes 1.36.1 captured run; DRA capacity and CDI required.",
+        "zh": "实测 KServe 0.18.0、HAMi-DRA 0.2.1、Kubernetes 1.36.1；需要 DRA 容量与 CDI 支持。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/kserve-hami-dra",
+          "summary": {
+            "en": "The lab runs two KServe predictors using native HAMi DRA claims on one T4.",
+            "zh": "实验通过原生 HAMi DRA 声明在一张 T4 上运行两个 KServe Predictor。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kserve-vllm",
+      "source": "kserve",
+      "target": "vllm",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Manage a vLLM predictor service",
+        "zh": "管理 vLLM Predictor 服务"
+      },
+      "conditions": {
+        "en": "This specific DRA lab uses KServe 0.18.0; not a claim about every serving runtime.",
+        "zh": "仅指使用 KServe 0.18.0 的此项 DRA 实验，不代表所有服务运行时。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/kserve-hami-dra",
+          "summary": {
+            "en": "The documented KServe Standard service uses vLLM for inference.",
+            "zh": "文档中的 KServe Standard 服务使用 vLLM 推理。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hami-kueue",
+      "source": "hami",
+      "target": "kueue",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Admit GPU jobs within queue quotas",
+        "zh": "按队列配额准入 GPU 任务"
+      },
+      "conditions": {
+        "en": "Captured with HAMi 2.9.0, Kueue 0.18.1 and Kubernetes 1.36.1; uses v1beta2 and ResourceTransformation.",
+        "zh": "实测 HAMi 2.9.0、Kueue 0.18.1、Kubernetes 1.36.1；使用 v1beta2 和 ResourceTransformation。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/kueue-hami-vgpu",
+          "summary": {
+            "en": "Kueue accounts for HAMi slice requests before admitting Jobs.",
+            "zh": "Kueue 在任务准入前计算 HAMi 切片请求的配额占用。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hami-nvidia-gpu-operator",
+      "source": "hami",
+      "target": "nvidia-gpu-operator",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Keep GPU provisioning alongside HAMi",
+        "zh": "GPU 基础设施与 HAMi 配合运行"
+      },
+      "conditions": {
+        "en": "Disable GPU Operator devicePlugin to avoid resource conflicts; check runtime changes for Operator 25.10+.",
+        "zh": "禁用 GPU Operator devicePlugin 避免资源冲突；Operator 25.10+ 需检查运行时变更。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/docs/faq#is-hami-compatible-with-nvidia-gpu-operator-and-dcgm-metrics",
+          "summary": {
+            "en": "The FAQ documents coexistence with the Operator device plugin disabled.",
+            "zh": "FAQ 说明禁用 Operator 设备插件后的共存配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "volcano-hami",
+      "source": "volcano",
+      "target": "hami",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Schedule vGPUs through the HAMi project plugin",
+        "zh": "通过 HAMi 项目插件调度 vGPU"
+      },
+      "conditions": {
+        "en": "Use the Volcano vGPU path, not simultaneous standard HAMi and Volcano device plugins on one GPU node.",
+        "zh": "使用 Volcano vGPU 路径，不在同一 GPU 节点同时安装标准 HAMi 和 Volcano 设备插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/docs/faq#integration-with-other-open-source-tools",
+          "summary": {
+            "en": "HAMi documents its volcano-vgpu-device-plugin integration with Volcano.",
+            "zh": "HAMi 文档记录 volcano-vgpu-device-plugin 与 Volcano 的集成。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "volcano-hami-core",
+      "source": "volcano",
+      "target": "hami-core",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Isolate GPU shares for Volcano workloads",
+        "zh": "隔离 Volcano 工作负载的 GPU 配额"
+      },
+      "conditions": {
+        "en": "HAMi-core mode only. Lab pins vGPU plugin 1.11.0 and supports Volcano 1.9–1.15.",
+        "zh": "仅 HAMi-core 模式。实验固定 vGPU 插件 1.11.0，支持 Volcano 1.9 至 1.15。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/tutorials/labs/volcano-vgpu-gang-queue",
+          "summary": {
+            "en": "HAMi-core applies container memory and compute settings in the Volcano vGPU path.",
+            "zh": "HAMi-core 在 Volcano vGPU 路径中执行容器显存与计算配置。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "koordinator-hami-core",
+      "source": "koordinator",
+      "target": "hami-core",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use runtime isolation with device scheduling",
+        "zh": "为设备调度提供运行时隔离"
+      },
+      "conditions": {
+        "en": "Configure node labels and Pod requests for the HAMi sharing path; not a dependency of all Koordinator scheduling.",
+        "zh": "为 HAMi 共享路径配置节点标签和 Pod 请求；并非所有 Koordinator 调度都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://project-hami.io/docs/faq#integration-with-other-open-source-tools",
+          "summary": {
+            "en": "Koordinator deploys HAMi-core on nodes for GPU isolation.",
+            "zh": "Koordinator 在节点部署 HAMi-core 以隔离 GPU。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}

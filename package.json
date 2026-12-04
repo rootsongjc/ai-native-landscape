@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate-data.mjs",
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-ecosystem.mjs",
     "migrate:projects-markdown": "node scripts/migrate-projects-to-markdown.mjs",
     "migrate:taxonomy": "node scripts/migrate-taxonomy.mjs",
     "build:index": "node scripts/build-index.mjs",
