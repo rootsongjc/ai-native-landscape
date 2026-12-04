@@ -17,6 +17,8 @@ test('private repository URL variants are blocked without blocking the public we
     `//www.github.com/${repo}#readme`,
     `https://GITHUB.com/${repo.toUpperCase()}/issues/1`,
     `https://github.com/${repo.replace('/', '%2F')}/pull/388`,
+    `100% done\nhttps://github.com/${repo.replace('/', '%2F')}/pull/388`,
+    `Invalid %ZZ and %FF\nhttps://github.com/${repo.replace('/', '%252F')}/pull/388`,
     `https://github.com/${repo.replace('/', '&#47;')}/pull/388`,
   ]) assert.equal(privateSourceLinks(url).length, 1, url);
   for (const url of ['https://jimmysong.io/', 'https://jimmysong.io/blog/example/', 'https://github.com/rootsongjc/websitebench', 'https://github.com/TIGER-AI-Lab/WebsiteBench']) {
