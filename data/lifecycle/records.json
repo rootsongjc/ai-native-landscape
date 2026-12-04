@@ -386,6 +386,7 @@
   },
   {
     "slug": "vanna",
+    "ownerAvatarId": 132533812,
     "catalogSlug": "vanna",
     "name": "Vanna",
     "repo": "https://github.com/vanna-ai/vanna",

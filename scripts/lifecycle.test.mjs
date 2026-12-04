@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 const entries = JSON.parse(fs.readFileSync('data/lifecycle/records.json', 'utf8'));
 const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const noRemovalDate = value => value === null || value === undefined;
-const avatarExceptions = { vanna: 'GitHub user API request failed without an HTTP status on 2026-12-04 UTC' };
+const avatarExceptions = {};
 
 test('lifecycle records are sourced, unique, bilingual, dated and separated from the catalog', () => {
   assert.equal(new Set(entries.map(entry => entry.slug)).size, entries.length);
