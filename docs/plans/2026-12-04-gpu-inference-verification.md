@@ -38,7 +38,7 @@ await browser.close();
 | GPUWorks | Chinese | 1440×1050 | Passed | [Desktop](screenshots/gpuworks-zh-desktop.png) |
 | GPUWorks | Chinese | 390×1050 | Passed | [Mobile](screenshots/gpuworks-zh-mobile.png) |
 
-Each case verifies the selected overview, combined health and facts placement and the keyboard-operated four-dimension disclosure, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Alook was checked in both languages for its uncurated ecosystem tab. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
+Each case verifies the selected overview, restored project header placement and the keyboard-operated four-dimension disclosure, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Alook was checked in both languages for its uncurated ecosystem tab. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
 
 Chinese ecosystem screenshots show the [desktop graph](screenshots/hami-zh-ecosystem-desktop.png) and [mobile list](screenshots/hami-zh-ecosystem-mobile.png).
 
@@ -57,3 +57,5 @@ Behavioral mutation and truncation tests use an independent synthetic graph, so 
 ## Detail information architecture follow-up
 
 The approved Figma layout replaces the earlier modal and article-anchor navigation with overview and ecosystem tabs. Health remains visible in both states and uses the score API's analysis date. The eight browser cases were rerun and the screenshots updated against the approved arrangement.
+
+The original project header was restored at the maintainer’s request. PR-Agent was checked in dark mode at 1440px, 390px and 320px, including the live ring, four-dimension disclosure and no horizontal overflow.

@@ -79,6 +79,15 @@ const relatedProjects = allProjects
     </nav>
 
 
+    {project.tags?.length > 0 && (
+      <nav class="detail-tags" aria-label={copy.tags}>
+        <span class="detail-tags__label">{copy.tags}</span>
+        {project.tags.map((tag) => (
+          <a href={localizedPath(`/categories/${project.category}/?tag=${encodeURIComponent(tag)}`, lang)}>{tag}</a>
+        ))}
+      </nav>
+    )}
+
     <section class="detail-layout">
       <section class="detail-hero">
         <div class="detail-hero__main">
@@ -99,7 +108,69 @@ const relatedProjects = allProjects
               </div>
               <p class="detail-desc">{description}</p>
             </div>
+            <div class="detail-highlights" aria-label={copy.projectFacts}>
+              <AuthorMetric
+                class:list={['hero-metric', { 'hero-metric--author': Boolean(author) }]}
+                href={author ? localizedPath(`/authors/${author.slug}/`, lang) : undefined}
+                aria-label={author ? copy.browseAuthorProjects.replace('{author}', authorName) : undefined}
+              >
+                <span class="hero-metric__label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  {copy.author}
+                </span>
+                <strong>{authorName}</strong>
+              </AuthorMetric>
+              <span class="hero-metric">
+                <span class="hero-metric__label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  {copy.openSourced}
+                </span>
+                <strong data-metrics-created>{project.ossDate ? new Date(project.ossDate).toISOString().slice(0, 10) : copy.unknown}</strong>
+              </span>
+              <span class="hero-metric">
+                <span class="hero-metric__label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                  {copy.lastCommit}
+                </span>
+                <strong data-metric-last-commit>{copy.unknown}</strong>
+              </span>
+            </div>
+          </div>
+        </div>
 
+        <aside class="detail-hero__side" aria-label={zh ? '项目评分与链接' : 'Project score and actions'}>
+          <div class="detail-score-panel" data-reference-status={project.status} data-lang={lang}>
+            <div class="detail-score" data-score-repo={repoSlug}>
+              <details class="health-info" data-health-info>
+                <summary aria-label={zh ? '评分明细' : 'Score breakdown'} title={zh ? '评分明细' : 'Score breakdown'}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>
+                  </svg>
+                </summary>
+                <div class="health-info-panel">
+                  <strong>{zh ? '评分明细' : 'Score breakdown'}</strong>
+                  <div class="health-dimensions">
+                    {dimensions.map(([key, label]) => <div>
+                      <span class="health-dimension-label">{label}</span><strong data-health-value={key}>--</strong>
+                      <div class="health-track" aria-hidden="true"><span data-health-bar={key}></span></div>
+                    </div>)}
+                  </div>
+                  <a href={localizedPath('/methodology/', lang)}>{zh ? '评分方法' : 'Methodology'}</a>
+                  <p class="health-updated" data-health-updated hidden>{zh ? '评分更新于' : 'Score updated'} <time></time></p>
+                </div>
+              </details>
+              <div class="score-ring" data-score-ring>
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="score-ring__bg" cx="32" cy="32" r="26" />
+                  <circle class="score-ring__fill" cx="32" cy="32" r="26" data-score-arc style="stroke-dasharray:0 163.36" />
+                </svg>
+                <span class="score-ring__value" data-score-value>--</span>
+              </div>
+              <div class="detail-score__info">
+                <span class="score-kicker">{copy.overallHealth}</span>
+                <span class="score-label" data-score-label>{copy.scoreLoading}</span>
+              </div>
+            </div>
           </div>
 
           <div class="detail-actions">
@@ -114,15 +185,7 @@ const relatedProjects = allProjects
               </a>
             )}
           </div>
-    {project.tags?.length > 0 && (
-      <nav class="detail-tags" aria-label={copy.tags}>
-        <span class="detail-tags__label">{copy.tags}</span>
-        {project.tags.map((tag) => (
-          <a href={localizedPath(`/categories/${project.category}/?tag=${encodeURIComponent(tag)}`, lang)}>{tag}</a>
-        ))}
-      </nav>
-    )}
-        </div>
+        </aside>
       </section>
 
       <nav class="project-tabs" aria-label={zh ? '项目详情' : 'Project details'} data-project-tabs>
@@ -294,65 +357,6 @@ const relatedProjects = allProjects
       </div>
 
       <aside class="detail-sidebar" aria-label={zh ? '项目参考信息' : 'Project reference'}>
-        <section class="sidebar-card project-health" aria-labelledby="project-health-title">
-          <header class="health-header">
-            <h2 id="project-health-title">{zh ? '项目健康与基本信息' : 'Health & project facts'}</h2>
-            <details class="health-info" data-health-info>
-              <summary aria-label={zh ? '评分明细' : 'Score breakdown'} title={zh ? '评分明细' : 'Score breakdown'}>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>
-                </svg>
-              </summary>
-              <div class="health-info-panel">
-                <strong>{zh ? '评分明细' : 'Score breakdown'}</strong>
-                <div class="health-dimensions">
-                  {dimensions.map(([key, label]) => <div>
-                    <span class="health-dimension-label">{label}</span><strong data-health-value={key}>--</strong>
-                    <div class="health-track" aria-hidden="true"><span data-health-bar={key}></span></div>
-                  </div>)}
-                </div>
-                <a href={localizedPath('/methodology/', lang)}>{zh ? '评分方法' : 'Methodology'}</a>
-              </div>
-            </details>
-          </header>
-          <div class="detail-score" data-score-repo={repoSlug}>
-            <div class="health-number"><strong data-score-value>--</strong> <span>/ 100</span></div>
-            <div class="detail-score__info">
-              <span class="score-label" data-score-label>{copy.scoreLoading}</span>
-              <span class="score-kicker">{zh ? '项目级别' : 'Project level'} · {levelLabel(project.level, lang)}</span>
-            </div>
-          </div>
-          <p class="health-updated" data-health-updated hidden>{zh ? '评分更新于' : 'Score updated'} <time></time></p>
-          <div class="project-facts">
-            <div class="detail-highlights" aria-label={copy.projectFacts}>
-              <AuthorMetric
-                class:list={['hero-metric', { 'hero-metric--author': Boolean(author) }]}
-                href={author ? localizedPath(`/authors/${author.slug}/`, lang) : undefined}
-                aria-label={author ? copy.browseAuthorProjects.replace('{author}', authorName) : undefined}
-              >
-                <span class="hero-metric__label">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  {copy.author}
-                </span>
-                <strong>{authorName}</strong>
-              </AuthorMetric>
-              <span class="hero-metric">
-                <span class="hero-metric__label">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  {copy.openSourced}
-                </span>
-                <strong data-metrics-created>{project.ossDate ? new Date(project.ossDate).toISOString().slice(0, 10) : copy.unknown}</strong>
-              </span>
-              <span class="hero-metric">
-                <span class="hero-metric__label">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
-                  {copy.lastCommit}
-                </span>
-                <strong data-metric-last-commit>{copy.unknown}</strong>
-              </span>
-            </div>
-          </div>
-        </section>
         {hasEcosystem && <section class="sidebar-card relation-evidence" data-relation-evidence hidden>
           <h2 tabindex="-1">{zh ? '关系证据' : 'Relationship evidence'}</h2>
           <p data-evidence-hint>{zh ? '选择图中的关系查看用途、条件和来源。' : 'Select a connection in the graph to see its purpose, conditions and sources.'}</p>
@@ -527,6 +531,14 @@ const relatedProjects = allProjects
     align-content: center;
   }
 
+  .detail-hero__side {
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    padding-left: 28px;
+    border-left: 1px solid var(--border);
+  }
 
   .detail-hero__top {
     display: grid;
@@ -633,12 +645,58 @@ const relatedProjects = allProjects
     text-overflow: ellipsis;
   }
 
+  .detail-score-panel {
+    position: relative;
+    display: grid;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+  }
+
   .detail-score {
     position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
     background: transparent;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+  .score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .score-ring__bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 5;
+  }
+  :global(html[data-theme='dark']) .score-ring__bg {
+    stroke: rgba(255,255,255,0.08);
+  }
+  .score-ring__fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .score-ring__value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
   }
 
   .detail-score__info {
@@ -660,6 +718,15 @@ const relatedProjects = allProjects
     font-weight: 600;
     color: var(--ok);
     line-height: 1;
+  }
+
+  .detail-score-panel[data-lang='en'] .score-kicker {
+    font-size: 0.72rem;
+  }
+
+  .detail-score-panel[data-lang='en'] .score-label {
+    font-size: clamp(0.82rem, 0.84rem + 0.24vw, 0.98rem);
+    line-height: 1.03;
   }
 
   .reference-status {
@@ -1012,6 +1079,12 @@ const relatedProjects = allProjects
       min-height: 0;
     }
 
+    .detail-hero__side {
+      padding-left: 0;
+      padding-top: 10px;
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
     .detail-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
@@ -1061,10 +1134,6 @@ const relatedProjects = allProjects
     .detail-desc {
       font-size: 0.88rem;
       line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
     .detail-highlights {
       display: flex;
@@ -1108,6 +1177,20 @@ const relatedProjects = allProjects
 
 
 
+    .detail-hero__side {
+      gap: 8px;
+      padding-top: 10px;
+    }
+    .detail-score-panel {
+      padding: 9px 11px;
+    }
+    .score-ring {
+      width: 56px;
+      height: 56px;
+    }
+    .score-ring__value {
+      font-size: 1.04rem;
+    }
     .score-label {
       font-size: 0.84rem;
       line-height: 1.04;
@@ -1187,7 +1270,6 @@ const relatedProjects = allProjects
       grid-area: desc;
       font-size: 0.84rem;
       line-height: 1.42;
-      -webkit-line-clamp: 3;
       max-width: none;
     }
     .detail-highlights {
@@ -1221,18 +1303,6 @@ const relatedProjects = allProjects
     }
   }
 
-  /* Reading hierarchy: identity, authored content, supporting references. */
-  .detail-hero { display:block; padding:28px; box-shadow:none; }
-  .detail-hero__main { display:block; }
-  .detail-hero__top { grid-template-areas:"logo info"; align-items:start; }
-  .detail-hero__info h1 { font-size:clamp(1.7rem,3vw,2.2rem); line-height:1.2; overflow-wrap:anywhere; }
-  .detail-desc { display:block;overflow:visible;-webkit-line-clamp:unset;max-height:none;font-size:1rem; line-height:1.65; max-width:76ch; color:var(--text); }
-  .detail-logo { width:64px;height:64px;min-height:64px; }
-  .detail-actions { margin-top:20px; }
-  .btn-primary,.btn-secondary { min-height:44px; }
-  .detail-tags { margin:16px 0 0;gap:6px; }
-  .detail-tags__label { display:none; }
-  .detail-tags a { font-size:.72rem; padding:3px 7px; }
   .detail-breadcrumb { flex-wrap:wrap;line-height:1.5; }
   .content-card { min-width:0;box-shadow:none; }
   .content-body { padding:28px var(--overview-inset);overflow-wrap:anywhere; }
@@ -1242,15 +1312,6 @@ const relatedProjects = allProjects
   .content-body :global(table) {display:block;max-width:100%;overflow-x:auto;}
   .content-body :global(img) {max-width:100%;height:auto;}
   .sidebar-card { padding:18px;box-shadow:none; }
-  .project-facts { border-top:1px solid var(--border); margin-top:12px; }
-  .project-facts .detail-highlights { margin-top:5px; }
-
-
-  .detail-highlights {display:grid;gap:0;margin-top:14px;}
-  .detail-highlights .hero-metric {display:flex;justify-content:space-between;gap:10px;padding:8px 0;background:none;border-radius:0;min-height:0;}
-  .detail-highlights .hero-metric__label {font-size:.76rem;color:var(--muted);line-height:1.4;}
-  .detail-highlights .hero-metric strong {font-size:.76rem;line-height:1.4;white-space:normal;text-align:right;overflow-wrap:anywhere;}
-  .detail-highlights .hero-metric__label svg {display:none;}
   .metric-row {padding:5px 0;gap:6px;}
   .metric-row__icon {background:none;width:18px;height:20px;color:var(--muted);}
   .metric-row__label {flex-shrink:1;}
@@ -1262,8 +1323,6 @@ const relatedProjects = allProjects
   .related-item__desc {font-size:.8rem;line-height:1.5;}
   @media(max-width:900px){.detail-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}.detail-sidebar :global(.ecosystem-sidebar){grid-column:1/-1;}}
   @media(max-width:560px){
-    .detail-hero{padding:20px 16px;}.detail-hero__top{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"logo info";}
-    .detail-hero__info{display:grid;}.detail-logo{width:48px;height:48px;min-width:48px;min-height:48px;}.detail-hero__info h1{font-size:1.65rem;}.detail-title-row{grid-area:auto;}.detail-desc{grid-area:auto;font-size:.94rem;line-height:1.6;}
     .detail-sidebar{grid-template-columns:1fr;}.content-body{padding-block:22px;}.related-card{padding-block:20px;}
   }
 
@@ -1277,21 +1336,16 @@ const relatedProjects = allProjects
   .project-tabs a[aria-selected="true"] { color:var(--accent); border-color:var(--accent); }
   .project-tabs,#overview,#ecosystem-panel { scroll-margin-top:88px; }
   .overview-reference { display:grid; gap:16px; }
-  .health-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .health-header h2,.relation-evidence h2 { margin:0; font-size:1rem; }
-  .project-health { overflow:visible; }
-  .health-info { position:relative; }
-  .health-info summary { list-style:none; display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--border); border-radius:8px; color:var(--accent); cursor:pointer; }
+  .relation-evidence h2 { margin:0; font-size:1rem; }
+  .health-info { position:absolute; top:8px; right:8px; }
+  .health-info summary { list-style:none; display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--muted); cursor:pointer; }
+  .health-info summary svg { width:12px; height:12px; }
   .health-info summary::-webkit-details-marker { display:none; }
   .health-info[open] summary,.health-info summary:hover { background:var(--accent-soft); }
   .health-info-panel { position:absolute; z-index:3; inset-block-start:calc(100% + 8px); inset-inline-end:0; width:min(260px, calc(100vw - 60px)); padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); }
   .health-info-panel > strong { display:block; font-size:.9rem; }
   .health-info-panel a { display:inline-block; margin-top:12px; color:var(--accent); font-size:.8rem; }
-  .project-health .detail-score { justify-content:space-between; gap:10px 16px; flex-wrap:wrap; margin:8px 0 12px; }
-  .health-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .health-number strong { font-size:3rem; line-height:1; color:var(--accent); }
-  .health-number span,.health-updated { color:var(--muted); font-size:.76rem; }
-  .project-health .score-kicker { margin-top:4px; line-height:1.3; }
+  .health-updated { color:var(--muted); font-size:.76rem; }
   .health-dimensions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin:10px 0 0; }
   .health-dimensions > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; font-size:.78rem; }
   .health-dimension-label { color:var(--muted); }
@@ -1303,17 +1357,12 @@ const relatedProjects = allProjects
   .relation-evidence :global(p),.relation-evidence :global(small) { font-size:.83rem; color:var(--muted); }
   .relation-evidence :global([data-edge-label]) { color:var(--text); font-size:1rem; font-weight:600; margin-bottom:4px; }
   .relation-evidence :global(.evidence-type) { color:var(--accent); font-weight:600; margin-top:0; }
-  @media(min-width:901px) {
-    .detail-hero { padding:20px 24px; }
-    .detail-actions,.detail-tags { margin-left:76px; margin-top:10px; }
-  }
   .relation-evidence :global(a) { color:var(--accent); }
   @media(max-width:900px) {
-    .detail-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"hero" "health" "tabs" "content" "ecosystem" "reference"; }
-    .detail-layout:has(.project-tabs[role="tablist"]) { grid-template-areas:"hero" "health" "tabs" "content" "reference"; }
-    .detail-layout:not(:has(.project-tabs)) { grid-template-areas:"hero" "health" "content" "reference"; }
+    .detail-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"hero" "tabs" "content" "ecosystem" "reference"; }
+    .detail-layout:has(.project-tabs[role="tablist"]) { grid-template-areas:"hero" "tabs" "content" "reference"; }
+    .detail-layout:not(:has(.project-tabs)) { grid-template-areas:"hero" "content" "reference"; }
     .detail-sidebar { display:contents; }
-    .project-health { grid-area:health; }
     .overview-reference,.relation-evidence { grid-area:reference; }
   }
 </style>
@@ -1530,6 +1579,10 @@ const relatedProjects = allProjects
     if (Number.isFinite(scores?.health)) {
       scoreValue.textContent = Math.round(scores.health);
       scoreLabel.textContent = window.aiLandscapeScores.scoreLabel(scores.health);
+      const circumference = 2 * Math.PI * 26;
+      const filled = circumference * Math.min(100, Math.max(0, scores.health)) / 100;
+      const arc = heroBar.querySelector('[data-score-arc]');
+      if (arc) arc.style.strokeDasharray = `${filled} ${circumference}`;
     } else {
       scoreLabel.textContent = document.documentElement.lang.startsWith('zh') ? '暂无评分' : 'Score unavailable';
     }

@@ -23,14 +23,14 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await page.goto(url, { waitUntil: 'networkidle' });
         const overview = page.locator('#overview');
         const ecosystem = page.locator('#ecosystem-panel');
-        const health = page.locator('.project-health');
+        const health = page.locator('.detail-hero');
         const overviewTab = page.locator('#tab-overview');
         const ecosystemTab = page.locator('#tab-ecosystem');
         await overviewTab.waitFor({ state: 'visible' });
         assert.equal(await overviewTab.getAttribute('aria-selected'), 'true');
         assert.equal(await ecosystem.isVisible(), false);
         assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
-        assert.ok(await health.locator('.project-facts').isVisible());
+        assert.ok(await health.locator('.detail-highlights').isVisible());
         const info = health.locator('[data-health-info] summary');
         await info.focus();
         await page.keyboard.press('Enter');
@@ -40,7 +40,7 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
         assert.equal(await info.evaluate(el => el === document.activeElement), true);
         const [articleBox, healthBox, tabsBox] = await Promise.all([
-          overview.boundingBox(), health.boundingBox(), overviewTab.boundingBox(),
+          overview.boundingBox(), health.locator('.detail-hero__side').boundingBox(), overviewTab.boundingBox(),
         ]);
         assert.ok(mobile ? healthBox.y < tabsBox.y : healthBox.x > articleBox.x);
         assert.equal(await noOverflow(), true);
@@ -50,7 +50,7 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await page.locator('[data-show-ecosystem]').click();
         assert.equal(await overview.isVisible(), false);
         assert.equal(await ecosystemTab.getAttribute('aria-selected'), 'true');
-        assert.ok(await health.locator('.project-facts').isVisible());
+        assert.ok(await health.locator('.detail-highlights').isVisible());
         assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
         assert.equal(await ecosystem.locator('[data-graph]').isVisible(), !mobile);
         const count = slug === 'hami' ? 6 : 4;
