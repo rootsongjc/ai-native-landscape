@@ -1,0 +1,47 @@
+---
+import data from '../../data/ecosystem.json';
+import avatars from '../../data/avatars.json';
+import { relationshipsFor, RELATION_TYPES } from '../lib/ecosystem.mjs';
+import { localizedPath, projectIconUrl } from '../lib/landscape.mjs';
+import ProjectEcosystem from './ProjectEcosystem.astro';
+const { project, allProjects, lang } = Astro.props;
+const edges = relationshipsFor(data, project.slug);
+const projects = new Map(allProjects.map(p => [p.slug, p]));
+const title = lang === 'zh' ? '项目生态' : 'Project ecosystem';
+const action = lang === 'zh' ? '查看关系与证据' : 'Explore relationships & evidence';
+const logo = p => { const id=avatars[p.repoSlug?.split('/')[0]?.toLowerCase()]; return id ? `https://avatars.githubusercontent.com/u/${id}?s=64&v=4` : projectIconUrl(p); };
+---
+<section class="ecosystem-sidebar" aria-labelledby="ecosystem-preview-title" data-ecosystem-sidebar>
+  <div class="preview-heading"><h2 id="ecosystem-preview-title">{title}</h2>{edges.length > 0 && <span>{edges.length}</span>}</div>
+  {edges.length ? <>
+    <p class="preview-note">{lang === 'zh' ? '有官方证据的直接关联' : 'Direct connections with official evidence'}</p>
+    <ul>{edges.slice(0,6).map(edge => { const neighbor=projects.get(edge.neighbor); return neighbor && <li><a href={localizedPath(`/projects/${neighbor.slug}/`,lang)}><img src={logo(neighbor)} alt="" width="26" height="26" loading="lazy" /><span><strong>{neighbor.name}</strong><small>{RELATION_TYPES[edge.type][lang]}</small></span></a></li>;})}</ul>
+    <button type="button" data-open-ecosystem hidden>{action}{edges.length>6 ? ` (+${edges.length-6})` : ''}</button>
+    <details data-ecosystem-fallback><summary>{action}</summary><ProjectEcosystem project={project} allProjects={allProjects} lang={lang}/></details>
+    <dialog aria-label={title} data-ecosystem-dialog>
+      <div class="dialog-toolbar"><span>{title} · {project.name}</span><form method="dialog"><button aria-label={lang==='zh'?'关闭项目生态':'Close ecosystem'}>{lang==='zh'?'关闭':'Close'} ×</button></form></div>
+      <div data-dialog-content></div>
+    </dialog>
+  </> : <p class="preview-note">{lang === 'zh' ? '此项目的生态关系尚未整理。' : 'Relationships have not been curated yet.'}</p>}
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ecosystem-sidebar]').forEach(sidebar=>{
+    const dialog=sidebar.querySelector<HTMLDialogElement>('dialog');
+    if(!dialog) return;
+    const fallback=sidebar.querySelector<HTMLDetailsElement>('[data-ecosystem-fallback]')!;
+    dialog.querySelector('[data-dialog-content]')!.append(fallback.querySelector('[data-ecosystem]')!);
+    fallback.hidden=true;
+    const open=sidebar.querySelector<HTMLButtonElement>('[data-open-ecosystem]')!;
+    open.hidden=false;
+    open.addEventListener('click',()=>dialog.showModal());
+    dialog.addEventListener('close',()=>open.focus());
+  });
+</script>
+<style>
+.ecosystem-sidebar{min-width:0;padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-heading h2{font-size:.95rem;margin:0;font-weight:600}.preview-heading>span{color:var(--muted);font-size:.8rem}
+.preview-note{color:var(--muted);font-size:.78rem;line-height:1.5;margin:8px 0 12px}.ecosystem-sidebar ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:3px}.ecosystem-sidebar li a{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--text);text-decoration:none}.ecosystem-sidebar li a:hover strong{color:var(--accent)}.ecosystem-sidebar img{object-fit:contain;border-radius:5px;background:white}.ecosystem-sidebar li span{min-width:0;display:grid;gap:2px}.ecosystem-sidebar strong{font-size:.82rem;overflow-wrap:anywhere;font-weight:600}.ecosystem-sidebar small{font-size:.7rem;color:var(--muted)}
+button,summary{font:inherit;font-size:.8rem;color:var(--accent);cursor:pointer}button{border:1px solid var(--border);border-radius:8px;background:var(--surface);min-height:40px;padding:8px 12px}[data-open-ecosystem]{width:100%;text-align:left}button:hover{background:var(--accent-soft)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog{padding:0;width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);overflow:auto}dialog::backdrop{background:rgb(0 0 0 / .5)}.dialog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:2;font-size:.85rem}.dialog-toolbar form{margin:0}[data-dialog-content]{padding:16px}dialog :global(.ecosystem){box-shadow:none;border:0;padding:8px;scroll-margin-top:72px}details> :global(.ecosystem){margin-top:12px}details[open]{overflow:auto}
+@media(max-width:680px){dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}[data-dialog-content]{padding:8px}.dialog-toolbar{padding:10px 14px}}
+</style>

@@ -40,7 +40,7 @@ await browser.close();
 
 Each case checks loaded real avatars, no page overflow, diagram nodes separated from the center, default card count, native keyboard evidence disclosure, source links and verification dates, graph evidence controls, neighbor recentering with focus transfer, localized detail navigation, reset and capability browsing. HAMi additionally checks expansion from six to eight neighbors and collapse. Mobile starts with cards and explicitly exercises the horizontal graph entry. Screenshots were visually inspected for legibility, line direction, spacing and overlap.
 
-Ollama's uncurated state was checked in both languages. With JavaScript disabled, all eight HAMi relationship cards and their native evidence disclosures remain available; the interactive diagram is hidden. No uncaught browser errors were recorded. The existing analytics request can be blocked by the local browser environment and is unrelated to the module.
+Ollama's uncurated state was checked in both languages. With JavaScript disabled, opening the native ecosystem disclosure exposes all eight HAMi relationship cards and their evidence disclosures; the interactive diagram is hidden. No uncaught browser errors were recorded. The existing analytics request can be blocked by the local browser environment and is unrelated to the module.
 
 ## Scope and remaining limits
 
@@ -53,3 +53,9 @@ The task-level `@RTK.md` reference was not present in this worktree or the check
 The health-check removal workflow now removes ecosystem nodes and their incoming/outgoing edges alongside deleted catalog projects, so strict validation cannot block the maintenance PR on stale references. Two isolated subprocess tests mock archived and missing repositories, preserve unrelated relationships, and verify that dry runs leave both languages and the dataset unchanged. The complete test and build pipelines passed again after this change.
 
 Behavioral mutation and truncation tests use an independent synthetic graph, so legitimate catalog removals cannot break assumptions about HAMi or edge ordering. Live catalog integrity is still validated separately.
+
+## Detail information architecture follow-up
+
+The initial page now prioritizes identity, description, repository/website actions and authored content. Compact sidebar ecosystem previews open the full explorer in a native modal dialog. Health/facts are secondary, section navigation follows actual article headings, and similar projects close the article. All eight browser cases were rerun with sidebar/mobile ordering, closed initial modal, Escape close and focus return assertions, as well as the existing ecosystem interactions. Screenshots now capture complete pages to show the hierarchy.
+
+Additional dark-theme checks at 320px, 768px and 1440px passed: no overflow, complete untruncated introduction, valid section links and working score popover.

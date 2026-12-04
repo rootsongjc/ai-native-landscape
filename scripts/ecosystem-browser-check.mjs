@@ -15,6 +15,13 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await page.setViewportSize({ width: mobile ? 390 : 1440, height: 1050 });
         const route = `${lang === 'zh' ? '/zh' : ''}/projects/${slug}/`;
         await page.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' });
+        const open = page.locator('[data-open-ecosystem]');
+        await open.waitFor({state:'visible'});
+        assert.equal(await page.locator('[data-ecosystem-dialog]').isVisible(), false);
+        const contentBox = await page.locator('.content-card').boundingBox();
+        const sidebarBox = await page.locator('.detail-sidebar').boundingBox();
+        assert.ok(mobile ? sidebarBox.y > contentBox.y : sidebarBox.x > contentBox.x, 'supporting information must follow or sit beside the article');
+        await open.click();
         const root = page.locator('#ecosystem');
         await page.locator('[data-toggle]').waitFor({ state: 'visible' });
         assert.equal(await root.locator('[data-view] [data-center-heading]').textContent(), slug === 'hami' ? 'HAMi' : 'GPUWorks');
@@ -59,7 +66,12 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         // Keep the sticky header above the captured component.
         await root.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-85,behavior:'instant'}));
         const filename=`${slug}-${lang}-${mobile?'mobile':'desktop'}.png`;
-        await root.screenshot({ path:path.join(screenshotDir,filename),animations:'disabled' });
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('[data-ecosystem-dialog]').isVisible(), false);
+        assert.equal(await open.evaluate(el=>el===document.activeElement), true, 'dialog returns focus');
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await page.screenshot({ path:path.join(screenshotDir,filename),animations:'disabled',fullPage:true });
+        await open.click();
         // A neighbor can become the center, and its detail URL retains locale.
         const next = root.locator('[data-view] [data-card]:visible [data-recenter]').first();
         const target=await next.getAttribute('data-recenter');
@@ -75,20 +87,23 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         assert.equal(await root.locator('[data-view] .eco-view').getAttribute('data-center'),'vllm');
         await root.locator('[data-view] .eco-identity > a').click();
         await page.waitForURL(`${baseURL}${lang==='zh'?'/zh':''}/projects/vllm/`);
+        await page.locator('[data-open-ecosystem]').click();
         assert.equal(await root.locator('[data-view] .eco-view').getAttribute('data-center'),'vllm');
+        await page.keyboard.press('Escape');
         results.push({ slug,lang,viewport:mobile?'390×1050':'1440×1050',neighbors:count,screenshot:filename,status:'passed' });
       }
     }
   }
   for(const prefix of ['', '/zh']) {
     await page.goto(`${baseURL}${prefix}/projects/ollama/`);
-    assert.ok(await page.locator('.eco-empty').isVisible());
+    assert.ok((await page.locator('.ecosystem-sidebar').innerText()).match(/not been curated|尚未整理/));
     assert.equal(await page.locator('[data-view]').count(),0);
   }
   // Server-rendered cards remain readable with scripting disabled.
   const noJs=await page.context().browser().newContext({javaScriptEnabled:false});
   const fallback=await noJs.newPage();
   await fallback.goto(`${baseURL}/projects/hami/`);
+  await fallback.locator('[data-ecosystem-fallback] > summary').click();
   assert.equal(await fallback.locator('[data-card]:visible').count(),8);
   assert.equal(await fallback.locator('[data-graph]:visible').count(),0);
   await noJs.close();
