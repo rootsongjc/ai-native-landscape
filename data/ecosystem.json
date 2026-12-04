@@ -2041,6 +2041,9 @@
     "teamai-cli": [
       "developer-tool"
     ],
+    "ten-framework": [
+      "speech-audio"
+    ],
     "tencentdb-agent-memory": [
       "memory"
     ],
@@ -25044,6 +25047,31 @@
       ]
     },
     {
+      "id": "modular-codex",
+      "source": "modular",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Codex skill to drive Modular Platform MAX from the coding agent",
+        "zh": "安装 Codex 技能，从编码代理中使用 Modular Platform MAX"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Codex as documented.",
+        "zh": "按文档在 Codex 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.modular.com/open-source/self-hosted",
+          "summary": {
+            "en": "The official source states: “Incorporate into your existing AI workflows with OpenCode, Codex, Claude, Cursor and more with our AI Skills”",
+            "zh": "官方来源原文：“Incorporate into your existing AI workflows with OpenCode, Codex, Claude, Cursor and more with our AI Skills”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "modular-llama-cpp",
       "source": "modular",
       "target": "llama-cpp",
@@ -25063,6 +25091,31 @@
           "summary": {
             "en": "The official document max/docs/site/develop/max-pipeline-bring-your-own-model.mdx states: “To convert locally using the llama.cpp script instead, run the converter against”",
             "zh": "官方文档 max/docs/site/develop/max-pipeline-bring-your-own-model.mdx原文：“To convert locally using the llama.cpp script instead, run the converter against”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "modular-opencode",
+      "source": "modular",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the OpenCode skill to drive Modular Platform MAX from the coding agent",
+        "zh": "安装 OpenCode 技能，从编码代理中使用 Modular Platform MAX"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in OpenCode as documented.",
+        "zh": "按文档在 OpenCode 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://www.modular.com/open-source/self-hosted",
+          "summary": {
+            "en": "The official source states: “Incorporate into your existing AI workflows with OpenCode, Codex, Claude, Cursor and more with our AI Skills”",
+            "zh": "官方来源原文：“Incorporate into your existing AI workflows with OpenCode, Codex, Claude, Cursor and more with our AI Skills”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37113,6 +37166,31 @@
           "summary": {
             "en": "The project README states: “<tr><td>Codex</td>”",
             "zh": "项目 README原文：“<tr><td>Codex</td>”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ten-framework-dify",
+      "source": "ten-framework",
+      "target": "dify",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the official voice agent demo with a Dify agent as the LLM",
+        "zh": "在官方语音代理示例中以 Dify 代理作为大模型"
+      },
+      "conditions": {
+        "en": "Official demo agent only. Set `DIFY_API_KEY`.",
+        "zh": "仅限官方示例代理，需设置 `DIFY_API_KEY`。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/TEN-framework/ten_framework/blob/b6c356c0a05c412375fab2a38475e773f1f967a6/ai_agents/agents/examples/demo/README.md#L46",
+          "summary": {
+            "en": "The official document ai_agents/agents/examples/demo/README.md states: “`DIFY_API_KEY` - For Dify Agent”",
+            "zh": "官方文档 ai_agents/agents/examples/demo/README.md原文：“`DIFY_API_KEY` - For Dify Agent”"
           },
           "verifiedOn": "2026-12-04"
         }
