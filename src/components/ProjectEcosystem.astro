@@ -139,7 +139,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
     function appendOverflow(target: HTMLElement, edges: OverflowEdge[]) {
       if (!edges.length || target.dataset.overflowLoaded === '1') return;
       // Everything is built first and attached in one step, so a failed build leaves the view unchanged and a retry starts clean.
-      const built = { paths: [] as SVGPathElement[], nodes: [] as HTMLElement[], cards: document.createDocumentFragment(), groups: new Map<string, HTMLElement>() };
+      const built = { paths: [] as SVGPathElement[], nodes: [] as HTMLElement[], cards: document.createDocumentFragment(), groups: new Map<string, HTMLElement>(), staged: new Map<HTMLElement, DocumentFragment>() };
       const centerName = target.querySelector('[data-center-heading]')!.textContent ?? '';
       const first = target.querySelectorAll('[data-card]').length;
       const diagram = target.querySelector<HTMLElement>('[data-diagram]')!;
@@ -181,8 +181,11 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           group = [...groups.querySelectorAll<HTMLElement>('[data-group]')]
             .find(candidate => candidate.querySelector('h4 [data-type]')?.getAttribute('data-type') === edge.type);
         }
-        if (group) group.querySelector('.eco-card-grid')!.append(card);
-        else {
+        if (group) {
+          let staged = built.staged.get(group);
+          if (!staged) { staged = document.createDocumentFragment(); built.staged.set(group, staged); }
+          staged.append(card);
+        } else {
           group = element<HTMLElement>('section', { class: 'eco-group', 'data-group': '' },
             element('h4', {}, element('span', { class: 'eco-swatch', 'data-type': edge.type }), type),
             element('div', { class: 'eco-card-grid' }, card));
@@ -193,6 +196,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       svg.append(...built.paths);
       diagram.append(...built.nodes);
       groups.append(built.cards);
+      for (const [group, staged] of built.staged) group.querySelector('.eco-card-grid')!.append(staged);
       target.dataset.overflowLoaded = '1';
       target.dataset.overflow = '0';
       update();
@@ -217,6 +221,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         .then(edges => { appendOverflow(target, edges); return true; })
         .catch(() => {
           // The count stays on the view, so the list is not reported as complete.
+          // A retry fetches again instead of replaying a response that could not be built.
+          overflowCache.delete(url);
           if (target.isConnected) showError(copy.moreFailed, () => {
             const stamp = interaction;
             void loadOverflow(target).then(loaded => { if (loaded && view() === target && stamp === interaction) { expanded = true; update(); } });
