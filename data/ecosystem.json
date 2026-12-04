@@ -336,6 +336,9 @@
     "colossalai": [
       "training"
     ],
+    "comfyui": [
+      "image-video-generation"
+    ],
     "continue": [
       "coding-tools"
     ],
@@ -369,6 +372,9 @@
     "db-gpt": [
       "retrieval"
     ],
+    "deep-live-cam": [
+      "image-video-generation"
+    ],
     "deep-research": [
       "retrieval"
     ],
@@ -398,6 +404,9 @@
     ],
     "deer-flow": [
       "agent-framework"
+    ],
+    "detectron2": [
+      "model-toolkit"
     ],
     "dexio": [
       "memory"
@@ -507,6 +516,9 @@
     "goose": [
       "coding-tools"
     ],
+    "gpt-sovits": [
+      "speech-audio"
+    ],
     "gpustack": [
       "platform",
       "scheduling"
@@ -537,6 +549,9 @@
     "hami-core": [
       "sharing"
     ],
+    "handy": [
+      "speech-audio"
+    ],
     "harnessrouter": [
       "gateway"
     ],
@@ -565,6 +580,9 @@
       "memory"
     ],
     "huggingface-diffusers": [
+      "image-video-generation"
+    ],
+    "hyperframes": [
       "image-video-generation"
     ],
     "infinity": [
@@ -639,6 +657,9 @@
     "leann": [
       "retrieval"
     ],
+    "lerobot": [
+      "multimodal"
+    ],
     "light-ocr": [
       "document-processing"
     ],
@@ -650,6 +671,9 @@
     ],
     "lightrag": [
       "retrieval"
+    ],
+    "lightx2v": [
+      "image-video-generation"
     ],
     "litellm": [
       "gateway"
@@ -710,6 +734,9 @@
     ],
     "localrecall": [
       "memory"
+    ],
+    "ltx-2": [
+      "image-video-generation"
     ],
     "lupine": [
       "gpu-kernel"
@@ -789,6 +816,9 @@
     "mlx-vlm": [
       "fine-tuning"
     ],
+    "mockingbird": [
+      "speech-audio"
+    ],
     "monai": [
       "training"
     ],
@@ -825,6 +855,9 @@
     "nexa-sdk": [
       "edge-inference"
     ],
+    "no-scribe": [
+      "speech-audio"
+    ],
     "nvidia-gpu-operator": [
       "infrastructure"
     ],
@@ -848,6 +881,9 @@
     ],
     "open-memory": [
       "memory"
+    ],
+    "open-montage": [
+      "image-video-generation"
     ],
     "open-sandbox": [
       "sandbox"
@@ -1135,6 +1171,12 @@
     "verl": [
       "training"
     ],
+    "vibe": [
+      "speech-audio"
+    ],
+    "vibevoice": [
+      "speech-audio"
+    ],
     "vllm": [
       "engine"
     ],
@@ -1143,6 +1185,9 @@
     ],
     "vllm-production-stack": [
       "platform"
+    ],
+    "voicebox": [
+      "speech-audio"
     ],
     "volcano": [
       "scheduling"
@@ -1166,6 +1211,9 @@
       "retrieval"
     ],
     "whisper": [
+      "speech-audio"
+    ],
+    "whisper-cpp": [
       "speech-audio"
     ],
     "wrenai": [
@@ -3673,6 +3721,31 @@
       ]
     },
     {
+      "id": "comfyui-pytorch",
+      "source": "comfyui",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Comfy-Org/ComfyUI/blob/46cae1dcdc9aa948ab48af9a894005fb48956f70/README.md#L77",
+          "summary": {
+            "en": "The project README states: “First you need a python environment with a working pytorch”",
+            "zh": "项目 README原文：“First you need a python environment with a working pytorch”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "continue-ollama",
       "source": "continue",
       "target": "ollama",
@@ -4123,6 +4196,31 @@
       ]
     },
     {
+      "id": "deep-live-cam-openvino",
+      "source": "deep-live-cam",
+      "target": "openvino",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run inference through the OpenVINO execution provider",
+        "zh": "通过 OpenVINO 执行提供方运行推理"
+      },
+      "conditions": {
+        "en": "Intel platforms; match the onnxruntime-openvino and OpenVINO versions as documented.",
+        "zh": "Intel 平台，需按文档匹配 onnxruntime-openvino 与 OpenVINO 版本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/hacksider/deep-live-cam/blob/08896a51c9a6198f50dc9f7508acf39fc460c8f1/README.md#L313",
+          "summary": {
+            "en": "The project README states: “**OpenVINO™ Execution Provider (Intel)**”",
+            "zh": "项目 README原文：“**OpenVINO™ Execution Provider (Intel)**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "deep-research-gradio",
       "source": "deep-research",
       "target": "gradio",
@@ -4492,6 +4590,56 @@
           "summary": {
             "en": "The project README states: “sandbox provider in their research agent”",
             "zh": "项目 README原文：“sandbox provider in their research agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "detectron2-pytorch",
+      "source": "detectron2",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/facebookresearch/detectron2/blob/247691a1c292654867deb35cabb27f18d75a1363/README.md#L23",
+          "summary": {
+            "en": "The project README states: “-a-pytorch-based-modular-object-detection-library-”",
+            "zh": "项目 README原文：“-a-pytorch-based-modular-object-detection-library-”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "detectron2-tensorflow",
+      "source": "detectron2",
+      "target": "tensorflow",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Operator-level compatibility notes only.",
+        "zh": "仅为算子层面的兼容性说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/facebookresearch/detectron2/blob/247691a1c292654867deb35cabb27f18d75a1363/docs/notes/compatibility.md#L81",
+          "summary": {
+            "en": "The official document docs/notes/compatibility.md states: “Most ops are available in TensorFlow”",
+            "zh": "官方文档 docs/notes/compatibility.md原文：“Most ops are available in TensorFlow”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -6348,6 +6496,31 @@
       ]
     },
     {
+      "id": "gpt-sovits-pytorch",
+      "source": "gpt-sovits",
+      "target": "pytorch",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with {T}",
+        "zh": "与 {T} 兼容"
+      },
+      "conditions": {
+        "en": "Tested with the PyTorch and CUDA versions listed in the README table.",
+        "zh": "已在 README 表格所列的 PyTorch 与 CUDA 版本上测试。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/rvc-boss/gpt-sovits/blob/6d51ffceafbf240145619af4c92408a6e54b7924/README.md#L66",
+          "summary": {
+            "en": "The project README states: “PyTorch 2.5.1    | CUDA 12.4”",
+            "zh": "项目 README原文：“PyTorch 2.5.1    | CUDA 12.4”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "gpustack-ray",
       "source": "gpustack",
       "target": "ray",
@@ -6950,6 +7123,31 @@
           "summary": {
             "en": "The FAQ specifies the multi-GPU version constraint.",
             "zh": "FAQ 给出多 GPU 版本限制。"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "handy-whisper",
+      "source": "handy",
+      "target": "whisper",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Transcribe with Whisper GGML models",
+        "zh": "使用 Whisper 的 GGML 模型转写"
+      },
+      "conditions": {
+        "en": "Requires a Whisper model in GGML bin format.",
+        "zh": "需要 GGML bin 格式的 Whisper 模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cjpais/handy/blob/8de12e54141f24efced16be581b648b0c9f9d0e0/README.md#L393",
+          "summary": {
+            "en": "The project README states: “Obtain a Whisper model in GGML”",
+            "zh": "项目 README原文：“Obtain a Whisper model in GGML”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -8081,6 +8279,81 @@
       ]
     },
     {
+      "id": "hyperframes-claude-code",
+      "source": "hyperframes",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the HyperFrames skills in Claude Code",
+        "zh": "在 Claude Code 中安装 HyperFrames 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/heygen-com/hyperframes/blob/61c3c9fad6190d86109eab18ca2604fa68f32a7b/README.md#L142",
+          "summary": {
+            "en": "The project README states: “They work with Claude Code, Codex”",
+            "zh": "项目 README原文：“They work with Claude Code, Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hyperframes-codex",
+      "source": "hyperframes",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the HyperFrames skills in Codex",
+        "zh": "在 Codex 中安装 HyperFrames 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/heygen-com/hyperframes/blob/61c3c9fad6190d86109eab18ca2604fa68f32a7b/README.md#L142",
+          "summary": {
+            "en": "The project README states: “They work with Claude Code, Codex”",
+            "zh": "项目 README原文：“They work with Claude Code, Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hyperframes-gemini-cli",
+      "source": "hyperframes",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the HyperFrames skills in Gemini CLI",
+        "zh": "在 Gemini CLI 中安装 HyperFrames 技能"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/heygen-com/hyperframes/blob/61c3c9fad6190d86109eab18ca2604fa68f32a7b/README.md#L45",
+          "summary": {
+            "en": "The project README states: “| **Your coding agent**”",
+            "zh": "项目 README原文：“| **Your coding agent**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "jax-xla",
       "source": "jax",
       "target": "xla",
@@ -9131,6 +9404,31 @@
       ]
     },
     {
+      "id": "lerobot-pytorch",
+      "source": "lerobot",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/huggingface/lerobot/blob/56d1c5b1829bb3f06e719f1bd80441bb117de77d/README.md#L92",
+          "summary": {
+            "en": "The project README states: “LeRobot implements state-of-the-art policies in pure PyTorch”",
+            "zh": "项目 README原文：“LeRobot implements state-of-the-art policies in pure PyTorch”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "light-ocr-paddleocr",
       "source": "light-ocr",
       "target": "paddleocr",
@@ -9325,6 +9623,81 @@
           "summary": {
             "en": "The project README states: “through [RAG-Anything](https://github.com/HKUDS/RAG-Anything) integration”",
             "zh": "项目 README原文：“through [RAG-Anything](https://github.com/HKUDS/RAG-Anything) integration”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightx2v-comfyui",
+      "source": "lightx2v",
+      "target": "comfyui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LightX2V inside ComfyUI",
+        "zh": "在 ComfyUI 中运行 LightX2V"
+      },
+      "conditions": {
+        "en": "See the ComfyUI integration section.",
+        "zh": "见 ComfyUI 集成章节。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modeltc/lightx2v/blob/0e5e721e1242f3bfb4a29a5ee842353fd3ebfa62/README.md#L199",
+          "summary": {
+            "en": "The project README states: “### ComfyUI Integration”",
+            "zh": "项目 README原文：“### ComfyUI Integration”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightx2v-ltx-2",
+      "source": "lightx2v",
+      "target": "ltx-2",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve LTX-2 audio-video models",
+        "zh": "提供 LTX-2 音视频模型服务"
+      },
+      "conditions": {
+        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
+        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modeltc/lightx2v/blob/0e5e721e1242f3bfb4a29a5ee842353fd3ebfa62/README.md#L99",
+          "summary": {
+            "en": "The project README states: “We support the [LTX-2](https://huggingface.co/Lightricks/LTX-2) audio-video generation model”",
+            "zh": "项目 README原文：“We support the [LTX-2](https://huggingface.co/Lightricks/LTX-2) audio-video generation model”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "lightx2v-mooncake",
+      "source": "lightx2v",
+      "target": "mooncake",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with {T}",
+        "zh": "与 {T} 集成"
+      },
+      "conditions": {
+        "en": "Disaggregated deployment only.",
+        "zh": "仅用于分离式部署。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modeltc/lightx2v/blob/0e5e721e1242f3bfb4a29a5ee842353fd3ebfa62/README.md#L93",
+          "summary": {
+            "en": "The project README states: “We now support disaggregated deployment based on [Mooncake](https://github.com/kvcache-ai/Mooncake)”",
+            "zh": "项目 README原文：“We now support disaggregated deployment based on [Mooncake](https://github.com/kvcache-ai/Mooncake)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -10425,6 +10798,56 @@
           "summary": {
             "en": "The project README states: “PostgreSQL with TimescaleDB, pgvector, and pgvectorscale for hybrid search”",
             "zh": "项目 README原文：“PostgreSQL with TimescaleDB, pgvector, and pgvectorscale for hybrid search”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ltx-2-comfyui",
+      "source": "ltx-2",
+      "target": "comfyui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run LTX models in ComfyUI",
+        "zh": "在 ComfyUI 中运行 LTX 模型"
+      },
+      "conditions": {
+        "en": "Requires the ComfyUI-LTXVideo extension.",
+        "zh": "需要 ComfyUI-LTXVideo 扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Lightricks/LTX-2/blob/c3a7efb18256cba2d76cc32f5b47811d7c9ad642/README.md#L188",
+          "summary": {
+            "en": "The project README states: “To use our model with ComfyUI”",
+            "zh": "项目 README原文：“To use our model with ComfyUI”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ltx-2-flash-attention",
+      "source": "ltx-2",
+      "target": "flash-attention",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Use FlashAttention 4 on Blackwell GPUs",
+        "zh": "在 Blackwell GPU 上使用 FlashAttention 4"
+      },
+      "conditions": {
+        "en": "Datacenter Blackwell GPUs only; installed manually.",
+        "zh": "仅用于数据中心 Blackwell GPU，需手动安装。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Lightricks/LTX-2/blob/c3a7efb18256cba2d76cc32f5b47811d7c9ad642/README.md#L163",
+          "summary": {
+            "en": "The project README states: “install FlashAttention 4 manually”",
+            "zh": "项目 README原文：“install FlashAttention 4 manually”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11606,6 +12029,31 @@
       ]
     },
     {
+      "id": "mockingbird-pytorch",
+      "source": "mockingbird",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/babysor/mockingbird/blob/28dc5e14f12d7c754612af2fde8e78a4b03f8616/README.md#L30",
+          "summary": {
+            "en": "The project README states: “Install [PyTorch](https://pytorch.org/get-started/locally/)”",
+            "zh": "项目 README原文：“Install [PyTorch](https://pytorch.org/get-started/locally/)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "monai-pytorch",
       "source": "monai",
       "target": "pytorch",
@@ -11900,6 +12348,31 @@
           "summary": {
             "en": "The project README states: “The examples show both runtimes: a **GGUF** model from Hugging Face, ModelScope, or Docker Hub (`llama_cpp`)”",
             "zh": "项目 README原文：“The examples show both runtimes: a **GGUF** model from Hugging Face, ModelScope, or Docker Hub (`llama_cpp`)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "no-scribe-whisper",
+      "source": "no-scribe",
+      "target": "whisper",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Transcribe with the Whisper model",
+        "zh": "使用 Whisper 模型转写"
+      },
+      "conditions": {
+        "en": "Whisper is credited as the foundation of the implementation.",
+        "zh": "实现以 Whisper 为基础。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kaixxx/noscribe/blob/3c8cebbb5e34f463faa543a0995f41dfd1914ab4/README.md#L24",
+          "summary": {
+            "en": "The project README states: “It is standing on the shoulders of giants: [Whisper from OpenAI](https://github.com/openai/whisper)”",
+            "zh": "项目 README原文：“It is standing on the shoulders of giants: [Whisper from OpenAI](https://github.com/openai/whisper)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -12350,6 +12823,56 @@
           "summary": {
             "en": "The project README states: “**Session porter** for Claude Code, Codex, OpenCode, Gemini CLI, Copilot Chat, Cline”",
             "zh": "项目 README原文：“**Session porter** for Claude Code, Codex, OpenCode, Gemini CLI, Copilot Chat, Cline”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-montage-claude-code",
+      "source": "open-montage",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/README.md#L140",
+          "summary": {
+            "en": "The project README states: “Works with **Claude Code, Cursor, Copilot, Windsurf, Codex**”",
+            "zh": "项目 README原文：“Works with **Claude Code, Cursor, Copilot, Windsurf, Codex**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "open-montage-codex",
+      "source": "open-montage",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside {T}",
+        "zh": "作为集成在 {T} 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in {T} as documented.",
+        "zh": "按文档在 {T} 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/README.md#L140",
+          "summary": {
+            "en": "The project README states: “Works with **Claude Code, Cursor, Copilot, Windsurf, Codex**”",
+            "zh": "项目 README原文：“Works with **Claude Code, Cursor, Copilot, Windsurf, Codex**”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -16781,6 +17304,31 @@
       ]
     },
     {
+      "id": "transformers-vibevoice",
+      "source": "transformers",
+      "target": "vibevoice",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run VibeVoice ASR models in Transformers",
+        "zh": "在 Transformers 中运行 VibeVoice ASR 模型"
+      },
+      "conditions": {
+        "en": "VibeVoice ASR only.",
+        "zh": "仅用于 VibeVoice ASR。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/vibevoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/README.md#L33",
+          "summary": {
+            "en": "The project README states: “You can now use our speech recognition model direc”",
+            "zh": "项目 README原文：“You can now use our speech recognition model direc”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "transformersjs-transformers",
       "source": "transformersjs",
       "target": "transformers",
@@ -17781,6 +18329,81 @@
       ]
     },
     {
+      "id": "vibe-ollama",
+      "source": "vibe",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by {T}",
+        "zh": "使用 {T} 提供的模型"
+      },
+      "conditions": {
+        "en": "Applies only when the documented {T} connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 {T} 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thewh1teagle/vibe/blob/0a957b082d862e9e3b53285423bdc7fdf95d9df6/README.md#L48",
+          "summary": {
+            "en": "The project README states: “Do local AI analysis and batch summaries with Ollama”",
+            "zh": "项目 README原文：“Do local AI analysis and batch summaries with Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vibe-whisper-cpp",
+      "source": "vibe",
+      "target": "whisper-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Transcribe through the whisper.cpp interface",
+        "zh": "通过 whisper.cpp 接口转写"
+      },
+      "conditions": {
+        "en": "whisper.cpp is credited as the interface used.",
+        "zh": "whisper.cpp 被注明为所用接口。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thewh1teagle/vibe/blob/0a957b082d862e9e3b53285423bdc7fdf95d9df6/README.md#L113",
+          "summary": {
+            "en": "The project README states: “for outstanding interface for the AI model”",
+            "zh": "项目 README原文：“for outstanding interface for the AI model”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vibevoice-vllm",
+      "source": "vibevoice",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run {T} as an inference backend",
+        "zh": "使用 {T} 作为推理后端"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/vibevoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/README.md#L38",
+          "summary": {
+            "en": "The project README states: “**vLLM inference** is now supported for faster inference”",
+            "zh": "项目 README原文：“**vLLM inference** is now supported for faster inference”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "vllm-flashinfer",
       "source": "vllm",
       "target": "flashinfer",
@@ -17925,6 +18548,156 @@
           "summary": {
             "en": "The project README states: “It is the default structured generation backend for most LLM inference engines”",
             "zh": "项目 README原文：“It is the default structured generation backend for most LLM inference engines”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-claude-code",
+      "source": "voicebox",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve {T} as an MCP server",
+        "zh": "作为 MCP 服务为 {T} 提供能力"
+      },
+      "conditions": {
+        "en": "Connect {T} to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 {T} 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L354",
+          "summary": {
+            "en": "The project README states: “any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”",
+            "zh": "项目 README原文：“any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-cline",
+      "source": "voicebox",
+      "target": "cline",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve {T} as an MCP server",
+        "zh": "作为 MCP 服务为 {T} 提供能力"
+      },
+      "conditions": {
+        "en": "Connect {T} to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 {T} 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L354",
+          "summary": {
+            "en": "The project README states: “any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”",
+            "zh": "项目 README原文：“any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-mlx",
+      "source": "voicebox",
+      "target": "mlx",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Apple Silicon only.",
+        "zh": "仅用于 Apple Silicon。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L294",
+          "summary": {
+            "en": "The project README states: “sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere)”",
+            "zh": "项目 README原文：“sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-pytorch",
+      "source": "voicebox",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Non-Apple platforms.",
+        "zh": "非 Apple 平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L294",
+          "summary": {
+            "en": "The project README states: “sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere)”",
+            "zh": "项目 README原文：“sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-vscode",
+      "source": "voicebox",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve {T} as an MCP server",
+        "zh": "作为 MCP 服务为 {T} 提供能力"
+      },
+      "conditions": {
+        "en": "Connect {T} to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 {T} 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L354",
+          "summary": {
+            "en": "The project README states: “any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”",
+            "zh": "项目 README原文：“any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "voicebox-whisper",
+      "source": "voicebox",
+      "target": "whisper",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/jamiepine/voicebox/blob/92112c16c63075ed39307132594e1be2c16cd0fd/README.md#L247",
+          "summary": {
+            "en": "The project README states: “Voicebox runs OpenAI Whisper for transcription”",
+            "zh": "项目 README原文：“Voicebox runs OpenAI Whisper for transcription”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -18350,6 +19123,81 @@
           "summary": {
             "en": "The project README states: “PostgreSQL (pgvector + ParadeDB) / Elasticsearch / OpenSearch / Milvus / Weaviate / Qdrant / Apache Doris / Tencent VectorDB”",
             "zh": "项目 README原文：“PostgreSQL (pgvector + ParadeDB) / Elasticsearch / OpenSearch / Milvus / Weaviate / Qdrant / Apache Doris / Tencent VectorDB”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "whisper-cpp-ggml",
+      "source": "whisper-cpp",
+      "target": "ggml",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on {T} at runtime",
+        "zh": "运行时依赖 {T}"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ggml-org/whisper.cpp/blob/197887742188b0ca0368e350b6815e57a80e1375/README.md#L48",
+          "summary": {
+            "en": "The project README states: “The rest of the code is part of the [`ggml`](https://github.com/ggml-org/ggml) machine learning library”",
+            "zh": "项目 README原文：“The rest of the code is part of the [`ggml`](https://github.com/ggml-org/ggml) machine learning library”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "whisper-cpp-openvino",
+      "source": "whisper-cpp",
+      "target": "openvino",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run encoder inference on OpenVINO",
+        "zh": "使用 OpenVINO 运行编码器推理"
+      },
+      "conditions": {
+        "en": "Encoder only, on supported platforms.",
+        "zh": "仅限编码器，且仅用于支持的平台。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ggml-org/whisper.cpp/blob/197887742188b0ca0368e350b6815e57a80e1375/README.md#L180",
+          "summary": {
+            "en": "The project README states: “the Encoder inference can be executed”",
+            "zh": "项目 README原文：“the Encoder inference can be executed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "whisper-cpp-whisper",
+      "source": "whisper-cpp",
+      "target": "whisper",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Whisper speech recognition",
+        "zh": "运行 Whisper 语音识别"
+      },
+      "conditions": {
+        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
+        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ggml-org/whisper.cpp/blob/197887742188b0ca0368e350b6815e57a80e1375/README.md#L15",
+          "summary": {
+            "en": "The project README states: “automatic speech recognition (ASR) model”",
+            "zh": "项目 README原文：“automatic speech recognition (ASR) model”"
           },
           "verifiedOn": "2026-12-04"
         }
