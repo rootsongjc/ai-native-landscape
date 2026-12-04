@@ -1312,6 +1312,9 @@
     "magic": [
       "workflow-automation"
     ],
+    "magika": [
+      "developer-tool"
+    ],
     "magpie": [
       "gateway"
     ],
@@ -2344,6 +2347,9 @@
     ],
     "xorbits-inference": [
       "platform"
+    ],
+    "xyflow": [
+      "productivity"
     ],
     "youtu-agent": [
       "agent-framework"
@@ -7769,6 +7775,31 @@
           "summary": {
             "en": "The project README states: “`.github/skills/`”",
             "zh": "项目 README原文：“`.github/skills/`”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cc-workflow-studio-xyflow",
+      "source": "cc-workflow-studio",
+      "target": "xyflow",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on xyflow at runtime",
+        "zh": "运行时依赖 xyflow"
+      },
+      "conditions": {
+        "en": "Frontend canvas library.",
+        "zh": "前端画布库。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/breaking-brake/cc-wf-studio/blob/a7bf24ab246ae01e197228e8ec68f6f29bc75ffe/README.md#L191",
+          "summary": {
+            "en": "The project README states: “Built with [React Flow](https://reactflow.dev/)”",
+            "zh": "项目 README原文：“Built with [React Flow](https://reactflow.dev/)”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -13373,6 +13404,31 @@
       ]
     },
     {
+      "id": "docs-gpt-xyflow",
+      "source": "docs-gpt",
+      "target": "xyflow",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on xyflow at runtime",
+        "zh": "运行时依赖 xyflow"
+      },
+      "conditions": {
+        "en": "Frontend only.",
+        "zh": "仅限前端。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/arc53/docsgpt/blob/87cbf5bd57cc1db02f39b98767edd26c11b8cfc9/README.md#L185",
+          "summary": {
+            "en": "The project README states: “Tailwind CSS and React Flow”",
+            "zh": "项目 README原文：“Tailwind CSS and React Flow”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "docutranslate-mineru",
       "source": "docutranslate",
       "target": "mineru",
@@ -17817,6 +17873,31 @@
           "summary": {
             "en": "The project README states: “**My app calls an LLM** (Python, LangChain, LiteLLM, Agno, Strands)”",
             "zh": "项目 README原文：“**My app calls an LLM** (Python, LangChain, LiteLLM, Agno, Strands)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "headroom-magika",
+      "source": "headroom",
+      "target": "magika",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Detect content types with Magika",
+        "zh": "使用 Magika 检测内容类型"
+      },
+      "conditions": {
+        "en": "ONNX-backed detection on x86 hosts with AVX2; other hosts fall back to heuristic detection.",
+        "zh": "在支持 AVX2 的 x86 主机上基于 ONNX 检测，其他主机回退到启发式检测。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/headroomlabs-ai/headroom/blob/ed7712c2c3cd9b942d8608ef1b5cb483c43c4113/README.md#L546",
+          "summary": {
+            "en": "The project README states: “Magika content”",
+            "zh": "项目 README原文：“Magika content”"
           },
           "verifiedOn": "2026-12-04"
         }
