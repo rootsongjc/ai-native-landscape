@@ -2279,6 +2279,9 @@
     "vibe-trading": [
       "agent-framework"
     ],
+    "vibesdk": [
+      "developer-tool"
+    ],
     "vibevoice": [
       "speech-audio"
     ],
@@ -42594,6 +42597,31 @@
           "summary": {
             "en": "The project README states: “for outstanding interface for the AI model”",
             "zh": "项目 README原文：“for outstanding interface for the AI model”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vibesdk-vercel-ai",
+      "source": "vibesdk",
+      "target": "vercel-ai",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on Vercel AI at runtime",
+        "zh": "运行时依赖 Vercel AI"
+      },
+      "conditions": {
+        "en": "Declared in space/package.json, where `ai` is the npm package of the Vercel AI SDK. No documentation sentence names it.",
+        "zh": "在 space/package.json 中声明，其中 `ai` 是 Vercel AI SDK 的 npm 包名。文档中没有相应说明。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cloudflare/vibesdk/blob/32c9e429cd2712ea5959a89f65ae434162b89229/space/package.json#L31",
+          "summary": {
+            "en": "The official document space/package.json states: “\"ai\": \"^6.0.138\"”",
+            "zh": "官方文档 space/package.json原文：“\"ai\": \"^6.0.138\"”"
           },
           "verifiedOn": "2026-12-04"
         }
