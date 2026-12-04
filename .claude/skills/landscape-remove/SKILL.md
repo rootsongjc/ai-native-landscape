@@ -5,7 +5,7 @@ description: Remove a dead or out-of-scope project from the AI Native Landscape.
 
 # Remove Project from AI Native Landscape
 
-Dead projects are removed from the repository. There is no archive page and no `archived`, `inactive` or `unavailable` status: the only valid `status` is `tracked`, and a project that should no longer be listed has its data files deleted.
+Dead projects are removed from the catalog. There is no `archived`, `inactive` or `unavailable` catalog status: the only valid `status` is `tracked`, and a project that should no longer be listed has its data files deleted. Record its departure on the Tomb page outside the catalog.
 
 ## When to Use
 
@@ -59,7 +59,7 @@ Confirm the target and the reason with the user before deleting.
 git rm data/projects/<slug>.en.md data/projects/<slug>.zh.md
 ```
 
-Do not set a status, and do not keep the files "for reference". Git history keeps the content if the project is ever resubmitted.
+Do not set a status, and do not keep the files "for reference". Git history keeps the content if the project is ever resubmitted. Add a sourced entry to `data/lifecycle/records.json` as described in `docs/contributing.md`, recording the listed repository, category, dates, outcome and repository-state snapshot; leave unsupported facts unset.
 
 ### Step 4: Clean Up What Only That Project Used
 

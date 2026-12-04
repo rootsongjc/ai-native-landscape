@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import records from '../../data/lifecycle/records.json';
+import { localizedPath } from '../lib/landscape.mjs';
+
+const { lang = 'en', entries = records } = Astro.props;
+const zh = lang === 'zh';
+const title = zh ? '项目墓地：致敬逝去的开源项目' : 'Tomb: In Memory of Open Source Projects';
+const description = zh ? '铭记离开 AI 开源全景图的项目。' : 'Remembering projects that left the AI open-source landscape.';
+const groups = [
+  { key: 'archived', title: zh ? '移除时仓库已归档' : 'Repository archived at removal', label: zh ? '已归档' : 'Archived' },
+  { key: 'gone', title: zh ? '移除时仓库不可访问' : 'Repository returned 404 at removal', label: zh ? '不可访问' : 'Unavailable' },
+  { key: 'proposed', title: zh ? '提议移除' : 'Removal proposed', label: zh ? '提议中' : 'Proposed' },
+  { key: 'removed', title: zh ? '因其他原因移除（非墓地）' : 'Removed for other reasons (not graves)', label: zh ? '其他原因' : 'Other' },
+].map(group => ({ ...group, items: entries.filter(entry => entry.outcome === group.key).sort((a, b) => (b.removedDate || '').localeCompare(a.removedDate || '') || a.name.localeCompare(b.name)) }));
+const proposalReasons = {
+  archived: zh ? '提议：仓库已归档。' : 'Proposed: repository archived.',
+  gone: zh ? '提议：仓库返回 404。' : 'Proposed: repository returned 404.',
+  inactive: zh ? '提议：项目不活跃。' : 'Proposed: project inactive.',
+  'end-of-life': zh ? '提议：项目已宣布终止。' : 'Proposed: project announced end of life.',
+};
+function proposalSourceLabel(url) {
+  const number = url.match(/\/(?:pull|issues)\/(\d+)\/?(?:[?#].*)?$/)?.[1];
+  return number ? `#${number}` : (zh ? '提议来源' : 'Proposal source');
+}
+const status = {
+  archived: zh ? '已归档' : 'Archived',
+  available: zh ? '可访问' : 'Available',
+  '404': zh ? '返回 404（可能为私有或不可访问）' : '404 (may be private or inaccessible)',
+  disabled: zh ? '已禁用' : 'Disabled',
+  'not checked': zh ? '未检查' : 'Not checked',
+};
+const deathLabels = {
+  repository: zh ? '仓库' : 'Repository',
+  project: zh ? '项目' : 'Project',
+  'technical-line': zh ? '技术路线' : 'Technical line',
+};
+function logoFor(entry) {
+  const id = entry.ownerAvatarId;
+  return Number.isSafeInteger(id) && id > 0 ? `https://avatars.githubusercontent.com/u/${id}?s=96&v=4` : '';
+}
+---
+<BaseLayout title={title} description={description} canonical={localizedPath('/tomb/', lang)} lang={lang}>
+  <main class="tomb-page" data-tomb>
+    <header class="tomb-hero">
+      <div class="tomb-heading">
+        <svg class="tomb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M10 10h4"/></svg>
+        <h1>{title}</h1>
+      </div>
+      <p class="tomb-intro">{description}</p>
+      <nav class="tomb-stats" aria-label={zh ? '按结果筛选' : 'Filter by outcome'}>
+        <a href="#tomb-records" data-tomb-filter="all" aria-current="true"><strong>{entries.length}</strong><span>{zh ? '全部' : 'All'}</span></a>
+        {groups.map(group => <a href={`#tomb-${group.key}`} data-tomb-filter={group.key}><strong>{group.items.length}</strong><span>{group.label}</span></a>)}
+      </nav>
+      <details class="tomb-about">
+        <summary>{zh ? '关于此页面' : 'About this page'}</summary>
+        <p>{zh ? '项目因仓库归档、返回 404、不再维护或其他原因离开目录；404 也可能表示私有或暂时不可访问。这里也可记录尚未合并的移除提议；其他原因移除的项目不一定已经终结。这些记录不属于项目目录。仓库的终结、项目的终结和技术路线的终结是不同的事。' : 'Projects leave the catalog when a repository is archived, returns 404, is no longer maintained, or for other reasons; a 404 can also mean private or temporarily inaccessible. The page can also record proposed removals; projects removed for other reasons are not necessarily dead. These records are outside the catalog. The end of a repository, a project, and a technical line are different things.'}</p>
+      </details>
+    </header>
+    <div id="tomb-records" class="tomb-results">
+      {entries.length === 0 && <p class="tomb-empty">{zh ? '暂无墓地记录。' : 'No Tomb records yet.'}</p>}
+      <p class="tomb-empty" data-tomb-empty aria-live="polite" hidden>{zh ? '此结果暂无记录。' : 'No records for this outcome.'}</p>
+      {groups.map(group => <section id={`tomb-${group.key}`} class="tomb-group" data-tomb-group={group.key} data-count={group.items.length} hidden={group.items.length === 0}>
+        <h2>{group.title} <span>{group.items.length}</span></h2>
+        <div class="tomb-cards">
+          {group.items.map(entry => {
+            const logo = logoFor(entry);
+            const repo = new URL(entry.repo).pathname.replace(/^\//, '');
+            const note = entry.note?.[lang];
+            return <article class="tomb-card">
+              <div class="tomb-card__top">
+                <div class="tomb-card__logo">
+                  {logo && <img src={logo} alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />}
+                  <span class="tomb-card__fallback" hidden={Boolean(logo)} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+                </div>
+                <div class="tomb-card__identity">
+                  <h3>{entry.name}</h3>
+                  <div class="tomb-card__repo">{entry.checked?.state === '404' ? <del>{repo}</del> : <a href={entry.repo}>{repo}</a>}</div>
+                </div>
+                <span class:list={['tomb-pill', `tomb-pill--${group.key}`]}><span class="tomb-pill__dot" aria-hidden="true"></span>{group.label}</span>
+              </div>
+              {entry.outcome === 'proposed' && <p class="tomb-card__note">{proposalReasons[entry.proposalReason] || (zh ? '提议：原因未记录。' : 'Proposed: reason not recorded.')}</p>}
+              {note && <p class="tomb-card__note">{entry.noteSource && entry.noteSource !== entry.removalSource ? <a href={entry.noteSource}>{note}</a> : note}</p>}
+              <div class="tomb-card__meta">
+                <span>{zh ? '收录' : 'Listed'} <a href={entry.listedSource}>{entry.listedDate}</a> → {entry.removedDate ? <>{zh ? '移除' : 'Removed'} <a href={entry.removalSource}>{entry.removedDate}</a></> : <a href={entry.removalSource}>{zh ? '提议中' : 'Proposed'} {proposalSourceLabel(entry.removalSource)}</a>}</span>
+                {entry.category && <span>{entry.category}</span>}
+                {entry.firstFlag && <span>{zh ? '首次标记' : 'First flagged'} <a href={entry.firstFlag.source}>{entry.firstFlag.date}</a></span>}
+                {entry.checked && entry.checkedDate && <span>GitHub {entry.checkedDate} · {status[entry.checked.state]}{entry.checked.redirected && <> · <a href={`https://github.com/${entry.checked.fullName}`}>{entry.checked.fullName}</a></>}</span>}
+              </div>
+              {entry.successor && <p class="tomb-card__detail">{zh ? '继承关系' : 'Successor'}: <a href={entry.successor.repo}>{entry.successor.repo.replace('https://github.com/', '')}</a> · <a href={entry.successor.source}>{entry.successor[lang]}</a></p>}
+              {entry.deathType && entry.deathSource && deathLabels[entry.deathType] && <p class="tomb-card__detail">{zh ? '终结类型' : 'End of'}: <a href={entry.deathSource}>{deathLabels[entry.deathType]}</a></p>}
+            </article>;
+          })}
+        </div>
+      </section>)}
+    </div>
+  </main>
+</BaseLayout>
+<script>
+  const root = document.querySelector('[data-tomb]');
+  if (root) {
+    const filters = root.querySelectorAll('[data-tomb-filter]');
+    const groups = root.querySelectorAll('[data-tomb-group]');
+    const empty = root.querySelector('[data-tomb-empty]');
+    filters.forEach(filter => filter.addEventListener('click', event => {
+      event.preventDefault();
+      const selected = filter.dataset.tombFilter;
+      let visible = 0;
+      groups.forEach(group => {
+        const show = Number(group.dataset.count) > 0 && (selected === 'all' || group.dataset.tombGroup === selected);
+        group.hidden = !show;
+        if (show) visible += Number(group.dataset.count);
+      });
+      filters.forEach(item => item.removeAttribute('aria-current'));
+      filter.setAttribute('aria-current', 'true');
+      empty.hidden = visible > 0 || selected === 'all';
+    }));
+  }
+</script>
+<style>
+  .tomb-page { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  .tomb-heading { display: flex; align-items: center; gap: 12px; }
+  .tomb-icon { width: 32px; height: 32px; color: var(--muted); flex: none; }
+  h1 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; margin: 0; }
+  .tomb-intro { color: var(--muted); margin: 8px 0 0; font-size: .9rem; line-height: 1.5; }
+  .tomb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tomb-stats a { display: flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--surface); text-decoration: none; }
+  .tomb-stats a[aria-current='true'] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+  .tomb-stats strong { font-size: 1.1rem; font-weight: 600; }
+  .tomb-stats span { font-size: .76rem; }
+  .tomb-about { margin-top: 12px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+  .tomb-about summary { cursor: pointer; color: var(--accent); width: fit-content; }
+  .tomb-about p { max-width: 780px; margin: 8px 0 0; }
+  .tomb-group { margin-top: 32px; }
+  .tomb-group[hidden], .tomb-empty[hidden], .tomb-card__fallback[hidden] { display: none; }
+  h2 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 span { color: var(--muted); font-size: .82rem; font-weight: 500; }
+  .tomb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tomb-card { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+  .tomb-card__top { display: flex; align-items: center; gap: 12px; }
+  .tomb-card__logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
+  .tomb-card__logo img { width: 100%; height: 100%; object-fit: cover; }
+  .tomb-card__fallback { width: 22px; height: 22px; color: var(--muted); }
+  .tomb-card__identity { min-width: 0; flex: 1; }
+  h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
+  .tomb-card__repo { font-size: .76rem; color: var(--muted); }
+  .tomb-card__repo a { color: var(--muted); }
+  .tomb-pill { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: .76rem; font-weight: 500; }
+  .tomb-pill__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .tomb-pill--archived { color: var(--warn); }
+  .tomb-pill--gone { color: var(--muted); }
+  .tomb-pill--removed { color: var(--ok); }
+  .tomb-pill--proposed { color: var(--accent); }
+  .tomb-card__note, .tomb-card__detail { font-size: .82rem; line-height: 1.5; margin: 10px 0 0; }
+  .tomb-card__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .tomb-card a { color: var(--accent); }
+  .tomb-card__repo a { color: var(--muted); }
+  .tomb-empty { color: var(--muted); font-size: .9rem; margin-top: 24px; }
+  @media (max-width: 720px) {
+    .tomb-page { padding: 20px 16px 48px; }
+    .tomb-icon { width: 24px; height: 24px; }
+    h1 { font-size: 1.35rem; }
+    .tomb-stats { gap: 6px; margin-top: 12px; }
+    .tomb-stats a { min-height: 44px; padding: 8px 10px; }
+    .tomb-group { margin-top: 24px; }
+    .tomb-cards { grid-template-columns: 1fr; }
+  }
+</style>
