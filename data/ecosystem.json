@@ -1093,7 +1093,8 @@
       "scheduling"
     ],
     "kvcached": [
-      "platform"
+      "platform",
+      "cache"
     ],
     "label-studio": [
       "data-platform"
@@ -11848,8 +11849,8 @@
         "zh": "使用 Milvus 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
-        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
+        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
       },
       "evidence": [
         {
@@ -11873,8 +11874,8 @@
         "zh": "使用 pgvector 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
-        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
+        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
       },
       "evidence": [
         {
@@ -11898,8 +11899,8 @@
         "zh": "使用 Qdrant 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
-        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
+        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
       },
       "evidence": [
         {
@@ -11948,8 +11949,8 @@
         "zh": "使用 Weaviate 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. Select the backend and retain the earlier connection for existing indexes.",
-        "zh": "适用于自托管 Dify。选择对应后端，并保留已有索引的原连接。"
+        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
+        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
       },
       "evidence": [
         {
@@ -18181,8 +18182,8 @@
         "zh": "为 SGLang 提供 KV 缓存弹性管理"
       },
       "conditions": {
-        "en": "The integration is optional and must be installed or enabled separately.",
-        "zh": "该集成为可选项，需要单独安装或启用。"
+        "en": "Optional plugin. SGLang v0.5.13 or later, tested up to v0.5.20.",
+        "zh": "可选插件。需要 SGLang v0.5.13 及以上版本，测试至 v0.5.20。"
       },
       "evidence": [
         {
@@ -18206,8 +18207,8 @@
         "zh": "为 vLLM 提供 KV 缓存弹性管理"
       },
       "conditions": {
-        "en": "The integration is optional and must be installed or enabled separately.",
-        "zh": "该集成为可选项，需要单独安装或启用。"
+        "en": "Optional plugin. vLLM v0.17.0 or later, tested up to v0.30.0.",
+        "zh": "可选插件。需要 vLLM v0.17.0 及以上版本，测试至 v0.30.0。"
       },
       "evidence": [
         {
@@ -25852,8 +25853,8 @@
       "type": "integration",
       "direction": "directed",
       "purpose": {
-        "en": "Run as an integration inside Claude Code",
-        "zh": "作为集成在 Claude Code 中运行"
+        "en": "Run Claude Code inside OpenSandbox",
+        "zh": "在 OpenSandbox 中运行 Claude Code"
       },
       "conditions": {
         "en": "Official examples show each agent running inside the sandbox.",
@@ -25877,8 +25878,8 @@
       "type": "integration",
       "direction": "directed",
       "purpose": {
-        "en": "Run as an integration inside Codex",
-        "zh": "作为集成在 Codex 中运行"
+        "en": "Run Codex inside OpenSandbox",
+        "zh": "在 OpenSandbox 中运行 Codex"
       },
       "conditions": {
         "en": "Official examples show each agent running inside the sandbox.",
@@ -25902,8 +25903,8 @@
       "type": "integration",
       "direction": "directed",
       "purpose": {
-        "en": "Run as an integration inside DeerFlow",
-        "zh": "作为集成在 DeerFlow 中运行"
+        "en": "Run DeerFlow inside OpenSandbox",
+        "zh": "在 OpenSandbox 中运行 DeerFlow"
       },
       "conditions": {
         "en": "Official examples show each agent running inside the sandbox.",
@@ -25927,8 +25928,8 @@
       "type": "integration",
       "direction": "directed",
       "purpose": {
-        "en": "Run as an integration inside Gemini CLI",
-        "zh": "作为集成在 Gemini CLI 中运行"
+        "en": "Run Gemini CLI inside OpenSandbox",
+        "zh": "在 OpenSandbox 中运行 Gemini CLI"
       },
       "conditions": {
         "en": "Official examples show each agent running inside the sandbox.",
@@ -25952,8 +25953,8 @@
       "type": "integration",
       "direction": "directed",
       "purpose": {
-        "en": "Run as an integration inside LangGraph",
-        "zh": "作为集成在 LangGraph 中运行"
+        "en": "Run LangGraph inside OpenSandbox",
+        "zh": "在 OpenSandbox 中运行 LangGraph"
       },
       "conditions": {
         "en": "Official examples show each agent running inside the sandbox.",
@@ -31281,15 +31282,15 @@
         "zh": "与 vLLM Production Stack 配套使用"
       },
       "conditions": {
-        "en": "Recorded as a collaboration between the two teams.",
-        "zh": "记录为两个团队之间的协作。"
+        "en": "Preview integration. The guide deploys the Production Stack, then Semantic Router through Helm with a values file.",
+        "zh": "预览版集成。指南先部署 Production Stack，再通过 Helm 和 values 文件部署 Semantic Router。"
       },
       "evidence": [
         {
-          "url": "https://github.com/vllm-project/semantic-router/blob/9a1f620b08d230305ac62bec1ee6a2f73d23bf6a/README.md#L95",
+          "url": "https://docs.vllm.ai/projects/production-stack/en/vllm-stack-0.1.11/use_cases/semantic-router-integration.html",
           "summary": {
-            "en": "The project README states: “Collaboration: vLLM Semantic Router with [vLLM Production Stack](https://github.com/vllm-project/production-stack) Team.”",
-            "zh": "项目 README原文：“Collaboration: vLLM Semantic Router with [vLLM Production Stack](https://github.com/vllm-project/production-stack) Team.”"
+            "en": "The official guide states: “This integration provides a powerful combination of semantic intelligence and production-grade infrastructure, enabling efficient, secure, and intelligent model routing for diverse workloads.”",
+            "zh": "官方指南原文：“This integration provides a powerful combination of semantic intelligence and production-grade infrastructure, enabling efficient, secure, and intelligent model routing for diverse workloads.”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -37924,11 +37925,11 @@
       "id": "web-llm-mlc-llm",
       "source": "web-llm",
       "target": "mlc-llm",
-      "type": "runtime-dependency",
-      "direction": "directed",
+      "type": "compatibility",
+      "direction": "undirected",
       "purpose": {
-        "en": "Use MLC LLM model artifacts and compilation flow",
-        "zh": "使用 MLC LLM 的模型产物与编译流程"
+        "en": "Use model artifacts prepared by MLC LLM",
+        "zh": "使用 MLC LLM 准备的模型产物"
       },
       "conditions": {
         "en": "Custom models must be in MLC format.",
