@@ -8,7 +8,7 @@ const types = Object.entries(RELATION_TYPES);
 const groups = types.map(([type,label]) => ({type,label:label[lang],edges:inline.filter(e=>e.type===type)})).filter(g=>g.edges.length);
 const position = new Map(edges.map((edge, i) => [edge.id, i]));
 ---
-<div class="eco-view" data-center={center.id} data-overflow={overflow.length} data-overflow-types={[...new Set(overflow.map(edge => edge.type))].join(' ')} data-overflow-url={`/ecosystem/${center.id}/${lang}.json`}>
+<div class="eco-view" data-center={center.id} data-overflow={overflow.length} data-overflow-types={[...new Set(overflow.map(edge => edge.type))].join(' ')} data-overflow-counts={types.map(([type]) => `${type}:${overflow.filter(edge => edge.type === type).length}`).join(' ')} data-overflow-url={`/ecosystem/${center.id}/${lang}.json`}>
   <div class="eco-identity">
     <img src={center.logo} alt="" width="56" height="56" />
     <div><h3 tabindex="-1" data-center-heading>{center.name}</h3><p>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</p></div>

@@ -217,7 +217,10 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         .then(edges => { appendOverflow(target, edges); return true; })
         .catch(() => {
           // The count stays on the view, so the list is not reported as complete.
-          if (target.isConnected) showError(copy.moreFailed, () => { void loadOverflow(target).then(loaded => { if (loaded) { expanded = true; update(); } }); });
+          if (target.isConnected) showError(copy.moreFailed, () => {
+            const stamp = interaction;
+            void loadOverflow(target).then(loaded => { if (loaded && view() === target && stamp === interaction) { expanded = true; update(); } });
+          });
           return false;
         })
         .finally(() => { target.removeAttribute('aria-busy'); inFlight.delete(target); });
@@ -285,14 +288,16 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       const cards=[...active.querySelectorAll<HTMLElement>('[data-card]')];
       const matches = cards.filter(card => relationType === 'all' || card.dataset.type === relationType)
         .sort((a,b) => Number(a.dataset.index) - Number(b.dataset.index));
-      const total = matches.length + Number(active.dataset.overflow || 0);
+      // With a type selected, only that type's unloaded relationships count toward the label.
+      const counts = new Map((active.dataset.overflowCounts || '').split(' ').filter(Boolean).map(entry => entry.split(':')));
+      const unloaded = relationType === 'all' ? Number(active.dataset.overflow || 0) : Number(counts.get(relationType) || 0);
+      const total = matches.length + unloaded;
       // Types that exist only among the unloaded relationships stay selectable, so the reader can ask for them.
-      const unloadedTypes = (active.dataset.overflowTypes || '').split(' ').filter(Boolean);
       const visible = expanded ? matches : matches.slice(0, DEFAULT_NEIGHBORS);
       const visibleEdges = new Set(visible.map(card => card.dataset.card));
       root.querySelectorAll<HTMLButtonElement>('[data-relation-filter]').forEach(button => {
         const type = button.dataset.relationFilter;
-        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !(Number(active.dataset.overflow || 0) > 0 && unloadedTypes.includes(type));
+        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !counts.has(type);
         button.setAttribute('aria-pressed', String(type === relationType));
       });
       cards.forEach(card=>card.hidden=!visible.includes(card));
@@ -371,6 +376,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         }
       }
       if (button.dataset.relationFilter) {
+        // Every choice supersedes a selection that is still waiting for its relationships.
+        interaction++;
         const type = button.dataset.relationFilter;
         const stamp = interaction;
         const select = () => { if (stamp === interaction) { relationType = type; expanded = false; update(); showEvidence(defaultEdge()); } };
