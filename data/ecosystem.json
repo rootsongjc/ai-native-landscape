@@ -11849,15 +11849,31 @@
         "zh": "使用 Milvus 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
-        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L200",
+          "summary": {
+            "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
+            "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
         {
           "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/configs/middleware/vdb/milvus_config.py#L11",
           "summary": {
             "en": "The official document api/configs/middleware/vdb/milvus_config.py states: “description=\"URI for connecting to the Milvus server (e.g., 'http://localhost:19530' or 'https://milvus-instance.example.com:19530')\",”",
             "zh": "官方文档 api/configs/middleware/vdb/milvus_config.py原文：“description=\"URI for connecting to the Milvus server (e.g., 'http://localhost:19530' or 'https://milvus-instance.example.com:19530')\",”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L220",
+          "summary": {
+            "en": "The official document docker/README.md states: “To customize the connection, copy the provider's `.defaults` file under”",
+            "zh": "官方文档 docker/README.md原文：“To customize the connection, copy the provider's `.defaults` file under”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11874,15 +11890,31 @@
         "zh": "使用 pgvector 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
-        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L200",
+          "summary": {
+            "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
+            "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
         {
           "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/api/configs/middleware/vdb/pgvector_config.py#L11",
           "summary": {
             "en": "The official document api/configs/middleware/vdb/pgvector_config.py states: “description=\"Hostname or IP address of the PostgreSQL server with PGVector extension (e.g., 'localhost')\",”",
             "zh": "官方文档 api/configs/middleware/vdb/pgvector_config.py原文：“description=\"Hostname or IP address of the PostgreSQL server with PGVector extension (e.g., 'localhost')\",”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L220",
+          "summary": {
+            "en": "The official document docker/README.md states: “To customize the connection, copy the provider's `.defaults` file under”",
+            "zh": "官方文档 docker/README.md原文：“To customize the connection, copy the provider's `.defaults` file under”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11899,8 +11931,8 @@
         "zh": "使用 Qdrant 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
-        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
         {
@@ -11908,6 +11940,14 @@
           "summary": {
             "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
             "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L220",
+          "summary": {
+            "en": "The official document docker/README.md states: “To customize the connection, copy the provider's `.defaults` file under”",
+            "zh": "官方文档 docker/README.md原文：“To customize the connection, copy the provider's `.defaults` file under”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -11949,15 +11989,31 @@
         "zh": "使用 Weaviate 存储知识库向量"
       },
       "conditions": {
-        "en": "Self-hosted Dify. `VECTOR_STORE` sets the backend for new indexes only. Existing indexes keep their stored backend, so keep that backend's connection settings and service available after a switch.",
-        "zh": "适用于自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，已有索引仍使用原先存储的后端，因此切换后需继续保留原后端的连接配置并保持其服务运行。"
+        "en": "Self-hosted Dify with Docker Compose. `VECTOR_STORE` sets the backend for new indexes only, and Compose supplies connection defaults for the selected store alone. Before switching, copy the needed settings from the earlier store's `.defaults` file into its `.env` override and keep its service running for existing indexes.",
+        "zh": "适用于使用 Docker Compose 的自托管 Dify。`VECTOR_STORE` 只决定新索引使用的后端，且 Compose 仅为选中的存储提供连接默认值。切换前需将原存储 `.defaults` 文件中所需的配置复制到其 `.env` 覆盖文件，并为已有索引保持其服务运行。"
       },
       "evidence": [
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L200",
+          "summary": {
+            "en": "The official document docker/README.md states: “In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”",
+            "zh": "官方文档 docker/README.md原文：“In root `.env`, set `VECTOR_STORE` and update `COMPOSE_PROFILES` to select the”"
+          },
+          "verifiedOn": "2026-12-04"
+        },
         {
           "url": "https://github.com/langgenius/dify/blob/main/docker/README.md",
           "summary": {
             "en": "The official Dify Docker configuration exposes the Weaviate backend and connection settings.",
             "zh": "Dify 官方 Docker 配置提供了 Weaviate 后端及其连接设置。"
+          },
+          "verifiedOn": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/langgenius/dify/blob/409314a4a15236276b18f6aa7ed895695569f5d0/docker/README.md#L220",
+          "summary": {
+            "en": "The official document docker/README.md states: “To customize the connection, copy the provider's `.defaults` file under”",
+            "zh": "官方文档 docker/README.md原文：“To customize the connection, copy the provider's `.defaults` file under”"
           },
           "verifiedOn": "2026-12-04"
         }
