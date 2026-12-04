@@ -654,6 +654,9 @@
     "crush": [
       "developer-tool"
     ],
+    "cs249r-book": [
+      "engine"
+    ],
     "csghub": [
       "deployment"
     ],
@@ -941,6 +944,9 @@
     ],
     "google-generative-ai": [
       "retrieval"
+    ],
+    "google-research": [
+      "mlops"
     ],
     "google-skills": [
       "mcp-tooling"
@@ -10794,6 +10800,31 @@
       ]
     },
     {
+      "id": "cs249r-book-marimo",
+      "source": "cs249r-book",
+      "target": "marimo",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the Co-Lab notebooks on Marimo",
+        "zh": "在 Marimo 上运行 Co-Lab 笔记本"
+      },
+      "conditions": {
+        "en": "Companion Co-Lab notebooks, which run in the browser via WebAssembly.",
+        "zh": "配套的 Co-Lab 笔记本，通过 WebAssembly 在浏览器中运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/harvard-edge/cs249r_book/blob/a4f20c50ad4955f41d37ce28f3be0fc4370b3f93/labs/README.md#L24",
+          "summary": {
+            "en": "The official document labs/README.md states: “Co-Labs are interactive [Marimo](https://marimo.io) notebooks”",
+            "zh": "官方文档 labs/README.md原文：“Co-Labs are interactive [Marimo](https://marimo.io) notebooks”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "csghub-duckdb",
       "source": "csghub",
       "target": "duckdb",
@@ -15861,6 +15892,106 @@
           "summary": {
             "en": "The official document docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx states: “Milvus, pgvector, Pinecone, Qdrant”",
             "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Milvus, pgvector, Pinecone, Qdrant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-research-claude-code",
+      "source": "google-research",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the LEAP theorem-proving agents inside Claude Code",
+        "zh": "在 Claude Code 中运行 LEAP 定理证明代理"
+      },
+      "conditions": {
+        "en": "LEAP CLI subproject only.",
+        "zh": "仅限 LEAP CLI 子项目。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google-research/google-research/blob/431d68437ec3689c6e0b9b01c1b0c58e50acd57d/leap_cli/README.md#L3",
+          "summary": {
+            "en": "The official document leap_cli/README.md states: “LEAP proves Lean 4 theorems with a team of coding agents”",
+            "zh": "官方文档 leap_cli/README.md原文：“LEAP proves Lean 4 theorems with a team of coding agents”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-research-codex",
+      "source": "google-research",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the LEAP theorem-proving agents inside Codex",
+        "zh": "在 Codex 中运行 LEAP 定理证明代理"
+      },
+      "conditions": {
+        "en": "LEAP CLI subproject only.",
+        "zh": "仅限 LEAP CLI 子项目。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google-research/google-research/blob/431d68437ec3689c6e0b9b01c1b0c58e50acd57d/leap_cli/README.md#L33",
+          "summary": {
+            "en": "The official document leap_cli/README.md states: “codex '$leap-prove”",
+            "zh": "官方文档 leap_cli/README.md原文：“codex '$leap-prove”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-research-tensorflow",
+      "source": "google-research",
+      "target": "tensorflow",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the TensorFlow ops of ScaNN",
+        "zh": "安装 ScaNN 的 TensorFlow 算子"
+      },
+      "conditions": {
+        "en": "ScaNN subproject; optional extra `scann[tf]`.",
+        "zh": "ScaNN 子项目的可选附加包 `scann[tf]`。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google-research/google-research/blob/431d68437ec3689c6e0b9b01c1b0c58e50acd57d/scann/docs/releases.md#L14",
+          "summary": {
+            "en": "The official document scann/docs/releases.md states: “The ScaNN TensorFlow ops are now an optional extra”",
+            "zh": "官方文档 scann/docs/releases.md原文：“The ScaNN TensorFlow ops are now an optional extra”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-research-vllm",
+      "source": "google-research",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve models through vLLM in the Table RAG subproject",
+        "zh": "在 Table RAG 子项目中通过 vLLM 提供模型服务"
+      },
+      "conditions": {
+        "en": "Table RAG subproject only, for models not hosted by OpenAI or Vertex AI.",
+        "zh": "仅限 Table RAG 子项目，用于非 OpenAI 或 Vertex AI 托管的模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google-research/google-research/blob/431d68437ec3689c6e0b9b01c1b0c58e50acd57d/table_rag/README.md#L86",
+          "summary": {
+            "en": "The official document table_rag/README.md states: “Run vLLM Server (for models not hosted by OpenAI or VertexAI)”",
+            "zh": "官方文档 table_rag/README.md原文：“Run vLLM Server (for models not hosted by OpenAI or VertexAI)”"
           },
           "verifiedOn": "2026-12-04"
         }
