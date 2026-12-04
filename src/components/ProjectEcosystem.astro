@@ -137,6 +137,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
     function appendOverflow(target: HTMLElement, edges: OverflowEdge[]) {
       if (!edges.length || target.dataset.overflowLoaded === '1') return;
       target.dataset.overflowLoaded = '1';
+      target.dataset.overflow = '0';
       const centerName = target.querySelector('[data-center-heading]')!.textContent ?? '';
       const first = target.querySelectorAll('[data-card]').length;
       const diagram = target.querySelector<HTMLElement>('[data-diagram]')!;
@@ -183,10 +184,12 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       update();
     }
     const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;
+    // Resolves to whether the remaining relationships are on the page. A repeated call shares the request in flight.
+    const inFlight = new WeakMap<HTMLElement, Promise<boolean>>();
     const loadOverflow = (target: HTMLElement) => {
-      const pending = Number(target.dataset.overflow || 0);
-      if (!pending) return Promise.resolve(true);
-      target.dataset.overflow = '0';
+      const running = inFlight.get(target);
+      if (running) return running;
+      if (target.dataset.overflowLoaded === '1' || !Number(target.dataset.overflow || 0)) return Promise.resolve(true);
       const url = target.dataset.overflowUrl!;
       let request = overflowCache.get(url);
       if (!request) {
@@ -194,17 +197,18 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         overflowCache.set(url, request);
         request.catch(() => overflowCache.delete(url));
       }
-      errorBox!.hidden = true;
+      if (errorBox) errorBox.hidden = true;
       target.setAttribute('aria-busy', 'true');
-      // Resolves to whether the relationships are now on the page.
-      return request
+      const run = request
         .then(edges => { appendOverflow(target, edges); return true; })
         .catch(() => {
-          target.dataset.overflow = String(pending);
+          // The count stays on the view, so the list is not reported as complete.
           if (target.isConnected) showError(copy.moreFailed, () => { void loadOverflow(target).then(loaded => { if (loaded) { expanded = true; update(); } }); });
           return false;
         })
-        .finally(() => target.removeAttribute('aria-busy'));
+        .finally(() => { target.removeAttribute('aria-busy'); inFlight.delete(target); });
+      inFlight.set(target, run);
+      return run;
     };
 
     let centerRequest: AbortController | undefined;
@@ -267,11 +271,13 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       const matches = cards.filter(card => relationType === 'all' || card.dataset.type === relationType)
         .sort((a,b) => Number(a.dataset.index) - Number(b.dataset.index));
       const total = matches.length + Number(active.dataset.overflow || 0);
+      // Types that exist only among the unloaded relationships stay selectable, so the reader can ask for them.
+      const unloadedTypes = (active.dataset.overflowTypes || '').split(' ').filter(Boolean);
       const visible = expanded ? matches : matches.slice(0, DEFAULT_NEIGHBORS);
       const visibleEdges = new Set(visible.map(card => card.dataset.card));
       root.querySelectorAll<HTMLButtonElement>('[data-relation-filter]').forEach(button => {
         const type = button.dataset.relationFilter;
-        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type);
+        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !(Number(active.dataset.overflow || 0) > 0 && unloadedTypes.includes(type));
         button.setAttribute('aria-pressed', String(type === relationType));
       });
       cards.forEach(card=>card.hidden=!visible.includes(card));
@@ -299,7 +305,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       }
       const note = active.querySelector<HTMLElement>('[data-graph-note]');
       if (note) {
-        note.hidden = graphVisible && shown.size === candidates.length;
+        // The note belongs to the graph: shown when the graph is visible and leaves neighbors out.
+        note.hidden = !graphVisible || shown.size === candidates.length;
         note.textContent = copy.graphNote.replace('{n}', String(shown.size));
       }
       const rows = Math.max(...columns.map(column => column.length));
@@ -347,10 +354,12 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
         }
       }
       if (button.dataset.relationFilter) {
-        relationType = button.dataset.relationFilter;
-        expanded = false;
-        update();
-        showEvidence(defaultEdge());
+        const type = button.dataset.relationFilter;
+        const select = () => { relationType = type; expanded = false; update(); showEvidence(defaultEdge()); };
+        const active = view();
+        if (Number(active.dataset.overflow || 0) > 0 && (active.dataset.overflowTypes || '').split(' ').includes(type)) {
+          void loadOverflow(active).then(loaded => { if (loaded) select(); });
+        } else select();
       }
       if (button.dataset.recenter) {
         void recenter(button.dataset.recenter, button.dataset.centerUrl);
