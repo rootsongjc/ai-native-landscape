@@ -1405,6 +1405,9 @@
     "memvid": [
       "retrieval"
     ],
+    "metaflow": [
+      "workflow-automation"
+    ],
     "metagpt": [
       "agent-orchestration"
     ],
@@ -25097,6 +25100,56 @@
           "summary": {
             "en": "The project README states: “Audio transcription with Whisper”",
             "zh": "项目 README原文：“Audio transcription with Whisper”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "metaflow-ray",
+      "source": "metaflow",
+      "target": "ray",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Ray programs on a cluster formed for the task",
+        "zh": "在为任务组建的 Ray 集群上运行 Ray 程序"
+      },
+      "conditions": {
+        "en": "Requires the metaflow-ray extension, which is not part of the stable Metaflow API.",
+        "zh": "需要 metaflow-ray 扩展，该扩展不属于稳定的 Metaflow API。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.metaflow.org/scaling/remote-tasks/distributed-computing",
+          "summary": {
+            "en": "The official source states: “@metaflow_ray takes care of forming the Ray cluster”",
+            "zh": "官方来源原文：“@metaflow_ray takes care of forming the Ray cluster”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "metaflow-tensorflow",
+      "source": "metaflow",
+      "target": "tensorflow",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run TensorFlow code in a distributed strategy inside a step",
+        "zh": "在步骤内以分布式策略运行 TensorFlow 代码"
+      },
+      "conditions": {
+        "en": "Requires the metaflow-tensorflow extension, which is not part of the stable Metaflow API.",
+        "zh": "需要 metaflow-tensorflow 扩展，该扩展不属于稳定的 Metaflow API。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.metaflow.org/scaling/remote-tasks/distributed-computing",
+          "summary": {
+            "en": "The official source states: “Put TensorFlow code in a distributed strategy scope”",
+            "zh": "官方来源原文：“Put TensorFlow code in a distributed strategy scope”"
           },
           "verifiedOn": "2026-12-04"
         }
