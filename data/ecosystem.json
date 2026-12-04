@@ -843,6 +843,9 @@
     "eliza": [
       "agent-orchestration"
     ],
+    "embedding-atlas": [
+      "retrieval"
+    ],
     "everywhere": [
       "agent-framework"
     ],
@@ -1420,6 +1423,9 @@
     "mindsdb": [
       "ingestion"
     ],
+    "minecontext": [
+      "memory"
+    ],
     "mineru": [
       "document-processing"
     ],
@@ -1761,6 +1767,9 @@
     ],
     "pandas": [
       "data-platform"
+    ],
+    "pandawiki": [
+      "retrieval"
     ],
     "paperclip": [
       "agent-orchestration"
@@ -13858,8 +13867,8 @@
         {
           "url": "https://github.com/dstackai/dstack/blob/f93b5d471778c02177ac10cc214a5f251d8c1a5f/pyproject.toml#L36",
           "summary": {
-            "en": "The official document pyproject.toml states: “gpuhunt==0.1.38”",
-            "zh": "官方文档 pyproject.toml原文：“gpuhunt==0.1.38”"
+            "en": "The package manifest pyproject.toml states: “gpuhunt==0.1.38”",
+            "zh": "包清单 pyproject.toml原文：“gpuhunt==0.1.38”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -14360,6 +14369,81 @@
           "summary": {
             "en": "The official document spec/agent/plugins/bundle.md states: “pgvector loads only with local embeddings”",
             "zh": "官方文档 spec/agent/plugins/bundle.md原文：“pgvector loads only with local embeddings”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "embedding-atlas-duckdb",
+      "source": "embedding-atlas",
+      "target": "duckdb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Query the selected data frame with DuckDB",
+        "zh": "使用 DuckDB 查询选中的数据帧"
+      },
+      "conditions": {
+        "en": "Streamlit app only.",
+        "zh": "仅限 Streamlit 应用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apple/embedding-atlas/blob/1db88a515812809d7f55816e3c7a358bccb3e259/packages/docs/streamlit.md#L32",
+          "summary": {
+            "en": "The official document packages/docs/streamlit.md states: “You may use DuckDB to query the data frame with the predicate”",
+            "zh": "官方文档 packages/docs/streamlit.md原文：“You may use DuckDB to query the data frame with the predicate”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "embedding-atlas-litellm",
+      "source": "embedding-atlas",
+      "target": "litellm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use LiteLLM as a pluggable backend",
+        "zh": "将 LiteLLM 用作可插拔后端"
+      },
+      "conditions": {
+        "en": "API-based embeddings only, selected with `--embedder litellm`.",
+        "zh": "仅限基于 API 的向量，需通过 `--embedder litellm` 选择。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apple/embedding-atlas/blob/1db88a515812809d7f55816e3c7a358bccb3e259/packages/docs/tool.md#L52",
+          "summary": {
+            "en": "The official document packages/docs/tool.md states: “You can also use [LiteLLM](https://docs.litellm.ai/) for API-based embeddings via”",
+            "zh": "官方文档 packages/docs/tool.md原文：“You can also use [LiteLLM](https://docs.litellm.ai/) for API-based embeddings via”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "embedding-atlas-transformers",
+      "source": "embedding-atlas",
+      "target": "transformers",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate image and audio embeddings with Hugging Face Transformers",
+        "zh": "使用 Hugging Face Transformers 生成图像和音频向量"
+      },
+      "conditions": {
+        "en": "Image and audio embeddings by default; text uses sentence-transformers.",
+        "zh": "默认用于图像和音频向量，文本使用 sentence-transformers。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/apple/embedding-atlas/blob/1db88a515812809d7f55816e3c7a358bccb3e259/packages/docs/tool.md#L52",
+          "summary": {
+            "en": "The official document packages/docs/tool.md states: “for images and audio”",
+            "zh": "官方文档 packages/docs/tool.md原文：“for images and audio”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -25191,6 +25275,81 @@
       ]
     },
     {
+      "id": "minecontext-chroma",
+      "source": "minecontext",
+      "target": "chroma",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store context in a Chroma database",
+        "zh": "将上下文存入 Chroma 数据库"
+      },
+      "conditions": {
+        "en": "The documented architecture uses SQLite with ChromaDB; Qdrant is an alternative.",
+        "zh": "文档所述架构使用 SQLite 与 ChromaDB，Qdrant 为备选。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/volcengine/minecontext/blob/171c7a9ea8091e326ddcf0f10718aa1b58c83c65/src/architecture-overview.md#L156",
+          "summary": {
+            "en": "The official document src/architecture-overview.md states: “SQLite + ChromaDB”",
+            "zh": "官方文档 src/architecture-overview.md原文：“SQLite + ChromaDB”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "minecontext-crawl4ai",
+      "source": "minecontext",
+      "target": "crawl4ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Capture web link context with Crawl4AI",
+        "zh": "使用 Crawl4AI 抓取网页链接的上下文"
+      },
+      "conditions": {
+        "en": "Optional: install `crawl4ai` separately; web link capture only.",
+        "zh": "可选：需单独安装 `crawl4ai`，仅限网页链接上下文抓取。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/volcengine/minecontext/blob/171c7a9ea8091e326ddcf0f10718aa1b58c83c65/opencontext/context_capture/web_link_capture.py#L75",
+          "summary": {
+            "en": "The source file opencontext/context_capture/web_link_capture.py states: “Please install it with 'pip install crawl4ai'”",
+            "zh": "源文件 opencontext/context_capture/web_link_capture.py原文：“Please install it with 'pip install crawl4ai'”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "minecontext-qdrant",
+      "source": "minecontext",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store context in a Qdrant database",
+        "zh": "将上下文存入 Qdrant 数据库"
+      },
+      "conditions": {
+        "en": "Selected in config.yaml instead of ChromaDB.",
+        "zh": "在 config.yaml 中选择，替代 ChromaDB。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/volcengine/minecontext/blob/171c7a9ea8091e326ddcf0f10718aa1b58c83c65/config/config.yaml#L149",
+          "summary": {
+            "en": "The configuration file config/config.yaml states: “Choose either ChromaDB or Qdrant”",
+            "zh": "配置文件 config/config.yaml原文：“Choose either ChromaDB or Qdrant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "mineru-lmdeploy",
       "source": "mineru",
       "target": "lmdeploy",
@@ -32135,6 +32294,31 @@
           "summary": {
             "en": "The project README states: “These are plain Python functions for LangChain, PydanticAI, or any other framework”",
             "zh": "项目 README原文：“These are plain Python functions for LangChain, PydanticAI, or any other framework”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pandawiki-siyuan",
+      "source": "pandawiki",
+      "target": "siyuan",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Import documents from Siyuan",
+        "zh": "从 Siyuan 导入文档"
+      },
+      "conditions": {
+        "en": "Knowledge base source implemented in backend/pkg/anydoc; no user documentation found.",
+        "zh": "知识库来源，实现位于 backend/pkg/anydoc，未找到用户文档。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/chaitin/pandawiki/blob/8007f6e0092b8f44cab1181a7b2f8617d8d4b93f/backend/pkg/anydoc/siyuan.go#L16",
+          "summary": {
+            "en": "The source file backend/pkg/anydoc/siyuan.go states: “siyuanExportPath = \"/api/docs/siyuan/export\"”",
+            "zh": "源文件 backend/pkg/anydoc/siyuan.go原文：“siyuanExportPath = \"/api/docs/siyuan/export\"”"
           },
           "verifiedOn": "2026-12-04"
         }
