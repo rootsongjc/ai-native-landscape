@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { privateSourceLinks } from './public-source-links.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
@@ -154,6 +155,8 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.match(html, /Heretic/);
+      assert.ok(html.includes('https://github.com/p-e-w/heretic/issues/601'));
+      assert.deepEqual(privateSourceLinks(html), []);
       assert.match(html, /Vinay-Umrethe\/heretic/);
     }
     for (const route of ['/lifecycle/', '/zh/lifecycle/']) {
@@ -213,6 +216,12 @@ test('build emits the Tomb routes and accessible, consistently named map exports
       assert.match(html, /<h2[^>]*id="lmap-title"[^>]*class="sr-only"/);
       const title = prefix ? 'AI 原生全景图' : 'AI Native Landscape';
       assert.ok(html.includes(`"title":"${title}"`), `map export title missing for ${prefix || 'en'}`);
+    }
+    // Check every emitted page and text asset, including both Tomb routes.
+    for (const entry of fs.readdirSync(out, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile() || !/\.(?:html|json|xml|txt|[cm]?js|css)$/i.test(entry.name)) continue;
+      const file = path.join(entry.parentPath, entry.name);
+      assert.deepEqual(privateSourceLinks(fs.readFileSync(file, 'utf8')), [], file);
     }
     const redirects = fs.readFileSync(`${out}/_redirects`, 'utf8');
     assert.doesNotMatch(redirects, /^\/(?:zh\/)?tomb\/?\s/m);

@@ -28,4 +28,12 @@ Captured in a real Chromium browser at 1440 × 1000 and 390 × 844.
 - Lifecycle regression suite: 7 passing tests, including bilingual rendering, proposal/source retention, missing dates, unavailable repository semantics and catalog isolation.
 - Full build passes and emits 2,813 static pages.
 
-No lifecycle data, project catalog or project detail components changed.
+The UI revision did not change the project catalog or project detail components. The later source correction is documented below.
+
+## Public source correction
+
+The original Heretic record introduced by landscape PR 68 used a private planning PR as its `noteSource`. `TombPage.astro` rendered that field as the link around the bilingual explanatory note, so ordinary visitors could not inspect the evidence. The note now cites the original maintainer's [public farewell announcement](https://github.com/p-e-w/heretic/issues/601), which explicitly states that the repository is being archived and no successor is named. The existing community continuation link remains independent. No lifecycle dates were changed.
+
+An additional private planning issue reference in `docs/gpu-compute-taxonomy.md` was removed and honestly described as not publicly available. The source comment identifying the score worker's repository is not a link or published page. Public `jimmysong.io` links remain unchanged.
+
+Regression checks cover every lifecycle field, public source directories, documentation, and every emitted HTML/text asset. They reject private repository links across GitHub page, raw, API, media and download hosts, including case and encoded-path variants. The build-output audit found no private source links in 2,838 text assets, including both Tomb pages.
