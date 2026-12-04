@@ -1,0 +1,451 @@
+---
+import data from '../../data/ecosystem.json';
+import avatars from '../../data/avatars.json';
+import { ecosystemCopy, RELATION_TYPES, relationshipsFor } from '../lib/ecosystem.mjs';
+import { ecosystemNodes } from '../lib/ecosystem-nodes.mjs';
+import EcosystemView from './EcosystemView.astro';
+const { project, allProjects, lang } = Astro.props;
+const copy = ecosystemCopy(lang);
+const edges = relationshipsFor(data, project.slug);
+const hasRelations = edges.length > 0;
+const nearbyIds = new Set([project.slug, ...edges.map(edge => edge.neighbor)]);
+const nearbyCapabilities = new Set([...nearbyIds].flatMap(id => data.projects[id] || []));
+const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nearbyIds);
+---
+<section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-ecosystem data-original={project.slug} data-lang={lang}>
+  <header class="eco-header"><h2 id="ecosystem-title">{lang === "zh" ? `${project.name} 的直接关系` : `Direct connections for ${project.name}`}</h2>{hasRelations && <button class="eco-toggle" data-toggle hidden>{copy.graph}</button>}</header>
+  {hasRelations ? <>
+    <p class="eco-intro">{copy.intro}</p>
+    <div class="eco-filters" role="group" aria-label={lang === 'zh' ? '关系类型' : 'Relationship type'} hidden data-relation-filters>
+      <button data-relation-filter="all" aria-pressed="true">{lang === 'zh' ? '全部关系' : 'All connections'}</button>
+      {Object.entries(RELATION_TYPES).map(([type, label]) => <button data-relation-filter={type} aria-pressed="false">{label[lang]}</button>)}
+    </div>
+    <nav class="eco-capabilities" aria-label={copy.capabilities}>
+      {Object.entries(data.capabilities).filter(([id]) => nearbyCapabilities.has(id)).map(([id,label])=><button data-capability={id} data-current={data.projects[project.slug].includes(id)} aria-pressed="false" hidden>{label[lang]}</button>)}
+    </nav>
+    <div class="eco-browse" data-browse hidden>
+      {Object.values(nodes).map(node=><button data-recenter={node.id} data-center-url={node.href} data-layers={node.capabilities.join(' ')}><img src={node.logo} alt="" width="22" height="22" />{node.name}</button>)}
+    </div>
+    <button class="eco-reset" data-reset data-recenter={project.slug} hidden>{copy.reset}</button>
+    <p class="eco-error" data-eco-error role="alert" hidden></p>
+    <div data-view><EcosystemView center={nodes[project.slug]} nodes={nodes} data={data} lang={lang} /></div>
+    <div class="eco-legend" aria-label={lang==='zh'?'图例':'Legend'}>{Object.entries(RELATION_TYPES).map(([type,label])=><span><i class="eco-swatch" data-type={type}></i>{label[lang]} {label.directed?'→':'↔'}</span>)}</div>
+    <p class="eco-note">{copy.note}</p>
+  </> : <p class="eco-empty">{copy.empty}</p>}
+</section>
+
+<script>
+  import { ecosystemCopy, DEFAULT_NEIGHBORS, RELATION_TYPES } from '../lib/ecosystem.mjs';
+  document.querySelectorAll<HTMLElement>('[data-ecosystem]').forEach(root=>{
+    const mount=root.querySelector<HTMLElement>('[data-view]');
+    if(!mount) return;
+    const copy=ecosystemCopy(root.dataset.lang);
+    let expanded=false;
+    // Bumped whenever the center or the filter changes, so a late load does not alter the newer state.
+    let interaction=0;
+    let relationType = 'all';
+    root.querySelector<HTMLElement>('[data-relation-filters]')!.hidden = false;
+    const mobile = matchMedia('(max-width: 900px)');
+    let graphVisible = !mobile.matches;
+    mobile.addEventListener('change', () => {
+      graphVisible = !mobile.matches;
+      update();
+      showEvidence(defaultEdge());
+    });
+    const evidencePanel = document.querySelector<HTMLElement>('[data-relation-evidence]');
+    const evidenceBody = evidencePanel?.querySelector('[data-evidence-body]');
+    const hint = evidencePanel?.querySelector<HTMLElement>('[data-evidence-hint]');
+    root.dataset.enhanced = '';
+    const defaultEdge = () => view().querySelector<HTMLElement>('[data-node]:not([hidden])')?.dataset.node;
+    function showEvidence(id?: string, focus = false) {
+      if (!evidencePanel || !evidenceBody || !hint) return;
+      const proof = id && view().querySelector<HTMLDetailsElement>(`[data-proof="${id}"]`);
+      const card = proof && proof.closest('[data-card]');
+      evidenceBody.replaceChildren();
+      hint.hidden = Boolean(card);
+      view().querySelectorAll<HTMLButtonElement>('[data-evidence]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.evidence === id));
+      });
+      if (!card || !proof) return;
+      const label = card.querySelector('[data-edge-label]')!.cloneNode(true);
+      const purpose = card.querySelector('[data-edge-purpose]')!.cloneNode(true);
+      const type = document.createElement('p');
+      type.className = 'evidence-type';
+      type.textContent = (card as HTMLElement).dataset.relationType ?? '';
+      evidenceBody.append(label, type, purpose, ...[...proof.children].slice(1).map(node => node.cloneNode(true)));
+      if (focus) {
+        evidencePanel.scrollIntoView({block:'nearest'});
+        evidencePanel.querySelector('h2')!.focus({preventScroll:true});
+      }
+    }
+    const toggle=root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const view=()=>mount.querySelector<HTMLElement>('.eco-view')!;
+    const current=()=>view().dataset.center!;
+    const browse = root.querySelector<HTMLElement>('[data-browse]')!;
+    const capabilities = root.querySelector<HTMLElement>('.eco-capabilities')!;
+    const original = view().cloneNode(true);
+    const initialBrowse = browse.cloneNode(true) as HTMLElement;
+    const initialCapabilities = capabilities.cloneNode(true) as HTMLElement;
+    const errorBox = root.querySelector<HTMLElement>('[data-eco-error]');
+    // A message with a retry button and, when the target page is known, a direct link. Nothing navigates on its own.
+    function showError(message: string, onRetry: () => void, href?: string) {
+      if (!errorBox) return;
+      errorBox.replaceChildren(document.createTextNode(`${message} `));
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'eco-retry';
+      retry.textContent = copy.retry;
+      retry.addEventListener('click', onRetry, { once: true });
+      errorBox.append(retry);
+      if (href) {
+        const link = document.createElement('a');
+        link.href = `${href}#ecosystem`;
+        link.textContent = copy.open;
+        errorBox.append(' ', link);
+      }
+      errorBox.hidden = false;
+    }
+
+    // One deadline covers the request and the body read. A newer request cancels the old one silently; a timeout is reported.
+    const REQUEST_TIMEOUT_MS = 8000;
+    const GRAPH_MAX_ROWS = 18;
+    const timedOut = new WeakSet<AbortController>();
+    const fetchText = (url: string, request: AbortController) => {
+      let timer = 0;
+      const deadline = new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => {
+          timedOut.add(request);
+          request.abort();
+          reject(new Error('Request timed out'));
+        }, REQUEST_TIMEOUT_MS);
+      });
+      const body = fetch(url, { signal: request.signal }).then(async response => {
+        if (!response.ok) throw new Error('Unable to load');
+        return response.text();
+      });
+      return Promise.race([body, deadline]).finally(() => window.clearTimeout(timer));
+    };
+
+    // Relationships beyond the embedded ones come from a static JSON file, once per project and language.
+    type OverflowEdge = { id: string; type: keyof typeof RELATION_TYPES; orientation: string; from: string; to: string; neighbor: string; purpose: string; conditions: string; evidence: { url: string; summary: string; verifiedOn: string }[] };
+    const overflowCache = new Map<string, Promise<OverflowEdge[]>>();
+    // The same markup as the server-rendered cards, built here so that nothing beyond MAX_INLINE_EDGES ships in the page.
+    function element<T extends Element>(tag: string, attrs: Record<string, string>, ...children: (string | Node)[]) {
+      const node = document.createElementNS(tag === 'path' ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', tag) as T;
+      for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+      node.append(...children);
+      return node;
+    }
+    function appendOverflow(target: HTMLElement, edges: OverflowEdge[]) {
+      if (!edges.length || target.dataset.overflowLoaded === '1') return;
+      // Everything is built first and attached in one step, so a failed build leaves the view unchanged and a retry starts clean.
+      const built = { paths: [] as SVGPathElement[], nodes: [] as HTMLElement[], cards: document.createDocumentFragment(), groups: new Map<string, HTMLElement>(), staged: new Map<HTMLElement, DocumentFragment>() };
+      const centerName = target.querySelector('[data-center-heading]')!.textContent ?? '';
+      const first = target.querySelectorAll('[data-card]').length;
+      const diagram = target.querySelector<HTMLElement>('[data-diagram]')!;
+      const svg = target.querySelector('svg')!;
+      const groups = target.querySelector<HTMLElement>('[data-cards]')!;
+      for (const [offset, edge] of edges.entries()) {
+        const position = String(first + offset);
+        const entry = browse.querySelector<HTMLElement>(`[data-recenter="${edge.neighbor}"]`);
+        const name = entry?.textContent ?? edge.neighbor;
+        const href = entry?.dataset.centerUrl ?? '';
+        const logo = entry?.querySelector('img')?.getAttribute('src') ?? '';
+        const label = `${copy.center}: ${name}`;
+        const type = RELATION_TYPES[edge.type][root.dataset.lang!];
+        built.paths.push(element<SVGPathElement>('path', { 'data-edge': edge.id, 'data-type': edge.type, 'data-orientation': edge.orientation }));
+        built.nodes.push(element('div', { class: 'eco-node', 'data-orientation': edge.orientation, 'data-node': edge.id, 'data-index': position, hidden: '' },
+          element('button', { class: 'eco-node-main', 'data-recenter': edge.neighbor, 'data-center-url': href, title: label, 'aria-label': label },
+            element('img', { src: logo, alt: '', width: '30', height: '30' }), element('strong', {}, name)),
+          element('button', { class: 'eco-edge-key', 'data-evidence': edge.id, 'aria-label': `${copy.evidence}: ${centerName}, ${name}` }, String(first + offset + 1))));
+        const details = element<HTMLDetailsElement>('details', { 'data-proof': edge.id },
+          element('summary', {}, copy.evidence),
+          element('p', {}, element('strong', {}, copy.conditions), element('br', {}), edge.conditions));
+        for (const [j, item] of edge.evidence.entries()) {
+          details.append(element('div', { class: 'eco-evidence' },
+            element('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, `${copy.source} ${j + 1} ↗ `, element('small', {}, new URL(item.url).hostname)),
+            element('p', {}, item.summary),
+            element('small', {}, `${copy.verified}: `, element('time', { datetime: item.verifiedOn }, item.verifiedOn))));
+        }
+        const card = element<HTMLElement>('article', { class: 'eco-card', 'data-type': edge.type, 'data-relation-type': type, 'data-card': edge.id, 'data-index': position },
+          element('div', { class: 'eco-card-head' },
+            element('span', { class: 'eco-number' }, String(first + offset + 1)),
+            element('img', { src: logo, alt: '', width: '32', height: '32' }),
+            element('a', { href }, name),
+            element('button', { 'data-recenter': edge.neighbor, 'data-center-url': href, title: copy.center, 'aria-label': label }, '◎')),
+          element('p', { class: 'eco-direction', 'data-edge-label': '' }, `${edge.from} ${edge.orientation === 'symmetric' ? '↔' : '→'} ${edge.to}`),
+          element('p', { class: 'eco-purpose', 'data-edge-purpose': '' }, edge.purpose),
+          details);
+        let group = built.groups.get(edge.type);
+        if (!group) {
+          group = [...groups.querySelectorAll<HTMLElement>('[data-group]')]
+            .find(candidate => candidate.querySelector('h4 [data-type]')?.getAttribute('data-type') === edge.type);
+        }
+        if (group) {
+          let staged = built.staged.get(group);
+          if (!staged) { staged = document.createDocumentFragment(); built.staged.set(group, staged); }
+          staged.append(card);
+        } else {
+          group = element<HTMLElement>('section', { class: 'eco-group', 'data-group': '' },
+            element('h4', {}, element('span', { class: 'eco-swatch', 'data-type': edge.type }), type),
+            element('div', { class: 'eco-card-grid' }, card));
+          built.groups.set(edge.type, group);
+          built.cards.append(group);
+        }
+      }
+      svg.append(...built.paths);
+      diagram.append(...built.nodes);
+      groups.append(built.cards);
+      for (const [group, staged] of built.staged) group.querySelector('.eco-card-grid')!.append(staged);
+      target.dataset.overflowLoaded = '1';
+      target.dataset.overflow = '0';
+      target.dataset.overflowCounts = '';
+      update();
+    }
+    const cardCount = (target: HTMLElement) => target.querySelectorAll('[data-card]').length;
+    // Expands the list after a load, unless the center or the filter changed in the meantime.
+    const expandAfterLoad = (target: HTMLElement, stamp: number) => (loaded: boolean) => {
+      if (!loaded || view() !== target || stamp !== interaction) return;
+      expanded = true;
+      // A list longer than the graph can hold is easier to read as cards.
+      if (cardCount(target) > 2 * GRAPH_MAX_ROWS) graphVisible = false;
+      update();
+    };
+    // Resolves to whether the remaining relationships are on the page. A repeated call shares the request in flight.
+    const inFlight = new WeakMap<HTMLElement, Promise<boolean>>();
+    const loadOverflow = (target: HTMLElement) => {
+      const running = inFlight.get(target);
+      if (running) return running;
+      if (target.dataset.overflowLoaded === '1' || !Number(target.dataset.overflow || 0)) return Promise.resolve(true);
+      const url = target.dataset.overflowUrl!;
+      let request = overflowCache.get(url);
+      if (!request) {
+        request = fetchText(url, new AbortController()).then(text => JSON.parse(text).relationships as OverflowEdge[]);
+        overflowCache.set(url, request);
+        request.catch(() => overflowCache.delete(url));
+      }
+      if (errorBox) errorBox.hidden = true;
+      target.setAttribute('aria-busy', 'true');
+      const run = request
+        .then(edges => { appendOverflow(target, edges); return true; })
+        .catch(() => {
+          // The count stays on the view, so the list is not reported as complete.
+          // A retry fetches again instead of replaying a response that could not be built.
+          overflowCache.delete(url);
+          if (target.isConnected) showError(copy.moreFailed, () => {
+            const stamp = interaction;
+            void loadOverflow(target).then(expandAfterLoad(target, stamp));
+          });
+          return false;
+        })
+        .finally(() => { target.removeAttribute('aria-busy'); inFlight.delete(target); });
+      inFlight.set(target, run);
+      return run;
+    };
+
+    let centerRequest: AbortController | undefined;
+
+    async function recenter(id: string, href?: string) {
+      interaction++;
+      centerRequest?.abort();
+      const request = new AbortController();
+      centerRequest = request;
+      root.setAttribute('aria-busy', 'true');
+      try {
+        let nextView = original;
+        let nextBrowse = initialBrowse;
+        let nextCapabilities = initialCapabilities;
+        if (id !== root.dataset.original) {
+          if (!href) return;
+          const targetUrl = new URL(href, location.href);
+          if (targetUrl.origin !== location.origin) return;
+          const html = await fetchText(targetUrl.href, request);
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const next = doc.querySelector('[data-view] .eco-view');
+          const available = doc.querySelector<HTMLElement>('[data-browse]');
+          const filters = doc.querySelector<HTMLElement>('.eco-capabilities');
+          if (!next || !available || !filters || next.getAttribute('data-center') !== id) {
+            throw new Error('Project ecosystem is unavailable');
+          }
+          nextView = next;
+          nextBrowse = available;
+          nextCapabilities = filters;
+        }
+        if (request.signal.aborted) return;
+        if (errorBox) errorBox.hidden = true;
+        mount.replaceChildren(nextView.cloneNode(true));
+        browse.replaceChildren(...Array.from(nextBrowse.children, child => child.cloneNode(true)));
+        browse.hidden = true;
+        capabilities.replaceChildren(...Array.from(nextCapabilities.children, child => child.cloneNode(true)));
+        capabilities.querySelectorAll<HTMLButtonElement>('button').forEach(button => button.hidden = false);
+        expanded = false;
+        relationType = 'all';
+        update();
+        showEvidence(defaultEdge());
+        const centerHeading = view().querySelector<HTMLElement>('[data-center-heading]')!;
+        const name = centerHeading.textContent;
+        root.querySelector('#ecosystem-title')!.textContent = root.dataset.lang === 'zh'
+          ? `${name} 的直接关系`
+          : `Direct connections for ${name}`;
+        if (root.getClientRects().length) {
+          root.scrollIntoView({block:'start',behavior:'instant'});
+          centerHeading.focus({preventScroll:true});
+        }
+      } catch {
+        if (request.signal.aborted && !timedOut.has(request)) return;
+        if (href && root.getClientRects().length) showError(copy.failed, () => { void recenter(id, href); }, href);
+      } finally {
+        if (centerRequest === request) root.removeAttribute('aria-busy');
+      }
+    }
+    const update=()=>{
+      const active=view();
+      const cards=[...active.querySelectorAll<HTMLElement>('[data-card]')];
+      const matches = cards.filter(card => relationType === 'all' || card.dataset.type === relationType)
+        .sort((a,b) => Number(a.dataset.index) - Number(b.dataset.index));
+      // With a type selected, only that type's unloaded relationships count toward the label.
+      const counts = new Map((active.dataset.overflowCounts || '').split(' ').filter(Boolean).map(entry => entry.split(':')));
+      const unloaded = relationType === 'all' ? Number(active.dataset.overflow || 0) : Number(counts.get(relationType) || 0);
+      const total = matches.length + unloaded;
+      // Types that exist only among the unloaded relationships stay selectable, so the reader can ask for them.
+      const visible = expanded ? matches : matches.slice(0, DEFAULT_NEIGHBORS);
+      const visibleEdges = new Set(visible.map(card => card.dataset.card));
+      root.querySelectorAll<HTMLButtonElement>('[data-relation-filter]').forEach(button => {
+        const type = button.dataset.relationFilter;
+        button.hidden = type !== 'all' && !cards.some(card => card.dataset.type === type) && !(Number(counts.get(type)) > 0);
+        button.setAttribute('aria-pressed', String(type === relationType));
+      });
+      cards.forEach(card=>card.hidden=!visible.includes(card));
+      active.querySelectorAll<HTMLElement>('[data-group]').forEach(group=>group.hidden=![...group.querySelectorAll<HTMLElement>('[data-card]')].some(card=>!card.hidden));
+      active.querySelector('[data-visible-count]')!.textContent=String(visible.length);
+      const expand=active.querySelector<HTMLButtonElement>('[data-expand]');
+      if(expand){expand.hidden=total<=DEFAULT_NEIGHBORS;expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?copy.less:`${copy.more} (+${total-DEFAULT_NEIGHBORS})`;}
+      // The graph keeps at most GRAPH_MAX_ROWS neighbors per side so that hub projects stay readable; the list has all of them.
+      const shown = new Set<string>();
+      const columns: HTMLElement[][] = [[], []];
+      const candidates = [...active.querySelectorAll<HTMLElement>('[data-node]')]
+        .filter(node => visibleEdges.has(node.dataset.node))
+        .sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
+      for (const node of candidates) {
+        const side = node.dataset.orientation === 'incoming' ? 0
+          : node.dataset.orientation === 'outgoing' ? 1
+          : columns[0].length <= columns[1].length ? 0 : 1;
+        if (columns[side].length >= GRAPH_MAX_ROWS) continue;
+        columns[side].push(node);
+        shown.add(node.dataset.node);
+      }
+      for (const node of active.querySelectorAll<HTMLElement>('[data-node]')) {
+        node.hidden = !shown.has(node.dataset.node);
+        active.querySelector<SVGPathElement>(`[data-edge="${node.dataset.node}"]`)!.style.display = node.hidden ? 'none' : '';
+      }
+      const note = active.querySelector<HTMLElement>('[data-graph-note]');
+      if (note) {
+        // The note belongs to the graph: shown when the graph is visible and leaves neighbors out.
+        note.hidden = !graphVisible || shown.size === candidates.length;
+        note.textContent = copy.graphNote.replace('{n}', String(shown.size));
+      }
+      const rows = Math.max(...columns.map(column => column.length));
+      const h = Math.max(230, rows * 86 + 30);
+      const diagram=active.querySelector<HTMLElement>('[data-diagram]')!;
+      diagram.style.height=`${h}px`;
+      diagram.querySelector('svg')!.setAttribute('viewBox',`0 0 1000 ${h}`);
+      columns.forEach((column, side) => column.forEach((node, index) => {
+        const left = side === 0;
+        const y = (h - column.length * 86) / 2 + 13 + index * 86;
+        node.style.left=left?'2%':'76%';node.style.top=`${y}px`;
+        const path=active.querySelector<SVGPathElement>(`[data-edge="${node.dataset.node}"]`)!;
+        path.style.display=node.hidden?'none':'';
+        const sx=left?400:600, tx=left?240:760;
+        path.setAttribute('d',`M ${sx} ${h/2} C ${left?310:690} ${h/2}, ${left?310:690} ${y+30}, ${tx} ${y+30}`);
+        path.removeAttribute('marker-start');path.removeAttribute('marker-end');
+        if(path.dataset.orientation!=='symmetric')path.setAttribute(path.dataset.orientation==='incoming'?'marker-start':'marker-end',`url(#arrow-${current()})`);
+      }));
+      active.querySelector<HTMLElement>('[data-cards]')!.hidden=graphVisible;
+      active.querySelector<HTMLElement>('[data-graph]')!.hidden=!graphVisible;
+      toggle.hidden=false;toggle.textContent=graphVisible?(root.dataset.lang==='zh'?'关系列表':'List view'):copy.graph;toggle.setAttribute('aria-expanded',String(graphVisible));
+      root.querySelector<HTMLElement>('[data-reset]')!.hidden=current()===root.dataset.original;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-capability]').forEach(button=>button.hidden=false);
+    root.addEventListener('click',event=>{
+      const target = event.target as Element;
+      const line = target.closest<SVGPathElement>('[data-edge]');
+      if (line) showEvidence(line.dataset.edge, true);
+      const button=target.closest<HTMLButtonElement>('button');
+      if(!button) return;
+      if(button.hasAttribute('data-toggle')){graphVisible=!graphVisible;update();}
+      if(button.hasAttribute('data-expand')){
+        if (expanded) {
+          expanded = false;
+          update();
+          showEvidence(defaultEdge());
+        } else {
+          const target = view();
+          const stamp = interaction;
+          void loadOverflow(target).then(expandAfterLoad(target, stamp));
+        }
+      }
+      if (button.dataset.relationFilter) {
+        // Every choice supersedes a selection that is still waiting for its relationships.
+        interaction++;
+        const type = button.dataset.relationFilter;
+        const stamp = interaction;
+        const select = () => { if (stamp === interaction) { relationType = type; expanded = false; update(); showEvidence(defaultEdge()); } };
+        const active = view();
+        if (Number(active.dataset.overflow || 0) > 0 && (active.dataset.overflowTypes || '').split(' ').includes(type)) {
+          void loadOverflow(active).then(loaded => { if (loaded) select(); });
+        } else select();
+      }
+      if (button.dataset.recenter) {
+        void recenter(button.dataset.recenter, button.dataset.centerUrl);
+      }
+      if(button.dataset.evidence){
+        showEvidence(button.dataset.evidence, true);
+      }
+      if(button.dataset.capability){
+        const selected=button.getAttribute('aria-pressed')!=='true';
+        root.querySelectorAll('[data-capability]').forEach(b=>b.setAttribute('aria-pressed',String(b===button && selected)));
+        browse.hidden=!selected;
+        browse.querySelectorAll<HTMLElement>('[data-layers]').forEach(node=>node.hidden=!node.dataset.layers!.split(' ').includes(button.dataset.capability!));
+      }
+    });
+    root.addEventListener('toggle', event => {
+      const proof = event.target;
+      if (proof instanceof HTMLDetailsElement && proof.open && proof.dataset.proof) {
+        showEvidence(proof.dataset.proof);
+      }
+    }, true);
+    const panel = root.closest('#ecosystem-panel');
+    if (panel) new MutationObserver(() => {
+      if (panel.hasAttribute('hidden')) centerRequest?.abort();
+    }).observe(panel, {attributes:true, attributeFilter:['hidden']});
+    // Failed external avatars retain a readable project name instead of a broken-image icon.
+    root.addEventListener('error',event=>{if(event.target instanceof HTMLImageElement)event.target.hidden=true;},true);
+    update();
+    showEvidence(defaultEdge());
+  });
+</script>
+
+<style>
+.ecosystem{scroll-margin-top:85px;grid-area:ecosystem;min-width:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:24px;box-shadow:var(--shadow)}
+.eco-header{display:flex;justify-content:space-between;align-items:center;gap:16px}.eco-header h2{margin:3px 0 0;font-size:1.4rem}.eco-kicker{font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.eco-intro,.eco-empty{color:var(--muted);font-size:.9rem;margin:12px 0 18px}
+.ecosystem :global(button){font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px}.ecosystem :global(button:hover){border-color:var(--accent);background:var(--accent-soft)}.ecosystem :global(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.ecosystem :global(a){color:var(--accent);text-decoration:none}.ecosystem :global(a:hover){text-decoration:underline}.ecosystem :global(img){object-fit:contain;flex-shrink:0;border-radius:7px;background:#fff}
+.eco-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.eco-capabilities button{font-size:.75rem}.eco-capabilities button[data-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}.eco-capabilities button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.eco-browse{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--surface-soft);border-radius:8px;margin-bottom:12px}.eco-browse button{display:flex;align-items:center;gap:7px;font-size:.8rem}.eco-reset{margin-bottom:12px}.eco-error{color:var(--warn);font-size:.85rem;margin:0 0 12px}.eco-error a,.eco-error :global(.eco-retry){margin-left:8px}
+.ecosystem :global(.eco-identity){display:flex;align-items:center;gap:13px;padding:16px;background:var(--surface-soft);border-radius:10px}.ecosystem :global(.eco-identity h3){font-size:1.2rem;margin:0}.ecosystem :global(.eco-identity p){margin:3px 0 0;color:var(--muted);font-size:.8rem}.ecosystem :global(.eco-identity>a){margin-left:auto;font-size:.8rem;white-space:nowrap}
+.ecosystem :global(.eco-graph-scroll){overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.ecosystem :global(.eco-graph){position:relative;min-width:740px;height:330px}.ecosystem :global(.eco-lines){position:absolute;width:100%;height:100%;inset:0}.ecosystem :global(.eco-lines>path){fill:none;stroke:var(--accent);stroke-width:2}.ecosystem :global(.eco-lines>path[data-type=runtime-dependency]){stroke:var(--ok);stroke-width:3}.ecosystem :global(.eco-lines>path[data-type=compatibility]){stroke:var(--warn);stroke-dasharray:3 4}.ecosystem :global(.eco-lines>path[data-type=co-use]){stroke:var(--muted);stroke-dasharray:8 5}
+.ecosystem :global(.eco-hub){position:absolute;left:40%;width:20%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 8px;border:2px solid var(--accent);border-radius:14px;background:var(--surface);text-align:center}.ecosystem :global(.eco-hub small){font-size:.65rem;color:var(--muted)}.ecosystem :global(.eco-node){position:absolute;display:flex;align-items:center;gap:5px;width:22%;height:60px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow)}.ecosystem :global(.eco-node-main){display:flex;align-items:center;gap:8px;min-width:0;flex:1;border:0;padding:3px}.ecosystem :global(.eco-node-main strong){font-size:.75rem;overflow-wrap:anywhere;text-align:left}.ecosystem :global(.eco-edge-key){padding:4px 6px;font-size:.7rem;color:var(--accent)}
+.ecosystem :global(.eco-count){font-size:.75rem;color:var(--muted);margin:12px 0}.ecosystem :global(.eco-groups){display:grid;gap:18px}.ecosystem :global(.eco-group h4){display:flex;align-items:center;gap:8px;font-size:.85rem;margin:0 0 9px}.ecosystem :global(.eco-card-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ecosystem :global(.eco-card){border:1px solid var(--border);border-radius:10px;padding:13px;min-width:0}.ecosystem :global(.eco-card-head){display:flex;align-items:center;gap:9px}.ecosystem :global(.eco-card-head>a){font-weight:650;font-size:.9rem;overflow-wrap:anywhere}.ecosystem :global(.eco-card-head button){margin-left:auto;padding:4px 9px}.ecosystem :global(.eco-number){font-size:.7rem;color:var(--muted)}.ecosystem :global(.eco-direction){font-size:.7rem;color:var(--muted);margin:10px 0 5px}.ecosystem :global(.eco-purpose){font-size:.85rem;margin:0 0 10px}.ecosystem :global(.eco-card details){font-size:.8rem}.ecosystem :global(.eco-card summary){cursor:pointer;color:var(--accent);padding:3px 0}.ecosystem :global(.eco-card details p){line-height:1.55}.ecosystem :global(.eco-evidence){border-top:1px solid var(--border);padding-top:10px;margin-top:12px;overflow-wrap:anywhere}.ecosystem :global(.eco-evidence small){color:var(--muted);font-size:.7rem}.ecosystem :global(.eco-evidence a small){display:block}.ecosystem :global(.eco-expand){display:block;margin:18px auto 0;color:var(--accent);font-weight:600}
+.eco-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted)}.eco-legend span{display:flex;align-items:center;gap:6px}.ecosystem :global(.eco-swatch){display:inline-block;width:22px;border-top:2px solid var(--accent)}.ecosystem :global(.eco-swatch[data-type=runtime-dependency]){border-top:3px solid var(--ok)}.ecosystem :global(.eco-swatch[data-type=compatibility]){border-top:2px dotted var(--warn)}.ecosystem :global(.eco-swatch[data-type=co-use]){border-top:2px dashed var(--muted)}.eco-note{font-size:.72rem;color:var(--muted);margin-bottom:0;line-height:1.5}
+@media(max-width:680px){.ecosystem{padding:16px}.eco-header{align-items:flex-start}.eco-toggle{font-size:.75rem!important;white-space:nowrap}.ecosystem :global(.eco-card-grid){grid-template-columns:1fr}.ecosystem :global(.eco-identity){flex-wrap:wrap;padding:12px}.ecosystem :global(.eco-identity>a){margin-left:69px}.eco-legend{gap:10px}.eco-intro{line-height:1.5}.ecosystem :global(.eco-identity p){max-width:210px}}
+
+.eco-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.eco-filters button{font-size:.78rem}
+.eco-filters button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.ecosystem :global(.eco-graph){min-width:520px}
+.ecosystem :global(.eco-lines>path){pointer-events:stroke;cursor:pointer}
+.ecosystem :global(.eco-lines>path:hover){stroke-width:4}
+.ecosystem :global(.eco-edge-key[aria-pressed=true]){border-color:var(--accent);background:var(--accent-soft)}
+.ecosystem :global(.eco-identity){padding:10px 12px}
+.ecosystem :global(.eco-identity img){width:38px;height:38px}
+.ecosystem :global(.eco-hub small){overflow-wrap:anywhere}
+.ecosystem:not([data-enhanced]) :global(button[data-recenter]){display:none}
+</style>

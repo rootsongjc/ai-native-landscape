@@ -154,7 +154,17 @@ async function main() {
     if (!token) await new Promise(r => setTimeout(r, 1200));
   }
 
-  if (!dryRun && results.removed > 0) pruneAvatars();
+  if (!dryRun && results.removed > 0) {
+    pruneAvatars();
+    const ecosystemPath = path.join(root, 'data', 'ecosystem.json');
+    if (fs.existsSync(ecosystemPath)) {
+      const ecosystem = JSON.parse(fs.readFileSync(ecosystemPath, 'utf-8'));
+      const removed = new Set(changes.filter(change => change.removed).map(change => change.slug));
+      ecosystem.projects = Object.fromEntries(Object.entries(ecosystem.projects).filter(([id]) => !removed.has(id)));
+      ecosystem.relationships = ecosystem.relationships.filter(edge => !removed.has(edge.source) && !removed.has(edge.target));
+      fs.writeFileSync(ecosystemPath, `${JSON.stringify(ecosystem, null, 2)}\n`);
+    }
+  }
 
   console.log('\n--- Health Check Summary ---');
   console.log(`OK: ${results.ok}`);

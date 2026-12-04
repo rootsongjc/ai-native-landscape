@@ -1,0 +1,71 @@
+---
+import data from '../../data/ecosystem.json';
+import avatars from '../../data/avatars.json';
+import { ecosystemCopy, relationshipsFor } from '../lib/ecosystem.mjs';
+import { localizedPath, projectIconUrl } from '../lib/landscape.mjs';
+const { project, allProjects, lang } = Astro.props;
+const zh = lang === 'zh';
+const edges = relationshipsFor(data, project.slug);
+const projects = new Map(allProjects.map(item => [item.slug, item]));
+const incoming = edges.filter(edge => edge.orientation === 'incoming').slice(0, 2);
+const outgoing = edges.filter(edge => edge.orientation === 'outgoing').slice(0, 2);
+const symmetric = edges.filter(edge => edge.orientation === 'symmetric').slice(0, 6 - incoming.length - outgoing.length);
+const logo = item => {
+  const id = avatars[item.repoSlug?.split('/')[0]?.toLowerCase()];
+  return id ? `https://avatars.githubusercontent.com/u/${id}?s=64&v=4` : projectIconUrl(item);
+};
+const rows = [
+  { edges: incoming, label: zh ? '使用或集成它' : 'Uses or integrates it' },
+  { edges: outgoing, label: zh ? '它使用或依赖' : 'Uses or depends on' },
+];
+---
+<section class="ecosystem-sidebar" aria-labelledby="ecosystem-preview-title">
+  <header>
+    <h2 id="ecosystem-preview-title">{zh ? '生态关系' : 'Ecosystem connections'}</h2>
+    {edges.length > 0 && <span>{zh ? `${edges.length} 条已核实关系` : `${edges.length} verified connections`}</span>}
+  </header>
+  {edges.length ? <>
+    <div class="mini-map">
+      {[rows[0], null, rows[1]].map((row, i) => !row
+        ? <div class="mini-center"><img src={logo(project)} alt="" width="22" height="22" /><strong>{project.name}</strong></div>
+        : row.edges.length > 0 && <div class="mini-direction">
+          {i === 2 && <span class="mini-arrow" aria-hidden="true">↓</span>}
+          <span class="mini-label">{row.label}</span>
+          <div class="mini-nodes">{row.edges.map(edge => {
+            const neighbor = projects.get(edge.neighbor);
+            return <a href={localizedPath(`/projects/${neighbor.slug}/`, lang)}><img src={logo(neighbor)} alt="" width="20" height="20" />{neighbor.name}</a>;
+          })}</div>
+          {i === 0 && <span class="mini-arrow" aria-hidden="true">↓</span>}
+        </div>
+      )}
+    </div>
+    {symmetric.length > 0 && <div class="mini-symmetric">
+      <span class="mini-label">{zh ? '兼容与配套' : 'Compatibility & co-use'}</span>
+      <div class="mini-nodes">{symmetric.map(edge => {
+        const neighbor = projects.get(edge.neighbor);
+        return <a href={localizedPath(`/projects/${neighbor.slug}/`, lang)}><img src={logo(neighbor)} alt="" width="20" height="20" />{neighbor.name}</a>;
+      })}</div>
+    </div>}
+    <a class="mini-explore" href="#ecosystem" data-show-ecosystem>{zh ? '查看完整生态' : 'Explore the ecosystem'}</a>
+  </> : <p>{ecosystemCopy(lang).empty}</p>}
+</section>
+
+<style>
+.ecosystem-sidebar { min-width:0; padding:18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
+header { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; }
+h2 { margin:0; font-size:1rem; }
+header span,.mini-label,p { color:var(--muted); font-size:.76rem; }
+p { margin:10px 0 0; }
+.mini-map { display:grid; justify-items:center; margin:14px 0; }
+.mini-direction { display:grid; justify-items:center; gap:5px; }
+.mini-nodes { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-width:0; }
+.mini-nodes a,.mini-center { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--border); border-radius:7px; padding:4px 7px; color:var(--text); text-decoration:none; font-size:.77rem; overflow-wrap:anywhere; }
+.mini-nodes a:hover { border-color:var(--accent); color:var(--accent); }
+.mini-center { background:var(--accent-soft); border-color:var(--accent); padding:7px 11px; }
+img { border-radius:4px; object-fit:contain; flex:none; background:#fff; }
+.mini-arrow { color:var(--accent); line-height:1; font-size:1.15rem; }
+.mini-symmetric { display:grid; gap:6px; border-top:1px dashed var(--border); padding-top:10px; }
+.mini-symmetric .mini-nodes { justify-content:flex-start; }
+.mini-explore { display:flex; align-items:center; min-height:40px; margin-top:14px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; color:var(--accent); text-decoration:none; font-size:.83rem; font-weight:600; }
+.mini-explore:hover { background:var(--accent-soft); }
+</style>
