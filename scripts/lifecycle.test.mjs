@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { privateSourceLinks } from './public-source-links.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
@@ -124,6 +125,7 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
   const casesFixtures = ['en', 'zh'].map(lang => `src/pages/tomb-cases-${lang}-test.astro`);
   const base = { repo: 'https://example.test/repo', category: 'agents', listedDate: '2026-01-01', listedSource: 'https://example.test/listed', removedDate: null, checked: { state: 'available' }, checkedDate: '2026-12-03' };
   const cases = [
+    { ...base, name: 'Missing lifecycle dates and an unusually long project name for responsive wrapping', outcome: 'archived', listedDate: null, removedDate: null, checked: { state: '404' }, removalSource: 'https://example.test/removal-missing' },
     { ...base, name: 'Archived case', outcome: 'proposed', proposalReason: 'archived', ownerAvatarId: 12345, removalSource: 'https://example.test/owner/repo/pull/42' },
     { ...base, name: 'Gone case', outcome: 'proposed', proposalReason: 'gone', removalSource: 'https://example.test/owner/repo/issues/99?ref=test' },
     { ...base, name: 'Inactive case', outcome: 'proposed', proposalReason: 'inactive', removalSource: 'https://example.test/owner/repo/pull/44/' },
@@ -153,6 +155,8 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.match(html, /Heretic/);
+      assert.ok(html.includes('https://github.com/p-e-w/heretic/issues/601'));
+      assert.deepEqual(privateSourceLinks(html), []);
       assert.match(html, /Vinay-Umrethe\/heretic/);
     }
     for (const route of ['/lifecycle/', '/zh/lifecycle/']) {
@@ -173,6 +177,19 @@ test('both Tomb pages render records and the empty state', { timeout: 30000 }, a
       assert.ok(article('End case').includes(lang === 'zh' ? '项目已宣布终止' : 'project announced end of life'));
       assert.ok(article('Unknown case').includes(lang === 'zh' ? '原因未记录' : 'reason not recorded'));
       assert.ok(article('Unknown case').includes(lang === 'zh' ? '提议来源' : 'Proposal source'));
+      const missing = article('Missing lifecycle dates');
+      assert.ok(missing.includes(lang === 'zh' ? '仓库不可访问' : 'Repository unavailable'));
+      assert.ok(missing.includes(lang === 'zh' ? '上游归档：未知' : 'Upstream archive: unknown'));
+      assert.equal((missing.match(new RegExp(lang === 'zh' ? '>未记录' : '>Not recorded', 'g')) || []).length, 3);
+      assert.ok(!missing.includes('href="https://example.test/repo"'));
+      assert.ok(!missing.includes('datetime="null"'));
+      const primary = article('Archived case').match(/<a\b[^>]*class="tomb-card__top"[\s\S]*?<\/a>/)?.[0];
+      assert.ok(primary?.includes('href="https://example.test/repo"'));
+      assert.equal((primary.match(/<a\b/g) || []).length, 1);
+      assert.ok(primary.includes('tomb-card__external'));
+      assert.ok(!primary.includes('tomb-card__cta'));
+      assert.ok(article('Archived case').includes(lang === 'zh' ? '目录首次标记项目状态的日期，不代表上游归档日期' : 'First catalog status flag, not the upstream archive date'));
+      assert.ok(article('Archived case').includes(lang === 'zh' ? '>收录</span>' : '>Listed</span>'));
       const removed = article('Removed case');
       assert.equal((removed.match(/https:\/\/example\.test\/note/g) || []).length, 1);
       assert.equal((removed.match(/https:\/\/example\.test\/removal/g) || []).length, 1);
@@ -199,6 +216,12 @@ test('build emits the Tomb routes and accessible, consistently named map exports
       assert.match(html, /<h2[^>]*id="lmap-title"[^>]*class="sr-only"/);
       const title = prefix ? 'AI 原生全景图' : 'AI Native Landscape';
       assert.ok(html.includes(`"title":"${title}"`), `map export title missing for ${prefix || 'en'}`);
+    }
+    // Check every emitted page and text asset, including both Tomb routes.
+    for (const entry of fs.readdirSync(out, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile() || !/\.(?:html|json|xml|txt|[cm]?js|css)$/i.test(entry.name)) continue;
+      const file = path.join(entry.parentPath, entry.name);
+      assert.deepEqual(privateSourceLinks(fs.readFileSync(file, 'utf8')), [], file);
     }
     const redirects = fs.readFileSync(`${out}/_redirects`, 'utf8');
     assert.doesNotMatch(redirects, /^\/(?:zh\/)?tomb\/?\s/m);

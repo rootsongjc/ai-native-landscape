@@ -1,6 +1,6 @@
 # GPU Compute Supply & Scheduling Taxonomy
 
-Definition, boundaries, inclusion criteria, and first-batch entries for the GPU compute subcategories of the AI Native Landscape. Tracks [rootsongjc/website#359](https://github.com/rootsongjc/website/issues/359).
+Definition, boundaries, inclusion criteria, and first-batch entries for the GPU compute subcategories of the AI Native Landscape. The original planning discussion is not publicly available.
 
 ## Placement
 
