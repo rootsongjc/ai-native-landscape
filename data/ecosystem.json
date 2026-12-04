@@ -1531,6 +1531,9 @@
     "notfair": [
       "developer-tool"
     ],
+    "nvcf": [
+      "platform"
+    ],
     "nvidia-gpu-operator": [
       "infrastructure"
     ],
@@ -26449,6 +26452,156 @@
           "summary": {
             "en": "The project README states: “The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows”",
             "zh": "项目 README原文：“The NotFair Plugin gives Claude Code, Codex, Hermes, and other compatible agents practical marketing workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-dynamo",
+      "source": "nvcf",
+      "target": "dynamo",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on Dynamo at runtime",
+        "zh": "运行时依赖 Dynamo"
+      },
+      "conditions": {
+        "en": "Optional add-on of the nvcf-compute-plane stack in a self-managed deployment.",
+        "zh": "自管部署中 nvcf-compute-plane 栈的可选附加组件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/deploy/stacks/nvcf-compute-plane/README.md#L160",
+          "summary": {
+            "en": "The official document deploy/stacks/nvcf-compute-plane/README.md states: “Dynamo describes inference services that Grove manages”",
+            "zh": "官方文档 deploy/stacks/nvcf-compute-plane/README.md原文：“Dynamo describes inference services that Grove manages”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-kai-scheduler",
+      "source": "nvcf",
+      "target": "kai-scheduler",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on KAI Scheduler at runtime",
+        "zh": "运行时依赖 KAI Scheduler"
+      },
+      "conditions": {
+        "en": "Optional add-on of the nvcf-compute-plane stack in a self-managed deployment.",
+        "zh": "自管部署中 nvcf-compute-plane 栈的可选附加组件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/deploy/stacks/nvcf-compute-plane/README.md#L158",
+          "summary": {
+            "en": "The official document deploy/stacks/nvcf-compute-plane/README.md states: “The stack can install KAI Scheduler, Grove, and Dynamo.”",
+            "zh": "官方文档 deploy/stacks/nvcf-compute-plane/README.md原文：“The stack can install KAI Scheduler, Grove, and Dynamo.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-nvidia-gpu-operator",
+      "source": "nvcf",
+      "target": "nvidia-gpu-operator",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on NVIDIA GPU Operator at runtime",
+        "zh": "运行时依赖 NVIDIA GPU Operator"
+      },
+      "conditions": {
+        "en": "Self-managed deployment; listed among the cluster components checked before installation.",
+        "zh": "自管部署；列为安装前检查的集群组件之一。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/tools/scripts/check-ncp-env-prereqs/README.md#L53",
+          "summary": {
+            "en": "The official document tools/scripts/check-ncp-env-prereqs/README.md states: “NVIDIA GPU Operator pods”",
+            "zh": "官方文档 tools/scripts/check-ncp-env-prereqs/README.md原文：“NVIDIA GPU Operator pods”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-ray",
+      "source": "nvcf",
+      "target": "ray",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy a Ray Serve application as an NVCF function",
+        "zh": "将 Ray Serve 应用部署为 NVCF 函数"
+      },
+      "conditions": {
+        "en": "Sample Helm chart (ray-serve-sample).",
+        "zh": "示例 Helm Chart（ray-serve-sample）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/examples/README.md#L21",
+          "summary": {
+            "en": "The official document examples/README.md states: “Helm chart that deploys a Ray Serve application as an NVCF function.”",
+            "zh": "官方文档 examples/README.md原文：“Helm chart that deploys a Ray Serve application as an NVCF function.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-triton-inference-server",
+      "source": "nvcf",
+      "target": "triton-inference-server",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy a function served by Triton Inference Server",
+        "zh": "部署由 Triton Inference Server 提供服务的函数"
+      },
+      "conditions": {
+        "en": "Sample function (grpc-echo-sample).",
+        "zh": "示例函数（grpc-echo-sample）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/examples/README.md#L16",
+          "summary": {
+            "en": "The official document examples/README.md states: “Echo function served via Triton Inference Server with an included Gradio client.”",
+            "zh": "官方文档 examples/README.md原文：“Echo function served via Triton Inference Server with an included Gradio client.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "nvcf-vllm",
+      "source": "nvcf",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Deploy vLLM inference as an NVCF function",
+        "zh": "将 vLLM 推理部署为 NVCF 函数"
+      },
+      "conditions": {
+        "en": "Sample function (vllm-otlp-exporter-sample).",
+        "zh": "示例函数（vllm-otlp-exporter-sample）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/dsx-ai-factory/nvcf/blob/21b9e837814fa55aced1da4646b3bbf6c58ce3e1/examples/README.md#L18",
+          "summary": {
+            "en": "The official document examples/README.md states: “vLLM inference with OpenTelemetry (OTLP) metric exporting for BYO Observability.”",
+            "zh": "官方文档 examples/README.md原文：“vLLM inference with OpenTelemetry (OTLP) metric exporting for BYO Observability.”"
           },
           "verifiedOn": "2026-12-04"
         }
