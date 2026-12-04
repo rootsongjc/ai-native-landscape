@@ -492,6 +492,9 @@
     "chaterm": [
       "developer-tool"
     ],
+    "chatgpt-on-wechat": [
+      "application"
+    ],
     "cherry-studio": [
       "application"
     ],
@@ -855,6 +858,9 @@
     "fingpt": [
       "fine-tuning"
     ],
+    "finrobot": [
+      "agent-framework"
+    ],
     "firecrawl": [
       "ingestion"
     ],
@@ -1037,6 +1043,9 @@
     ],
     "inkeep-agents": [
       "agent-framework"
+    ],
+    "insforge": [
+      "productivity"
     ],
     "inspector": [
       "evaluation"
@@ -1639,6 +1648,9 @@
     "openmaic": [
       "agent-orchestration"
     ],
+    "openmanus": [
+      "agent-framework"
+    ],
     "openmausbot": [
       "application"
     ],
@@ -1906,6 +1918,9 @@
     "sie": [
       "platform"
     ],
+    "sillytavern": [
+      "application"
+    ],
     "sim-studio": [
       "workflow-automation"
     ],
@@ -1966,11 +1981,17 @@
     "strands-agents-box": [
       "sandbox"
     ],
+    "stripe-ai": [
+      "agent-framework"
+    ],
     "strix": [
       "security-governance"
     ],
     "suitenumerique-docs": [
       "productivity"
+    ],
+    "suna": [
+      "workflow-automation"
     ],
     "superagent": [
       "gateway"
@@ -2171,6 +2192,9 @@
     "vibe-kanban": [
       "coding-tools"
     ],
+    "vibe-skills": [
+      "agent-framework"
+    ],
     "vibe-trading": [
       "agent-framework"
     ],
@@ -2194,6 +2218,9 @@
     ],
     "volcano": [
       "scheduling"
+    ],
+    "vosk-api": [
+      "speech-audio"
     ],
     "vscode": [
       "coding-tools"
@@ -7732,6 +7759,31 @@
           "summary": {
             "en": "The project README states: “command output filtering to reduce token usage in agent workflows”",
             "zh": "项目 README原文：“command output filtering to reduce token usage in agent workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-on-wechat-searxng",
+      "source": "chatgpt-on-wechat",
+      "target": "searxng",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use SearXNG as a web search tool",
+        "zh": "将 SearXNG 用作网页搜索工具"
+      },
+      "conditions": {
+        "en": "Optional tool plugin; needs a SearXNG instance.",
+        "zh": "可选工具插件，需要 SearXNG 实例。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/zhayujie/CowAgent/blob/3321d7f0f8cbfac4131bc9cbee0021aec55dba8f/plugins/tool/README.md#L112",
+          "summary": {
+            "en": "The official document plugins/tool/README.md states: “### 13. searxng-search”",
+            "zh": "官方文档 plugins/tool/README.md原文：“### 13. searxng-search”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -14236,6 +14288,31 @@
       ]
     },
     {
+      "id": "finrobot-ollama",
+      "source": "finrobot",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Example notebooks.",
+        "zh": "示例笔记本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/ai4finance-foundation/finrobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_autogen/README.md#L144",
+          "summary": {
+            "en": "The official document finrobot_autogen/README.md states: “The same patterns against a local model via Ollama”",
+            "zh": "官方文档 finrobot_autogen/README.md原文：“The same patterns against a local model via Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "flash-attention-pytorch",
       "source": "flash-attention",
       "target": "pytorch",
@@ -18180,6 +18257,156 @@
           "summary": {
             "en": "The project README states: “the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”",
             "zh": "项目 README原文：“the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-claude-code",
+      "source": "insforge",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Claude Code as an MCP server",
+        "zh": "作为 MCP 服务为 Claude Code 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-codex",
+      "source": "insforge",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Codex as an MCP server",
+        "zh": "作为 MCP 服务为 Codex 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-gemini-cli",
+      "source": "insforge",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Gemini CLI as an MCP server",
+        "zh": "作为 MCP 服务为 Gemini CLI 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-goose",
+      "source": "insforge",
+      "target": "goose",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve goose as an MCP server",
+        "zh": "作为 MCP 服务为 goose 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-opencode",
+      "source": "insforge",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve OpenCode as an MCP server",
+        "zh": "作为 MCP 服务为 OpenCode 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "insforge-vscode",
+      "source": "insforge",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve VS Code as an MCP server",
+        "zh": "作为 MCP 服务为 VS Code 提供能力"
+      },
+      "conditions": {
+        "en": "Agents connect to InsForge through its MCP server.",
+        "zh": "智能体通过其 MCP 服务连接 InsForge。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/insforge/insforge/blob/4c7e5c2699d8ed5635fbba4299902741f85e71ec/docs/mcp-setup.mdx#L487",
+          "summary": {
+            "en": "The official document docs/mcp-setup.mdx states: “Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”",
+            "zh": "官方文档 docs/mcp-setup.mdx原文：“Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Goose, GitHub Copilot, OpenCode, VS Code, Zed”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -29236,6 +29463,31 @@
       ]
     },
     {
+      "id": "openmanus-browser-use",
+      "source": "openmanus",
+      "target": "browser-use",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use browser-use as an MCP tool",
+        "zh": "将 browser-use 用作 MCP 工具"
+      },
+      "conditions": {
+        "en": "Configured as an MCP server in the tool configuration.",
+        "zh": "在工具配置中作为 MCP 服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/foundationagents/openmanus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/README.md#L91",
+          "summary": {
+            "en": "The project README states: “uvx browser-use --cli-mcp”",
+            "zh": "项目 README原文：“uvx browser-use --cli-mcp”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "openmausbot-codex",
       "source": "openmausbot",
       "target": "codex",
@@ -34111,6 +34363,106 @@
       ]
     },
     {
+      "id": "sillytavern-comfyui",
+      "source": "sillytavern",
+      "target": "comfyui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with ComfyUI",
+        "zh": "与 ComfyUI 集成"
+      },
+      "conditions": {
+        "en": "Image generation extension.",
+        "zh": "图像生成扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/SillyTavern/SillyTavern-Docs/blob/2148f90c413ab379185d869bee23c86caf8048a7/extensions/Stable-Diffusion.md#L24",
+          "summary": {
+            "en": "The official document extensions/Stable-Diffusion.md states: “Advanced [ComfyUI integration](#comfyui-configuration) for highly customizable workflows”",
+            "zh": "官方文档 extensions/Stable-Diffusion.md原文：“Advanced [ComfyUI integration](#comfyui-configuration) for highly customizable workflows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "sillytavern-searxng",
+      "source": "sillytavern",
+      "target": "searxng",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with SearXNG",
+        "zh": "与 SearXNG 集成"
+      },
+      "conditions": {
+        "en": "Web search extension.",
+        "zh": "网页搜索扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/SillyTavern/SillyTavern-Docs/blob/2148f90c413ab379185d869bee23c86caf8048a7/extensions/WebSearch.md#L37",
+          "summary": {
+            "en": "The official document extensions/WebSearch.md states: “Requires a SearXNG instance URL (either private or public).”",
+            "zh": "官方文档 extensions/WebSearch.md原文：“Requires a SearXNG instance URL (either private or public).”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "sillytavern-vosk-api",
+      "source": "sillytavern",
+      "target": "vosk-api",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Vosk API for speech-to-text",
+        "zh": "使用 Vosk API 进行语音识别"
+      },
+      "conditions": {
+        "en": "Speech recognition extension.",
+        "zh": "语音识别扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/SillyTavern/SillyTavern-Docs/blob/2148f90c413ab379185d869bee23c86caf8048a7/extensions/Speech-Recognition.md#L70",
+          "summary": {
+            "en": "The official document extensions/Speech-Recognition.md states: “Select \"Vosk\" or \"Whisper\" from the dropdown options (whisper is more accurate)”",
+            "zh": "官方文档 extensions/Speech-Recognition.md原文：“Select \"Vosk\" or \"Whisper\" from the dropdown options (whisper is more accurate)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "sillytavern-whisper",
+      "source": "sillytavern",
+      "target": "whisper",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use OpenAI Whisper for speech-to-text",
+        "zh": "使用 OpenAI Whisper 进行语音识别"
+      },
+      "conditions": {
+        "en": "Speech recognition extension.",
+        "zh": "语音识别扩展。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/SillyTavern/SillyTavern-Docs/blob/2148f90c413ab379185d869bee23c86caf8048a7/extensions/Speech-Recognition.md#L70",
+          "summary": {
+            "en": "The official document extensions/Speech-Recognition.md states: “Select \"Vosk\" or \"Whisper\" from the dropdown options (whisper is more accurate)”",
+            "zh": "官方文档 extensions/Speech-Recognition.md原文：“Select \"Vosk\" or \"Whisper\" from the dropdown options (whisper is more accurate)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "sim-studio-claude-code",
       "source": "sim-studio",
       "target": "claude-code",
@@ -35386,6 +35738,56 @@
       ]
     },
     {
+      "id": "stripe-ai-claude-code",
+      "source": "stripe-ai",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Stripe agent plugin.",
+        "zh": "Stripe 智能体插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/stripe/ai/blob/eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c/README.md#L30",
+          "summary": {
+            "en": "The project README states: “### Claude Code”",
+            "zh": "项目 README原文：“### Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stripe-ai-codex",
+      "source": "stripe-ai",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Codex",
+        "zh": "作为集成在 Codex 中运行"
+      },
+      "conditions": {
+        "en": "Stripe agent plugin.",
+        "zh": "Stripe 智能体插件。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/stripe/ai/blob/eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c/README.md#L40",
+          "summary": {
+            "en": "The project README states: “### Codex”",
+            "zh": "项目 README原文：“### Codex”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "strix-claude-code",
       "source": "strix",
       "target": "claude-code",
@@ -35505,6 +35907,31 @@
           "summary": {
             "en": "The project README states: “The skills live in `.agents/skills/`, which Codex, Cursor and other agents read”",
             "zh": "项目 README原文：“The skills live in `.agents/skills/`, which Codex, Cursor and other agents read”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "suna-claude-code",
+      "source": "suna",
+      "target": "claude-code",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on Claude Code at runtime",
+        "zh": "运行时依赖 Claude Code"
+      },
+      "conditions": {
+        "en": "Sessions that use the Claude Code runner.",
+        "zh": "使用 Claude Code 运行器的会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kortix-ai/CompanyOS/blob/ca504ffe509dd1674a4afc2f7476b33f2c4ec2e4/apps/web/content/docs/guide.mdx#L915",
+          "summary": {
+            "en": "The official document apps/web/content/docs/guide.mdx states: “Each turn runs through Claude Code, Anthropic's own program, on the session's computer”",
+            "zh": "官方文档 apps/web/content/docs/guide.mdx原文：“Each turn runs through Claude Code, Anthropic's own program, on the session's computer”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -40130,6 +40557,56 @@
           "summary": {
             "en": "The project README states: “Do local AI analysis and batch summaries with Ollama”",
             "zh": "项目 README原文：“Do local AI analysis and batch summaries with Ollama”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vibe-skills-openclaw",
+      "source": "vibe-skills",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Preview host adapter for OpenClaw",
+        "zh": "面向 OpenClaw 的预览宿主适配器"
+      },
+      "conditions": {
+        "en": "Preview adapter, not a complete host integration.",
+        "zh": "预览适配器，并非完整的宿主集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/foryourhealth111-pixel/vibe-skills/blob/8af6e230d3db0f3022236e67632be6d8b9323bf0/adapters/README.md#L27",
+          "summary": {
+            "en": "The official document adapters/README.md states: “`openclaw/`: preview runtime-core adapter with documented host-root payload materialization.”",
+            "zh": "官方文档 adapters/README.md原文：“`openclaw/`: preview runtime-core adapter with documented host-root payload materialization.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vibe-skills-opencode",
+      "source": "vibe-skills",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Preview host adapter for OpenCode",
+        "zh": "面向 OpenCode 的预览宿主适配器"
+      },
+      "conditions": {
+        "en": "Preview adapter, not a complete host integration.",
+        "zh": "预览适配器，并非完整的宿主集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/foryourhealth111-pixel/vibe-skills/blob/8af6e230d3db0f3022236e67632be6d8b9323bf0/adapters/README.md#L28",
+          "summary": {
+            "en": "The official document adapters/README.md states: “`opencode/`: preview adapter with host-native command/agent/example-config scaffolds”",
+            "zh": "官方文档 adapters/README.md原文：“`opencode/`: preview adapter with host-native command/agent/example-config scaffolds”"
           },
           "verifiedOn": "2026-12-04"
         }
