@@ -408,6 +408,9 @@
     "bentoml": [
       "platform"
     ],
+    "bettafish": [
+      "agent-orchestration"
+    ],
     "bisheng": [
       "retrieval"
     ],
@@ -2150,6 +2153,9 @@
     "turbovec": [
       "vector-store"
     ],
+    "ufo": [
+      "agent-framework"
+    ],
     "ui-ux-pro-max-skill": [
       "coding-tools"
     ],
@@ -2230,6 +2236,9 @@
     ],
     "vllm-production-stack": [
       "platform"
+    ],
+    "vm0": [
+      "agent-framework"
     ],
     "voicebox": [
       "speech-audio"
@@ -6552,6 +6561,81 @@
           "summary": {
             "en": "The project README states: “Advanced examples: [Function calling](https://github.com/bentoml/BentoFunctionCalling), [LangGraph](https://github.com/bentoml/BentoLangGraph), [CrewAI](https://github.com/bentoml/BentoCrewAI)”",
             "zh": "项目 README原文：“Advanced examples: [Function calling](https://github.com/bentoml/BentoFunctionCalling), [LangGraph](https://github.com/bentoml/BentoLangGraph), [CrewAI](https://github.com/bentoml/BentoCrewAI)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bettafish-peft",
+      "source": "bettafish",
+      "target": "peft",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on PEFT for LoRA fine-tuning",
+        "zh": "依赖 PEFT 实现 LoRA 微调"
+      },
+      "conditions": {
+        "en": "Sentiment analysis model (GPT2-Lora training and prediction scripts) only.",
+        "zh": "仅限情感分析模型（GPT2-Lora 训练与预测脚本）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/666ghj/bettafish/blob/b67928ff1ce515dd7672408221fb1e9500d0972d/SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md#L51",
+          "summary": {
+            "en": "The official document SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md states: “PEFT 0.4+”",
+            "zh": "官方文档 SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md原文：“PEFT 0.4+”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bettafish-pytorch",
+      "source": "bettafish",
+      "target": "pytorch",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on PyTorch for LoRA fine-tuning",
+        "zh": "依赖 PyTorch 实现 LoRA 微调"
+      },
+      "conditions": {
+        "en": "Sentiment analysis model (GPT2-Lora training and prediction scripts) only.",
+        "zh": "仅限情感分析模型（GPT2-Lora 训练与预测脚本）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/666ghj/bettafish/blob/b67928ff1ce515dd7672408221fb1e9500d0972d/SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md#L49",
+          "summary": {
+            "en": "The official document SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md states: “PyTorch 1.13+”",
+            "zh": "官方文档 SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md原文：“PyTorch 1.13+”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "bettafish-transformers",
+      "source": "bettafish",
+      "target": "transformers",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Depend on Hugging Face Transformers for LoRA fine-tuning",
+        "zh": "依赖 Hugging Face Transformers 实现 LoRA 微调"
+      },
+      "conditions": {
+        "en": "Sentiment analysis model (GPT2-Lora training and prediction scripts) only.",
+        "zh": "仅限情感分析模型（GPT2-Lora 训练与预测脚本）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/666ghj/bettafish/blob/b67928ff1ce515dd7672408221fb1e9500d0972d/SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md#L50",
+          "summary": {
+            "en": "The official document SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md states: “Transformers 4.28+”",
+            "zh": "官方文档 SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/README.md原文：“Transformers 4.28+”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -39206,6 +39290,81 @@
       ]
     },
     {
+      "id": "ufo-faiss",
+      "source": "ufo",
+      "target": "faiss",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Build the offline document index with Faiss",
+        "zh": "使用 Faiss 构建离线文档索引"
+      },
+      "conditions": {
+        "en": "Learner component only, optional.",
+        "zh": "仅限 Learner 组件，可选。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/ufo/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/learner/README.md#L50",
+          "summary": {
+            "en": "The official document learner/README.md states: “using Faiss and embedding with sentence transformer”",
+            "zh": "官方文档 learner/README.md原文：“using Faiss and embedding with sentence transformer”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ufo-fastmcp",
+      "source": "ufo",
+      "target": "fastmcp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Define local MCP tool servers with FastMCP",
+        "zh": "使用 FastMCP 定义本地 MCP 工具服务"
+      },
+      "conditions": {
+        "en": "Client custom MCP servers only; they run in the same process.",
+        "zh": "仅限客户端自定义 MCP 工具服务，与客户端同进程运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/ufo/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/documents/docs/client/overview.md#L194",
+          "summary": {
+            "en": "The official document documents/docs/client/overview.md states: “Run in same process via FastMCP”",
+            "zh": "官方文档 documents/docs/client/overview.md原文：“Run in same process via FastMCP”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "ufo-ollama",
+      "source": "ufo",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Model worker only, with local models.",
+        "zh": "仅限模型工作进程，使用本地模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/ufo/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/model_worker/README.md#L58",
+          "summary": {
+            "en": "The official document model_worker/README.md states: “If you use Ollama as the Agent”",
+            "zh": "官方文档 model_worker/README.md原文：“If you use Ollama as the Agent”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "ui-ux-pro-max-skill-claude-code",
       "source": "ui-ux-pro-max-skill",
       "target": "claude-code",
@@ -41250,6 +41409,81 @@
           "summary": {
             "en": "The project README states: “It is the default structured generation backend for most LLM inference engines”",
             "zh": "项目 README原文：“It is the default structured generation backend for most LLM inference engines”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vm0-browser-use",
+      "source": "vm0",
+      "target": "browser-use",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Offer browser-use as a connector",
+        "zh": "提供 browser-use 连接器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/okou-ai/okou/blob/edf995c4b9eee2ff631f22d25144b57be7a2ccc1/turbo/apps/platform/changelog/2026-04/CHANGELOG.md#L642",
+          "summary": {
+            "en": "The official document turbo/apps/platform/changelog/2026-04/CHANGELOG.md states: “add browser-use connector”",
+            "zh": "官方文档 turbo/apps/platform/changelog/2026-04/CHANGELOG.md原文：“add browser-use connector”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vm0-codex",
+      "source": "vm0",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Install the Codex CLI into the sandbox image",
+        "zh": "将 Codex CLI 安装到沙箱镜像"
+      },
+      "conditions": {
+        "en": "Sandbox image only.",
+        "zh": "仅限沙箱镜像。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/okou-ai/okou/blob/edf995c4b9eee2ff631f22d25144b57be7a2ccc1/crates/sandbox-firecracker/CHANGELOG.md#L3005",
+          "summary": {
+            "en": "The official document crates/sandbox-firecracker/CHANGELOG.md states: “install codex cli binary in sandbox image”",
+            "zh": "官方文档 crates/sandbox-firecracker/CHANGELOG.md原文：“install codex cli binary in sandbox image”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vm0-insforge",
+      "source": "vm0",
+      "target": "insforge",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Offer InsForge as a connector",
+        "zh": "提供 InsForge 连接器"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/okou-ai/okou/blob/edf995c4b9eee2ff631f22d25144b57be7a2ccc1/turbo/apps/api/changelog/2026-06/CHANGELOG.md#L1517",
+          "summary": {
+            "en": "The official document turbo/apps/api/changelog/2026-06/CHANGELOG.md states: “give InsForge a firewall with user-entered backend URL”",
+            "zh": "官方文档 turbo/apps/api/changelog/2026-06/CHANGELOG.md原文：“give InsForge a firewall with user-entered backend URL”"
           },
           "verifiedOn": "2026-12-04"
         }
