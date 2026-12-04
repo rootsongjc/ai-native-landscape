@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-- `npm test`: 49 passed, including ecosystem validation and the existing Tomb/static build regression.
+- `npm test`: 50 passed, including ecosystem validation and the existing Tomb/static build regression.
 - `npm run build`: passed the complete validation, index, export, worker manifest and Astro build pipeline; 765 projects, 2,813 generated pages.
 - `git diff --check`: passed.
 - Existing concentration warning remains: agent-frameworks contains 93/765 projects. No project data or classification was changed.
@@ -51,3 +51,5 @@ The task-level `@RTK.md` reference was not present in this worktree or the check
 ## Review follow-up
 
 The health-check removal workflow now removes ecosystem nodes and their incoming/outgoing edges alongside deleted catalog projects, so strict validation cannot block the maintenance PR on stale references. Two isolated subprocess tests mock archived and missing repositories, preserve unrelated relationships, and verify that dry runs leave both languages and the dataset unchanged. The complete test and build pipelines passed again after this change.
+
+Behavioral mutation and truncation tests use an independent synthetic graph, so legitimate catalog removals cannot break assumptions about HAMi or edge ordering. Live catalog integrity is still validated separately.

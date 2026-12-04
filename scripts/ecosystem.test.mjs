@@ -5,6 +5,21 @@ import { loadProjectDocuments } from './lib.mjs';
 import { validateEcosystem, relationshipsFor, neighborhood, ecosystemCopy, RELATION_TYPES } from '../src/lib/ecosystem.mjs';
 const data = JSON.parse(fs.readFileSync(new URL('../data/ecosystem.json', import.meta.url)));
 const projects = loadProjectDocuments();
+// Behavioral fixtures must survive legitimate removals from the live catalog.
+const fixtureProjects = ['hub', ...Array.from({length: 8}, (_, i) => `neighbor-${i}`)].map(slug => ({slug}));
+const bilingual = {en: 'Test scope', zh: '测试范围'};
+const fixture = {
+  version: 1,
+  capabilities: {engine: bilingual},
+  projects: Object.fromEntries(fixtureProjects.map(({slug}) => [slug, ['engine']])),
+  relationships: fixtureProjects.slice(1).map(({slug}, i) => ({
+    id: `edge-${i}`, source: 'hub', target: slug,
+    type: i === 1 ? 'co-use' : 'integration', direction: i === 1 ? 'undirected' : 'directed',
+    purpose: bilingual, conditions: bilingual,
+    evidence: [{url: 'https://example.org/integration', summary: bilingual, verifiedOn: '2020-01-01'}],
+  })),
+};
+test('behavior fixture is valid', () => assert.deepEqual(validateEcosystem(fixture, fixtureProjects), []));
 test('pilot references real catalog IDs and complete bilingual evidence', () => assert.deepEqual(validateEcosystem(data, projects), []));
 for (const [name, mutate, expected] of [
   ['dangling ID', d => d.relationships[0].target = 'missing-project', /dangling/],
@@ -17,7 +32,7 @@ for (const [name, mutate, expected] of [
   ['invalid type', d => d.relationships[0].type = 'similar', /type/],
   ['invalid date', d => d.relationships[0].evidence[0].verifiedOn = '2026-02-30', /date/],
   ['missing translation', d => delete d.relationships[0].purpose.zh, /bilingual/],
-]) test(`reject ${name}`, () => { const copy = structuredClone(data); mutate(copy); assert.match(validateEcosystem(copy,projects).join('\n'),expected); });
+]) test(`reject ${name}`, () => { const copy = structuredClone(fixture); mutate(copy); assert.match(validateEcosystem(copy,fixtureProjects).join('\n'),expected); });
 test('every edge appears at both endpoints with correct direction', () => {
   for(const e of data.relationships) {
     const from = relationshipsFor(data,e.source).find(r=>r.id===e.id);
@@ -28,9 +43,9 @@ test('every edge appears at both endpoints with correct direction', () => {
   }
 });
 test('default six unique neighbors expand to all without losing edges', () => {
-  const collapsed=neighborhood(data,'hami'), expanded=neighborhood(data,'hami',true);
+  const collapsed=neighborhood(fixture,'hub'), expanded=neighborhood(fixture,'hub',true);
   assert.equal(collapsed.neighbors.length,6); assert.ok(collapsed.hidden>0);
-  assert.equal(expanded.hidden,0); assert.equal(expanded.edges.length,relationshipsFor(data,'hami').length);
+  assert.equal(expanded.hidden,0); assert.equal(expanded.edges.length,relationshipsFor(fixture,'hub').length);
 });
 test('uncurated projects have an honest localized empty state', () => {
   assert.deepEqual(neighborhood(data,'unknown').neighbors,[]);
