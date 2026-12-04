@@ -41,6 +41,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
     if(!mount) return;
     const copy=ecosystemCopy(root.dataset.lang);
     let expanded=false;
+    // Bumped whenever the center or the filter changes, so a late load does not alter the newer state.
+    let interaction=0;
     let relationType = 'all';
     root.querySelector<HTMLElement>('[data-relation-filters]')!.hidden = false;
     const mobile = matchMedia('(max-width: 900px)');
@@ -214,6 +216,7 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
     let centerRequest: AbortController | undefined;
 
     async function recenter(id: string, href?: string) {
+      interaction++;
       centerRequest?.abort();
       const request = new AbortController();
       centerRequest = request;
@@ -345,8 +348,10 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
           showEvidence(defaultEdge());
         } else {
           // A list longer than the graph can hold is easier to read as cards.
-          void loadOverflow(view()).then(loaded => {
-            if (!loaded) return;
+          const target = view();
+          const stamp = interaction;
+          void loadOverflow(target).then(loaded => {
+            if (!loaded || view() !== target || stamp !== interaction) return;
             expanded = true;
             if (cardCount(view()) > 2 * GRAPH_MAX_ROWS) graphVisible = false;
             update();
@@ -355,7 +360,8 @@ const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nea
       }
       if (button.dataset.relationFilter) {
         const type = button.dataset.relationFilter;
-        const select = () => { relationType = type; expanded = false; update(); showEvidence(defaultEdge()); };
+        const stamp = interaction;
+        const select = () => { if (stamp === interaction) { relationType = type; expanded = false; update(); showEvidence(defaultEdge()); } };
         const active = view();
         if (Number(active.dataset.overflow || 0) > 0 && (active.dataset.overflowTypes || '').split(' ').includes(type)) {
           void loadOverflow(active).then(loaded => { if (loaded) select(); });
