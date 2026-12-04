@@ -261,6 +261,9 @@
     "agentfield": [
       "agent-framework"
     ],
+    "agentgateway": [
+      "gateway"
+    ],
     "agentic-context-engine": [
       "memory"
     ],
@@ -918,6 +921,9 @@
     "gitnexus": [
       "mcp-tooling"
     ],
+    "golem": [
+      "platform"
+    ],
     "google-generative-ai": [
       "retrieval"
     ],
@@ -1165,6 +1171,9 @@
     "lerobot": [
       "multimodal"
     ],
+    "letta": [
+      "memory"
+    ],
     "librechat": [
       "application"
     ],
@@ -1366,6 +1375,9 @@
     "mindcraft": [
       "agent-framework"
     ],
+    "mindsdb": [
+      "ingestion"
+    ],
     "mineru": [
       "document-processing"
     ],
@@ -1404,6 +1416,9 @@
     ],
     "modelcontextprotocol-registry": [
       "mcp-tooling"
+    ],
+    "modular": [
+      "platform"
     ],
     "monai": [
       "training"
@@ -1473,6 +1488,9 @@
     ],
     "next-ai-draw-io": [
       "productivity"
+    ],
+    "nextchat": [
+      "application"
     ],
     "nlweb": [
       "application"
@@ -1765,6 +1783,9 @@
     "pydantic-ai": [
       "agent-framework"
     ],
+    "pymupdf": [
+      "document-processing"
+    ],
     "pytorch": [
       "training"
     ],
@@ -1815,6 +1836,9 @@
     ],
     "rlinf": [
       "training"
+    ],
+    "roboflow-inference": [
+      "platform"
     ],
     "roll": [
       "training"
@@ -1933,6 +1957,9 @@
     "stakpak-agent": [
       "coding-tools"
     ],
+    "stirling-pdf": [
+      "document-processing"
+    ],
     "strands-agents": [
       "agent-framework"
     ],
@@ -2001,6 +2028,9 @@
     ],
     "terax-ai": [
       "coding-tools"
+    ],
+    "tesseract-ocr": [
+      "document-processing"
     ],
     "text-embeddings-inference": [
       "platform"
@@ -2132,6 +2162,9 @@
     "verl": [
       "training"
     ],
+    "vespa": [
+      "retrieval"
+    ],
     "vibe": [
       "speech-audio"
     ],
@@ -2227,6 +2260,9 @@
     ],
     "youtu-agent": [
       "agent-framework"
+    ],
+    "yunikorn": [
+      "scheduling"
     ],
     "yylo": [
       "agent-orchestration"
@@ -3471,6 +3507,156 @@
           "summary": {
             "en": "The project README states: “Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”",
             "zh": "项目 README原文：“Then, in Claude Code, Codex, Gemini CLI, OpenCode, Cursor or any coding agent, describe the system you want”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-claude-code",
+      "source": "agentgateway",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from Claude Code",
+        "zh": "接受来自 Claude Code 的连接"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Claude Code connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Claude Code 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/clients/claude-code/",
+          "summary": {
+            "en": "The official source states: “the AI coding CLI by Anthropic, to route LLM requests through your agentgateway proxy”",
+            "zh": "官方来源原文：“the AI coding CLI by Anthropic, to route LLM requests through your agentgateway proxy”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-codex",
+      "source": "agentgateway",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from Codex",
+        "zh": "接受来自 Codex 的连接"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Codex connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Codex 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/clients/codex/",
+          "summary": {
+            "en": "The official source states: “the AI coding tool by OpenAI, to route requests through your agentgateway proxy”",
+            "zh": "官方来源原文：“the AI coding tool by OpenAI, to route requests through your agentgateway proxy”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-langfuse",
+      "source": "agentgateway",
+      "target": "langfuse",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send traces, logs or evaluations to Langfuse",
+        "zh": "将链路、日志或评估数据发送到 Langfuse"
+      },
+      "conditions": {
+        "en": "The integration is optional and must be installed or enabled separately.",
+        "zh": "该集成为可选项，需要单独安装或启用。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/observability/langfuse/",
+          "summary": {
+            "en": "The official source states: “Integrate agentgateway with Langfuse for LLM analytics and prompt management”",
+            "zh": "官方来源原文：“Integrate agentgateway with Langfuse for LLM analytics and prompt management”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-ollama",
+      "source": "agentgateway",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Route requests to Ollama",
+        "zh": "将请求路由到 Ollama"
+      },
+      "conditions": {
+        "en": "Built-in ollama provider since agentgateway 1.3.",
+        "zh": "自 agentgateway 1.3 起内置 ollama 提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/providers/ollama/",
+          "summary": {
+            "en": "The official source states: “Configure Ollama to serve local models through agentgateway”",
+            "zh": "官方来源原文：“Configure Ollama to serve local models through agentgateway”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-opencode",
+      "source": "agentgateway",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from OpenCode",
+        "zh": "接受来自 OpenCode 的连接"
+      },
+      "conditions": {
+        "en": "OpenCode uses a virtual key; the provider key stays on the gateway host.",
+        "zh": "OpenCode 使用虚拟密钥，提供方密钥保留在网关主机。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/clients/opencode/",
+          "summary": {
+            "en": "The official source states: “Route LLM requests from OpenCode through agentgateway”",
+            "zh": "官方来源原文：“Route LLM requests from OpenCode through agentgateway”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-semantic-router",
+      "source": "agentgateway",
+      "target": "semantic-router",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Make semantic routing decisions with vLLM Semantic Router",
+        "zh": "通过 vLLM Semantic Router 做出语义路由决策"
+      },
+      "conditions": {
+        "en": "Selects the model only; inference runs on another backend.",
+        "zh": "仅负责选择模型，推理由其他后端完成。"
+      },
+      "evidence": [
+        {
+          "url": "https://agentgateway.dev/docs/standalone/latest/integrations/llm/routing/vllm-semantic-router/",
+          "summary": {
+            "en": "The official source states: “This integration uses vLLM Semantic Router (vSR) to select a model, rather than vLLM to serve inference requests”",
+            "zh": "官方来源原文：“This integration uses vLLM Semantic Router (vSR) to select a model, rather than vLLM to serve inference requests”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -7627,6 +7813,31 @@
       ]
     },
     {
+      "id": "chroma-roboflow-inference",
+      "source": "chroma",
+      "target": "roboflow-inference",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Roboflow Inference",
+        "zh": "与 Roboflow Inference 集成"
+      },
+      "conditions": {
+        "en": "Through the RoboflowEmbeddingFunction class.",
+        "zh": "通过 RoboflowEmbeddingFunction 类。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/docs/mintlify/integrations/embedding-models/roboflow.mdx#L5",
+          "summary": {
+            "en": "The official document docs/mintlify/integrations/embedding-models/roboflow.mdx states: “You can use [Roboflow Inference](https://inference.roboflow.com) with Chroma to calculate multi-modal text and image embeddings with CLIP.”",
+            "zh": "官方文档 docs/mintlify/integrations/embedding-models/roboflow.mdx原文：“You can use [Roboflow Inference](https://inference.roboflow.com) with Chroma to calculate multi-modal text and image embeddings with CLIP.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "chrome-devtools-mcp-claude-code",
       "source": "chrome-devtools-mcp",
       "target": "claude-code",
@@ -8346,6 +8557,31 @@
           "summary": {
             "en": "The project README states: “Supported ML/DL frameworks: [PyTorch](https://github.com/clearml/clearml/tree/master/examples/frameworks/pytorch)”",
             "zh": "项目 README原文：“Supported ML/DL frameworks: [PyTorch](https://github.com/clearml/clearml/tree/master/examples/frameworks/pytorch)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cline-avante-nvim",
+      "source": "cline",
+      "target": "avante-nvim",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Launch Cline from avante.nvim over ACP",
+        "zh": "通过 ACP 从 avante.nvim 启动 Cline"
+      },
+      "conditions": {
+        "en": "Cline must run with `cline --acp`.",
+        "zh": "Cline 需以 `cline --acp` 运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/cline/cline/blob/fa6a3452b84b64cf6b04c59aebdb42f1386c540a/docs/usage/acp.mdx#L81",
+          "summary": {
+            "en": "The official document docs/usage/acp.mdx states: “Other Neovim ACP clients, such as [avante.nvim](https://github.com/yetone/avante.nvim) and [agentic.nvim](https://github.com/carlos-algms/agentic.nvim), can also launch Cline via `cline --acp`”",
+            "zh": "官方文档 docs/usage/acp.mdx原文：“Other Neovim ACP clients, such as [avante.nvim](https://github.com/yetone/avante.nvim) and [agentic.nvim](https://github.com/carlos-algms/agentic.nvim), can also launch Cline via `cline --acp`”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -15200,6 +15436,131 @@
       ]
     },
     {
+      "id": "golem-claude-code",
+      "source": "golem",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Bootstrap skills for working with Golem.",
+        "zh": "用于操作 Golem 的引导技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/golemcloud/golem/blob/940b29710b166078c8b555d737ab7e7058941011/docs/src/content/v1.6/cli.mdx#L70",
+          "summary": {
+            "en": "The official document docs/src/content/v1.6/cli.mdx states: “Golem provides **AI coding agent skills** that teach your coding agent (such as Amp, Cursor, or Claude Code) how to work with Golem”",
+            "zh": "官方文档 docs/src/content/v1.6/cli.mdx原文：“Golem provides **AI coding agent skills** that teach your coding agent (such as Amp, Cursor, or Claude Code) how to work with Golem”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "golem-milvus",
+      "source": "golem",
+      "target": "milvus",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Milvus",
+        "zh": "与 Milvus 集成"
+      },
+      "conditions": {
+        "en": "Through the golem-ai-vector library.",
+        "zh": "通过 golem-ai-vector 库。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/golemcloud/golem/blob/940b29710b166078c8b555d737ab7e7058941011/docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx#L29",
+          "summary": {
+            "en": "The official document docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx states: “Milvus, pgvector, Pinecone, Qdrant”",
+            "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Milvus, pgvector, Pinecone, Qdrant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "golem-ollama",
+      "source": "golem",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Through the golem-ai-llm library.",
+        "zh": "通过 golem-ai-llm 库。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/golemcloud/golem/blob/940b29710b166078c8b555d737ab7e7058941011/docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx#L24",
+          "summary": {
+            "en": "The official document docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx states: “Anthropic, Bedrock, Grok, Ollama, OpenAI, OpenRouter”",
+            "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Anthropic, Bedrock, Grok, Ollama, OpenAI, OpenRouter”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "golem-pgvector",
+      "source": "golem",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with pgvector",
+        "zh": "与 pgvector 集成"
+      },
+      "conditions": {
+        "en": "Through the golem-ai-vector library.",
+        "zh": "通过 golem-ai-vector 库。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/golemcloud/golem/blob/940b29710b166078c8b555d737ab7e7058941011/docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx#L29",
+          "summary": {
+            "en": "The official document docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx states: “Milvus, pgvector, Pinecone, Qdrant”",
+            "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Milvus, pgvector, Pinecone, Qdrant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "golem-qdrant",
+      "source": "golem",
+      "target": "qdrant",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Qdrant",
+        "zh": "与 Qdrant 集成"
+      },
+      "conditions": {
+        "en": "Through the golem-ai-vector library.",
+        "zh": "通过 golem-ai-vector 库。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/golemcloud/golem/blob/940b29710b166078c8b555d737ab7e7058941011/docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx#L29",
+          "summary": {
+            "en": "The official document docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx states: “Milvus, pgvector, Pinecone, Qdrant”",
+            "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Milvus, pgvector, Pinecone, Qdrant”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "google-skills-claude-code",
       "source": "google-skills",
       "target": "claude-code",
@@ -17200,6 +17561,56 @@
       ]
     },
     {
+      "id": "hermes-agent-librechat",
+      "source": "hermes-agent",
+      "target": "librechat",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from LibreChat",
+        "zh": "接受来自 LibreChat 的连接"
+      },
+      "conditions": {
+        "en": "API server with the OpenAI-compatible endpoint.",
+        "zh": "提供 OpenAI 兼容端点的 API 服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nousresearch/hermes-agent/blob/455e3b1c64e263753c7f4c87c5c6bd7bee1d0b02/website/docs/user-guide/features/api-server.md#L9",
+          "summary": {
+            "en": "The official document website/docs/user-guide/features/api-server.md states: “Open WebUI, LobeChat, LibreChat, NextChat, ChatBox, and hundreds more”",
+            "zh": "官方文档 website/docs/user-guide/features/api-server.md原文：“Open WebUI, LobeChat, LibreChat, NextChat, ChatBox, and hundreds more”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "hermes-agent-nextchat",
+      "source": "hermes-agent",
+      "target": "nextchat",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from NextChat",
+        "zh": "接受来自 NextChat 的连接"
+      },
+      "conditions": {
+        "en": "API server with the OpenAI-compatible endpoint.",
+        "zh": "提供 OpenAI 兼容端点的 API 服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/nousresearch/hermes-agent/blob/455e3b1c64e263753c7f4c87c5c6bd7bee1d0b02/website/docs/user-guide/features/api-server.md#L9",
+          "summary": {
+            "en": "The official document website/docs/user-guide/features/api-server.md states: “Open WebUI, LobeChat, LibreChat, NextChat, ChatBox, and hundreds more”",
+            "zh": "官方文档 website/docs/user-guide/features/api-server.md原文：“Open WebUI, LobeChat, LibreChat, NextChat, ChatBox, and hundreds more”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "hippo-memory-claude-code",
       "source": "hippo-memory",
       "target": "claude-code",
@@ -18775,6 +19186,31 @@
       ]
     },
     {
+      "id": "kuberay-yunikorn",
+      "source": "kuberay",
+      "target": "yunikorn",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Apache YuniKorn",
+        "zh": "与 Apache YuniKorn 集成"
+      },
+      "conditions": {
+        "en": "External batch scheduler integration.",
+        "zh": "外部批调度器集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kuberay-project/kuberay/blob/8ed26ebd2d1ed7662659db67ab5c000f4ec5ea1e/README.md#L48",
+          "summary": {
+            "en": "The official document README.md states: “queuing systems (e.g., Volcano, Apache YuniKorn, Kueue)”",
+            "zh": "官方文档 README.md原文：“queuing systems (e.g., Volcano, Apache YuniKorn, Kueue)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "kvcached-sglang",
       "source": "kvcached",
       "target": "sglang",
@@ -19625,6 +20061,206 @@
       ]
     },
     {
+      "id": "letta-claude-code",
+      "source": "letta",
+      "target": "claude-code",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with Claude Code",
+        "zh": "与 Claude Code 兼容"
+      },
+      "conditions": {
+        "en": "Agent Skills standard.",
+        "zh": "Agent Skills 标准。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/configuration/skills",
+          "summary": {
+            "en": "The official source states: “Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”",
+            "zh": "官方来源原文：“Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-codex",
+      "source": "letta",
+      "target": "codex",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with Codex",
+        "zh": "与 Codex 兼容"
+      },
+      "conditions": {
+        "en": "Agent Skills standard.",
+        "zh": "Agent Skills 标准。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/configuration/skills",
+          "summary": {
+            "en": "The official source states: “Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”",
+            "zh": "官方来源原文：“Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-hermes-agent",
+      "source": "letta",
+      "target": "hermes-agent",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with Hermes Agent",
+        "zh": "与 Hermes Agent 兼容"
+      },
+      "conditions": {
+        "en": "Agent Skills standard.",
+        "zh": "Agent Skills 标准。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/configuration/skills",
+          "summary": {
+            "en": "The official source states: “Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”",
+            "zh": "官方来源原文：“Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-librechat",
+      "source": "letta",
+      "target": "librechat",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from LibreChat through the OpenAI-compatible API",
+        "zh": "通过 OpenAI 兼容接口接受来自 LibreChat 的连接"
+      },
+      "conditions": {
+        "en": "Start the server with --openai-api.",
+        "zh": "启动服务时需加 --openai-api。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/self-hosting/app-server/quickstart",
+          "summary": {
+            "en": "The official source states: “use OpenAI-compatible clients such as Open WebUI, LibreChat, LobeChat, or the OpenAI SDKs”",
+            "zh": "官方来源原文：“use OpenAI-compatible clients such as Open WebUI, LibreChat, LobeChat, or the OpenAI SDKs”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-llama-cpp",
+      "source": "letta",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by llama.cpp",
+        "zh": "使用 llama.cpp 提供的模型"
+      },
+      "conditions": {
+        "en": "Local inference.",
+        "zh": "本地推理。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/llms-full.txt",
+          "summary": {
+            "en": "The official source states: “Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”",
+            "zh": "官方来源原文：“Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-ollama",
+      "source": "letta",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Local inference.",
+        "zh": "本地推理。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/llms-full.txt",
+          "summary": {
+            "en": "The official source states: “Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”",
+            "zh": "官方来源原文：“Ollama, LM Studio, llama.cpp, and OpenAI-compatible endpoints”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-open-webui",
+      "source": "letta",
+      "target": "open-webui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Accept connections from Open WebUI through the OpenAI-compatible API",
+        "zh": "通过 OpenAI 兼容接口接受来自 Open WebUI 的连接"
+      },
+      "conditions": {
+        "en": "Start the server with --openai-api.",
+        "zh": "启动服务时需加 --openai-api。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/self-hosting/app-server/quickstart",
+          "summary": {
+            "en": "The official source states: “use OpenAI-compatible clients such as Open WebUI, LibreChat, LobeChat, or the OpenAI SDKs”",
+            "zh": "官方来源原文：“use OpenAI-compatible clients such as Open WebUI, LibreChat, LobeChat, or the OpenAI SDKs”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "letta-openclaw",
+      "source": "letta",
+      "target": "openclaw",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Compatible with OpenClaw",
+        "zh": "与 OpenClaw 兼容"
+      },
+      "conditions": {
+        "en": "Agent Skills standard.",
+        "zh": "Agent Skills 标准。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.letta.com/configuration/skills",
+          "summary": {
+            "en": "The official source states: “Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”",
+            "zh": "官方来源原文：“Skills are portable across Letta Code, Codex, Claude Code, Hermes Agent, OpenClaw”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "librechat-helicone",
       "source": "librechat",
       "target": "helicone",
@@ -20219,6 +20855,31 @@
           "summary": {
             "en": "The official document langgraph.md states: “Call LangGraph agents through LiteLLM using the OpenAI chat completions format.”",
             "zh": "官方文档 langgraph.md原文：“Call LangGraph agents through LiteLLM using the OpenAI chat completions format.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "litellm-letta",
+      "source": "litellm",
+      "target": "letta",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Letta",
+        "zh": "与 Letta 集成"
+      },
+      "conditions": {
+        "en": "Guide for the Letta integration.",
+        "zh": "Letta 集成指南。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.litellm.ai/docs/integrations/letta",
+          "summary": {
+            "en": "The official source states: “Letta (formerly MemGPT) is a framework for building stateful LLM agents with persistent memory”",
+            "zh": "官方来源原文：“Letta (formerly MemGPT) is a framework for building stateful LLM agents with persistent memory”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -23375,6 +24036,31 @@
       ]
     },
     {
+      "id": "milvus-mindsdb",
+      "source": "milvus",
+      "target": "mindsdb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with MindsDB",
+        "zh": "与 MindsDB 集成"
+      },
+      "conditions": {
+        "en": "Knowledge engineering integration.",
+        "zh": "知识工程集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://milvus.io/docs/integration_with_mindsdb.md",
+          "summary": {
+            "en": "The official source states: “Integrate Milvus with MindsDB”",
+            "zh": "官方来源原文：“Integrate Milvus with MindsDB”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "mindcraft-ollama",
       "source": "mindcraft",
       "target": "ollama",
@@ -23994,6 +24680,56 @@
           "summary": {
             "en": "The project README states: “The registry has launched in preview”",
             "zh": "项目 README原文：“The registry has launched in preview”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "modular-claude-code",
+      "source": "modular",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Model bring-up skills.",
+        "zh": "模型适配技能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modular/modular/blob/ef5ce7a4dd1523b7e3beaac244717a7fe64527dd/max/docs/site/develop/model-bringup-skills.mdx#L31",
+          "summary": {
+            "en": "The official document max/docs/site/develop/model-bringup-skills.mdx states: “### Install with Claude Code”",
+            "zh": "官方文档 max/docs/site/develop/model-bringup-skills.mdx原文：“### Install with Claude Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "modular-llama-cpp",
+      "source": "modular",
+      "target": "llama-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with llama.cpp",
+        "zh": "与 llama.cpp 集成"
+      },
+      "conditions": {
+        "en": "Local conversion of model weights.",
+        "zh": "本地转换模型权重。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/modular/modular/blob/ef5ce7a4dd1523b7e3beaac244717a7fe64527dd/max/docs/site/develop/max-pipeline-bring-your-own-model.mdx#L92",
+          "summary": {
+            "en": "The official document max/docs/site/develop/max-pipeline-bring-your-own-model.mdx states: “To convert locally using the llama.cpp script instead, run the converter against”",
+            "zh": "官方文档 max/docs/site/develop/max-pipeline-bring-your-own-model.mdx原文：“To convert locally using the llama.cpp script instead, run the converter against”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -31450,6 +32186,81 @@
       ]
     },
     {
+      "id": "pymupdf-langchain",
+      "source": "pymupdf",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LangChain",
+        "zh": "与 LangChain 集成"
+      },
+      "conditions": {
+        "en": "Through a dedicated document loader.",
+        "zh": "通过专用的文档加载器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pymupdf/pymupdf/blob/7d809f8194819b4150d05c0290d7fac1af87c0b0/docs/rag.rst#L73",
+          "summary": {
+            "en": "The official document docs/rag.rst states: “It is simple to integrate directly with :title:`LangChain` by using a dedicated loader as follows”",
+            "zh": "官方文档 docs/rag.rst原文：“It is simple to integrate directly with :title:`LangChain` by using a dedicated loader as follows”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pymupdf-llama-index",
+      "source": "pymupdf",
+      "target": "llama-index",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LlamaIndex",
+        "zh": "与 LlamaIndex 集成"
+      },
+      "conditions": {
+        "en": "PyMuPDF4LLM reader.",
+        "zh": "PyMuPDF4LLM 读取器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pymupdf/pymupdf/blob/7d809f8194819b4150d05c0290d7fac1af87c0b0/docs/pymupdf4llm/api.rst#L82",
+          "summary": {
+            "en": "The official document docs/pymupdf4llm/api.rst states: “Create a `pdf_markdown_reader.PDFMarkdownReader` using the `LlamaIndex`_ package.”",
+            "zh": "官方文档 docs/pymupdf4llm/api.rst原文：“Create a `pdf_markdown_reader.PDFMarkdownReader` using the `LlamaIndex`_ package.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pymupdf-tesseract-ocr",
+      "source": "pymupdf",
+      "target": "tesseract-ocr",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Tesseract OCR as an OCR plugin",
+        "zh": "将 Tesseract OCR 用作 OCR 插件"
+      },
+      "conditions": {
+        "en": "Tesseract must be installed separately.",
+        "zh": "需单独安装 Tesseract。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pymupdf/pymupdf/blob/7d809f8194819b4150d05c0290d7fac1af87c0b0/docs/pymupdf4llm/ocr-plugins.rst#L16",
+          "summary": {
+            "en": "The official document docs/pymupdf4llm/ocr-plugins.rst states: “Uses Tesseract OCR for both text **detection** and text **recognition**”",
+            "zh": "官方文档 docs/pymupdf4llm/ocr-plugins.rst原文：“Uses Tesseract OCR for both text **detection** and text **recognition**”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "pytorch-lightning-pytorch",
       "source": "pytorch-lightning",
       "target": "pytorch",
@@ -34294,6 +35105,156 @@
           "summary": {
             "en": "The project README states: “Use a local OpenAI-compatible endpoint (e.g. Ollama, LM Studio)”",
             "zh": "项目 README原文：“Use a local OpenAI-compatible endpoint (e.g. Ollama, LM Studio)”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-claude-code",
+      "source": "stirling-pdf",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Claude Code as an MCP server",
+        "zh": "作为 MCP 服务为 Claude Code 提供能力"
+      },
+      "conditions": {
+        "en": "Connect Claude Code to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 Claude Code 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/MCP/",
+          "summary": {
+            "en": "The official source states: “Snippets for Claude Code, Claude Desktop, Codex and VS Code”",
+            "zh": "官方来源原文：“Snippets for Claude Code, Claude Desktop, Codex and VS Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-codex",
+      "source": "stirling-pdf",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Codex as an MCP server",
+        "zh": "作为 MCP 服务为 Codex 提供能力"
+      },
+      "conditions": {
+        "en": "Connect Codex to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 Codex 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/MCP/",
+          "summary": {
+            "en": "The official source states: “Snippets for Claude Code, Claude Desktop, Codex and VS Code”",
+            "zh": "官方来源原文：“Snippets for Claude Code, Claude Desktop, Codex and VS Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-ollama",
+      "source": "stirling-pdf",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Ollama",
+        "zh": "使用 Ollama 提供的模型"
+      },
+      "conditions": {
+        "en": "Local model provider.",
+        "zh": "本地模型提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/Server/AI/Model-Providers/",
+          "summary": {
+            "en": "The official source states: “Ollama ( ollama ) Required, for example http://ollama:11434/v1”",
+            "zh": "官方来源原文：“Ollama ( ollama ) Required, for example http://ollama:11434/v1”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-pgvector",
+      "source": "stirling-pdf",
+      "target": "pgvector",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Store documents in PostgreSQL with pgvector",
+        "zh": "将文档存储于带 pgvector 的 PostgreSQL"
+      },
+      "conditions": {
+        "en": "Shared store for several engine instances.",
+        "zh": "多个引擎实例共享的存储。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/Server/AI/Documents-and-RAG/",
+          "summary": {
+            "en": "The official source states: “PostgreSQL with pgvector pgvector Several engine instances sharing one store”",
+            "zh": "官方来源原文：“PostgreSQL with pgvector pgvector Several engine instances sharing one store”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-vscode",
+      "source": "stirling-pdf",
+      "target": "vscode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve VS Code as an MCP server",
+        "zh": "作为 MCP 服务为 VS Code 提供能力"
+      },
+      "conditions": {
+        "en": "Connect VS Code to the server through MCP as documented.",
+        "zh": "按文档通过 MCP 将 VS Code 连接到该服务。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/MCP/",
+          "summary": {
+            "en": "The official source states: “Snippets for Claude Code, Claude Desktop, Codex and VS Code”",
+            "zh": "官方来源原文：“Snippets for Claude Code, Claude Desktop, Codex and VS Code”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-weaviate",
+      "source": "stirling-pdf",
+      "target": "weaviate",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Send ingestion chunks to Weaviate",
+        "zh": "将摄取的分块存入 Weaviate"
+      },
+      "conditions": {
+        "en": "Document processor integrations.",
+        "zh": "文档处理器集成。"
+      },
+      "evidence": [
+        {
+          "url": "https://docs.stirlingpdf.com/Processor/Integrations/",
+          "summary": {
+            "en": "The official source states: “Vector database (Weaviate, Pinecone) Storage Destination for Ingestion chunks”",
+            "zh": "官方来源原文：“Vector database (Weaviate, Pinecone) Storage Destination for Ingestion chunks”"
           },
           "verifiedOn": "2026-12-04"
         }
@@ -38775,6 +39736,31 @@
       ]
     },
     {
+      "id": "vercel-ai-letta",
+      "source": "vercel-ai",
+      "target": "letta",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use models served by Letta",
+        "zh": "使用 Letta 提供的模型"
+      },
+      "conditions": {
+        "en": "Community provider.",
+        "zh": "社区提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/vercel/ai/blob/67f696fb5743cda65670aeb6cbcc1b4994abdce2/content/providers/05-community-providers/23-letta.mdx#L3",
+          "summary": {
+            "en": "The official document content/providers/05-community-providers/23-letta.mdx states: “Learn how to use the Letta provider with the AI SDK.”",
+            "zh": "官方文档 content/providers/05-community-providers/23-letta.mdx原文：“Learn how to use the Letta provider with the AI SDK.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "vercel-workflow-vercel-ai",
       "source": "vercel-workflow",
       "target": "vercel-ai",
@@ -38869,6 +39855,156 @@
           "summary": {
             "en": "The project README states: “enabling seamless integration with existing LLM frameworks, such as FSDP, Meg”",
             "zh": "项目 README原文：“enabling seamless integration with existing LLM frameworks, such as FSDP, Meg”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-claude-code",
+      "source": "vespa",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Claude Code",
+        "zh": "作为集成在 Claude Code 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Claude Code as documented.",
+        "zh": "按文档在 Claude Code 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/developer/",
+          "summary": {
+            "en": "The official source states: “AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”",
+            "zh": "官方来源原文：“AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-codex",
+      "source": "vespa",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Codex",
+        "zh": "作为集成在 Codex 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Codex as documented.",
+        "zh": "按文档在 Codex 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/developer/",
+          "summary": {
+            "en": "The official source states: “AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”",
+            "zh": "官方来源原文：“AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-gemini-cli",
+      "source": "vespa",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run as an integration inside Gemini CLI",
+        "zh": "作为集成在 Gemini CLI 中运行"
+      },
+      "conditions": {
+        "en": "Install and enable the integration in Gemini CLI as documented.",
+        "zh": "按文档在 Gemini CLI 中安装并启用该集成后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/developer/",
+          "summary": {
+            "en": "The official source states: “AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”",
+            "zh": "官方来源原文：“AI coding assistant skills. Works with Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor.”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-haystack",
+      "source": "vespa",
+      "target": "haystack",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with Haystack",
+        "zh": "与 Haystack 集成"
+      },
+      "conditions": {
+        "en": "Applies only when the documented Haystack connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 Haystack 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/retrieval-augmented-generation/",
+          "summary": {
+            "en": "The official source states: “integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”",
+            "zh": "官方来源原文：“integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-langchain",
+      "source": "vespa",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LangChain",
+        "zh": "与 LangChain 集成"
+      },
+      "conditions": {
+        "en": "Applies only when the documented LangChain connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 LangChain 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/retrieval-augmented-generation/",
+          "summary": {
+            "en": "The official source states: “integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”",
+            "zh": "官方来源原文：“integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vespa-llama-index",
+      "source": "vespa",
+      "target": "llama-index",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Integrate with LlamaIndex",
+        "zh": "与 LlamaIndex 集成"
+      },
+      "conditions": {
+        "en": "Applies only when the documented LlamaIndex connection is selected and configured; other setups are unaffected.",
+        "zh": "仅在按文档选择并配置了 LlamaIndex 连接时适用，其他部署不受影响。"
+      },
+      "evidence": [
+        {
+          "url": "https://vespa.ai/retrieval-augmented-generation/",
+          "summary": {
+            "en": "The official source states: “integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”",
+            "zh": "官方来源原文：“integrates with leading LLM providers and frameworks, including OpenAI, Anthropic, Gemini, LangChain, LlamaIndex, Haystack”"
           },
           "verifiedOn": "2026-12-04"
         }
