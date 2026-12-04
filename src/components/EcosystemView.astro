@@ -1,12 +1,14 @@
 ---
-import { ecosystemCopy, RELATION_TYPES, relationshipsFor, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
+import { ecosystemCopy, RELATION_TYPES, splitRelationships, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
 const { center, nodes, data, lang } = Astro.props;
 const copy = ecosystemCopy(lang);
-const order = {incoming: 0, outgoing: 1, symmetric: 2};
-const edges = relationshipsFor(data, center.id).sort((a, b) => order[a.orientation] - order[b.orientation]);
-const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label:label[lang],edges:edges.filter(e=>e.type===type)})).filter(g=>g.edges.length);
+// Only the leading edges are rendered here; the rest arrive through the JSON endpoint.
+const { edges, inline, overflow } = splitRelationships(data, center.id);
+const types = Object.entries(RELATION_TYPES);
+const groups = types.map(([type,label]) => ({type,label:label[lang],edges:inline.filter(e=>e.type===type)})).filter(g=>g.edges.length);
+const position = new Map(edges.map((edge, i) => [edge.id, i]));
 ---
-<div class="eco-view" data-center={center.id}>
+<div class="eco-view" data-center={center.id} data-overflow={overflow.length} data-overflow-url={`/ecosystem/${center.id}/${lang}.json`}>
   <div class="eco-identity">
     <img src={center.logo} alt="" width="56" height="56" />
     <div><h3 tabindex="-1" data-center-heading>{center.name}</h3><p>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</p></div>
@@ -16,10 +18,10 @@ const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label
     <div class="eco-graph" data-diagram role="group" aria-label={`${center.name}: ${copy.title}`}>
       <svg class="eco-lines" aria-hidden="true" viewBox="0 0 1000 330" preserveAspectRatio="none">
         <defs><marker id={`arrow-${center.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" /></marker></defs>
-        {edges.map((edge,i)=> <path data-edge={edge.id} data-type={edge.type} data-orientation={edge.orientation} d="" />)}
+        {inline.map((edge)=> <path data-edge={edge.id} data-type={edge.type} data-orientation={edge.orientation} d="" />)}
       </svg>
       <div class="eco-hub"><img src={center.logo} alt="" width="48" height="48" /><strong>{center.name}</strong><small>{center.capabilities.map(c=>data.capabilities[c][lang]).join(' · ')}</small></div>
-      {edges.map((edge,i) => { const node=nodes[edge.neighbor]; return (
+      {inline.map((edge)=> { const node=nodes[edge.neighbor]; const i=position.get(edge.id)!; return (
         <div class="eco-node" data-orientation={edge.orientation} data-node={edge.id} data-index={i} hidden={i>=DEFAULT_NEIGHBORS}>
           <button class="eco-node-main" data-recenter={node.id} data-center-url={node.href} title={`${copy.center}: ${node.name}`} aria-label={`${copy.center}: ${node.name}`}><img src={node.logo} alt="" width="30" height="30" /><strong>{node.name}</strong></button>
           <button class="eco-edge-key" data-evidence={edge.id} aria-label={`${copy.evidence}: ${center.name}, ${node.name}`}>{i+1}</button>
@@ -33,7 +35,7 @@ const groups = Object.entries(RELATION_TYPES).map(([type,label]) => ({type,label
       <section class="eco-group" data-group>
         <h4><span class="eco-swatch" data-type={group.type}></span>{group.label}</h4>
         <div class="eco-card-grid">
-          {group.edges.map(edge=>{ const node=nodes[edge.neighbor];const index=edges.findIndex(e=>e.id===edge.id);return (
+          {group.edges.map(edge=>{ const node=nodes[edge.neighbor];const index=position.get(edge.id)!;return (
             <article class="eco-card" data-type={group.type} data-relation-type={group.label} data-card={edge.id} data-index={index}>
               <div class="eco-card-head"><span class="eco-number">{index+1}</span><img src={node.logo} alt="" width="32" height="32"/><a href={node.href}>{node.name}</a><button data-recenter={node.id} data-center-url={node.href} title={copy.center} aria-label={`${copy.center}: ${node.name}`}>◎</button></div>
               <p class="eco-direction" data-edge-label>{nodes[edge.source].name} {edge.direction==='directed'?'→':'↔'} {nodes[edge.target].name}</p>

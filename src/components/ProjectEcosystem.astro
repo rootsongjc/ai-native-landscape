@@ -1,8 +1,8 @@
 ---
 import data from '../../data/ecosystem.json';
 import avatars from '../../data/avatars.json';
-import { localizedPath, projectIconUrl } from '../lib/landscape.mjs';
 import { ecosystemCopy, RELATION_TYPES, relationshipsFor } from '../lib/ecosystem.mjs';
+import { ecosystemNodes } from '../lib/ecosystem-nodes.mjs';
 import EcosystemView from './EcosystemView.astro';
 const { project, allProjects, lang } = Astro.props;
 const copy = ecosystemCopy(lang);
@@ -10,11 +10,7 @@ const edges = relationshipsFor(data, project.slug);
 const hasRelations = edges.length > 0;
 const nearbyIds = new Set([project.slug, ...edges.map(edge => edge.neighbor)]);
 const nearbyCapabilities = new Set([...nearbyIds].flatMap(id => data.projects[id] || []));
-const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.has(p.slug) && data.projects[p.slug]).map(p=> {
-  const owner=p.repoSlug?.split('/')[0]?.toLowerCase();
-  const avatar=avatars[owner];
-  return [p.slug,{id:p.slug,name:p.name,href:localizedPath(`/projects/${p.slug}/`,lang),logo:avatar?`https://avatars.githubusercontent.com/u/${avatar}?s=96&v=4`:projectIconUrl(p),capabilities:data.projects[p.slug]}];
-}));
+const nodes = ecosystemNodes([project, ...allProjects], data, avatars, lang, nearbyIds);
 ---
 <section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-ecosystem data-original={project.slug} data-lang={lang}>
   <header class="eco-header"><h2 id="ecosystem-title">{lang === "zh" ? `${project.name} 的直接关系` : `Direct connections for ${project.name}`}</h2>{hasRelations && <button class="eco-toggle" data-toggle hidden>{copy.graph}</button>}</header>
@@ -31,6 +27,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
       {Object.values(nodes).map(node=><button data-recenter={node.id} data-center-url={node.href} data-layers={node.capabilities.join(' ')}><img src={node.logo} alt="" width="22" height="22" />{node.name}</button>)}
     </div>
     <button class="eco-reset" data-reset data-recenter={project.slug} hidden>{copy.reset}</button>
+    <p class="eco-error" data-eco-error role="alert" hidden></p>
     <div data-view><EcosystemView center={nodes[project.slug]} nodes={nodes} data={data} lang={lang} /></div>
     <div class="eco-legend" aria-label={lang==='zh'?'图例':'Legend'}>{Object.entries(RELATION_TYPES).map(([type,label])=><span><i class="eco-swatch" data-type={type}></i>{label[lang]} {label.directed?'→':'↔'}</span>)}</div>
     <p class="eco-note">{copy.note}</p>
@@ -38,7 +35,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
 </section>
 
 <script>
-  import { ecosystemCopy, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
+  import { ecosystemCopy, DEFAULT_NEIGHBORS, RELATION_TYPES } from '../lib/ecosystem.mjs';
   document.querySelectorAll<HTMLElement>('[data-ecosystem]').forEach(root=>{
     const mount=root.querySelector<HTMLElement>('[data-view]');
     if(!mount) return;
@@ -87,6 +84,127 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
     const original = view().cloneNode(true);
     const initialBrowse = browse.cloneNode(true) as HTMLElement;
     const initialCapabilities = capabilities.cloneNode(true) as HTMLElement;
+    const errorBox = root.querySelector<HTMLElement>('[data-eco-error]');
+    // A message with a retry button and, when the target page is known, a direct link. Nothing navigates on its own.
+    function showError(message: string, onRetry: () => void, href?: string) {
+      if (!errorBox) return;
+      errorBox.replaceChildren(document.createTextNode(`${message} `));
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'eco-retry';
+      retry.textContent = copy.retry;
+      retry.addEventListener('click', onRetry, { once: true });
+      errorBox.append(retry);
+      if (href) {
+        const link = document.createElement('a');
+        link.href = `${href}#ecosystem`;
+        link.textContent = copy.open;
+        errorBox.append(' ', link);
+      }
+      errorBox.hidden = false;
+    }
+
+    // One deadline covers the request and the body read. A newer request cancels the old one silently; a timeout is reported.
+    const REQUEST_TIMEOUT_MS = 8000;
+    const timedOut = new WeakSet<AbortController>();
+    const fetchText = (url: string, request: AbortController) => {
+      let timer = 0;
+      const deadline = new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => {
+          timedOut.add(request);
+          request.abort();
+          reject(new Error('Request timed out'));
+        }, REQUEST_TIMEOUT_MS);
+      });
+      const body = fetch(url, { signal: request.signal }).then(async response => {
+        if (!response.ok) throw new Error('Unable to load');
+        return response.text();
+      });
+      return Promise.race([body, deadline]).finally(() => window.clearTimeout(timer));
+    };
+
+    // Relationships beyond the embedded ones come from a static JSON file, once per project and language.
+    type OverflowEdge = { id: string; type: keyof typeof RELATION_TYPES; orientation: string; from: string; to: string; neighbor: string; purpose: string; conditions: string; evidence: { url: string; summary: string; verifiedOn: string }[] };
+    const overflowCache = new Map<string, Promise<OverflowEdge[]>>();
+    // The same markup as the server-rendered cards, built here so that nothing beyond MAX_INLINE_EDGES ships in the page.
+    function element<T extends Element>(tag: string, attrs: Record<string, string>, ...children: (string | Node)[]) {
+      const node = document.createElementNS(tag === 'path' ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', tag) as T;
+      for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+      node.append(...children);
+      return node;
+    }
+    function appendOverflow(target: HTMLElement, edges: OverflowEdge[]) {
+      if (!edges.length || target.dataset.overflowLoaded === '1') return;
+      target.dataset.overflowLoaded = '1';
+      const centerName = target.querySelector('[data-center-heading]')!.textContent ?? '';
+      const first = target.querySelectorAll('[data-card]').length;
+      const diagram = target.querySelector<HTMLElement>('[data-diagram]')!;
+      const svg = target.querySelector('svg')!;
+      const groups = target.querySelector<HTMLElement>('[data-cards]')!;
+      for (const [offset, edge] of edges.entries()) {
+        const position = String(first + offset);
+        const entry = browse.querySelector<HTMLElement>(`[data-recenter="${edge.neighbor}"]`);
+        const name = entry?.textContent ?? edge.neighbor;
+        const href = entry?.dataset.centerUrl ?? '';
+        const logo = entry?.querySelector('img')?.getAttribute('src') ?? '';
+        const label = `${copy.center}: ${name}`;
+        const type = RELATION_TYPES[edge.type][root.dataset.lang!];
+        svg.append(element<SVGPathElement>('path', { 'data-edge': edge.id, 'data-type': edge.type, 'data-orientation': edge.orientation }));
+        diagram.append(element('div', { class: 'eco-node', 'data-orientation': edge.orientation, 'data-node': edge.id, 'data-index': position, hidden: '' },
+          element('button', { class: 'eco-node-main', 'data-recenter': edge.neighbor, 'data-center-url': href, title: label, 'aria-label': label },
+            element('img', { src: logo, alt: '', width: '30', height: '30' }), element('strong', {}, name)),
+          element('button', { class: 'eco-edge-key', 'data-evidence': edge.id, 'aria-label': `${copy.evidence}: ${centerName}, ${name}` }, String(first + offset + 1))));
+        const details = element<HTMLDetailsElement>('details', { 'data-proof': edge.id },
+          element('summary', {}, copy.evidence),
+          element('p', {}, element('strong', {}, copy.conditions), element('br', {}), edge.conditions));
+        for (const [j, item] of edge.evidence.entries()) {
+          details.append(element('div', { class: 'eco-evidence' },
+            element('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, `${copy.source} ${j + 1} ↗ `, element('small', {}, new URL(item.url).hostname)),
+            element('p', {}, item.summary),
+            element('small', {}, `${copy.verified}: `, element('time', { datetime: item.verifiedOn }, item.verifiedOn))));
+        }
+        const card = element<HTMLElement>('article', { class: 'eco-card', 'data-type': edge.type, 'data-relation-type': type, 'data-card': edge.id, 'data-index': position },
+          element('div', { class: 'eco-card-head' },
+            element('span', { class: 'eco-number' }, String(first + offset + 1)),
+            element('img', { src: logo, alt: '', width: '32', height: '32' }),
+            element('a', { href }, name),
+            element('button', { 'data-recenter': edge.neighbor, 'data-center-url': href, title: copy.center, 'aria-label': label }, '◎')),
+          element('p', { class: 'eco-direction', 'data-edge-label': '' }, `${edge.from} ${edge.orientation === 'symmetric' ? '↔' : '→'} ${edge.to}`),
+          element('p', { class: 'eco-purpose', 'data-edge-purpose': '' }, edge.purpose),
+          details);
+        const group = [...groups.querySelectorAll<HTMLElement>('[data-group]')]
+          .find(candidate => candidate.querySelector('h4 [data-type]')?.getAttribute('data-type') === edge.type);
+        if (group) group.querySelector('.eco-card-grid')!.append(card);
+        else groups.append(element('section', { class: 'eco-group', 'data-group': '' },
+          element('h4', {}, element('span', { class: 'eco-swatch', 'data-type': edge.type }), type),
+          element('div', { class: 'eco-card-grid' }, card)));
+      }
+      update();
+    }
+    const loadOverflow = (target: HTMLElement) => {
+      const pending = Number(target.dataset.overflow || 0);
+      if (!pending) return Promise.resolve(true);
+      target.dataset.overflow = '0';
+      const url = target.dataset.overflowUrl!;
+      let request = overflowCache.get(url);
+      if (!request) {
+        request = fetchText(url, new AbortController()).then(text => JSON.parse(text).relationships as OverflowEdge[]);
+        overflowCache.set(url, request);
+        request.catch(() => overflowCache.delete(url));
+      }
+      errorBox!.hidden = true;
+      target.setAttribute('aria-busy', 'true');
+      // Resolves to whether the relationships are now on the page.
+      return request
+        .then(edges => { appendOverflow(target, edges); return true; })
+        .catch(() => {
+          target.dataset.overflow = String(pending);
+          if (target.isConnected) showError(copy.moreFailed, () => { void loadOverflow(target).then(loaded => { if (loaded) { expanded = true; update(); } }); });
+          return false;
+        })
+        .finally(() => target.removeAttribute('aria-busy'));
+    };
+
     let centerRequest: AbortController | undefined;
 
     async function recenter(id: string, href?: string) {
@@ -102,9 +220,8 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
           if (!href) return;
           const targetUrl = new URL(href, location.href);
           if (targetUrl.origin !== location.origin) return;
-          const response = await fetch(targetUrl, {signal: request.signal});
-          if (!response.ok) throw new Error('Unable to load project');
-          const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const html = await fetchText(targetUrl.href, request);
+          const doc = new DOMParser().parseFromString(html, 'text/html');
           const next = doc.querySelector('[data-view] .eco-view');
           const available = doc.querySelector<HTMLElement>('[data-browse]');
           const filters = doc.querySelector<HTMLElement>('.eco-capabilities');
@@ -116,6 +233,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
           nextCapabilities = filters;
         }
         if (request.signal.aborted) return;
+        if (errorBox) errorBox.hidden = true;
         mount.replaceChildren(nextView.cloneNode(true));
         browse.replaceChildren(...Array.from(nextBrowse.children, child => child.cloneNode(true)));
         browse.hidden = true;
@@ -135,9 +253,8 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
           centerHeading.focus({preventScroll:true});
         }
       } catch {
-        if (!request.signal.aborted && href && root.getClientRects().length) {
-          location.assign(href + '#ecosystem');
-        }
+        if (request.signal.aborted && !timedOut.has(request)) return;
+        if (href && root.getClientRects().length) showError(copy.failed, () => { void recenter(id, href); }, href);
       } finally {
         if (centerRequest === request) root.removeAttribute('aria-busy');
       }
@@ -147,6 +264,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
       const cards=[...active.querySelectorAll<HTMLElement>('[data-card]')];
       const matches = cards.filter(card => relationType === 'all' || card.dataset.type === relationType)
         .sort((a,b) => Number(a.dataset.index) - Number(b.dataset.index));
+      const total = matches.length + Number(active.dataset.overflow || 0);
       const visible = expanded ? matches : matches.slice(0, DEFAULT_NEIGHBORS);
       const visibleEdges = new Set(visible.map(card => card.dataset.card));
       root.querySelectorAll<HTMLButtonElement>('[data-relation-filter]').forEach(button => {
@@ -158,7 +276,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
       active.querySelectorAll<HTMLElement>('[data-group]').forEach(group=>group.hidden=![...group.querySelectorAll<HTMLElement>('[data-card]')].some(card=>!card.hidden));
       active.querySelector('[data-visible-count]')!.textContent=String(visible.length);
       const expand=active.querySelector<HTMLButtonElement>('[data-expand]');
-      if(expand){expand.hidden=matches.length<=DEFAULT_NEIGHBORS;expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?copy.less:`${copy.more} (+${matches.length-DEFAULT_NEIGHBORS})`;}
+      if(expand){expand.hidden=total<=DEFAULT_NEIGHBORS;expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?copy.less:`${copy.more} (+${total-DEFAULT_NEIGHBORS})`;}
       const nodes = [...active.querySelectorAll<HTMLElement>('[data-node]')];
       const columns: HTMLElement[][] = [[], []];
       for (const node of nodes) {
@@ -202,9 +320,13 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
       if(!button) return;
       if(button.hasAttribute('data-toggle')){graphVisible=!graphVisible;update();}
       if(button.hasAttribute('data-expand')){
-        expanded=!expanded;
-        update();
-        if (!expanded) showEvidence(defaultEdge());
+        if (expanded) {
+          expanded = false;
+          update();
+          showEvidence(defaultEdge());
+        } else {
+          void loadOverflow(view()).then(loaded => { if (loaded) { expanded = true; update(); } });
+        }
       }
       if (button.dataset.relationFilter) {
         relationType = button.dataset.relationFilter;
@@ -246,7 +368,7 @@ const nodes = Object.fromEntries([project, ...allProjects].filter(p=>nearbyIds.h
 .ecosystem{scroll-margin-top:85px;grid-area:ecosystem;min-width:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:24px;box-shadow:var(--shadow)}
 .eco-header{display:flex;justify-content:space-between;align-items:center;gap:16px}.eco-header h2{margin:3px 0 0;font-size:1.4rem}.eco-kicker{font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.eco-intro,.eco-empty{color:var(--muted);font-size:.9rem;margin:12px 0 18px}
 .ecosystem :global(button){font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px}.ecosystem :global(button:hover){border-color:var(--accent);background:var(--accent-soft)}.ecosystem :global(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.ecosystem :global(a){color:var(--accent);text-decoration:none}.ecosystem :global(a:hover){text-decoration:underline}.ecosystem :global(img){object-fit:contain;flex-shrink:0;border-radius:7px;background:#fff}
-.eco-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.eco-capabilities button{font-size:.75rem}.eco-capabilities button[data-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}.eco-capabilities button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.eco-browse{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--surface-soft);border-radius:8px;margin-bottom:12px}.eco-browse button{display:flex;align-items:center;gap:7px;font-size:.8rem}.eco-reset{margin-bottom:12px}
+.eco-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.eco-capabilities button{font-size:.75rem}.eco-capabilities button[data-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}.eco-capabilities button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.eco-browse{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--surface-soft);border-radius:8px;margin-bottom:12px}.eco-browse button{display:flex;align-items:center;gap:7px;font-size:.8rem}.eco-reset{margin-bottom:12px}.eco-error{color:var(--warn);font-size:.85rem;margin:0 0 12px}.eco-error a,.eco-error :global(.eco-retry){margin-left:8px}
 .ecosystem :global(.eco-identity){display:flex;align-items:center;gap:13px;padding:16px;background:var(--surface-soft);border-radius:10px}.ecosystem :global(.eco-identity h3){font-size:1.2rem;margin:0}.ecosystem :global(.eco-identity p){margin:3px 0 0;color:var(--muted);font-size:.8rem}.ecosystem :global(.eco-identity>a){margin-left:auto;font-size:.8rem;white-space:nowrap}
 .ecosystem :global(.eco-graph-scroll){overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.ecosystem :global(.eco-graph){position:relative;min-width:740px;height:330px}.ecosystem :global(.eco-lines){position:absolute;width:100%;height:100%;inset:0}.ecosystem :global(.eco-lines>path){fill:none;stroke:var(--accent);stroke-width:2}.ecosystem :global(.eco-lines>path[data-type=runtime-dependency]){stroke:var(--ok);stroke-width:3}.ecosystem :global(.eco-lines>path[data-type=compatibility]){stroke:var(--warn);stroke-dasharray:3 4}.ecosystem :global(.eco-lines>path[data-type=co-use]){stroke:var(--muted);stroke-dasharray:8 5}
 .ecosystem :global(.eco-hub){position:absolute;left:40%;width:20%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 8px;border:2px solid var(--accent);border-radius:14px;background:var(--surface);text-align:center}.ecosystem :global(.eco-hub small){font-size:.65rem;color:var(--muted)}.ecosystem :global(.eco-node){position:absolute;display:flex;align-items:center;gap:5px;width:22%;height:60px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow)}.ecosystem :global(.eco-node-main){display:flex;align-items:center;gap:8px;min-width:0;flex:1;border:0;padding:3px}.ecosystem :global(.eco-node-main strong){font-size:.75rem;overflow-wrap:anywhere;text-align:left}.ecosystem :global(.eco-edge-key){padding:4px 6px;font-size:.7rem;color:var(--accent)}
