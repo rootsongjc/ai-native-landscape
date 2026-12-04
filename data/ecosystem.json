@@ -1444,6 +1444,9 @@
     "mooncake": [
       "engine"
     ],
+    "motia": [
+      "workflow-automation"
+    ],
     "ms-swift": [
       "fine-tuning"
     ],
@@ -1930,6 +1933,9 @@
     "sim-studio": [
       "workflow-automation"
     ],
+    "siyuan": [
+      "productivity"
+    ],
     "skill-seeker": [
       "developer-tool"
     ],
@@ -2013,6 +2019,9 @@
     ],
     "superset": [
       "data-platform"
+    ],
+    "supersonic": [
+      "productivity"
     ],
     "swanlab": [
       "mlops"
@@ -25197,6 +25206,31 @@
       ]
     },
     {
+      "id": "motia-codex",
+      "source": "motia",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Reuse the Codex login in the harness template",
+        "zh": "在 harness 模板中复用 Codex 的登录"
+      },
+      "conditions": {
+        "en": "Harness template quickstart (`iii project init --template harness`).",
+        "zh": "Harness 模板快速上手（`iii project init --template harness`）。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/iii-hq/iii/blob/f2e42a6c123889dae4427db5545881f17913c41e/docs/0-23-0/install.mdx#L109",
+          "summary": {
+            "en": "The official document docs/0-23-0/install.mdx states: “Sign in with the codex cli so ”",
+            "zh": "官方文档 docs/0-23-0/install.mdx原文：“Sign in with the codex cli so ”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "ms-swift-lmdeploy",
       "source": "ms-swift",
       "target": "lmdeploy",
@@ -34747,6 +34781,56 @@
       ]
     },
     {
+      "id": "siyuan-paddleocr",
+      "source": "siyuan",
+      "target": "paddleocr",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use PaddleOCR as a local OCR engine",
+        "zh": "使用 PaddleOCR 作为本地 OCR 引擎"
+      },
+      "conditions": {
+        "en": "Desktop app only; the local OCR engine is selected by the user.",
+        "zh": "仅限桌面应用，本地 OCR 引擎由用户选择。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/siyuan-note/siyuan/blob/c901a60323f3ad22867145f16ace0cface627b5a/app/changelogs/v3.8.7/v3.8.7.md#L11",
+          "summary": {
+            "en": "The official document app/changelogs/v3.8.7/v3.8.7.md states: “Local OCR offers a choice of Tesseract or PaddleOCR”",
+            "zh": "官方文档 app/changelogs/v3.8.7/v3.8.7.md原文：“Local OCR offers a choice of Tesseract or PaddleOCR”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-tesseract-ocr",
+      "source": "siyuan",
+      "target": "tesseract-ocr",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Tesseract OCR as a local OCR engine",
+        "zh": "使用 Tesseract OCR 作为本地 OCR 引擎"
+      },
+      "conditions": {
+        "en": "Desktop app only; the local OCR engine is selected by the user.",
+        "zh": "仅限桌面应用，本地 OCR 引擎由用户选择。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/siyuan-note/siyuan/blob/c901a60323f3ad22867145f16ace0cface627b5a/app/changelogs/v3.8.7/v3.8.7.md#L11",
+          "summary": {
+            "en": "The official document app/changelogs/v3.8.7/v3.8.7.md states: “Local OCR offers a choice of Tesseract or PaddleOCR”",
+            "zh": "官方文档 app/changelogs/v3.8.7/v3.8.7.md原文：“Local OCR offers a choice of Tesseract or PaddleOCR”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "skill-seeker-chroma",
       "source": "skill-seeker",
       "target": "chroma",
@@ -36566,6 +36650,31 @@
           "summary": {
             "en": "The project README states: “docs/databases/supported/duckdb”",
             "zh": "项目 README原文：“docs/databases/supported/duckdb”"
+          },
+          "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-duckdb",
+      "source": "supersonic",
+      "target": "duckdb",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use DuckDB as a dataset database",
+        "zh": "使用 DuckDB 作为数据集数据库"
+      },
+      "conditions": {
+        "en": "Optional database adapter.",
+        "zh": "可选的数据库适配器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/tencentmusic/supersonic/blob/e3928d095035ef881c6bb0f0d5e39c5843e16de8/CHANGELOG.md#L14",
+          "summary": {
+            "en": "The official document CHANGELOG.md states: “DuckDB支持”",
+            "zh": "官方文档 CHANGELOG.md原文：“DuckDB支持”"
           },
           "verifiedOn": "2026-12-04"
         }
