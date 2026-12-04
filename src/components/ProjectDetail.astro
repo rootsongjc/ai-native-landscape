@@ -1375,8 +1375,10 @@ const relatedProjects = allProjects
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && healthInfo.open) {
+        // Return focus only when it was inside the disclosure, so Escape does not pull it from elsewhere on the page.
+        const inside = healthInfo.contains(document.activeElement);
         healthInfo.open = false;
-        healthInfo.querySelector('summary')?.focus();
+        if (inside) healthInfo.querySelector('summary')?.focus();
       }
     });
   }

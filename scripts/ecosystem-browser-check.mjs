@@ -39,10 +39,13 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
         await page.keyboard.press('Escape');
         assert.equal(await health.locator('[data-health-value]:visible').count(), 0);
         assert.equal(await info.evaluate(el => el === document.activeElement), true);
-        const [articleBox, healthBox, tabsBox] = await Promise.all([
-          overview.boundingBox(), health.locator('.detail-hero__side').boundingBox(), overviewTab.boundingBox(),
+        // Desktop: the aside sits right of the main column and overlaps it vertically. Mobile: it stacks below the main column, above the tabs.
+        const [mainBox, sideBox, tabsBox] = await Promise.all([
+          health.locator('.detail-hero__main').boundingBox(), health.locator('.detail-hero__side').boundingBox(), overviewTab.boundingBox(),
         ]);
-        assert.ok(mobile ? healthBox.y < tabsBox.y : healthBox.x > articleBox.x);
+        const beside = sideBox.x >= mainBox.x + mainBox.width && sideBox.y < mainBox.y + mainBox.height && sideBox.y + sideBox.height > mainBox.y;
+        const below = sideBox.y >= mainBox.y + mainBox.height && sideBox.y < tabsBox.y;
+        assert.ok(mobile ? below : beside, mobile ? 'health aside stacks below the main column' : 'health aside sits beside the main column');
         assert.equal(await noOverflow(), true);
         const filename = `${slug}-${lang}-${mobile ? 'mobile' : 'desktop'}.png`;
         await capture(filename);
@@ -116,11 +119,13 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
   }
 
   for (const prefix of ['', '/zh']) {
-    const uncurated = `${baseURL}${prefix}/projects/alook/`;
+    const uncurated = `${baseURL}${prefix}/projects/magika/`;
     await page.goto(uncurated);
     assert.equal(await page.locator('#tab-overview').getAttribute('aria-selected'), 'true');
     await page.locator('#tab-ecosystem').click();
-    assert.ok((await page.locator('.eco-empty').innerText()).match(/not been curated|尚未整理/));
+    const empty = page.locator('.eco-empty');
+    await empty.waitFor({state: 'visible'});
+    assert.ok((await empty.innerText()).match(/not been curated|尚未整理/));
   }
   const noJs = await page.context().browser().newContext({ javaScriptEnabled: false });
   const fallback = await noJs.newPage();
