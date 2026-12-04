@@ -118,8 +118,14 @@ export async function checkEcosystem(page, { baseURL, screenshotDir }) {
     }
   }
 
+  // The empty state is checked on a project without a relationship. It is read from the data, so the check does not depend on one project staying uncurated.
+  const root = path.resolve(import.meta.dirname, '..');
+  const ecosystem = JSON.parse(await fs.readFile(path.join(root, 'data/ecosystem.json'), 'utf8'));
+  const linked = new Set(ecosystem.relationships.flatMap(edge => [edge.source, edge.target]));
+  const uncuratedSlug = (await fs.readdir(path.join(root, 'data/projects'))).filter(file => file.endsWith('.en.md')).map(file => file.slice(0, -'.en.md'.length)).sort().find(slug => !linked.has(slug));
+  assert.ok(uncuratedSlug, 'the catalog has a project without a relationship');
   for (const prefix of ['', '/zh']) {
-    const uncurated = `${baseURL}${prefix}/projects/magika/`;
+    const uncurated = `${baseURL}${prefix}/projects/${uncuratedSlug}/`;
     await page.goto(uncurated);
     assert.equal(await page.locator('#tab-overview').getAttribute('aria-selected'), 'true');
     await page.locator('#tab-ecosystem').click();
