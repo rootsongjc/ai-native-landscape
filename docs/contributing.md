@@ -196,6 +196,10 @@ npm run validate
 
 Common updates: category reclassification, URL changes, description improvements.
 
+## Maintaining Ecosystem Relationships
+
+Follow the [ecosystem maintenance guide](ecosystem-maintenance.md) when adding, deleting or renaming projects, or changing documented integrations. Relationships are curated independently from catalog entries. Health-check removals prune their nodes and edges automatically; manual removals must do the same in their PR, or validation fails. New projects do not automatically acquire inferred relationships.
+
 ## Fixing Data Issues
 
 Run validation to identify problems:
@@ -224,6 +228,7 @@ Before submitting a PR, verify:
 - [ ] `category` and `subCategory` match valid keys in `data/categories.yaml`
 - [ ] `repo` is a valid GitHub URL
 - [ ] No duplicate slugs or repositories
+- [ ] Ecosystem nodes and incident edges are updated for removals or slug migrations; relationship changes include reviewed official evidence in both languages
 - [ ] Descriptions are present in both Chinese and English
 
 The CI workflow (`.github/workflows/ci.yml`) runs `npm run build` on every push and pull request, which includes validation. PRs that fail validation cannot be merged.
