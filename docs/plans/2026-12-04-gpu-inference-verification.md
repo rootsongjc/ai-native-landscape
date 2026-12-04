@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-- `npm test`: 50 passed, including ecosystem validation and the existing Tomb/static build regression.
+- `npm test`: 52 passed, including ecosystem validation and the existing Tomb/static build regression.
 - `npm run build`: passed the complete validation, index, export, worker manifest and Astro build pipeline; 765 projects, 2,813 generated pages.
 - `git diff --check`: passed.
 - Existing concentration warning remains: agent-frameworks contains 93/765 projects. No project data or classification was changed.
@@ -38,9 +38,9 @@ await browser.close();
 | GPUWorks | Chinese | 1440×1050 | Passed | [Desktop](screenshots/gpuworks-zh-desktop.png) |
 | GPUWorks | Chinese | 390×1050 | Passed | [Mobile](screenshots/gpuworks-zh-mobile.png) |
 
-Each case checks loaded real avatars, no page overflow, diagram nodes separated from the center, default card count, native keyboard evidence disclosure, source links and verification dates, graph evidence controls, neighbor recentering with focus transfer, localized detail navigation, reset and capability browsing. HAMi additionally checks expansion from six to eight neighbors and collapse. Mobile starts with cards and explicitly exercises the horizontal graph entry. Screenshots were visually inspected for legibility, line direction, spacing and overlap.
+Each case verifies the selected overview, health placement and all four visible dimensions, tab switching, browser history, direct ecosystem links, real avatars, graph/list defaults, no page overflow, keyboard evidence, official source links, expansion, recentering and localized detail destinations. HAMi also verifies relationship type filtering. Ollama was checked in both languages for its uncurated state. Without JavaScript, the ecosystem link jumps to all eight HAMi relationship cards with native evidence disclosure.
 
-Ollama's uncurated state was checked in both languages. With JavaScript disabled, opening the native ecosystem disclosure exposes all eight HAMi relationship cards and their evidence disclosures; the interactive diagram is hidden. No uncaught browser errors were recorded. The existing analytics request can be blocked by the local browser environment and is unrelated to the module.
+Chinese ecosystem screenshots show the [desktop graph](screenshots/hami-zh-ecosystem-desktop.png) and [mobile list](screenshots/hami-zh-ecosystem-mobile.png).
 
 ## Scope and remaining limits
 
@@ -56,6 +56,4 @@ Behavioral mutation and truncation tests use an independent synthetic graph, so 
 
 ## Detail information architecture follow-up
 
-The initial page now prioritizes identity, description, repository/website actions and authored content. Compact sidebar ecosystem previews open the full explorer in a native modal dialog. Health/facts are secondary, section navigation follows actual article headings, and similar projects close the article. All eight browser cases were rerun with sidebar/mobile ordering, closed initial modal, Escape close and focus return assertions, as well as the existing ecosystem interactions. Screenshots now capture complete pages to show the hierarchy.
-
-Additional dark-theme checks at 320px, 768px and 1440px passed: no overflow, complete untruncated introduction, valid section links and working score popover.
+The approved Figma layout replaces the earlier modal and article-anchor navigation with overview and ecosystem tabs. Health remains visible in both states and uses the score API's analysis date. The eight browser cases were rerun and the screenshots updated against the approved arrangement.

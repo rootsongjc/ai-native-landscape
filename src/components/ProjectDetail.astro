@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EcosystemSidebar from './EcosystemSidebar.astro';
+import ProjectEcosystem from './ProjectEcosystem.astro';
+import ecosystemData from '../../data/ecosystem.json';
+import { relationshipsFor } from '../lib/ecosystem.mjs';
 import {
   categoryName,
   getCategories,
@@ -24,12 +27,13 @@ const AuthorMetric = author ? 'a' : 'span';
 const category = getCategories().find((item) => item.key === project.category);
 const subcategory = category?.subcategories?.find((item) => item.key === project.subCategory);
 const description = projectDescription(project, lang);
-const headings = [];
-const html = markdownToHtml(projectContent(project, lang)).replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (_, attrs = '', label) => {
-  const id = attrs.match(/\bid=["']([^"']+)["']/)?.[1] || `project-section-${headings.length + 1}`;
-  headings.push({id, label: label.replace(/<[^>]*>/g, '')});
-  return `<h2${/\bid=/.test(attrs) ? attrs : `${attrs} id="${id}"`}>${label}</h2>`;
-});
+const html = markdownToHtml(projectContent(project, lang));
+const hasEcosystem = relationshipsFor(ecosystemData, project.slug).length > 0;
+const zh = lang === 'zh';
+const dimensions = [
+  ['activity', copy.activity], ['community', copy.community],
+  ['quality', copy.quality], ['sustainability', copy.sustainability],
+];
 const avatar = projectIconUrl(project, 128);
 const avatarLarge = projectIconUrl(project, 400);
 const repoSlug = project.repoSlug || '';
@@ -121,8 +125,11 @@ const relatedProjects = allProjects
         </div>
       </section>
 
-      <article class="content-card" aria-label={lang === 'zh' ? '项目介绍' : 'About this project'}>
-        {headings.length > 1 && <nav class="article-nav" aria-label={lang === 'zh' ? '本页内容' : 'On this page'}>{headings.map(heading => <a href={`#${heading.id}`} set:html={heading.label} />)}</nav>}
+      {hasEcosystem && <nav class="project-tabs" aria-label={zh ? '项目详情' : 'Project details'} data-project-tabs>
+        <a href="#overview" id="tab-overview" data-project-tab="overview">{zh ? '项目概览' : 'Overview'}</a>
+        <a href="#ecosystem" id="tab-ecosystem" data-project-tab="ecosystem">{zh ? '项目生态' : 'Ecosystem'}</a>
+      </nav>}
+      <article class="content-card" id="overview" aria-label={zh ? '项目介绍' : 'About this project'}>
         <div class="content-body markdown" set:html={html} />
 
         <!-- Share -->
@@ -282,80 +289,40 @@ const relatedProjects = allProjects
         </div>
       </div>
 
-      <aside class="detail-sidebar" aria-label={lang === 'zh' ? '项目参考信息' : 'Project reference'}>
-        <EcosystemSidebar project={project} allProjects={allProjects} lang={lang} />
-        <section class="sidebar-card project-facts">
-          <h2>{lang === 'zh' ? '健康与基本信息' : 'Health & project facts'}</h2>
-          <div class="detail-score-panel" data-reference-status={project.status} data-lang={lang}>
-            <div class="detail-score" data-score-repo={repoSlug}>
-              <button class="score-info-btn" type="button" aria-label={lang === 'zh' ? '评分详情' : 'Score details'} data-score-info-toggle>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-              </button>
-              <div class="score-ring" data-score-ring>
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <circle class="score-ring__bg" cx="32" cy="32" r="26" />
-                  <circle class="score-ring__fill" cx="32" cy="32" r="26" data-score-arc style="stroke-dasharray:0 163.36" />
-                </svg>
-                <span class="score-ring__value" data-score-value>--</span>
-              </div>
-              <div class="detail-score__info">
-                <span class="score-kicker">{copy.overallHealth}</span>
-                <span class="score-label" data-score-label>{copy.scoreLoading}</span>
-              </div>
-            </div>
-            <div class="score-popover" data-score-popover>
-              <div class="score-popover__header">
-                <span class="score-popover__title">{copy.scoreBreakdown}</span>
-                <span class="score-popover__total" data-score-repo={repoSlug} data-score-value-total>--</span>
-              </div>
-              <div class="score-popover__rows">
-                <div class="score-popover__row">
-                  <span class="score-popover__icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  </span>
-                  <div class="score-popover__meta">
-                    <span class="score-popover__label">{copy.activity}</span>
-                    <div class="score-popover__bar"><div class="score-popover__fill" data-score-repo={repoSlug} data-score-dimension="activity" style="width:0%"></div></div>
-                  </div>
-                  <span class="score-popover__val" data-score-repo={repoSlug} data-score-activity>--</span>
-                </div>
-                <div class="score-popover__row">
-                  <span class="score-popover__icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  </span>
-                  <div class="score-popover__meta">
-                    <span class="score-popover__label">{copy.community}</span>
-                    <div class="score-popover__bar"><div class="score-popover__fill" data-score-repo={repoSlug} data-score-dimension="community" style="width:0%"></div></div>
-                  </div>
-                  <span class="score-popover__val" data-score-repo={repoSlug} data-score-community>--</span>
-                </div>
-                <div class="score-popover__row">
-                  <span class="score-popover__icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                  </span>
-                  <div class="score-popover__meta">
-                    <span class="score-popover__label">{copy.quality}</span>
-                    <div class="score-popover__bar"><div class="score-popover__fill" data-score-repo={repoSlug} data-score-dimension="quality" style="width:0%"></div></div>
-                  </div>
-                  <span class="score-popover__val" data-score-repo={repoSlug} data-score-quality>--</span>
-                </div>
-                <div class="score-popover__row">
-                  <span class="score-popover__icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
-                  </span>
-                  <div class="score-popover__meta">
-                    <span class="score-popover__label">{copy.sustainability}</span>
-                    <div class="score-popover__bar"><div class="score-popover__fill" data-score-repo={repoSlug} data-score-dimension="sustainability" style="width:0%"></div></div>
-                  </div>
-                  <span class="score-popover__val" data-score-repo={repoSlug} data-score-sustainability>--</span>
-                </div>
-              </div>
-              <a class="score-popover__link" href={localizedPath('/methodology/', lang)}>
-                {lang === 'zh' ? '查看评分方法' : 'View methodology'}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
+      {hasEcosystem && <div class="ecosystem-panel" id="ecosystem-panel">
+        <ProjectEcosystem project={project} allProjects={allProjects} lang={lang} />
+      </div>}
+
+      <aside class="detail-sidebar" aria-label={zh ? '项目参考信息' : 'Project reference'}>
+        <section class="sidebar-card project-health" aria-labelledby="project-health-title">
+          <header class="health-header">
+            <h2 id="project-health-title">{zh ? '项目健康' : 'Project health'}</h2>
+            <a href={localizedPath('/methodology/', lang)}>{zh ? '评分方法' : 'Methodology'}</a>
+          </header>
+          <div class="detail-score" data-score-repo={repoSlug}>
+            <div class="health-number"><strong data-score-value>--</strong> <span>/ 100</span></div>
+            <div class="detail-score__info">
+              <span class="score-label" data-score-label>{copy.scoreLoading}</span>
+              <span class="score-kicker">{zh ? '项目级别' : 'Project level'} · {levelLabel(project.level, lang)}</span>
             </div>
           </div>
+          <div class="health-dimensions">
+            {dimensions.map(([key, label]) => <div>
+              <span class="health-dimension-label">{label}</span><strong data-health-value={key}>--</strong>
+              <div class="health-track" aria-hidden="true"><span data-health-bar={key}></span></div>
+            </div>)}
+          </div>
+          <p class="health-updated" data-health-updated hidden>{zh ? '评分更新于' : 'Score updated'} <time></time></p>
+        </section>
+        {hasEcosystem && <section class="sidebar-card relation-evidence" data-relation-evidence hidden>
+          <h2 tabindex="-1">{zh ? '关系证据' : 'Relationship evidence'}</h2>
+          <p data-evidence-hint>{zh ? '选择图中的关系查看用途、条件和来源。' : 'Select a connection in the graph to see its purpose, conditions and sources.'}</p>
+          <div data-evidence-body></div>
+        </section>}
+        <div class="overview-reference" data-overview-reference>
+        <EcosystemSidebar project={project} allProjects={allProjects} lang={lang} />
+        <section class="sidebar-card project-facts">
+          <h2>{zh ? '基本信息' : 'Project facts'}</h2>
             <div class="detail-highlights" aria-label={copy.projectFacts}>
               <AuthorMetric
                 class:list={['hero-metric', { 'hero-metric--author': Boolean(author) }]}
@@ -444,6 +411,7 @@ const relatedProjects = allProjects
         )}
 
 
+        </div>
       </aside>
     </section>
   </main>
@@ -550,14 +518,6 @@ const relatedProjects = allProjects
     align-content: center;
   }
 
-  .detail-hero__side {
-    min-width: 0;
-    display: grid;
-    gap: 10px;
-    align-content: center;
-    padding-left: 28px;
-    border-left: 1px solid var(--border);
-  }
 
   .detail-hero__top {
     display: grid;
@@ -664,58 +624,12 @@ const relatedProjects = allProjects
     text-overflow: ellipsis;
   }
 
-  .detail-score-panel {
-    position: relative;
-    display: grid;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface-soft);
-  }
-
   .detail-score {
     position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
     background: transparent;
-  }
-
-  .score-ring {
-    position: relative;
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-  }
-  .score-ring svg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-  }
-  .score-ring__bg {
-    fill: none;
-    stroke: var(--surface-soft);
-    stroke-width: 5;
-  }
-  html[data-theme='dark'] .score-ring__bg {
-    stroke: rgba(255,255,255,0.08);
-  }
-  .score-ring__fill {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 5;
-    stroke-linecap: round;
-  }
-  .score-ring__value {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.18rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1;
   }
 
   .detail-score__info {
@@ -738,158 +652,6 @@ const relatedProjects = allProjects
     color: var(--ok);
     line-height: 1;
   }
-
-  .detail-score-panel[data-lang='en'] .score-kicker {
-    font-size: 0.72rem;
-  }
-
-  .detail-score-panel[data-lang='en'] .score-label {
-    font-size: clamp(0.82rem, 0.84rem + 0.24vw, 0.98rem);
-    line-height: 1.03;
-  }
-
-  /* Score info button — top-right corner */
-  .score-info-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    cursor: pointer;
-    transition: border-color 0.16s, color 0.16s;
-    padding: 0;
-    z-index: 2;
-  }
-  .score-info-btn:hover {
-    border-color: var(--muted);
-    color: var(--text);
-  }
-  .score-info-btn svg { width: 12px; height: 12px; }
-
-  /* Score popover — redesigned */
-  .score-popover {
-    position: fixed;
-    z-index: 9999;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
-    display: none;
-    flex-direction: column;
-    width: 260px;
-    overflow: hidden;
-    animation: popover-in 0.18s ease-out;
-  }
-  @keyframes popover-in {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  html[data-theme='dark'] .score-popover { box-shadow: 0 8px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06); }
-  .score-popover--visible { display: flex; }
-
-  .score-popover__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .score-popover__title {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .score-popover__total {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1;
-  }
-
-  .score-popover__rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 6px 0;
-  }
-  .score-popover__row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
-    transition: background 0.15s;
-  }
-  .score-popover__row:hover { background: rgba(10,132,255,0.04); }
-  html[data-theme='dark'] .score-popover__row:hover { background: rgba(255,255,255,0.04); }
-
-  .score-popover__icon {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    flex-shrink: 0;
-    background: var(--surface-soft);
-    color: var(--muted);
-  }
-
-  .score-popover__meta {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .score-popover__label {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1;
-  }
-  .detail-score-panel[data-lang='zh'] .score-popover__label { }
-  .score-popover__bar {
-    height: 4px;
-    border-radius: 99px;
-    background: var(--surface-soft);
-    overflow: hidden;
-  }
-  html[data-theme='dark'] .score-popover__bar { background: rgba(255,255,255,0.08); }
-  .score-popover__fill {
-    height: 100%;
-    border-radius: 99px;
-    background: var(--accent);
-  }
-  .score-popover__val {
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-align: right;
-    min-width: 28px;
-    color: var(--text);
-    line-height: 1;
-  }
-
-  .score-popover__link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    transition: background 0.15s;
-  }
-  .score-popover__link:hover { background: rgba(10,132,255,0.05); }
-  .score-popover__link svg { width: 12px; height: 12px; }
 
   .reference-status {
     display: inline-flex;
@@ -1212,9 +974,7 @@ const relatedProjects = allProjects
   }
 
   @media (min-width: 1280px) {
-    .detail-score-panel {
-      position: static;
-    }
+
   }
 
   @media (max-width: 1120px) {
@@ -1239,12 +999,7 @@ const relatedProjects = allProjects
       grid-template-columns: 1fr;
       min-height: 0;
     }
-    .detail-hero__side {
-      padding-left: 0;
-      padding-top: 10px;
-      border-left: 0;
-      border-top: 1px solid var(--border);
-    }
+
     .detail-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
@@ -1337,27 +1092,15 @@ const relatedProjects = allProjects
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .detail-hero__side {
-      gap: 8px;
-      padding-top: 10px;
-    }
-    .detail-score-panel {
-      padding: 9px 11px;
-    }
-    .score-ring {
-      width: 56px;
-      height: 56px;
-    }
-    .score-ring__value {
-      font-size: 1.04rem;
-    }
+
+
+
+
     .score-label {
       font-size: 0.84rem;
       line-height: 1.04;
     }
-    .detail-score-panel[data-lang='en'] .score-label {
-      font-size: 0.78rem;
-    }
+
     .reference-status {
       gap: 5px;
       min-height: 24px;
@@ -1450,25 +1193,16 @@ const relatedProjects = allProjects
     .detail-score {
       gap: 12px;
     }
-    .score-ring {
-      width: 58px;
-      height: 58px;
-    }
-    .score-ring__value {
-      font-size: 1.02rem;
-    }
+
+
     .score-kicker {
       font-size: 0.72rem;
     }
     .score-label {
       font-size: 0.8rem;
     }
-    .detail-score-panel[data-lang='en'] .score-kicker {
-      font-size: 0.72rem;
-    }
-    .detail-score-panel[data-lang='en'] .score-label {
-      font-size: 0.74rem;
-    }
+
+
     .reference-status {
       min-height: 22px;
       padding: 4px 7px;
@@ -1490,9 +1224,6 @@ const relatedProjects = allProjects
   .detail-tags a { font-size:.72rem; padding:3px 7px; }
   .detail-breadcrumb { flex-wrap:wrap;line-height:1.5; }
   .content-card { min-width:0;box-shadow:none; }
-  .article-nav { display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px 28px;border-bottom:1px solid var(--border); }
-  .article-nav a { font-size:.8rem;color:var(--muted);text-decoration:none; }
-  .article-nav a:hover { color:var(--accent); }
   .content-body { padding:28px;overflow-wrap:anywhere;max-width:80ch;margin-inline:auto; }
   .content-body :global(h2) {font-size:1.18rem;margin-top:2rem;scroll-margin-top:100px;}
   .content-body :global(h3) {font-size:1.02rem;}
@@ -1501,8 +1232,8 @@ const relatedProjects = allProjects
   .content-body :global(img) {max-width:100%;height:auto;}
   .sidebar-card { padding:18px;box-shadow:none; }
   .project-facts h2 {font-size:.95rem;font-weight:600;margin:0 0 14px;}
-  .detail-score-panel {padding:10px;background:var(--surface-soft);border:0;}
-  .score-ring {width:48px;height:48px;}
+
+
   .detail-highlights {display:grid;gap:0;margin-top:14px;}
   .detail-highlights .hero-metric {display:flex;justify-content:space-between;gap:10px;padding:8px 0;background:none;border-radius:0;min-height:0;}
   .detail-highlights .hero-metric__label {font-size:.76rem;color:var(--muted);line-height:1.4;}
@@ -1521,11 +1252,111 @@ const relatedProjects = allProjects
   @media(max-width:560px){
     .detail-hero{padding:20px 16px;}.detail-hero__top{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"logo info";}
     .detail-hero__info{display:grid;}.detail-logo{width:48px;height:48px;min-width:48px;min-height:48px;}.detail-hero__info h1{font-size:1.65rem;}.detail-title-row{grid-area:auto;}.detail-desc{grid-area:auto;font-size:.94rem;line-height:1.6;}
-    .detail-sidebar{grid-template-columns:1fr;}.article-nav{padding:14px 18px;gap:10px 16px;}.content-body{padding:22px 18px;}.related-card{padding:20px 18px;}
+    .detail-sidebar{grid-template-columns:1fr;}.content-body{padding:22px 18px;}.related-card{padding:20px 18px;}
+  }
+
+  .detail-layout { grid-template-columns:minmax(0,1fr) minmax(290px,342px); grid-template-areas:"hero hero" "tabs tabs" "content sidebar" "ecosystem sidebar"; column-gap:24px; }
+  .detail-layout:not(:has(.project-tabs)) { grid-template-areas:"hero hero" "content sidebar"; }
+  .detail-layout:has(.project-tabs[role="tablist"]) { grid-template-areas:"hero hero" "tabs tabs" "content sidebar"; }
+  .ecosystem-panel { grid-area:ecosystem; min-width:0; }
+  .project-tabs[role="tablist"] ~ .ecosystem-panel { grid-area:content; }
+  .project-tabs { grid-area:tabs; display:flex; gap:8px; border-bottom:1px solid var(--border); }
+  .project-tabs a { padding:12px 16px; color:var(--muted); text-decoration:none; border-bottom:3px solid transparent; font-weight:600; }
+  .project-tabs a[aria-selected="true"] { color:var(--accent); border-color:var(--accent); }
+  .project-tabs,#overview,#ecosystem-panel { scroll-margin-top:88px; }
+  .overview-reference { display:grid; gap:16px; }
+  .health-header { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .health-header h2,.relation-evidence h2 { margin:0; font-size:1rem; }
+  .health-header a { color:var(--accent); font-size:.78rem; }
+  .project-health .detail-score { justify-content:space-between; gap:10px 16px; flex-wrap:wrap; margin:8px 0 12px; }
+  .health-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .health-number strong { font-size:3rem; line-height:1; color:var(--accent); }
+  .health-number span,.health-updated { color:var(--muted); font-size:.76rem; }
+  .project-health .score-kicker { margin-top:4px; line-height:1.3; }
+  .health-dimensions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin:0; padding-top:12px; border-top:1px solid var(--border); }
+  .health-dimensions > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; font-size:.78rem; }
+  .health-dimension-label { color:var(--muted); }
+  .health-dimensions strong { font-weight:600; }
+  .health-track { grid-column:1/-1; height:5px; border-radius:4px; background:var(--accent-soft); }
+  .health-track span { display:block; width:0; height:100%; background:var(--accent); border-radius:inherit; }
+  .health-updated { margin:12px 0 0; }
+  .relation-evidence { overflow-wrap:anywhere; scroll-margin-top:85px; }
+  .relation-evidence :global(p),.relation-evidence :global(small) { font-size:.83rem; color:var(--muted); }
+  .relation-evidence :global([data-edge-label]) { color:var(--text); font-size:1rem; font-weight:600; margin-bottom:4px; }
+  .relation-evidence :global(.evidence-type) { color:var(--accent); font-weight:600; margin-top:0; }
+  @media(min-width:901px) {
+    .detail-hero { padding:20px 24px; }
+    .detail-actions,.detail-tags { margin-left:76px; margin-top:10px; }
+  }
+  .relation-evidence :global(a) { color:var(--accent); }
+  @media(max-width:900px) {
+    .detail-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"hero" "health" "tabs" "content" "ecosystem" "reference"; }
+    .detail-layout:has(.project-tabs[role="tablist"]) { grid-template-areas:"hero" "health" "tabs" "content" "reference"; }
+    .detail-layout:not(:has(.project-tabs)) { grid-template-areas:"hero" "health" "content" "reference"; }
+    .detail-sidebar { display:contents; }
+    .project-health { grid-area:health; }
+    .overview-reference,.relation-evidence { grid-area:reference; }
   }
 </style>
 
 <script>
+  const tabList = document.querySelector('[data-project-tabs]');
+  if (tabList) {
+    const tabs = [...tabList.querySelectorAll('[data-project-tab]')];
+    const panels = {
+      overview: document.getElementById('overview'),
+      ecosystem: document.getElementById('ecosystem-panel'),
+    };
+    const references = document.querySelector('[data-overview-reference]');
+    const evidence = document.querySelector('[data-relation-evidence]');
+    tabList.setAttribute('role', 'tablist');
+    for (const tab of tabs) {
+      const panel = panels[tab.dataset.projectTab];
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+    }
+    function selectTab(name, focus = false) {
+      for (const tab of tabs) {
+        const selected = tab.dataset.projectTab === name;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[tab.dataset.projectTab].hidden = !selected;
+        if (focus && selected) tab.focus();
+      }
+      references.hidden = name !== 'overview';
+      evidence.hidden = name !== 'ecosystem';
+    }
+    function changeTab(name) {
+      const hash = name === 'ecosystem' ? '#ecosystem' : '#overview';
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      selectTab(name, true);
+    }
+    function syncTab() {
+      selectTab(location.hash === '#ecosystem' ? 'ecosystem' : 'overview');
+    }
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', event => {
+        event.preventDefault();
+        changeTab(tab.dataset.projectTab);
+      });
+      tab.addEventListener('keydown', event => {
+        const next = {Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        changeTab(tabs[next].dataset.projectTab);
+      });
+    }
+    document.querySelector('[data-show-ecosystem]')?.addEventListener('click', event => {
+      event.preventDefault();
+      changeTab('ecosystem');
+    });
+    window.addEventListener('hashchange', syncTab);
+    syncTab();
+  }
+
   const repoMetadataRequests = new Map();
   const repoLanguagesRequests = new Map();
 
@@ -1662,31 +1493,29 @@ const relatedProjects = allProjects
     const scores = data?.scores;
     const metrics = data?.metrics;
 
-    // Update score ring arc
-    const scoreValueEl = document.querySelector('[data-score-value]');
-    const scoreArcEl = document.querySelector('[data-score-arc]');
-    if (scores && scoreValueEl && scoreArcEl) {
-      const overall = Number.isFinite(scores.health) ? Math.round(scores.health) : null;
-      if (overall !== null) {
-        scoreValueEl.textContent = overall;
-        const scoreLabelEl = document.querySelector('.detail-score [data-score-label]');
-        if (scoreLabelEl) scoreLabelEl.textContent = window.aiLandscapeScores.scoreLabel(scores.health);
-        const circumference = 2 * Math.PI * 26; // r=26
-        const filled = (overall / 100) * circumference;
-        scoreArcEl.style.strokeDasharray = `${filled} ${circumference}`;
-        document.querySelectorAll('[data-score-value-total]').forEach(el => el.textContent = overall);
-      }
+    const scoreValue = heroBar.querySelector('[data-score-value]');
+    const scoreLabel = heroBar.querySelector('[data-score-label]');
+    if (Number.isFinite(scores?.health)) {
+      scoreValue.textContent = Math.round(scores.health);
+      scoreLabel.textContent = window.aiLandscapeScores.scoreLabel(scores.health);
+    } else {
+      scoreLabel.textContent = document.documentElement.lang.startsWith('zh') ? '暂无评分' : 'Score unavailable';
     }
-
-    document.querySelectorAll('[data-score-dimension]').forEach(el => {
-      const dim = el.dataset.scoreDimension;
-      if (!scores || scores[dim] == null) return;
-      el.style.width = Math.round(scores[dim]) + '%';
+    document.querySelectorAll('[data-health-value]').forEach(el => {
+      const value = scores?.[el.dataset.healthValue];
+      el.textContent = Number.isFinite(value) ? Math.round(value) : '--';
     });
-    document.querySelectorAll('[data-score-activity]').forEach(el => el.textContent = scores ? Math.round(scores.activity) : '--');
-    document.querySelectorAll('[data-score-community]').forEach(el => el.textContent = scores ? Math.round(scores.community) : '--');
-    document.querySelectorAll('[data-score-quality]').forEach(el => el.textContent = scores ? Math.round(scores.quality) : '--');
-    document.querySelectorAll('[data-score-sustainability]').forEach(el => el.textContent = scores ? Math.round(scores.sustainability) : '--');
+    document.querySelectorAll('[data-health-bar]').forEach(el => {
+      const value = scores?.[el.dataset.healthBar];
+      el.style.width = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) + '%' : '0%';
+    });
+    const updated = document.querySelector('[data-health-updated]');
+    if (Number.isFinite(Date.parse(data?.analyzedAt))) {
+      const date = updated.querySelector('time');
+      date.dateTime = new Date(data.analyzedAt).toISOString();
+      date.textContent = date.dateTime.slice(0, 10);
+      updated.hidden = false;
+    }
 
     if (metrics) {
       document.querySelectorAll('[data-metric-stars]').forEach(el => el.textContent = formatNum(metrics.stars));
@@ -1714,49 +1543,7 @@ const relatedProjects = allProjects
       clearInterval(check);
     }
   }, 500);
-  setTimeout(() => clearInterval(check), 10000);
-
-  // Score popover toggle — position relative to button
-  document.addEventListener('click', (e) => {
-    const toggle = e.target.closest('[data-score-info-toggle]');
-    if (toggle) {
-      e.stopPropagation();
-      const popover = document.querySelector('[data-score-popover]');
-      if (!popover) return;
-      const isVisible = popover.classList.contains('score-popover--visible');
-      // Close first
-      popover.classList.remove('score-popover--visible');
-      if (!isVisible) {
-        // Temporarily show off-screen to measure height
-        popover.style.visibility = 'hidden';
-        popover.style.display = 'flex';
-        popover.style.top = '-9999px';
-        popover.style.left = '-9999px';
-        const popH = popover.offsetHeight;
-        const popW = 260; // fixed width
-        popover.style.display = '';
-        popover.style.visibility = '';
-
-        const rect = toggle.getBoundingClientRect();
-        const gap = 8;
-        // Prefer right-aligned with button
-        let top = rect.bottom + gap;
-        let left = rect.right - popW;
-        // Flip above if overflows bottom
-        if (top + popH > window.innerHeight) top = rect.top - popH - gap;
-        // Clamp to viewport
-        if (left < 8) left = 8;
-        if (left + popW > window.innerWidth - 8) left = window.innerWidth - popW - 8;
-        if (top < 8) top = 8;
-        popover.style.top = top + 'px';
-        popover.style.left = left + 'px';
-        popover.classList.add('score-popover--visible');
-      }
-      return;
-    }
-    // Close on outside click
-    document.querySelectorAll('.score-popover--visible').forEach(p => p.classList.remove('score-popover--visible'));
-  });
+  setTimeout(() => { clearInterval(check); hydrateDetail(); }, 10000);
 
   // ── Share Card Logic ──
   (function() {
