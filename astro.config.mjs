@@ -1,6 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// The ordinary build makes no network requests, and CI runs it under scripts/offline-guard.mjs.
+// Astro otherwise reports usage to telemetry.astro.build after every command. The switch
+// lives here rather than in package.json so that it also covers `astro dev` on any platform.
+process.env.ASTRO_TELEMETRY_DISABLED = '1';
+
 const LEGACY_CATEGORIES = new Set([
   'agents_orchestration', 'applications_products', 'data_retrieval',
   'dev_tools_sdk', 'evaluation_monitoring', 'ai_gateways',

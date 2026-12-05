@@ -1,0 +1,66 @@
+name: ecosystem-impact
+
+# Read-only report on every pull request: the projects it adds, removes or renames, the
+# relationships that touch each of them, and the validation of its ecosystem data. A project
+# without a relationship is reported as information. Nothing is written to the repository.
+# The job fails only on an error that `npm run validate` reports as well.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: 'Pull request number'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ecosystem-impact-${{ github.event.pull_request.number || inputs.number }}
+  cancel-in-progress: true
+
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The script needs no installed dependency, so the job does not run npm ci.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      # Event values and inputs reach the shell only through environment variables, and are
+      # checked before use.
+      - name: Fetch the head of the pull request and its base branch
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_EVENT: ${{ github.event.pull_request.base.ref }}
+        run: |
+          [[ "$NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number: $NUMBER"; exit 1; }
+          git fetch --no-tags origin "+refs/pull/$NUMBER/head:refs/remotes/pull/head"
+          # A run started by hand names a number only: ask GitHub which branch that pull request targets,
+          # so that the comparison is with its own target branch and not with the default branch.
+          BASE="$BASE_EVENT"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            BASE=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq .base.ref)
+          fi
+          [[ "$BASE" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::Not a branch name: $BASE"; exit 1; }
+          git fetch --no-tags origin "+refs/heads/$BASE:refs/remotes/origin/$BASE"
+          echo "branch=$BASE" >> "$GITHUB_OUTPUT"
+      # The report goes to the job summary, and is kept as one comment that each run edits in
+      # place. A pull request from a fork gives this job a read-only token: the comment is
+      # then skipped with a warning and the summary still carries the report.
+      - name: Report the ecosystem impact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          BASE: ${{ steps.head.outputs.branch }}
+        run: node scripts/ecosystem-impact.mjs --base "origin/$BASE" --head refs/remotes/pull/head --number "$NUMBER"

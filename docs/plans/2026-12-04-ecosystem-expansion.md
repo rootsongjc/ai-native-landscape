@@ -150,7 +150,7 @@ These projects keep the empty state. Each line records what was searched on Dece
 - The 26 exceptions above need either an integration that the project documents later or a maintainer decision about duplicate entries. Each line states the pages and files already searched, so the next pass can start from there.
 - 63 evidence entries quote live documentation pages whose source is not in the project repository. They can move to pinned sources once the documentation repositories are checked for the same statement.
 - The [candidate queue](../reviews/ecosystem-readme-candidates.tsv) from the first README scan stays review-only. It was used as a starting point, never as a source.
-- The maintenance automation described in [the maintenance guide](../ecosystem-maintenance.md#next-automation-stage-not-yet-implemented) is not implemented.
+- The maintenance automation was not implemented when this plan closed. It is described in [the maintenance guide](../ecosystem-maintenance.md#automated-maintenance).
 
 ## Reproduce
 

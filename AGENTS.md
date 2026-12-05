@@ -38,6 +38,16 @@ Script unit tests use the Node.js built-in runner: `npm test` (files matching `s
 
 Submission triage: `npm run triage -- --number <n> --dry-run` checks an issue or pull request against the inclusion standards (`INCLUSION` in `src/lib/landscape.mjs`). The `triage` workflow runs it on every submission.
 
+Ecosystem maintenance (`docs/ecosystem-maintenance.md`): these commands only report. A relationship, an evidence entry or a `verifiedOn` date changes in a reviewed pull request, never by a script.
+
+```bash
+npm run ecosystem:impact -- --base origin/main --head HEAD   # projects a change adds, removes or renames, with the relationships touching them
+npm run ecosystem:coverage                                   # offline coverage summary; --scan-readmes adds a candidate queue (needs a token)
+npm run ecosystem:report -- --since 2026-11-28               # weekly maintenance report (GITHUB_TOKEN or a signed-in GitHub CLI)
+```
+
+The `ecosystem-impact` workflow runs the first on every pull request; the `ecosystem-maintenance` workflow runs the report weekly and keeps one tracked issue titled "Ecosystem maintenance report".
+
 ## Architecture
 
 ### Data Layer
@@ -95,6 +105,7 @@ Bilingual content managed as paired files (`<slug>.zh.md` + `<slug>.en.md`). Lan
 ## Key Conventions
 
 - ES modules throughout (`"type": "module"`)
+- `npm test` and `npm run build` make no network requests. CI preloads `scripts/offline-guard.mjs` for both, which refuses any request that leaves the machine and fails the step; Astro telemetry is switched off in `astro.config.mjs` for that reason. A script that needs the network has its own `npm run` command and takes a token; its tests use a fake transport
 - Tag-based auto-classification: `TAG_PRIORITY_RULES` in `lib.mjs` maps tags to subcategories; rules run in order, first match wins
 - All projects must have both `category` and `subCategory` — if unclassifiable, project shouldn't be listed
 - `level` is computed, never stored in project frontmatter; do not add `featured` or any other hand-picked ranking field (the schema rejects it)
