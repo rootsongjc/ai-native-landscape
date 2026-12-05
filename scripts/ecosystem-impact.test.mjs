@@ -5,11 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { MARKER, catalogChange, computeImpact, parseNameStatus, renderImpact, slugOf, upsertComment } from './ecosystem-impact.mjs';
+import { MARKER, catalogChange, computeImpact, guideUrl, parseNameStatus, renderImpact, repositoryName, slugOf, upsertComment } from './ecosystem-impact.mjs';
 import { createGitHubClient } from './github-client.mjs';
 
 // Invented IDs, repositories and API addresses only; no test reaches the network.
 const API = 'https://api.test';
+const GUIDE = 'https://github.com/acme/landscape/blob/main/docs/ecosystem-maintenance.md';
 const COMMIT = 'c'.repeat(40);
 const bilingual = text => ({ en: text, zh: `测试：${text}` });
 const edge = (id, source, target) => ({
@@ -74,7 +75,7 @@ test('a clean change lists every project with the relationships that touch it, a
   assert.deepEqual(impact.edges, { added: ['kept-renamed', 'linked-kept', 'renamed-stays'], removed: ['kept-gone', 'kept-old', 'old-stays'], changed: [] }, 'edges are told apart by ID, so a renamed one shows as removed and added');
   assert.equal(impact.ecosystemChanged, true);
 
-  const text = renderImpact(impact);
+  const text = renderImpact(impact, { guide: GUIDE });
   assert.ok(text.startsWith(`${MARKER}\n## Ecosystem impact\n`));
   assert.ok(text.includes('### Added projects (2)\n\n- `linked`: 1 relationship (`linked-kept`); capabilities: `runtime`.\n- `new`: 0 relationships. No curated relationship yet: this is information, not a problem.'), text);
   assert.match(text, /### Removed projects \(1\)\n\n- `gone`: 1 relationship \(`kept-gone`\) in the base revision\. None remains in the ecosystem data\./);
@@ -94,9 +95,9 @@ test('a removal or a rename that leaves its relationships behind is a validation
   const [renamed] = impact.renamed;
   assert.deepEqual([renamed.relationships, renamed.dropped, renamed.remaining], [['kept-old', 'old-stays'], ['kept-old', 'old-stays'], ['kept-old', 'old-stays']]);
   assert.equal(renamed.errors.length, 3);
-  assert.match(renderImpact(impact), /- `gone`: 1 relationship \(`kept-gone`\) in the base revision\. 1 relationship still names it and must be removed with it: `kept-gone`\./);
+  assert.match(renderImpact(impact, { guide: GUIDE }), /- `gone`: 1 relationship \(`kept-gone`\) in the base revision\. 1 relationship still names it and must be removed with it: `kept-gone`\./);
   assert.match(renderImpact(impact), /- `old` to `renamed`: 2 relationships in the base revision \(`kept-old`, `old-stays`\)\. 0 relationships name `renamed` now\. Not carried over: `kept-old`, `old-stays`\. 2 relationships still name `old`: `kept-old`, `old-stays`\./);
-  assert.match(renderImpact(impact), /### Validation \(5 errors\)\n\n- Unknown project ID: gone\n/);
+  assert.match(renderImpact(impact, { guide: GUIDE }), /### Validation \(5 errors\)\n\n- Unknown project ID: gone\n/);
   // The command fails on exactly these errors and on nothing else: a missing file is one too.
   assert.deepEqual(computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem: null, headEcosystem: null }).errors, ['data/ecosystem.json is missing']);
   // A validator of its own can be injected; the default is the one `npm run validate` runs.
@@ -108,8 +109,8 @@ test('a removal or a rename that leaves its relationships behind is a validation
 test('a change with no project reports that in one line, and long lists are cut', () => {
   const unchanged = computeImpact({ baseSlugs, headSlugs: baseSlugs, changes: [change('M', 'README.md')], baseEcosystem: baseEcosystem(), headEcosystem: baseEcosystem() });
   assert.equal(unchanged.ecosystemChanged, false);
-  assert.match(renderImpact(unchanged), /^<!-- landscape-ecosystem-impact -->\n## Ecosystem impact\n\nNo project is added, removed or renamed in this pull request, and `data\/ecosystem\.json` is unchanged\.\n/);
-  assert.doesNotMatch(renderImpact(unchanged), /### Relationships in this change|### Added projects/);
+  assert.match(renderImpact(unchanged, { guide: GUIDE }), /^<!-- landscape-ecosystem-impact -->\n## Ecosystem impact\n\nNo project is added, removed or renamed in this pull request, and `data\/ecosystem\.json` is unchanged\.\n/);
+  assert.doesNotMatch(renderImpact(unchanged, { guide: GUIDE }), /### Relationships in this change|### Added projects/);
   const spokes = Array.from({ length: 35 }, (_, i) => `spoke-${i}`);
   const many = {
     version: 1, capabilities: { x: bilingual('x') },
@@ -117,7 +118,7 @@ test('a change with no project reports that in one line, and long lists are cut'
     relationships: spokes.map((spoke, i) => edge(`hub-${i}`, 'hub', spoke)),
   };
   const hub = computeImpact({ baseSlugs: new Set(), headSlugs: new Set(['hub', ...spokes]), changes: [change('A', 'data/projects/hub.en.md')], baseEcosystem: null, headEcosystem: many });
-  const lines = renderImpact(hub).split('\n');
+  const lines = renderImpact(hub, { guide: GUIDE }).split('\n');
   const projectLine = lines.find(line => line.startsWith('- `hub`:'));
   const addedLine = lines.find(line => line.startsWith('- Added (35)'));
   assert.equal((projectLine.match(/`hub-\d+`/g) || []).length, 30, 'a long list shows thirty IDs');
@@ -178,7 +179,33 @@ function repository() {
 }
 
 const script = fileURLToPath(new URL('./ecosystem-impact.mjs', import.meta.url));
-const run = (cwd, ...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
+const run = (cwd, ...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_REPOSITORY: 'acme/landscape' } });
+
+test('the job needs no installed package: the script and what it imports are built-ins and repository files', () => {
+  const seen = new Set();
+  const visit = file => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const source = fs.readFileSync(file, 'utf8');
+    for (const match of source.matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)) {
+      if (match[1].startsWith('node:')) continue;
+      assert.ok(match[1].startsWith('.'), `${path.basename(file)} imports the package ${match[1]}, which the impact job does not install`);
+      visit(path.resolve(path.dirname(file), match[1]));
+    }
+  };
+  visit(script);
+  assert.deepEqual([...seen].map(file => path.basename(file)).sort(), ['ecosystem-impact.mjs', 'ecosystem.mjs', 'github-client.mjs'],
+    'src/lib/landscape.mjs is not among them: it imports marked and the data layer');
+});
+
+test('the repository comes from the environment, or from the origin remote of a local run', () => {
+  assert.equal(repositoryName({ env: { GITHUB_REPOSITORY: 'acme/landscape' }, remote: () => 'anything' }), 'acme/landscape');
+  for (const url of ['git@github.com:acme/landscape.git', 'https://github.com/acme/landscape.git', 'ssh://git@github.com/acme/landscape.git', 'https://github.com/acme/landscape']) {
+    assert.equal(repositoryName({ env: {}, remote: () => url }), 'acme/landscape', url);
+  }
+  assert.throws(() => repositoryName({ env: {}, remote: () => 'https://gitlab.com/acme/landscape.git' }), /GITHUB_REPOSITORY is not set/);
+  assert.equal(guideUrl('acme/landscape', 'main'), GUIDE);
+});
 
 test('the command reports a clean rename and a new project from a real diff', t => {
   const repo = repository();

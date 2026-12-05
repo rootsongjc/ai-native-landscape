@@ -11,13 +11,12 @@
 // Nothing here writes to the repository. With --number, the report is kept as one up-to-date
 // comment on the pull request. The command fails only when the pull request's ecosystem data
 // has an error that `npm run validate` reports as well. It needs no installed dependency.
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { validateEcosystem } from '../src/lib/ecosystem.mjs';
-import { SITE } from '../src/lib/landscape.mjs';
 import { createGitHubClient, resolveToken } from './github-client.mjs';
 
 export const MARKER = '<!-- landscape-ecosystem-impact -->';
@@ -26,6 +25,18 @@ export const slugOf = path => path.match(PROJECT_FILE)?.[1] || null;
 const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 const verb = (n, singular, plural) => n === 1 ? singular : plural;
 const ids = (list, limit = 30) => `${list.slice(0, limit).map(id => `\`${id}\``).join(', ')}${list.length > limit ? `, and ${list.length - limit} more` : ''}`;
+
+// The script imports Node.js built-ins and this repository's own files only, so its CI job
+// installs nothing. The repository is named by the environment in Actions; a local run reads
+// it from the origin remote.
+export function repositoryName({ env = process.env, remote = defaultRemote } = {}) {
+  if (env.GITHUB_REPOSITORY) return env.GITHUB_REPOSITORY;
+  const match = String(remote()).match(/github\.com[/:]([^/:]+\/[^/]+?)(?:\.git)?\/?$/);
+  if (!match) throw new Error('GITHUB_REPOSITORY is not set and the origin remote is not a GitHub repository');
+  return match[1];
+}
+const defaultRemote = () => execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' });
+export const guideUrl = (repository, branch) => `https://github.com/${repository}/blob/${branch}/docs/ecosystem-maintenance.md`;
 
 // git is called with an argument array and without a shell.
 const runGit = args => new Promise((done, failed) => execFile('git', args, { maxBuffer: 64 * 1024 * 1024 }, (error, stdout) => error ? failed(error) : done(stdout)));
@@ -110,7 +121,7 @@ export function computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem, he
 
 const line = (slug, impact) => `- \`${slug}\`: ${count(impact.relationships.length, 'relationship')}${impact.relationships.length ? ` (${ids(impact.relationships)})` : ''}`;
 
-export function renderImpact(impact) {
+export function renderImpact(impact, { guide = guideUrl(repositoryName(), 'main') } = {}) {
   const nothing = !impact.added.length && !impact.removed.length && !impact.renamed.length;
   const lines = [MARKER, '## Ecosystem impact', ''];
   if (nothing && !impact.ecosystemChanged) lines.push('No project is added, removed or renamed in this pull request, and `data/ecosystem.json` is unchanged.', '');
@@ -150,7 +161,7 @@ export function renderImpact(impact) {
     ? [`### Validation (${impact.errors.length} ${impact.errors.length === 1 ? 'error' : 'errors'})`, '', ...impact.errors.map(error => `- ${error}`), '',
       'Remove a project together with its ecosystem node and every relationship that names it. A renamed slug is an identity migration: update the file names, the ecosystem project key and every endpoint together.', '']
     : ['Validation: no error in the ecosystem data of this pull request.', '']));
-  lines.push(`<sub>Read-only report from the \`ecosystem-impact\` check. It changes no relationship and no verification date. Guide: [ecosystem relationship maintenance](${SITE.repo}/blob/main/docs/ecosystem-maintenance.md).</sub>`);
+  lines.push(`<sub>Read-only report from the \`ecosystem-impact\` check. It changes no relationship and no verification date. Guide: [ecosystem relationship maintenance](${guide}).</sub>`);
   return lines.join('\n');
 }
 
@@ -196,14 +207,15 @@ async function main() {
   const { values } = parseArgs({ options: { base: { type: 'string' }, head: { type: 'string' }, number: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
   if (!values.base || !values.head) throw new Error('Pass --base <revision> and --head <revision>');
   const impact = computeImpact(await readChange({ base: values.base, head: values.head }));
-  const body = renderImpact(impact);
+  const repository = repositoryName();
+  const body = renderImpact(impact, { guide: guideUrl(repository, values.base.replace(/^(origin\/|refs\/heads\/)/, '')) });
   console.log(body);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${body}\n`);
   if (values.number && !values['dry-run']) {
     // A pull request from a fork gives this job a read-only token: the summary above still carries the report.
     try {
       const action = await upsertComment(createGitHubClient({ token: resolveToken() }), {
-        repository: process.env.GITHUB_REPOSITORY || SITE.repo.replace('https://github.com/', ''), number: values.number, body,
+        repository, number: values.number, body,
       });
       console.log(`Comment ${action} on pull request #${values.number}.`);
     } catch (error) {
