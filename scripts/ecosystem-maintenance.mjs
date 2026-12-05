@@ -201,7 +201,9 @@ export async function candidateQueue({ projects, summary, since, client, queue, 
   const added = await addedSince(since, { gitLog, listed: new Set(projects.map(project => project.slug)) });
   // A shallow clone has little history; the report says so instead of listing quietly too little.
   const shallow = (await gitLog(['rev-parse', '--is-shallow-repository'])).trim() === 'true';
-  const scan = await scanReadmes(catalogRepos(projects), { client, only: new Set([...summary.uncuratedSlugs, ...added]) });
+  // Nothing to read means no request at all: an empty selection would read the whole catalog.
+  const only = new Set([...summary.uncuratedSlugs, ...added]);
+  const scan = only.size ? await scanReadmes(catalogRepos(projects), { client, only }) : { results: {}, failures: [] };
   const report = scanSummary(scan.results, projects, catalogRepos(projects), summary.verifiedPairs);
   const fresh = report.candidates.filter(candidate => !queue.has(`${candidate.source}|${candidate.target}`));
   return {
@@ -268,7 +270,8 @@ export function renderReport({ today, since, entries, stale, pinned, live, summa
 // An issue body is limited to 65,536 characters; the complete report is in the workflow artifact.
 export const fitIssueBody = (body, limit = 60000) => body.length <= limit
   ? body
-  : `${body.slice(0, body.lastIndexOf('\n', limit - 200))}\n\nThe rest of this report is in the \`ecosystem-maintenance-report\` artifact of the workflow run.`;
+  // Cut at a line end when there is one near the limit; a body without one is cut at the limit.
+  : `${body.slice(0, (cut => cut > 0 ? cut : limit - 200)(body.lastIndexOf('\n', limit - 200)))}\n\nThe rest of this report is in the \`ecosystem-maintenance-report\` artifact of the workflow run.`;
 
 export function issueBody({ report, today, runUrl }) {
   return [

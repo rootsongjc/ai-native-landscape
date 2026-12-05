@@ -269,6 +269,17 @@ test('new README candidates are listed with the line they stand on, separately f
   assert.equal(withoutAdded.scanned, 1);
 });
 
+test('a week with nothing to read makes no README request at all', async () => {
+  const { calls, client } = scripted({ 'POST /graphql': graphqlFor({}) });
+  const complete = coverageSummary(projects.map(project => ({ ...project, slug: project.slug === 'fresh' ? 'linked' : project.slug })), {
+    ...ecosystem, projects: { ...ecosystem.projects, linked: ['runtime'] }, relationships: [...ecosystem.relationships, { id: 'linked-tool', source: 'linked', target: 'tool', evidence: [] }],
+  });
+  const candidates = await candidateQueue({ projects: projects.map(project => ({ ...project, slug: project.slug === 'fresh' ? 'linked' : project.slug })), summary: complete, since: '2026-11-01', client, queue: new Set(), gitLog: history('') });
+  assert.deepEqual(candidates.fresh, []);
+  assert.equal(candidates.scanned, 0);
+  assert.equal(calls.length, 0, 'no uncurated and no added project: the whole catalog is not read');
+});
+
 test('one tracked issue is created, updated or reopened, and never duplicated', async () => {
   const state = { labels: [], issues: [], calls: [] };
   // The real client over a scripted transport, so that statuses and headers are handled as in a run.
@@ -322,6 +333,8 @@ test('the issue body stays within what GitHub accepts', () => {
   assert.match(body, /^Latest report: 2026-12-05\. From the \[workflow run\]\(https:\/\/github\.com\/acme\/landscape\/actions\/runs\/1\)\./);
   assert.match(body, /rewrites this body after each weekly run/);
   assert.equal(fitIssueBody(body), body);
+  assert.ok(fitIssueBody('x'.repeat(70000), 60000).startsWith('x'.repeat(59500)), 'a body without a newline is cut at the limit just the same');
+  assert.ok(fitIssueBody('x'.repeat(70000), 60000).length < 60000);
   const long = fitIssueBody(`${body}\n${'# heading\n'.repeat(20000)}last line`);
   assert.ok(long.length < 60200 && long.length > 59000);
   assert.match(long, /artifact of the workflow run\.$/);
