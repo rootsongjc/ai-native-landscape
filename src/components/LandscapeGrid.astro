@@ -373,6 +373,7 @@ const canonical = localizedPath('/', lang);
   .landscape-page {
     padding: 24px 0 64px;
     display: grid;
+    align-content: start;
     gap: 48px;
   }
 
@@ -428,7 +429,7 @@ const canonical = localizedPath('/', lang);
   }
 
   .landscape-search,
-  .landscape-directory {
+  .landscape-directory[open] {
     display: grid;
     gap: 16px;
   }
@@ -524,8 +525,7 @@ const canonical = localizedPath('/', lang);
   }
 
   .landscape-start,
-  .landscape-categories,
-  .landscape-directory {
+  .landscape-categories {
     display: grid;
     gap: 16px;
   }

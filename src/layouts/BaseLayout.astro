@@ -372,20 +372,16 @@ const structuredData = {
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
             <span>{copy.navBrowseProjects}</span>
           </a>
-          <button class="site-nav__link" type="button" data-nav-search aria-label={copy.search}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>{copy.search}</span>
-          </button>
-          <a class="site-nav__link" href={localizedPath('/methodology/', lang)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M7 16V8M12 16V5M17 16v-6"/></svg>
-            <span>{copy.navMethodology}</span>
-          </a>
-          <a class="site-nav__link" href={localizedPath('/about/', lang)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v5"/><path d="M12 7h.01"/></svg>
-            <span>{copy.navAbout}</span>
+          <a class="site-nav__link" href={localizedPath('/tomb/', lang)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M10 10h4"/></svg>
+            <span>{copy.navTomb}</span>
           </a>
         </div>
         <div class="site-nav__actions">
+          <button class="site-nav__link site-nav__search" type="button" data-nav-search aria-label={copy.search}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>{copy.search}</span>
+          </button>
           <div class="language-menu" data-language-menu>
             <button
               class="language-menu__trigger"
@@ -484,9 +480,9 @@ const structuredData = {
               <h3 class="footer-nav__heading">{copy.footerResources}</h3>
               <ul class="footer-nav__list">
                 <li>
-                  <a href={localizedPath('/tomb/', lang)}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M10 10h4"/></svg>
-                    <span>{copy.navTomb}</span>
+                  <a href={localizedPath('/methodology/', lang)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M7 16V8M12 16V5M17 16v-6"/></svg>
+                    <span>{copy.navMethodology}</span>
                   </a>
                 </li>
                 <li>

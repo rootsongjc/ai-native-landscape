@@ -21,10 +21,20 @@ const GRID_COLUMNS = 12;
 const LARGE_UNITS = 4;
 const isLarge = (project) => project.level === 'mature';
 
-// The export draws logos into a canvas, which needs CORS-clean images. Only the direct
-// avatar URL sends CORS headers; the github.com/<owner>.png redirect does not, so owners
-// missing from data/avatars.json (npm run sync:avatars) are exported as initials.
-function avatarFor(project) {
+// Name official project icons after their catalog slug. Bundling them with the site
+// lets the map, popover and canvas export use the same image.
+const projectLogos = import.meta.glob<string>('../assets/project-logos/*.{svg,png}', {
+  eager: true,
+  import: 'default',
+  query: '?url&no-inline',
+});
+
+function logoFor(project) {
+  const path = `../assets/project-logos/${project.slug}`;
+  const logo = projectLogos[`${path}.svg`] ?? projectLogos[`${path}.png`];
+  if (logo) return { src: logo, cors: false };
+
+  // Only the direct GitHub avatar URL supports loading the image into the export canvas.
   const owner = project.repoSlug?.split('/')[0];
   if (!owner) return { src: '', cors: false };
   const id = avatarIds[owner.toLowerCase()];
@@ -175,7 +185,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
               </a>
               <div class="lmap__tiles">
                 {subcategory.projects.map((project) => {
-                  const avatar = avatarFor(project);
+                  const logo = logoFor(project);
                   return (
                     <a
                       class:list={['lmap__tile', { 'lmap__tile--large': isLarge(project) }]}
@@ -183,19 +193,19 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
                       aria-label={project.name}
                       data-lmap-tile={project.slug}
                     >
-                      {avatar.src && (
+                      {logo.src && (
                         <img
-                          src={avatar.src}
+                          src={logo.src}
                           alt=""
                           width="48"
                           height="48"
                           loading="lazy"
                           decoding="async"
-                          crossorigin={avatar.cors ? 'anonymous' : undefined}
+                          crossorigin={logo.cors ? 'anonymous' : undefined}
                           onerror="this.hidden=true;this.nextElementSibling.hidden=false"
                         />
                       )}
-                      <span class="lmap__tile-initial" hidden={Boolean(avatar.src)}>{project.name.slice(0, 2).toUpperCase()}</span>
+                      <span class="lmap__tile-initial" hidden={Boolean(logo.src)}>{project.name.slice(0, 2).toUpperCase()}</span>
                     </a>
                   );
                 })}
@@ -474,7 +484,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
     // ---- Zoom and fullscreen --------------------------------------------
     const TILE_SIZES = [24, 30, 36, 44, 54, 66];
-    let tileSize = parseFloat(getComputedStyle(root).getPropertyValue('--lmap-tile')) || 36;
+    let tileSize = parseFloat(getComputedStyle(root).getPropertyValue('--lmap-tile')) || 44;
     const zoomButtons = [...root.querySelectorAll('[data-lmap-zoom]')];
     function updateZoomButtons() {
       zoomButtons.forEach((button) => {
@@ -681,7 +691,10 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
             ctx.save();
             roundRect(ctx, rect.x, rect.y, rect.w, rect.h, radius);
             ctx.clip();
-            ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h);
+            const scale = Math.min(rect.w / image.naturalWidth, rect.h / image.naturalHeight);
+            const width = image.naturalWidth * scale;
+            const height = image.naturalHeight * scale;
+            ctx.drawImage(image, rect.x + (rect.w - width) / 2, rect.y + (rect.h - height) / 2, width, height);
             ctx.restore();
           } else {
             ctx.fillStyle = '#4f5c6e';
@@ -777,7 +790,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 <style is:global>
   .lmap {
-    --lmap-tile: 36px;
+    --lmap-tile: 44px;
     --lmap-gap: 4px;
     position: relative;
     display: grid;
@@ -1068,7 +1081,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .lmap__tile-initial {
@@ -1147,8 +1160,8 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: #fff;
@@ -1161,7 +1174,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   .lmap__pop-logo img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .lmap__pop-title {
@@ -1274,7 +1287,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   }
 
   .lmap-export-stage {
-    --lmap-tile: 40px;
+    --lmap-tile: 44px;
     --lmap-gap: 4px;
     position: fixed;
     top: 0;
@@ -1293,6 +1306,12 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     filter: none;
   }
 
+  @media (min-width: 1600px) {
+    .lmap {
+      --lmap-tile: 54px;
+    }
+  }
+
   @media (max-width: 1023px) {
     .lmap__body > .lmap__cat {
       grid-column: 1 / -1;
@@ -1305,7 +1324,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
   @media (max-width: 720px) {
     .lmap {
-      --lmap-tile: 30px;
+      --lmap-tile: 36px;
     }
 
     /* Too narrow for the counts to sit beside the title, so they lead the description. */
