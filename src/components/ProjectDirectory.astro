@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectListItem from './ProjectListItem.astro';
-import { getLandscape, localizedPath, categoryName, statusLabel, ui } from '../lib/landscape.mjs';
+import { LEVELS } from '../lib/levels.mjs';
+import { getLandscape, localizedPath, categoryName, ui } from '../lib/landscape.mjs';
 
 const { lang = 'en' } = Astro.props;
 const copy = ui(lang);
@@ -9,7 +10,8 @@ const landscape = getLandscape();
 const categories = landscape.categories.filter((category) => (landscape.byCategory[category.key] || []).length > 0);
 const projects = [...landscape.projects].sort((a, b) => a.name.localeCompare(b.name));
 const tags = [...new Set(projects.flatMap((project) => project.tags || []))].sort();
-const statuses = [...new Set(projects.map((project) => project.status).filter(Boolean))];
+const defaultPageSize = 40;
+const pageSizes = [10, 20, defaultPageSize, 100];
 ---
 
 <BaseLayout
@@ -48,10 +50,10 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
           </select>
         </label>
         <label>
-          <span>{copy.status}</span>
-          <select data-filter-status>
-            <option value="">{copy.allStatus}</option>
-            {statuses.map((status) => <option value={status}>{statusLabel(status, lang)}</option>)}
+          <span>{copy.projectLevel}</span>
+          <select data-filter-level aria-label={copy.projectLevel}>
+            <option value="">{copy.allLevels}</option>
+            {LEVELS.map(({ key }) => <option value={key}>{copy.levels[key]}</option>)}
           </select>
         </label>
         <label>
@@ -82,36 +84,55 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
       <p class="empty-state" data-empty hidden>{copy.noProjects}</p>
       <p class="project-directory-score-status" data-score-sort-loading hidden>{copy.sortScoreLoading}</p>
       <nav class="project-directory-pagination" aria-label={copy.allProjectsTitle} data-pagination>
-        <button class="button button-secondary" type="button" data-page-previous disabled>{copy.previousPage}</button>
         <p data-page-info aria-live="polite"></p>
-        <button class="button button-secondary" type="button" data-page-next>{copy.nextPage}</button>
+        <label class="project-directory-page-size">
+          {copy.projectsPerPage}
+          <select data-page-size>
+            {pageSizes.map((size) => <option value={size} selected={size === defaultPageSize}>{size}</option>)}
+          </select>
+        </label>
+        <div class="project-directory-page-buttons">
+          <button class="button button-secondary" type="button" data-page-previous disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg>
+            {copy.previousPage}
+          </button>
+          <button class="button button-secondary" type="button" data-page-next>
+            {copy.nextPage}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+          </button>
+        </div>
       </nav>
     </section>
   </main>
 
-  <script define:vars={{ pageSize: 40, pageCountTemplate: copy.pageCount }}>
+  <script define:vars={{ defaultPageSize, pageSizes, pageCountTemplate: copy.pageCount }}>
     const root = document.querySelector('.project-directory-page');
     const list = root?.querySelector('[data-project-list]');
     const search = root?.querySelector('[data-filter-search]');
     const category = root?.querySelector('[data-filter-category]');
-    const status = root?.querySelector('[data-filter-status]');
+    const level = root?.querySelector('[data-filter-level]');
     const tag = root?.querySelector('[data-filter-tag]');
     const sort = root?.querySelector('[data-filter-sort]');
     const empty = root?.querySelector('[data-empty]');
     const previous = root?.querySelector('[data-page-previous]');
     const next = root?.querySelector('[data-page-next]');
+    const pageSizeSelect = root?.querySelector('[data-page-size]');
     const pageInfo = root?.querySelector('[data-page-info]');
     const scoreLoading = root?.querySelector('[data-score-sort-loading]');
     const cards = Array.from(root?.querySelectorAll('[data-card]') || []);
     const params = new URLSearchParams(location.search);
-    let page = Math.max(1, Number(params.get('page')) || 1);
+    const requestedPage = Number(params.get('page'));
+    const requestedPageSize = Number(params.get('pageSize'));
+    let page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+    let pageSize = pageSizes.includes(requestedPageSize) ? requestedPageSize : defaultPageSize;
     let hydrationGeneration = 0;
     let allScoresReady = false;
     let allScoresLoading = false;
 
     search.value = params.get('q') || '';
     category.value = params.get('category') || '';
-    status.value = params.get('status') || '';
+    pageSizeSelect.value = String(pageSize);
+    level.value = params.get('level') || '';
     tag.value = params.get('tag') || '';
     sort.value = params.get('sort') || 'name';
 
@@ -120,15 +141,17 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
       const filters = {
         q: search.value.trim(),
         category: category.value,
-        status: status.value,
+        level: level.value,
         tag: tag.value.trim(),
         sort: sort.value === 'name' ? '' : sort.value,
+        pageSize: pageSize === defaultPageSize ? '' : String(pageSize),
         page: page > 1 ? String(page) : '',
       };
       Object.entries(filters).forEach(([key, value]) => {
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
       });
+      url.searchParams.delete('status');
       history.replaceState(null, '', url);
     }
 
@@ -172,7 +195,7 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
         const tags = JSON.parse(card.dataset.tags || '[]');
         return (!query || card.dataset.search.includes(query))
           && (!category.value || card.dataset.category === category.value)
-          && (!status.value || card.dataset.status === status.value)
+          && (!level.value || card.dataset.level === level.value)
           && (!selectedTag || tags.some((projectTag) => projectTag.toLowerCase().includes(selectedTag.toLowerCase())));
       });
 
@@ -212,11 +235,16 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
 
     const updateTextFilter = () => { page = 1; render(true); };
     [search, tag].forEach((input) => input.addEventListener('input', updateTextFilter));
-    [category, status, sort].forEach((input) => input.addEventListener('change', updateTextFilter));
+    [category, level, sort].forEach((input) => input.addEventListener('change', updateTextFilter));
+    pageSizeSelect.addEventListener('change', () => {
+      pageSize = Number(pageSizeSelect.value);
+      page = 1;
+      render(true);
+    });
     root.querySelector('[data-reset]').addEventListener('click', () => {
       search.value = '';
       category.value = '';
-      status.value = '';
+      level.value = '';
       tag.value = '';
       sort.value = 'name';
       page = 1;
@@ -253,19 +281,52 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
       margin-top: 24px;
     }
     .project-directory-pagination {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      gap: 12px 20px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .project-directory-page-size {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .project-directory-page-size select {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
     }
     .project-directory-pagination p {
       margin: 0;
       color: var(--muted);
       font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
-      text-align: center;
+    }
+    .project-directory-page-buttons {
+      display: flex;
+      gap: 6px;
+    }
+    .project-directory-page-buttons button {
+      min-height: 40px;
+      justify-content: center;
+      padding: 6px 10px;
+    }
+    .project-directory-page-buttons svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
     }
     .project-directory-score-status {
       margin: 12px 0;
@@ -280,15 +341,19 @@ const statuses = [...new Set(projects.map((project) => project.status).filter(Bo
       .project-directory-page {
         padding: 16px 0 48px;
       }
-      .project-directory-pagination {
-        gap: 8px;
+      .project-directory-toolbar .category-toolbar__filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .project-directory-pagination button {
-        min-height: 40px;
+      .project-directory-pagination {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
         padding-inline: 10px;
       }
-      .project-directory-pagination p {
-        font-size: 0.76rem;
+      .project-directory-page-buttons {
+        grid-column: 1 / -1;
+      }
+      .project-directory-page-buttons button {
+        flex: 1;
       }
     }
   </style>
