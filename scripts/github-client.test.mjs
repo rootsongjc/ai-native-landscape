@@ -59,7 +59,7 @@ test('every request carries a timeout', async () => {
 
 test('a rate-limit answer stops the client at once, before any retry', async () => {
   for (const status of [403, 429]) {
-    const fake = script(json(status, { message: 'API rate limit exceeded' }, { 'x-ratelink-limit': '1000', 'x-ratelink-remaining': '0' }));
+    const fake = script(json(status, { message: 'API rate limit exceeded' }, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '0' }));
     const client = createGitHubClient({ token: 'secret', apiBase: API, transport: fake.transport, ...instant });
     await assert.rejects(client.request('/repos/acme/tool'), error => error instanceof RateLimitStopped && /after 1 request/.test(error.message));
     assert.equal(fake.calls.length, 1, 'a limited answer is not retried');
@@ -67,9 +67,27 @@ test('a rate-limit answer stops the client at once, before any retry', async () 
   }
 });
 
+test('the headers are the ones GitHub sends, and a stopped run says when the limit resets', async () => {
+  // Read from a live answer: x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset, x-ratelimit-resource.
+  const limited = createGitHubClient({ token: 'secret', apiBase: API, transport: script(json(403, { message: 'API rate limit exceeded' }, {
+    'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1796434780', 'x-ratelimit-used': '1000', 'x-ratelimit-resource': 'core',
+  })).transport, ...instant });
+  await assert.rejects(limited.request('/repos/acme/tool'), error => error instanceof RateLimitStopped && /rate limit reached after 1 request\(s\)\. It resets at 2026-12-05 0\d:\d\d UTC\./.test(error.message));
+  const low = createGitHubClient({ token: 'secret', apiBase: API, reserve: 20, transport: script(() => json(200, {}, {
+    'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '15', 'x-ratelimit-reset': '1796434780',
+  })).transport, ...instant });
+  await low.request('/repos/acme/tool/contents/a');
+  await assert.rejects(low.request('/repos/acme/tool/contents/b'), /rate limit low: 15 of 1000 requests left, stopping to keep a reserve of 20\. It resets at 2026-12-05 0\d:\d\d UTC\./);
+  // A secondary limit keeps a remaining budget and advises a wait: it is retried, not treated as the end.
+  const waits = [];
+  const secondary = createGitHubClient({ token: 'secret', apiBase: API, transport: script(json(403, {}, { 'retry-after': '3', 'x-ratelimit-remaining': '900' }), json(200, {})).transport, wait: async ms => waits.push(ms) });
+  assert.equal((await secondary.request('/repos/acme/tool')).status, 200);
+  assert.deepEqual(waits, [3000]);
+});
+
 test('the run stops while a reserve is left, and the reserve is spent only on request', async () => {
   let remaining = 22;
-  const fake = script(() => json(200, {}, { 'x-ratelink-limit': '1000', 'x-ratelink-remaining': String(--remaining) }));
+  const fake = script(() => json(200, {}, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': String(--remaining) }));
   const client = createGitHubClient({ token: 'secret', apiBase: API, reserve: 20, transport: fake.transport, ...instant });
   assert.equal((await client.request('/repos/acme/tool/contents/a')).status, 200);
   assert.equal((await client.request('/repos/acme/tool/contents/b')).status, 200);

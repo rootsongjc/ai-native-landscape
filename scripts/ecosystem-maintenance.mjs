@@ -123,7 +123,7 @@ function assessQuote(file, entry) {
   if (entry.line >= 1 && quoteOnLine(lines[entry.line - 1] || '', entry.quote)) return { status: 'confirmed', detail: '' };
   const found = lines.findIndex(line => quoteOnLine(line, entry.quote));
   return found === -1
-    ? { status: 'missing', detail: `not in the file; line ${entry.line} reads: ${cell(lines[entry.line - 1]) || '(empty line)'}` }
+    ? { status: 'missing', detail: `not in the file; line ${entry.line} reads: ${cell(lines[entry.line - 1] ?? '') || '(empty line)'}` }
     : { status: 'moved', detail: `the quote now stands on line ${found + 1}` };
 }
 

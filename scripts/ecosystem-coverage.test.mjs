@@ -56,6 +56,9 @@ test('READMEs are read in bounded batches; a missing repository does not discard
   await scanReadmes(catalogRepos(projects), { client, only: new Set(['library']) });
   assert.equal(queries.length, 3);
   assert.equal((queries[2].match(/repository\(/g) || []).length, 1, 'only the requested projects are read');
+  const all = await scanReadmes(catalogRepos(projects), { client, only: new Set() });
+  assert.equal(all.results.library, null, 'without a selection every project is read');
+  assert.deepEqual(Object.keys(all.results).sort(), ['library', 'runner', 'tool']);
 });
 
 test('a batch that fails is named, and a rate limit ends the scan instead of losing READMEs quietly', async () => {

@@ -66,17 +66,23 @@ export function createRequester({ transport = fetch, timeoutMs = 20000, attempts
 export function createGitHubClient({ token = '', apiBase = GITHUB_API, userAgent = 'ai-native-landscape', reserve = 20, ...requesterOptions } = {}) {
   let remaining = null;
   let limit = null;
+  let reset = null;
+  // The time at which the limit resets, for the maintainer who reads a stopped report.
+  const resetsAt = () => reset ? ` It resets at ${new Date(reset * 1000).toISOString().replace('T', ' ').slice(0, 16)} UTC.` : '';
   const requester = createRequester({
     ...requesterOptions,
     onResponse: response => {
       // The limit is read from every answer, including one that is about to be retried.
-      const header = response.headers.get('x-ratelink-remaining');
-      if (header !== null && header !== undefined && header.trim() !== '' && Number.isFinite(Number(header))) {
+      // The names GitHub sends: x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset.
+      const header = response.headers.get('x-ratelimit-remaining');
+      if (header !== null && header.trim() !== '' && Number.isFinite(Number(header))) {
         remaining = Number(header);
-        limit = Number(response.headers.get('x-ratelink-limit')) || limit;
+        limit = Number(response.headers.get('x-ratelimit-limit')) || limit;
+        reset = Number(response.headers.get('x-ratelimit-reset')) || reset;
       }
+      // A secondary limit answers 403 or 429 with a remaining budget and a retry-after: that one is retried.
       if ((response.status === 403 || response.status === 429) && remaining === 0) {
-        throw new RateLimitStopped(`GitHub rate limit reached after ${requester.requests} request(s).`, { remaining, limit });
+        throw new RateLimitStopped(`GitHub rate limit reached after ${requester.requests} request(s).${resetsAt()}`, { remaining, limit, reset });
       }
     },
   });
@@ -87,7 +93,7 @@ export function createGitHubClient({ token = '', apiBase = GITHUB_API, userAgent
     for (const [key, value] of Object.entries(query || {})) url.searchParams.set(key, value);
     // Stop before the limit is reached: the last requests are kept for writing the report.
     if (keepReserve && remaining !== null && remaining <= reserve) {
-      throw new RateLimitStopped(`Rate limit low: ${remaining} of ${limit ?? '?'} requests left, stopping to keep a reserve of ${reserve}.`, { remaining, limit });
+      throw new RateLimitStopped(`GitHub rate limit low: ${remaining} of ${limit ?? '?'} requests left, stopping to keep a reserve of ${reserve}.${resetsAt()}`, { remaining, limit, reset });
     }
     const response = await requester.request(url, {
       method,

@@ -30,7 +30,9 @@ export const catalogRepos = (projects) => new Map(projects.flatMap(project => {
 // in `failures`, so that an unavailable source can be chased up. A missing repository inside a
 // batch does not discard its neighbours.
 export async function scanReadmes(repos, { client, only = null, batchSize = 24, concurrency = 4 } = {}) {
-  const entries = [...repos].filter(([, slug]) => !only || only.has(slug));
+  // An empty selection means every project, so that a scan without --only still reads the catalog.
+  const scoped = only?.size ? only : null;
+  const entries = [...repos].filter(([, slug]) => !scoped || scoped.has(slug));
   const results = {};
   const failures = [];
   const batches = [];

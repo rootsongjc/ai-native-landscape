@@ -124,17 +124,19 @@ test('pinned evidence is checked once per shared file and classified', async () 
     { ...edge('blocked', 'README.md', 1), evidence: [{ url: pinned('odd', 'README.md', 1), summary: quote('x'), verifiedOn: '2026-11-01' }] },
     edge('paraphrase', 'README.md', 3, { en: 'It runs on Runner.', zh: '它运行在 Runner 上。' }),
     edge('shared', 'README.md', 7, quote('Library is optional')),      // a second entry on a file that is already checked
+    edge('beyond', 'README.md', 999, quote('past the end')),             // a line the file does not have
   );
   const result = await checkPinnedEvidence(evidenceEntries(data), client);
-  assert.equal(result.total, 12, 'four entries share two files of acme/tool');
+  assert.equal(result.total, 13, 'five entries share two files of acme/tool');
   assert.equal(result.files, 7, 'seven distinct files are queued');
   assert.equal(calls.length, 11, 'each file once, plus two retries for the 403 and two for the timeout');
   assert.equal(new Set(calls.map(call => call.url.pathname)).size, 7, 'no file is fetched twice');
-  assert.deepEqual(result.counts, { confirmed: 4, moved: 1, missing: 1, unavailable: 2, transient: 2, blocked: 1, unquoted: 1 });
+  assert.deepEqual(result.counts, { confirmed: 4, moved: 1, missing: 2, unavailable: 2, transient: 2, blocked: 1, unquoted: 1 });
   assert.equal(result.stopped, null);
   const byRelationship = Object.fromEntries(result.items.map(item => [item.relationship, item]));
   assert.equal(byRelationship.moved.detail, 'the quote now stands on line 7');
   assert.equal(byRelationship.missing.detail, 'not in the file; line 2 reads: (empty line)');
+  assert.equal(byRelationship.beyond.detail, 'not in the file; line 999 reads: (empty line)', 'a line beyond the file is reported, not thrown');
   assert.equal(byRelationship.unavailable.detail, 'HTTP 404');
   assert.equal(byRelationship.retired.detail, 'HTTP 410');
   assert.equal(byRelationship.transient.detail, 'HTTP 403');
@@ -169,7 +171,7 @@ test('a rate-limit answer stops the run cleanly with a partial report', async ()
   const { calls, client } = scripted({}, () => {
     fileRequests++;
     return fileRequests === 2
-      ? json(403, { message: 'API rate limit exceeded' }, { 'x-ratelink-limit': '1000', 'x-ratelink-remaining': '0' })
+      ? json(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1796434780' })
       : file('x\n');
   });
   const oneFileEach = ['first', 'second', 'third', 'fourth'].map(repo => ({ id: `${repo}-edge`, source: 'tool', target: repo, evidence: [{ url: pinned(repo, 'README.md', 1), summary: quote('x'), verifiedOn: '2026-11-01' }] }));
@@ -177,7 +179,7 @@ test('a rate-limit answer stops the run cleanly with a partial report', async ()
   const stale = { groups: [], cutoff: '2026-09-06' };
   const result = await checkPinnedEvidence(evidenceEntries(data), client, { concurrency: 1 });
   assert.equal(fileRequests, 2, 'no request is made after the limit is reached');
-  assert.match(result.stopped, /GitHub rate limit reached after 2 request\(s\)/);
+  assert.match(result.stopped, /GitHub rate limit reached after 2 request\(s\)\. It resets at 2026-12-05 \d\d:\d\d UTC\./);
   assert.deepEqual(result.counts, { confirmed: 1, unchecked: 3 });
   assert.deepEqual(result.items.map(item => item.status), ['confirmed', 'unchecked', 'unchecked', 'unchecked']);
   assert.equal(calls.length, 2, 'the limited answer is not retried');
@@ -187,7 +189,7 @@ test('a rate-limit answer stops the run cleanly with a partial report', async ()
     live: { total: 0, items: [], counts: {} }, candidates: { added: [], scanned: 0, fresh: [], queued: 0, unavailable: [], failures: [] },
     requests: { github: 2, pages: 0 }, seconds: 3, stopped: result.stopped,
   });
-  assert.match(markdown, /\*\*The run stopped early: GitHub rate limit reached after 2 request\(s\)\.\*\* 3 pinned entries of the pinned sources were not checked\. The next weekly run, or a run started by hand, checks them again\./);
+  assert.match(markdown, /\*\*The run stopped early: GitHub rate limit reached after 2 request\(s\)\. It resets at 2026-12-05 \d\d:\d\d UTC\.\*\* 3 pinned entries of the pinned sources were not checked\. The next weekly run, or a run started by hand, checks them again\./);
   assert.match(markdown, /## Requests\n\n2 GitHub API requests and 0 page requests in 3 s\./);
   // A run that was not stopped counts as action only through its findings.
   const run = { ...result, stale, pinned: result, live: { counts: {} }, candidates: { fresh: [] } };
