@@ -35,16 +35,18 @@ export const retryAfterMs = (response, now = Date.now()) => {
 // connection) resolves as status 0, so that callers classify instead of catching. `onResponse`
 // sees every attempt and may throw to end the request at once, which is how a rate limit is
 // read before it would be retried.
-export function createRequester({ transport = fetch, timeoutMs = 20000, attempts = 3, wait = sleep, backoffMs = 1000, maxWaitMs = 60000, now = Date.now, onResponse = () => {} } = {}) {
-  if (attempts < 1) throw new Error('attempts must be at least 1');
+export function createRequester({ transport = fetch, timeoutMs = 20000, attempts: defaultAttempts = 3, wait = sleep, backoffMs = 1000, maxWaitMs = 60000, now = Date.now, onResponse = () => {} } = {}) {
+  if (defaultAttempts < 1) throw new Error("attempts must be at least 1");
   let requests = 0;
+  // A body that fails to read (the connection drops after the headers arrived) is a failed
+  // request, not an empty answer: it is retried and then reported as transient.
   const normalize = async response => {
     if (typeof response?.text !== 'function') return { status: 0, headers: new Headers(), body: '', error: response };
-    const body = await response.text().catch(() => '');
-    return { status: response.status, headers: response.headers, body };
+    return { status: response.status, headers: response.headers, body: await response.text() };
   };
   const request = async (url, init = {}) => {
     let response;
+    const attempts = init.attempts || defaultAttempts;
     for (let attempt = 1; ; attempt += 1) {
       requests += 1;
       try {
@@ -52,7 +54,7 @@ export function createRequester({ transport = fetch, timeoutMs = 20000, attempts
       } catch (error) {
         response = { status: 0, headers: new Headers(), body: '', error };
       }
-      onResponse(response);
+      onResponse(response, url);
       const transient = response.status === 0 || response.status === 403 || response.status === 429 || response.status >= 500;
       if (!transient || attempt >= attempts) return response;
       const advised = retryAfterMs(response, now());
@@ -64,38 +66,46 @@ export function createRequester({ transport = fetch, timeoutMs = 20000, attempts
 
 // The transport never gets a token unless one is set, and a different host never gets it at all.
 export function createGitHubClient({ token = '', apiBase = GITHUB_API, userAgent = 'ai-native-landscape', reserve = 20, ...requesterOptions } = {}) {
-  let remaining = null;
-  let limit = null;
-  let reset = null;
+  // REST and GraphQL have separate limits. Each is tracked under its own resource name, the
+  // one GitHub sends (x-ratelimit-resource), so that a low budget of one never stops the other.
+  const budgets = {};
+  const resourceOf = url => url.pathname === '/graphql' ? 'graphql' : 'core';
+  const budgetOf = url => budgets[resourceOf(url)];
   // The time at which the limit resets, for the maintainer who reads a stopped report.
-  const resetsAt = () => reset ? ` It resets at ${new Date(reset * 1000).toISOString().replace('T', ' ').slice(0, 16)} UTC.` : '';
+  const resetsAt = budget => budget?.reset ? ` It resets at ${new Date(budget.reset * 1000).toISOString().replace('T', ' ').slice(0, 16)} UTC.` : '';
   const requester = createRequester({
     ...requesterOptions,
-    onResponse: response => {
+    onResponse: (response, url) => {
       // The limit is read from every answer, including one that is about to be retried.
-      // The names GitHub sends: x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset.
+      // The names GitHub sends: x-ratelimit-limit, x-ratelimit-remaining, x-ratelimit-reset, x-ratelimit-resource.
       const header = response.headers.get('x-ratelimit-remaining');
       if (header !== null && header.trim() !== '' && Number.isFinite(Number(header))) {
-        remaining = Number(header);
-        limit = Number(response.headers.get('x-ratelimit-limit')) || limit;
-        reset = Number(response.headers.get('x-ratelimit-reset')) || reset;
+        budgets[response.headers.get('x-ratelimit-resource') || resourceOf(url)] = {
+          remaining: Number(header),
+          limit: Number(response.headers.get('x-ratelimit-limit')) || null,
+          reset: Number(response.headers.get('x-ratelimit-reset')) || null,
+        };
       }
+      const budget = budgetOf(url);
       // A secondary limit answers 403 or 429 with a remaining budget and a retry-after: that one is retried.
-      if ((response.status === 403 || response.status === 429) && remaining === 0) {
-        throw new RateLimitStopped(`GitHub rate limit reached after ${requester.requests} request(s).${resetsAt()}`, { remaining, limit, reset });
+      if ((response.status === 403 || response.status === 429) && budget?.remaining === 0) {
+        throw new RateLimitStopped(`GitHub rate limit reached after ${requester.requests} request(s).${resetsAt(budget)}`, budget);
       }
     },
   });
-  const request = async (path, { method = 'GET', body, accept = 'application/vnd.github+json', query, keepReserve = true } = {}) => {
+  const request = async (path, { method = 'GET', body, accept = 'application/vnd.github+json', query, keepReserve = true, retry = true } = {}) => {
     const url = new URL(path, apiBase);
     // An absolute address from an API response must still point at the API: the token never leaves it.
     if (url.origin !== new URL(apiBase).origin) throw new Error(`Refusing to send the GitHub token to ${url.origin}`);
     for (const [key, value] of Object.entries(query || {})) url.searchParams.set(key, value);
+    const budget = budgetOf(url);
     // Stop before the limit is reached: the last requests are kept for writing the report.
-    if (keepReserve && remaining !== null && remaining <= reserve) {
-      throw new RateLimitStopped(`GitHub rate limit low: ${remaining} of ${limit ?? '?'} requests left, stopping to keep a reserve of ${reserve}.${resetsAt()}`, { remaining, limit, reset });
+    if (keepReserve && budget && budget.remaining <= reserve) {
+      throw new RateLimitStopped(`GitHub rate limit low: ${budget.remaining} of ${budget.limit ?? '?'} requests left, stopping to keep a reserve of ${reserve}.${resetsAt(budget)}`, budget);
     }
     const response = await requester.request(url, {
+      // A creation that is not idempotent (a new issue) is not replayed after an ambiguous failure.
+      attempts: retry ? undefined : 1,
       method,
       headers: {
         Accept: accept,
@@ -105,9 +115,9 @@ export function createGitHubClient({ token = '', apiBase = GITHUB_API, userAgent
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    return { ...response, ok: response.status >= 200 && response.status < 300, remaining, json: () => JSON.parse(response.body) };
+    return { ...response, ok: response.status >= 200 && response.status < 300, resource: resourceOf(url), json: () => JSON.parse(response.body) };
   };
-  return { request, apiBase, get requests() { return requester.requests; }, get remaining() { return remaining; } };
+  return { request, apiBase, get requests() { return requester.requests; }, remaining: resource => budgets[resource]?.remaining ?? null };
 };
 
 // A GraphQL query. GraphQL answers 200 with an `errors` list, so rate limits surface there too.

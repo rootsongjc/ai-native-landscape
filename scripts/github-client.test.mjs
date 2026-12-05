@@ -15,7 +15,8 @@ const script = (...answers) => {
       calls.push({ url: new URL(url), init });
       const answer = answers[Math.min(index++, answers.length - 1)];
       if (answer instanceof Error) throw answer;
-      return typeof answer === 'function' ? answer() : answer;
+      // A Response body can be read once, as on the wire: each attempt gets its own copy.
+      return typeof answer === 'function' ? answer() : answer.clone();
     },
   };
 };
@@ -50,6 +51,29 @@ test('a retry that succeeds returns the answer and honours retry-after', async (
   assert.equal(retryAfterMs(json(429, {})), null);
 });
 
+test('a body that fails to read is a failed request, retried and then transient', async () => {
+  // The headers arrived, then the connection dropped: not an empty 200 answer.
+  const broken = () => ({ status: 200, headers: new Headers(), text: async () => { throw new TypeError('terminated'); } });
+  const fake = script(broken, broken, broken);
+  const response = await createRequester({ transport: fake.transport, ...instant }).request(`${API}/repos/acme/tool/contents/README.md`);
+  assert.equal(response.status, 0, 'read as status 0, which the caller classifies as transient');
+  assert.equal(fake.calls.length, 3);
+  const once = script(broken, json(200, { ok: true }));
+  assert.equal(JSON.parse((await createRequester({ transport: once.transport, ...instant }).request(`${API}/x`)).body).ok, true);
+  assert.equal((await createRequester({ transport: script(new Response(null, { status: 204 })).transport, ...instant }).request(`${API}/x`)).body, '', 'an empty body of a 204 is a valid answer');
+});
+
+test('a request marked retry: false is attempted once, for a creation that must not be replayed', async () => {
+  const fake = script(json(502, {}), json(201, { number: 7 }));
+  const client = createGitHubClient({ token: 'secret', apiBase: API, transport: fake.transport, ...instant });
+  const created = await client.request('/repos/acme/landscape/issues', { method: 'POST', body: { title: 't' }, retry: false });
+  assert.equal(created.status, 502, 'the failure is returned, not hidden behind a second POST that may duplicate the issue');
+  assert.equal(fake.calls.length, 1);
+  const idempotent = createGitHubClient({ token: 'secret', apiBase: API, transport: script(json(502, {}), json(200, {})).transport, ...instant });
+  assert.equal((await idempotent.request('/repos/acme/landscape/issues/7', { method: 'PATCH', body: { body: 'b' } })).status, 200, 'an update that fails once keeps its retries');
+  assert.equal(idempotent.requests, 2);
+});
+
 test('every request carries a timeout', async () => {
   const fake = script(json(200, {}));
   await createRequester({ transport: fake.transport, timeoutMs: 1234 }).request(`${API}/x`);
@@ -63,7 +87,7 @@ test('a rate-limit answer stops the client at once, before any retry', async () 
     const client = createGitHubClient({ token: 'secret', apiBase: API, transport: fake.transport, ...instant });
     await assert.rejects(client.request('/repos/acme/tool'), error => error instanceof RateLimitStopped && /after 1 request/.test(error.message));
     assert.equal(fake.calls.length, 1, 'a limited answer is not retried');
-    assert.equal(client.remaining, 0);
+    assert.equal(client.remaining('core'), 0);
   }
 });
 
@@ -78,6 +102,20 @@ test('the headers are the ones GitHub sends, and a stopped run says when the lim
   })).transport, ...instant });
   await low.request('/repos/acme/tool/contents/a');
   await assert.rejects(low.request('/repos/acme/tool/contents/b'), /rate limit low: 15 of 1000 requests left, stopping to keep a reserve of 20\. It resets at 2026-12-05 0\d:\d\d UTC\./);
+  // REST and GraphQL have separate limits: a low budget of one does not stop the other.
+  const split = createGitHubClient({ token: 'secret', apiBase: API, transport: script(
+    json(200, {}, { 'x-ratelimit-limit': '5000', 'x-ratelimit-remaining': '3', 'x-ratelimit-resource': 'graphql' }),
+    json(200, {}, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '900', 'x-ratelimit-resource': 'core' }),
+    json(200, {}, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '4', 'x-ratelimit-resource': 'core' }),
+  ).transport, ...instant });
+  await split.request('/graphql', { method: 'POST', body: { query: '{ viewer { login } }' } });
+  assert.equal(split.remaining('graphql'), 3);
+  assert.equal((await split.request('/repos/acme/tool')).status, 200, 'a REST request is not stopped by the GraphQL budget');
+  assert.equal(split.remaining('core'), 900);
+  await split.request('/repos/acme/tool');
+  assert.equal(split.remaining('core'), 4);
+  await assert.rejects(split.request('/repos/acme/tool'), /rate limit low: 4 of 1000/);
+  await assert.rejects(split.request('/graphql', { method: 'POST', body: { query: '{ viewer { login } }' } }), /rate limit low: 3 of 5000/, 'and the GraphQL budget is the one that stops a GraphQL request');
   // A secondary limit keeps a remaining budget and advises a wait: it is retried, not treated as the end.
   const waits = [];
   const secondary = createGitHubClient({ token: 'secret', apiBase: API, transport: script(json(403, {}, { 'retry-after': '3', 'x-ratelimit-remaining': '900' }), json(200, {})).transport, wait: async ms => waits.push(ms) });
