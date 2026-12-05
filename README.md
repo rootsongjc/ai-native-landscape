@@ -177,3 +177,7 @@ See [CONTRIBUTING.md](./docs/contributing.md) for guidelines on adding projects 
 ## License
 
 Licensed under the [Apache License 2.0](./LICENSE).
+
+## Temporary triage startup test
+
+This section only exists to trigger a pull request event for the triage workflow start-up check. It is never merged.
