@@ -58,13 +58,13 @@ The `ecosystem-impact` workflow (`.github/workflows/ecosystem-impact.yml`) runs 
 - the projects added, removed and renamed. A stable ID is the file name under `data/projects` and the key in `data/ecosystem.json`. A renamed project is one whose file git reports as moved.
 - for each of them, the number and IDs of the relationships that touch it. A removed project is listed with the relationships of the base revision and any that still name it. A renamed one is listed with those carried to the new ID, those dropped and those left on the old ID.
 - the relationships the change adds, removes or edits.
-- every project of the change that has no curated relationship, marked as information. An added project without relationships is uncurated, not defective.
+- every project of the change that has no curated relationship, marked as information: an added one, and one whose files changed without being added, removed or renamed. An added project without relationships is uncurated, not defective.
 
 The report is the job summary and one comment on the pull request, which each run edits in place. A pull request from a fork gives the job a read-only token: the comment is then skipped with a warning and the summary carries the report.
 
 The job fails only when the ecosystem data of the pull request has an error that `npm run validate` reports as well, for example a removed project whose relationship was left behind, or a renamed slug that still appears as an endpoint. Errors in project files are reported by the `ci` workflow.
 
-To run it for one pull request: `gh workflow run ecosystem-impact.yml -f number=<n>`. Locally, `npm run ecosystem:impact -- --base origin/main --head <branch>` prints the report; add `--number <n>` to update the comment and `--dry-run` to print it instead.
+To run it for one pull request: `gh workflow run ecosystem-impact.yml -f number=<n>`. The run asks GitHub for the branch that pull request targets and compares with it. Locally, `npm run ecosystem:impact -- --base origin/main --head <branch>` prints the report; add `--number <n>` to update the comment and `--dry-run` to print it instead.
 
 ### Weekly maintenance report
 
@@ -86,7 +86,7 @@ Start it by hand when GitHub drops the schedule: `gh workflow run ecosystem-main
 GITHUB_TOKEN=$(gh auth token) npm run ecosystem:report -- --since 2026-11-28 --out report.md --details report.json
 ```
 
-The run uses one token and makes one API request per pinned file, plus one GraphQL request per 24 READMEs. It keeps a reserve of 20 requests for writing the report. When the rate limit is reached or runs low, it stops making requests at once, writes the partial report with a notice at the top, updates the issue with it and fails the job, so that the gap is seen. The job has a hard limit of 25 minutes.
+The run uses one token and makes one API request per pinned file, plus one GraphQL request per 24 READMEs. REST and GraphQL have separate limits; it keeps a reserve of 20 requests of each for writing the report. When a rate limit is reached or runs low, it stops making requests at once, writes the partial report with a notice at the top, updates the issue with it and fails the job, so that the gap is seen. READMEs read before the limit are reported, the others stay unscanned. The issue is created once and never replayed, so a lost answer cannot open a second one. The job has a hard limit of 25 minutes.
 
 ### What stays manual
 
@@ -97,7 +97,7 @@ The run uses one token and makes one API request per pinned file, plus one Graph
 
 ## No network in the build
 
-The ordinary build and the default test command make no network requests, and CI enforces it. Both run with `scripts/offline-guard.mjs` preloaded, which refuses every request that leaves the machine (`fetch`, `http`, `https`, `net`, `tls` and DNS) and fails the step even when the caller swallowed the error. A loopback address is allowed, because a test reads pages from a server it starts itself. Astro's usage telemetry is switched off in `astro.config.mjs`: it was the one request the build used to make.
+The ordinary build and the default test command make no network requests, and CI enforces it. Both run with `scripts/offline-guard.mjs` preloaded, which refuses every request that leaves the machine (`fetch`, `http`, `https`, `net`, `tls` and DNS) and fails the step even when the caller swallowed the error. A DNS resolver query (`dns.resolve*`, `reverse`) is always refused, because it goes to the configured DNS server whatever name it asks for; `dns.lookup` is allowed for a loopback name. A loopback address is allowed, because a test reads pages from a server it starts itself. Astro's usage telemetry is switched off in `astro.config.mjs`: it was the one request the build used to make.
 
 To check it locally:
 
