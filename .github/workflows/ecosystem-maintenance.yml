@@ -1,0 +1,85 @@
+name: ecosystem-maintenance
+
+# Weekly read-only maintenance report for the curated ecosystem relationships: evidence
+# older than 90 days, pinned sources re-checked, live pages requested, projects without a
+# relationship, and new README candidates. It changes no data. When something needs a
+# maintainer, one tracked issue is opened or updated; every change is made in a reviewed PR.
+#
+# It must work when GitHub drops the schedule and the workflow is started by hand, so nothing
+# here depends on the event that started it.
+on:
+  schedule:
+    # Tuesdays at 04:47 UTC, an off-peak minute, after the Monday workflows of this repository.
+    - cron: '47 4 * * 2'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Count projects added since this date (YYYY-MM-DD) as new. Default: the last successful run, else 7 days ago.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ecosystem-maintenance
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # "Projects added since the previous report" is read from the history.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      # The input reaches the shell only through an environment variable, and is checked as a
+      # date before it is used anywhere.
+      - name: Resolve the date of the previous report
+        id: since
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE_INPUT: ${{ inputs.since }}
+        run: |
+          if [ -n "$SINCE_INPUT" ]; then
+            [[ "$SINCE_INPUT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::since must be a YYYY-MM-DD date."; exit 1; }
+            echo "date=$SINCE_INPUT" >> "$GITHUB_OUTPUT"
+            echo "Using the requested date $SINCE_INPUT."
+            exit 0
+          fi
+          # A scheduled run looks back to the last successful one, so a dropped week is not a lost week.
+          LAST=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ecosystem-maintenance.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
+          if [ -n "$LAST" ]; then
+            echo "date=${LAST%%T*}" >> "$GITHUB_OUTPUT"
+            echo "Previous successful run: $LAST"
+          else
+            echo "No earlier successful run was found; the report counts the last 7 days."
+          fi
+      # The report is written to the job summary and to files. It stops cleanly, with a
+      # partial report and a non-zero exit, when the GitHub rate limit runs out.
+      - name: Run the maintenance report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SINCE: ${{ steps.since.outputs.date }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ARGS=()
+          [ -n "$SINCE" ] && ARGS+=(--since "$SINCE")
+          npm run ecosystem:report -- "${ARGS[@]}" --out "$RUNNER_TEMP/ecosystem-maintenance.md" --details "$RUNNER_TEMP/ecosystem-maintenance.json" --publish
+      - name: Keep the report as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-maintenance-report
+          path: |
+            ${{ runner.temp }}/ecosystem-maintenance.md
+            ${{ runner.temp }}/ecosystem-maintenance.json
+          if-no-files-found: error
+          retention-days: 28
