@@ -200,6 +200,8 @@ Common updates: category reclassification, URL changes, description improvements
 
 Follow the [ecosystem maintenance guide](ecosystem-maintenance.md) when adding, deleting or renaming projects, or changing documented integrations. Relationships are curated independently from catalog entries. Health-check removals prune their nodes and edges automatically; manual removals must do the same in their PR, or validation fails. New projects do not automatically acquire inferred relationships.
 
+Two automated checks report on relationships and change nothing. On every PR, the `ecosystem-impact` check lists the projects the PR adds, removes or renames with the relationships that touch them, as a job summary and one comment. Weekly, the `ecosystem-maintenance` workflow lists stale evidence, sources that no longer carry their quote and new README candidates in one tracked issue. Act on a report in a PR of your own. To confirm that a change needs no network, run `npm test` and `npm run build` with the offline guard as described in the guide.
+
 ## Fixing Data Issues
 
 Run validation to identify problems:

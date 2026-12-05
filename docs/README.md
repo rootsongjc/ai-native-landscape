@@ -10,6 +10,7 @@ Documentation for the [AI Native Landscape](https://landscape.jimmysong.io) proj
 | [Contributing](contributing.md) | How to add projects, fix data, and submit pull requests |
 | [Deployment](deployment.md) | Cloudflare Pages deployment, CI/CD, and local environment setup |
 | [GPU Compute Taxonomy](gpu-compute-taxonomy.md) | Definitions, boundaries, inclusion criteria, and first-batch entries for the GPU compute subcategories |
+| [Ecosystem Relationship Maintenance](ecosystem-maintenance.md) | How curated relationships are added, checked and withdrawn; the pull request impact check and the weekly maintenance report |
 
 ## Quick Start
 
