@@ -106,6 +106,58 @@ test('a removal or a rename that leaves its relationships behind is a validation
   assert.deepEqual(lenient.removed[0].errors, []);
 });
 
+test('a relationship between two renamed projects is carried, and an undirected one may swap its ends', () => {
+  const base = { ...baseEcosystem(), relationships: [
+    { ...edge('a-b', 'a', 'b'), type: 'co-use', direction: 'undirected' }, edge('c-a', 'c', 'a'), edge('b-d', 'b', 'd'),
+  ] };
+  base.projects = { a: ['runtime'], b: ['runtime'], c: ['runtime'], d: ['runtime'] };
+  const slugs = new Set(['a', 'b', 'c', 'd']);
+  const renamedFiles = [change('R', 'data/projects/x.en.md', 'data/projects/a.en.md'), change('R', 'data/projects/y.en.md', 'data/projects/b.en.md')];
+  const head = { ...structuredClone(base), relationships: [
+    { ...edge('y-x', 'y', 'x'), type: 'co-use', direction: 'undirected' }, edge('c-x', 'c', 'x'), edge('y-d', 'y', 'd'),
+  ] };
+  head.projects = { x: ['runtime'], y: ['runtime'], c: ['runtime'], d: ['runtime'] };
+  const impact = computeImpact({ baseSlugs: slugs, headSlugs: new Set(['x', 'y', 'c', 'd']), changes: renamedFiles, baseEcosystem: base, headEcosystem: head });
+  assert.deepEqual(impact.errors, []);
+  assert.deepEqual(impact.renamed.map(project => [project.from, project.to, project.dropped, project.remaining]), [
+    ['a', 'x', [], []], ['b', 'y', [], []],
+  ], 'a to b is carried as x to y, and the undirected edge is found with its ends swapped');
+  // A directed edge that is reversed is not the same relationship.
+  const reversed = { ...head, relationships: [edge('x-c', 'x', 'c'), edge('y-d', 'y', 'd'), { ...edge('y-x', 'y', 'x'), type: 'co-use', direction: 'undirected' }] };
+  const lost = computeImpact({ baseSlugs: slugs, headSlugs: new Set(['x', 'y', 'c', 'd']), changes: renamedFiles, baseEcosystem: base, headEcosystem: reversed });
+  assert.deepEqual(lost.renamed[0].dropped, ['c-a'], 'the direction of a directed edge matters');
+});
+
+test('a document whose relationships are not an array is reported, not thrown', () => {
+  const broken = { ...cleanEcosystem(), relationships: {} };
+  const impact = computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem: { projects: {}, relationships: 'none' }, headEcosystem: broken });
+  assert.ok(impact.errors.includes('Relationships must be an array'));
+  assert.deepEqual(impact.edges, { added: [], removed: [], changed: [] });
+  assert.match(renderImpact(impact, { guide: GUIDE }), /### Validation \(\d+ errors?\)\n\n(- [^\n]+\n)*- Relationships must be an array\n/, 'the report is written with every error, the container one included');
+  const withoutId = computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem: null, headEcosystem: { ...cleanEcosystem(), relationships: [{ id: 7, source: 'kept', target: 'stays' }] } });
+  assert.ok(withoutId.edges.added.length === 1, 'an edge without a string ID does not break the ordering');
+});
+
+test('a project whose files changed and that has no relationship is listed as information', () => {
+  const base = baseEcosystem();
+  base.projects.stays = ['runtime'];
+  const impact = computeImpact({ baseSlugs, headSlugs, changes: [...changes, change('M', 'data/projects/runner.en.md'), change('M', 'data/projects/kept.en.md')], baseEcosystem: base, headEcosystem: cleanEcosystem() });
+  // runner has a relationship (kept-renamed names it); stays has one (renamed-stays); linked has one.
+  assert.deepEqual(impact.edited, []);
+  const uncurated = { ...cleanEcosystem(), relationships: cleanEcosystem().relationships.filter(item => !['renamed-stays', 'kept-stays'].includes(item.id)) };
+  uncurated.projects = { ...uncurated.projects, stays: ['runtime'] };
+  const withEdited = computeImpact({ baseSlugs, headSlugs, changes: [...changes, change('M', 'data/projects/stays.zh.md'), change('M', 'data/projects/new.en.md')], baseEcosystem: base, headEcosystem: uncurated });
+  assert.deepEqual(withEdited.edited, ['stays'], 'new is an added project and is reported there, not twice');
+  const text = renderImpact(withEdited, { guide: GUIDE });
+  assert.match(text, /### Modified projects without a curated relationship \(1\)\n\n- `stays`: its files changed and it has no relationship\. This is information, not a problem\./);
+  // Only a modified, uncurated project: nothing added, removed or renamed.
+  const same = { ...cleanEcosystem(), projects: {}, relationships: [] };
+  const alone = computeImpact({ baseSlugs: new Set(['solo']), headSlugs: new Set(['solo']), changes: [change('M', 'data/projects/solo.en.md')], baseEcosystem: same, headEcosystem: same });
+  assert.deepEqual(alone.edited, ['solo']);
+  assert.deepEqual(alone.errors, []);
+  assert.match(renderImpact(alone, { guide: GUIDE }), /No project is added, removed or renamed in this pull request, and `data\/ecosystem\.json` is unchanged\.[\s\S]*### Modified projects without a curated relationship \(1\)/);
+});
+
 test('a change with no project reports that in one line, and long lists are cut', () => {
   const unchanged = computeImpact({ baseSlugs, headSlugs: baseSlugs, changes: [change('M', 'README.md')], baseEcosystem: baseEcosystem(), headEcosystem: baseEcosystem() });
   assert.equal(unchanged.ecosystemChanged, false);
@@ -142,7 +194,7 @@ test('the pull request keeps exactly one comment, edited in place', async () => 
   };
   const client = createGitHubClient({ apiBase: API, token: 'secret', wait: async () => {}, transport });
   const report = { repository: 'acme/landscape', number: 7, body: 'new report' };
-  assert.equal(await upsertComment(client, report), 'updated');
+  assert.deepEqual(await upsertComment(client, report), { action: 'updated', notRemoved: [] });
   assert.deepEqual(calls, [
     'GET /repos/acme/landscape/issues/7/comments?per_page=100&page=1',
     'PATCH /repos/acme/landscape/issues/comments/5 {"body":"new report"}',
@@ -150,11 +202,17 @@ test('the pull request keeps exactly one comment, edited in place', async () => 
   ], 'the first report is edited in place, a review remark is left alone, and a duplicate report is removed');
   calls.length = 0;
   comments = [];
-  assert.equal(await upsertComment(client, report), 'created');
+  assert.deepEqual(await upsertComment(client, report), { action: 'created', notRemoved: [] });
   assert.deepEqual(calls, ['GET /repos/acme/landscape/issues/7/comments?per_page=100&page=1', 'POST /repos/acme/landscape/issues/7/comments {"body":"new report"}']);
   // A read-only token on a fork cannot save: that is reported, not taken for success.
   const readOnly = { request: async (path, options = {}) => options.method ? { ok: false, status: 403 } : { ok: true, json: () => [] } };
   await assert.rejects(upsertComment(readOnly, report), /HTTP 403/);
+  // The report is saved, but a duplicate that cannot be removed is named rather than forgotten.
+  const refusing = createGitHubClient({ apiBase: API, token: 'secret', wait: async () => {}, transport: async (url, init = {}) => {
+    if ((init.method || 'GET') === 'GET') return new Response(JSON.stringify(listed.filter(comment => comment.body.includes(MARKER))), { headers: { 'content-type': 'application/json' } });
+    return new Response(null, { status: init.method === 'DELETE' ? 403 : 200 });
+  } });
+  assert.deepEqual(await upsertComment(refusing, report), { action: 'updated', notRemoved: [12] });
 });
 
 // The real command on a real temporary repository: no network, only git.

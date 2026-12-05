@@ -16,7 +16,7 @@ import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { validateEcosystem } from '../src/lib/ecosystem.mjs';
+import { RELATION_TYPES, validateEcosystem } from '../src/lib/ecosystem.mjs';
 import { createGitHubClient, resolveToken } from './github-client.mjs';
 
 export const MARKER = '<!-- landscape-ecosystem-impact -->';
@@ -73,16 +73,28 @@ export function catalogChange({ baseSlugs, headSlugs, changes }) {
   return { added, removed, renamed };
 }
 
-const incidentIds = (data, slug) => data.relationships.filter(edge => edge.source === slug || edge.target === slug).map(edge => edge.id);
-const sorted = data => [...data.relationships].sort((a, b) => a.id.localeCompare(b.id));
-// A relationship is carried over a rename when the new ID keeps it with the same partner and
-// meaning, whatever the edge is called afterwards.
-const carried = (data, edge, from, to) => data.relationships.some(candidate =>
-  candidate.source === (edge.source === from ? to : edge.source) &&
-  candidate.target === (edge.target === from ? to : edge.target) && candidate.type === edge.type);
+// A document whose relationships are not an array is invalid. The validator says so; the
+// report still has to be written, so the calculations read an empty list then.
+const relationships = data => (Array.isArray(data?.relationships) ? data.relationships : []);
+const incidentIds = (data, slug) => relationships(data).filter(edge => edge.source === slug || edge.target === slug).map(edge => edge.id);
+const sorted = data => [...relationships(data)].sort((a, b) => String(edgeId(a)).localeCompare(String(edgeId(b))));
+const edgeId = edge => edge.id ?? '';
+// A relationship is carried over a rename when it survives with the same partner and its
+// meaning, whatever the edge is called afterwards. Every endpoint goes through the complete
+// rename map first, so a relationship between two renamed projects is found as well. An
+// undirected relationship may also swap its endpoints.
+const carries = (data, edge, renames) => {
+  const renamed = slug => renames.get(slug) ?? slug;
+  const [source, target] = [edge.source, edge.target].map(renamed);
+  return relationships(data).some(candidate => candidate.type === edge.type &&
+    ((candidate.source === source && candidate.target === target) ||
+      (RELATION_TYPES[edge.type]?.directed === false && candidate.source === target && candidate.target === source)));
+};
 
 export function computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem, headEcosystem, validate = validateEcosystem }) {
   const { added, removed, renamed } = catalogChange({ baseSlugs, headSlugs, changes });
+  const renamedIds = new Set(renamed.flatMap(({ from, to }) => [from, to]));
+  const renames = new Map(renamed.map(({ from, to }) => [from, to]));
   const base = baseEcosystem || { projects: {}, relationships: [] };
   const head = headEcosystem || { projects: {}, relationships: [] };
   // The same validator that `npm run validate` runs, on the pull request's own ecosystem data.
@@ -101,14 +113,17 @@ export function computeImpact({ baseSlugs, headSlugs, changes, baseEcosystem, he
     removed: removed.map(slug => ({
       slug, relationships: incidentIds(base, slug), remaining: incidentIds(head, slug), errors: mentions(slug),
     })),
-    renamed: renamed.map(({ from, to }) => {
-      return {
-        from, to, capabilities: head.projects?.[to] || [],
-        relationships: incidentIds(base, from),
-        dropped: incidentIds(base, from).filter(id => !carried(head, before.get(id), from, to)),
-        remaining: incidentIds(head, from), errors: [...mentions(from), ...mentions(to)],
-      };
-    }),
+    renamed: renamed.map(({ from, to }) => ({
+      from, to, capabilities: head.projects?.[to] || [],
+      relationships: incidentIds(base, from),
+      dropped: incidentIds(base, from).filter(id => !carries(head, before.get(id), renames)),
+      remaining: incidentIds(head, from), errors: [...mentions(from), ...mentions(to)],
+    })),
+    // A project whose files changed without being added, removed or renamed, and that has no
+    // relationship. Information, like an added project without one.
+    edited: [...new Set(changes.filter(change => change.status !== 'D' && change.status !== 'R').map(change => slugOf(change.path)))]
+      .filter(slug => slug && headSlugs.has(slug) && !added.includes(slug) && !renamedIds.has(slug) && incidentIds(head, slug).length === 0)
+      .sort(),
     edges: {
       added: [...after.keys()].filter(id => !before.has(id)),
       removed: [...before.keys()].filter(id => !after.has(id)),
@@ -151,6 +166,10 @@ export function renderImpact(impact, { guide = guideUrl(repositoryName(), 'main'
     }
     lines.push('');
   }
+  if (impact.edited.length) {
+    lines.push(`### Modified projects without a curated relationship (${impact.edited.length})`, '',
+      ...impact.edited.map(slug => `- \`${slug}\`: its files changed and it has no relationship. This is information, not a problem. Add a relationship only when an official source documents one.`), '');
+  }
   if (impact.edges.added.length || impact.edges.removed.length || impact.edges.changed.length) {
     lines.push('### Relationships in this change', '',
       `- Added (${impact.edges.added.length}): ${ids(impact.edges.added) || 'none'}`,
@@ -183,8 +202,13 @@ export async function upsertComment(client, { repository, number, body }) {
     : await client.request(base, { method: 'POST', body: { body } });
   if (!saved.ok) throw new Error(`HTTP ${saved.status}`);
   // Several could exist from before the report was kept to one comment: leave exactly one.
-  for (const extra of mine.slice(1)) await client.request(byId(extra.id), { method: 'DELETE' });
-  return mine.length ? 'updated' : 'created';
+  // A duplicate that could not be removed is named, so that it is not left unnoticed.
+  const notRemoved = [];
+  for (const extra of mine.slice(1)) {
+    const deleted = await client.request(byId(extra.id), { method: 'DELETE' });
+    if (!deleted.ok) notRemoved.push(extra.id);
+  }
+  return { action: mine.length ? 'updated' : 'created', notRemoved };
 }
 
 async function readChange({ base, head, git = runGit }) {
@@ -214,10 +238,11 @@ async function main() {
   if (values.number && !values['dry-run']) {
     // A pull request from a fork gives this job a read-only token: the summary above still carries the report.
     try {
-      const action = await upsertComment(createGitHubClient({ token: resolveToken() }), {
+      const { action, notRemoved } = await upsertComment(createGitHubClient({ token: resolveToken() }), {
         repository, number: values.number, body,
       });
       console.log(`Comment ${action} on pull request #${values.number}.`);
+      if (notRemoved.length) console.log(`::warning::The report is up to date, but ${count(notRemoved.length, 'older comment')} could not be removed: ${notRemoved.join(', ')}.`);
     } catch (error) {
       console.log(`::warning::The report could not be posted as a comment (${error.message.slice(0, 200)}). It is in the job summary.`);
     }
