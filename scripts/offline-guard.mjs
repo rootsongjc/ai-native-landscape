@@ -24,54 +24,76 @@ const loopback = host => {
     value === '0.0.0.0' || /^127(\.\d+){3}$/.test(value) || value === '::ffff:127.0.0.1';
 };
 
-// The host a call would reach. An empty string is a local pipe, null is a destination that cannot be told.
+// The host an HTTP call or a fetch would reach. An empty string is a local pipe (socketPath),
+// null is a destination that cannot be told. A `path` is the request path here, not a pipe.
 const destination = (first, second) => {
-  // net.connect normalizes its arguments and hands Socket.connect an array.
-  if (Array.isArray(first)) return destination(...first);
   if (first && typeof first === 'object') {
-    if (first.socketPath || (first.path && !first.port)) return '';
+    if (first.socketPath) return '';
     if (first.url) return new URL(first.url).hostname;
-    return String(first.hostname || first.host || (first.port ? 'localhost' : '')).replace(/:\d+$/, '') || null;
+    // A host is taken as given: Node does not split "host:port" either, so such a call is not a loopback call.
+    return String(first.hostname || first.host || (first.port ? 'localhost' : '')) || null;
   }
   if (typeof first === 'string' && /^https?:\/\//.test(first)) return new URL(first).hostname;
   if (typeof first === 'number' || /^\d+$/.test(String(first))) return typeof second === 'string' ? second : 'localhost';
-  if (typeof first === 'string' && first && !first.includes('/') && !first.includes(':')) return first; // dns.lookup(hostname)
   return first ? '' : null;
 };
 
+// A socket call has two forms the HTTP one does not: a string that is not a port is a pipe path
+// (net.connect("server.sock")), and `path` without `port` is one too.
+const socketDestination = (first, second) => {
+  if (Array.isArray(first)) return socketDestination(...first);
+  if (typeof first === 'string' && !/^\d+$/.test(first) && !first.includes('://') && second === undefined) return '';
+  if (first && typeof first === 'object' && first.path && !first.port && !first.socketPath) return '';
+  return destination(first, second);
+};
+const hostname = first => (typeof first === 'string' ? first : null);
+
 const violations = new Set();
-const check = (transport, ...args) => {
-  const host = destination(...args);
-  if (host === null || (host && !loopback(host))) {
-    violations.add(`${transport} ${host || 'an unknown host'}`);
-    throw new Error(`Offline guard: ${transport} to ${host || 'an unknown host'} was refused. This command must run without network requests.`);
-  }
+// The destination as a person reads it: without brackets, without a port.
+const shown = host => String(host).replace(/^\[([^\]]+)\](?::\d+)?$/, '$1').replace(/^([^:]+):\d+$/, '$1') || 'an unknown host';
+const refuse = message => {
+  violations.add(message);
+  throw new Error(`Offline guard: ${message} was refused. This command must run without network requests.`);
+};
+const check = (transport, find, ...args) => {
+  const host = find(...args);
+  if (host === null || (host && !loopback(host))) refuse(`${transport} to ${shown(host)}`);
   return true;
 };
-const guard = (transport, call) => function (...args) {
-  check(transport, ...args);
+const guard = (transport, call, find = destination) => function (...args) {
+  check(transport, find, ...args);
   return call.apply(this, args);
 };
 
-net.connect = guard('net.connect', net.connect);
-net.createConnection = guard('net.createConnection', net.createConnection);
-net.Socket.prototype.connect = guard('socket.connect', net.Socket.prototype.connect);
-tls.connect = guard('tls.connect', tls.connect);
+net.connect = guard('net.connect', net.connect, socketDestination);
+net.createConnection = guard('net.createConnection', net.createConnection, socketDestination);
+net.Socket.prototype.connect = guard('socket.connect', net.Socket.prototype.connect, socketDestination);
+tls.connect = guard('tls.connect', tls.connect, socketDestination);
 http.request = guard('http.request', http.request);
 http.get = guard('http.get', http.get);
 https.request = guard('https.request', https.request);
 https.get = guard('https.get', https.get);
-dns.lookup = guard('dns.lookup', dns.lookup);
-dns.promises.lookup = guard('dns.promises.lookup', dns.promises.lookup);
-for (const resolver of [dns.Resolver?.prototype, dns.promises?.Resolver?.prototype].filter(Boolean)) {
-  for (const name of Object.getOwnPropertyNames(resolver)) {
-    if (name.startsWith('resolve') || name === 'reverse') resolver[name] = guard(`dns.${name}`, resolver[name]);
-  }
+// dns.lookup asks the operating system for one name: a loopback name is local, any other leaves.
+dns.lookup = guard('dns.lookup', dns.lookup, hostname);
+dns.promises.lookup = guard('dns.promises.lookup', dns.promises.lookup, hostname);
+// dns.resolve* and reverse send a query to the configured DNS server, whatever name they ask
+// for, so they always leave the machine. They are refused on the module, on its promise form
+// and on a Resolver: Node binds the module-level functions early, so patching the prototype
+// alone does not reach them.
+const refuseResolver = name => function () {
+  return refuse(`${name} (it sends a query to the configured DNS server)`);
+};
+for (const name of Object.getOwnPropertyNames(dns.Resolver?.prototype || {}).filter(name => name.startsWith('resolve') || name === 'reverse')) {
+  // Both the callback and the promise resolver are built on these methods.
+  dns.Resolver.prototype[name] = refuseResolver(`dns.${name}`);
+  if (dns.promises?.Resolver?.prototype) dns.promises.Resolver.prototype[name] = refuseResolver(`dns.promises.Resolver.${name}`);
+  dns[name] = refuseResolver(`dns.${name}`);
+  if (dns.promises?.[name]) dns.promises[name] = refuseResolver(`dns.promises.${name}`);
 }
-// fetch checks its own URL here; a server socket (net.Server.listen) is left alone.
+// fetch checks its own URL here. A redirect it follows is caught at the socket level above.
 const originFetch = globalThis.fetch;
 globalThis.fetch = function (resource, init) {
-  check('fetch', resource);
+  check('fetch', destination, resource);
   return originFetch.call(this, resource, init);
 };
 syncBuiltinESMExports();
