@@ -116,6 +116,16 @@ test('the headers are the ones GitHub sends, and a stopped run says when the lim
   assert.equal(split.remaining('core'), 4);
   await assert.rejects(split.request('/repos/acme/tool'), /rate limit low: 4 of 1000/);
   await assert.rejects(split.request('/graphql', { method: 'POST', body: { query: '{ viewer { login } }' } }), /rate limit low: 3 of 5000/, 'and the GraphQL budget is the one that stops a GraphQL request');
+  // The reverse case: the REST budget is low while the GraphQL one is healthy.
+  const reverse = createGitHubClient({ token: 'secret', apiBase: API, transport: script(
+    json(200, {}, { 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '12', 'x-ratelimit-resource': 'core' }),
+    json(200, {}, { 'x-ratelimit-limit': '5000', 'x-ratelimit-remaining': '4000', 'x-ratelimit-resource': 'graphql' }),
+  ).transport, ...instant });
+  await reverse.request('/repos/acme/tool/contents/a');
+  assert.equal(reverse.remaining('core'), 12);
+  await assert.rejects(reverse.request('/repos/acme/tool/contents/b'), /rate limit low: 12 of 1000/);
+  assert.equal((await reverse.request('/graphql', { method: 'POST', body: { query: '{ viewer { login } }' } })).status, 200, 'a GraphQL request is not stopped by the REST budget');
+  assert.equal(reverse.remaining('graphql'), 4000);
   // A secondary limit keeps a remaining budget and advises a wait: it is retried, not treated as the end.
   const waits = [];
   const secondary = createGitHubClient({ token: 'secret', apiBase: API, transport: script(json(403, {}, { 'retry-after': '3', 'x-ratelimit-remaining': '900' }), json(200, {})).transport, wait: async ms => waits.push(ms) });
