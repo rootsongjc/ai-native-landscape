@@ -108,7 +108,6 @@ NODE_OPTIONS="--import=$PWD/scripts/offline-guard.mjs" npm run build
 
 A script that needs the network has its own `npm run` command and takes a token. Its tests inject a fake transport and a fake API address, so `npm test` stays offline.
 
-
 ## Catalog coverage and candidate review
 
 Run `node scripts/ecosystem-coverage.mjs` for current catalog and curated relationship counts. By default it is an offline summary: totals, a per-category breakdown, and the projects without a curated relationship. It makes no network requests.
