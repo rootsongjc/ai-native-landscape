@@ -73,6 +73,13 @@ test('a batch that fails is named, and a rate limit ends the scan instead of los
   assert.match(scan.failures[0], /^README batch unavailable: GraphQL query failed: HTTP 502$/);
   const limited = github(() => json(200, { errors: [{ type: 'RATE_LIMITED', message: 'slow down' }] }));
   await assert.rejects(scanReadmes(catalogRepos(projects), { client: limited.client }), RateLimitStopped);
+  // Batches read before the limit are not lost with the ones that never ran.
+  const later = github((query, ok) => query.includes('name:"tool"') ? ok() : json(200, { errors: [{ type: 'RATE_LIMITED', message: 'slow down' }] }));
+  const stopped = await scanReadmes(catalogRepos(projects), { client: later.client, batchSize: 1, concurrency: 1 }).catch(error => error);
+  assert.ok(stopped instanceof RateLimitStopped);
+  assert.deepEqual(Object.keys(stopped.results), ['tool'], 'the first batch is kept');
+  assert.equal(stopped.results.tool.url, 'https://github.com/acme/tool');
+  assert.deepEqual(stopped.failures, []);
 });
 
 test('raw README references are collected with their line, apart from published relationships', () => {

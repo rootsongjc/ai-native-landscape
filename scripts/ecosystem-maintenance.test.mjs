@@ -57,7 +57,8 @@ function scripted(answers = {}, fallback = null) {
     const answer = answers[`${key}${url.search}`] ?? answers[key];
     if (answer !== undefined) {
       if (answer instanceof Error) throw answer;
-      return typeof answer === 'function' ? answer(url, init) : answer;
+      // A Response body can be read once, as on the wire: each attempt gets its own copy.
+      return typeof answer === 'function' ? answer(url, init) : answer.clone();
     }
     if (fallback) return fallback(url, init);
     // A file under /contents/ that is not listed resolves to its text above, or to a single line.
@@ -93,6 +94,8 @@ test('the quote is read from the summary and matched on the cited line, ignoring
   assert.equal(quoteOnLine('use Runner, then Library', 'use Runner … then Library'), true, 'an elided quote');
   assert.equal(quoteOnLine('use Runner, then Library', 'use Runner ... then Library'), true);
   assert.equal(quoteOnLine('use Runner', 'use Runner … then Library'), false);
+  assert.equal(quoteOnLine('Library uses Runner', 'Runner … Library'), false, 'the parts must stand in the order of the quote');
+  assert.equal(quoteOnLine('Runner 2, then Library 3', 'Runner … then Library'), true);
 });
 
 test('a status classifies as ok, gone, transient or blocked, and only 404 and 410 mean gone', () => {
@@ -283,7 +286,7 @@ test('a week with nothing to read makes no README request at all', async () => {
 test('one tracked issue is created, updated or reopened, and never duplicated', async () => {
   const state = { labels: [], issues: [], calls: [] };
   // The real client over a scripted transport, so that statuses and headers are handled as in a run.
-  const client = createGitHubClient({ apiBase: API, token: 'secret', ...instant, transport: async (url, init = {}) => {
+  const route = async (url, init = {}) => {
     const path = url.pathname.replace('/repos/acme/landscape', '');
     const method = init.method || 'GET';
     state.calls.push(`${method} ${path}${url.search}`);
@@ -299,7 +302,8 @@ test('one tracked issue is created, updated or reopened, and never duplicated', 
     assert.equal(url.searchParams.get('state'), 'all', 'a closed report is found too');
     assert.equal(url.searchParams.get('labels'), REPORT_LABEL);
     return json(200, state.issues.filter(issue => issue.labels.includes(url.searchParams.get('labels'))));
-  } });
+  };
+  const client = createGitHubClient({ apiBase: API, token: 'secret', ...instant, transport: route });
   const args = { repository: 'acme/landscape', body: 'report v1', actionable: true };
   assert.deepEqual(await upsertReportIssue(client, { ...args, body: 'nothing to do', actionable: false }), { action: 'none', number: null, url: null });
   assert.deepEqual(state.calls, ['GET /issues?state=all&labels=ecosystem-report&per_page=100&page=1'], 'nothing is created, not even the label, and nothing is written');
@@ -326,6 +330,17 @@ test('one tracked issue is created, updated or reopened, and never duplicated', 
   assert.equal((await upsertReportIssue(client, { ...args, body: 'v6' })).action, 'updated');
   assert.equal(state.issues.length, 1, 'still one tracked report');
   assert.equal(state.issues[0].body, 'v6', 'the title is matched ignoring case and surrounding space');
+  // The creation is not replayed: a second POST could open a second issue when the first succeeded
+  // but its answer was lost. The next run finds the issue in its lookup instead.
+  state.issues = [];
+  state.labels = [REPORT_LABEL];
+  let creations = 0;
+  const flaky = createGitHubClient({ apiBase: API, token: 'secret', ...instant, transport: async (url, init = {}) => {
+    if (init.method === 'POST' && url.pathname === '/repos/acme/landscape/issues') { creations++; return json(502, {}); }
+    return route(url, init);
+  } });
+  await assert.rejects(upsertReportIssue(flaky, { ...args, body: 'not twice' }), /Could not open the tracked issue: HTTP 502/);
+  assert.equal(creations, 1, 'one attempt only');
 });
 
 test('the issue body stays within what GitHub accepts', () => {
@@ -351,6 +366,9 @@ test('a GraphQL rate limit leaves the rest of the report intact and is flagged',
   assert.deepEqual(result.pinned.counts, { confirmed: 3 });
   assert.deepEqual(result.live.counts, { ok: 2 });
   assert.deepEqual(result.candidates.fresh, []);
+  assert.deepEqual(result.candidates.failures, [], 'a rate limit is not a failed batch');
+  assert.equal(result.candidates.stopped, result.stopped, 'the scan remembers why it stopped');
+  assert.equal(result.candidates.unavailable.length, 0, 'READMEs that were never requested are not missing');
   assert.match(result.markdown, /the README scan was not completed/);
   assert.match(result.markdown, /- The README scan stopped early: GitHub GraphQL rate limit reached after \d+ request\(s\)/);
   assert.equal(result.candidates.scanned, 0);
@@ -365,6 +383,7 @@ test('an ordinary failure of a README batch is reported as unavailable, not as a
   });
   assert.equal(result.stopped, null, 'a bad gateway is not a rate limit');
   assert.deepEqual(result.candidates.failures, ['README batch unavailable: GraphQL query failed: HTTP 502']);
+  assert.equal(result.candidates.stopped, null);
   assert.equal(result.candidates.unavailable[0].reason, 'missing or unavailable');
   assert.equal(result.candidates.unavailable[0].slug, 'fresh');
   assert.match(result.markdown, /\| fresh \| https:\/\/github\.com\/Acme\/Fresh \| missing or unavailable \|/);

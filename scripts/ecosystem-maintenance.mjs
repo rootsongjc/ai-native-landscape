@@ -61,8 +61,14 @@ export const quotedText = summary => [summary?.en, summary?.zh]
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 export const quoteOnLine = (line, quote) => {
   const haystack = normalize(line);
-  // An elided quote ("…" or "...") is present when every part of it is.
-  return quote.split(/…|\.\.\./).map(normalize).filter(Boolean).every(part => haystack.includes(part));
+  // An elided quote ("…" or "...") is present when every part of it is, in the order of the quote.
+  let after = 0;
+  for (const part of quote.split(/…|\.\.\./).map(normalize).filter(Boolean)) {
+    const at = haystack.indexOf(part, after);
+    if (at === -1) return false;
+    after = at + part.length;
+  }
+  return true;
 };
 
 // One row per evidence entry, with its parsed source and its quote.
@@ -203,12 +209,19 @@ export async function candidateQueue({ projects, summary, since, client, queue, 
   const shallow = (await gitLog(['rev-parse', '--is-shallow-repository'])).trim() === 'true';
   // Nothing to read means no request at all: an empty selection would read the whole catalog.
   const only = new Set([...summary.uncuratedSlugs, ...added]);
-  const scan = only.size ? await scanReadmes(catalogRepos(projects), { client, only }) : { results: {}, failures: [] };
+  let scan;
+  try {
+    scan = only.size ? await scanReadmes(catalogRepos(projects), { client, only }) : { results: {}, failures: [] };
+  } catch (error) {
+    if (!(error instanceof RateLimitStopped) || !error.results) throw error;
+    // READMEs read before the limit are reported; the others stay unscanned, not missing.
+    scan = { results: error.results, failures: error.failures, stopped: error.message };
+  }
   const report = scanSummary(scan.results, projects, catalogRepos(projects), summary.verifiedPairs);
   const fresh = report.candidates.filter(candidate => !queue.has(`${candidate.source}|${candidate.target}`));
   return {
     since, added, scanned: report.scanned.length, statuses: report.readmeStatuses, unavailable: report.unavailableSources,
-    failures: scan.failures, fresh, queued: report.candidates.length - fresh.length, shallow,
+    failures: scan.failures, fresh, queued: report.candidates.length - fresh.length, shallow, stopped: scan.stopped || null,
   };
 }
 
@@ -261,6 +274,7 @@ export function renderReport({ today, since, entries, stale, pinned, live, summa
     `Queue file: \`${CANDIDATE_QUEUE}\` in the repository.${candidates.shallow ? ' The repository history is shallow here, so the list of projects added since the previous report may be incomplete.' : ''}`, '');
   lines.push(...table(['Source', 'Target', 'README line', 'README'], candidates.fresh.map(item => [item.source, item.target, item.snippet, item.sourceUrl]), 200), '');
   lines.push(...table(['Project', 'Repository', 'README'], candidates.unavailable.map(item => [item.slug, item.repo, item.reason]), 100), '');
+  if (candidates.stopped) lines.push(`- The README scan stopped early: ${candidates.stopped}`);
   if (candidates.failures.length) lines.push('Batches that could not be read (transient, read again next run):', ...candidates.failures.map(failure => `- ${failure}`), '');
 
   lines.push('## Requests', '', `${requests.github} GitHub API requests and ${requests.pages} page requests in ${seconds} s.`);
@@ -308,7 +322,8 @@ export async function upsertReportIssue(client, { repository, body, title = REPO
     const created = await client.request(`${base}/labels`, { method: 'POST', keepReserve: false, body: { name: label, color: 'c5def5', description: 'Weekly ecosystem maintenance report' } });
     if (![201, 422].includes(created.status)) throw new Error(`Could not create the ${label} label: HTTP ${created.status}`);
   }
-  const response = await client.request(`${base}/issues`, { method: 'POST', keepReserve: false, body: { title, body, labels: [label] } });
+  // Not retried: a second POST could open a second issue when the first one succeeded but its answer was lost.
+  const response = await client.request(`${base}/issues`, { method: 'POST', keepReserve: false, retry: false, body: { title, body, labels: [label] } });
   if (!response.ok) throw new Error(`Could not open the tracked issue: HTTP ${response.status}`);
   const issue = response.json();
   return { action: 'created', number: issue.number, url: issue.html_url };
