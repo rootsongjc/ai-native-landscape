@@ -2095,6 +2095,10 @@
     "sympozium": [
       "agent-orchestration"
     ],
+    "t3code": [
+      "agent-orchestration",
+      "coding-tools"
+    ],
     "tabby": [
       "coding-tools"
     ],
@@ -38352,6 +38356,106 @@
             "zh": "官方文档 docs/getting-started.md原文：“Choose your LLM provider (OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Ollama, LM Studio, llama-server, Unsloth, or custom endpoint)”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "t3code-claude-code",
+      "source": "t3code",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Claude Code as a coding-agent provider in T3 Code",
+        "zh": "在 T3 Code 中将 Claude Code 用作编程智能体提供方"
+      },
+      "conditions": {
+        "en": "Install and sign in to Claude Code on the T3 Code host as described in the provider guide.",
+        "zh": "按提供方指南在 T3 Code 主机上安装并登录 Claude Code 后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L86",
+          "summary": {
+            "en": "The provider table says the Welcome page installs Claude Code and signs in, or users can run `claude auth login`.",
+            "zh": "提供方表格说明可在欢迎页安装并登录 Claude Code，或运行 `claude auth login`。"
+          },
+          "verifiedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "t3code-codex",
+      "source": "t3code",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Codex as a coding-agent provider in T3 Code",
+        "zh": "在 T3 Code 中将 Codex 用作编程智能体提供方"
+      },
+      "conditions": {
+        "en": "Install and sign in to Codex on the T3 Code host as described in the provider guide.",
+        "zh": "按提供方指南在 T3 Code 主机上安装并登录 Codex 后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L85",
+          "summary": {
+            "en": "The provider table says the Welcome page installs Codex CLI and signs in, or users can run `codex login`.",
+            "zh": "提供方表格说明可在欢迎页安装并登录 Codex CLI，或运行 `codex login`。"
+          },
+          "verifiedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "t3code-opencode",
+      "source": "t3code",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use OpenCode as a coding-agent provider in T3 Code",
+        "zh": "在 T3 Code 中将 OpenCode 用作编程智能体提供方"
+      },
+      "conditions": {
+        "en": "Install OpenCode and authenticate it on the T3 Code host as described in the provider guide.",
+        "zh": "按提供方指南在 T3 Code 主机上安装并登录 OpenCode 后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L89",
+          "summary": {
+            "en": "The provider table instructs users to install OpenCode and run `opencode auth login`.",
+            "zh": "提供方表格指导用户安装 OpenCode 并运行 `opencode auth login`。"
+          },
+          "verifiedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "t3code-pi",
+      "source": "t3code",
+      "target": "pi",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Pi as a coding-agent provider in T3 Code",
+        "zh": "在 T3 Code 中将 Pi 用作编程智能体提供方"
+      },
+      "conditions": {
+        "en": "Install Pi and authenticate it on the T3 Code host as described in the provider guide.",
+        "zh": "按提供方指南在 T3 Code 主机上安装并登录 Pi 后适用。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L91",
+          "summary": {
+            "en": "The provider table instructs users to install Pi and use `/login` to authenticate.",
+            "zh": "提供方表格指导用户安装 Pi 并使用 `/login` 完成身份验证。"
+          },
+          "verifiedOn": "2026-12-07"
         }
       ]
     },
