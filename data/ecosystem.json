@@ -1684,9 +1684,6 @@
     "openevolve": [
       "sdk-framework"
     ],
-    "openfang": [
-      "agent-framework"
-    ],
     "openhands": [
       "coding-tools"
     ],
@@ -30129,81 +30126,6 @@
           "summary": {
             "en": "The project README states: “or the Claude Code, GitHub Copilot and Codex CLIs”",
             "zh": "项目 README原文：“or the Claude Code, GitHub Copilot and Codex CLIs”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "openfang-autogpt",
-      "source": "openfang",
-      "target": "autogpt",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from AutoGPT with the migration engine",
-        "zh": "使用迁移引擎从 AutoGPT 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "openfang-langchain",
-      "source": "openfang",
-      "target": "langchain",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from LangChain with the migration engine",
-        "zh": "使用迁移引擎从 LangChain 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "openfang-openclaw",
-      "source": "openfang",
-      "target": "openclaw",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from OpenClaw with the migration engine",
-        "zh": "使用迁移引擎从 OpenClaw 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
           },
           "verifiedOn": "2026-12-04"
         }
