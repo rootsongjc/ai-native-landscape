@@ -104,6 +104,8 @@ Bilingual content managed as paired files (`<slug>.zh.md` + `<slug>.en.md`). Lan
 
 ## Key Conventions
 
+- Edit repository skill bodies in `.agents/skills/<name>/SKILL.md`. The corresponding `.claude/skills/<name>` directory symlinks let Claude Code load the same instructions.
+
 - ES modules throughout (`"type": "module"`)
 - `npm test` and `npm run build` make no network requests. CI preloads `scripts/offline-guard.mjs` for both, which refuses any request that leaves the machine and fails the step; Astro telemetry is switched off in `astro.config.mjs` for that reason. A script that needs the network has its own `npm run` command and takes a token; its tests use a fake transport
 - Tag-based auto-classification: `TAG_PRIORITY_RULES` in `lib.mjs` maps tags to subcategories; rules run in order, first match wins

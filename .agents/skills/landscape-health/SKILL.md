@@ -21,4 +21,4 @@ gh api repos/OWNER/REPO --jq '{full_name, archived, disabled, pushed_at}'
 
 If a repository returns 404, verify public access and check for a move before proposing removal. Report permission errors, rate limits, and unresolved checks separately. Record evidence for inactivity, including any explicit upstream end-of-life announcement or release activity relevant to the project.
 
-Summarize repository moves, verified removal candidates, and unresolved cases. For an authorized removal, follow [landscape-remove](../landscape-remove/SKILL.md). The weekly workflow opens a reviewable PR for its catalog changes.
+Summarize repository moves, verified removal candidates, and unresolved cases. For each candidate, include the slug, repository URL, observed state, and supporting evidence. For an authorized removal, follow [landscape-remove](../landscape-remove/SKILL.md). The weekly workflow opens a reviewable PR for its catalog changes.

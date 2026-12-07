@@ -15,4 +15,4 @@ To search the current checkout, run `npm run export` and read `exports/projects.
 
 Apply requested filters such as category or license. Rank exact names and direct matches to the requested capability first. Use tags, category names, and localized descriptions to find related terms. The export includes project Markdown in `content.en` and `content.zh` for checking a specific capability.
 
-Return the strongest matching projects with a brief explanation of the fit and a catalog link. Use `https://landscape.jimmysong.io/projects/<slug>/` for English and `https://landscape.jimmysong.io/zh/projects/<slug>/` for Chinese. If the catalog yields no direct match, indicate which constraints excluded the closest entries.
+Return the strongest matching projects with a brief explanation of the fit and a catalog link. Include the repository, license, or taxonomy when useful for comparing results. Use `https://landscape.jimmysong.io/projects/<slug>/` for English and `https://landscape.jimmysong.io/zh/projects/<slug>/` for Chinese. If the catalog yields no direct match, indicate which constraints excluded the closest entries.
