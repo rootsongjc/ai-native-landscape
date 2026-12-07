@@ -11,4 +11,6 @@ description: Remove an approved dead or out-of-scope AI Native Landscape project
 4. Run `npm run sync:avatars` to prune catalog owners no longer used. Run `npm run build` and `node --test scripts/lifecycle.test.mjs` to verify the catalog and Tomb record.
 5. Publish the removal through a maintainer-reviewed PR when authorized. Include the reason and its evidence in the PR. If the PR provides the removal source, create the PR first and add the source link to the record before merge.
 
+For batch removals, gather evidence for each project and run validation after the full set of changes. To restore a project, locate both files in Git history and reassess eligibility using [landscape-add](../landscape-add/SKILL.md). Review the Tomb record and any ecosystem relationships as part of the restoration.
+
 The only catalog status is `tracked`. Tomb outcomes belong in the lifecycle data.
