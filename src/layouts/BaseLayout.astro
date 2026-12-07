@@ -8,7 +8,8 @@ const {
   description = SITE.description,
   canonical = Astro.url.pathname,
   lang = 'en',
-  alternate = alternatePath(Astro.url.pathname, lang),
+  alternate = alternatePath(canonical, lang),
+  autoRedirectLanguage = true,
 } = Astro.props;
 
 const copy = ui(lang);
@@ -89,6 +90,40 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <title>{pageTitle}</title>
+    <script is:inline define:vars={{
+      pageLanguage: lang,
+      languageRedirectPath: autoRedirectLanguage ? alternate : null,
+    }}>
+      (() => {
+        // The legacy key stored inferred languages. This key tracks menu choices only.
+        const key = 'ai-landscape-language-preference';
+        document.addEventListener('click', (event) => {
+          const option = event.target.closest('[data-language-option]');
+          if (!option) return;
+          try {
+            localStorage.setItem(key, option.dataset.languageOption);
+          } catch {}
+        });
+
+        if (!languageRedirectPath) return;
+
+        let preference;
+        try {
+          preference = localStorage.getItem(key);
+        } catch {}
+
+        if (preference !== 'en' && preference !== 'zh') {
+          const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+          preference = languages
+            .map((language) => language.toLowerCase().split('-')[0])
+            .find((language) => language === 'en' || language === 'zh');
+        }
+
+        if ((preference || 'en') !== pageLanguage) {
+          location.replace(languageRedirectPath + location.search + location.hash);
+        }
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SG22N163D3"></script>
     <script is:inline>
@@ -98,25 +133,6 @@ const structuredData = {
       gtag('config', 'G-SG22N163D3');
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script is:inline>
-      (() => {
-        try {
-          const langKey = 'ai-landscape-lang';
-          if (!localStorage.getItem(langKey)) {
-            const p = location.pathname.replace(/\/+$/, '');
-            if (p === '') {
-              const nav = (navigator.language || '').toLowerCase();
-              if (nav.startsWith('zh')) {
-                localStorage.setItem(langKey, 'zh');
-                location.replace('/zh/');
-                return;
-              }
-              localStorage.setItem(langKey, 'en');
-            }
-          }
-        } catch {}
-      })();
-    </script>
     <script is:inline>
       (() => {
         try {
@@ -403,6 +419,7 @@ const structuredData = {
                 <a
                   class:list={["language-menu__option", option.code === lang && 'is-current']}
                   href={option.href}
+                  data-language-option={option.code}
                   role="menuitem"
                   aria-current={option.code === lang ? 'page' : undefined}
                 >
