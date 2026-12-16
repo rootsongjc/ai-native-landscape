@@ -39,7 +39,7 @@ const copy = ui(lang);
   const hintEl = document.getElementById('search-modal-hint');
   if (!modal || !input) return;
 
-  const CACHE_KEY = 'landscape-search-index';
+  const CACHE_KEY = `landscape-search-index:${lang === 'zh' ? 'zh' : 'en'}`;
   let index = searchIndex && searchIndex.length > 0 ? searchIndex : null;
   let loaded = !!index;
   let loading = false;
@@ -55,6 +55,7 @@ const copy = ui(lang);
         index = JSON.parse(cached);
         loaded = true;
         loading = false;
+        if (!modal.hidden) search(input.value.trim());
         return;
       }
     } catch (_) {}
@@ -75,6 +76,7 @@ const copy = ui(lang);
       }));
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(index)); } catch (_) {}
       loaded = true;
+      if (!modal.hidden) search(input.value.trim());
     } catch (e) {
       console.warn('Failed to load search index:', e);
     }

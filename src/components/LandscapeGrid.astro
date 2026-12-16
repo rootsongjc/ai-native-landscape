@@ -196,7 +196,7 @@ const canonical = localizedPath('/', lang);
         row.querySelectorAll('.heatmap__cell').forEach(cell => {
           cells[cell.dataset.tier] = cell;
         });
-        const chips = staging.querySelectorAll('.heatmap__chip');
+        const chips = row.querySelectorAll('.heatmap__chip');
         chips.forEach(chip => {
           const repo = chip.dataset.scoreRepo;
           if (!repo) return;
@@ -344,15 +344,23 @@ const canonical = localizedPath('/', lang);
       });
     }
 
-    window.addEventListener('ai-landscape:scores-ready', () => {
+    function onScoresReady() {
       hydrateTooltipStatuses();
       distributeHeatmapChips();
-    });
+    }
+    window.addEventListener('ai-landscape:scores-ready', onScoresReady);
+    // The grid script is a deferred module, so scores may already be cached
+    // (and the event already dispatched) before this runs. Probe every card,
+    // not just the first: its batch may have failed while others succeeded.
+    function scoresAlreadyCached() {
+      if (!window.aiLandscapeScores) return false;
+      return Array.from(document.querySelectorAll('.landscape-card[data-score-repo]'))
+        .some(card => window.aiLandscapeScores.getCachedScore(card.dataset.scoreRepo));
+    }
+    if (scoresAlreadyCached()) onScoresReady();
     const scoreCheck = setInterval(() => {
-      const probeRepo = document.querySelector('.landscape-card[data-score-repo]')?.dataset.scoreRepo;
-      if (probeRepo && window.aiLandscapeScores?.getCachedScore(probeRepo)) {
-        hydrateTooltipStatuses();
-        distributeHeatmapChips();
+      if (scoresAlreadyCached()) {
+        onScoresReady();
         clearInterval(scoreCheck);
       }
     }, 500);
