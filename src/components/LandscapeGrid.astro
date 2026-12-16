@@ -352,18 +352,24 @@ const canonical = localizedPath('/', lang);
     // The grid script is a deferred module, so scores may already be cached
     // (and the event already dispatched) before this runs. Probe every card,
     // not just the first: its batch may have failed while others succeeded.
-    function scoresAlreadyCached() {
-      if (!window.aiLandscapeScores) return false;
+    function cachedScoreCount() {
+      if (!window.aiLandscapeScores) return 0;
       return Array.from(document.querySelectorAll('.landscape-card[data-score-repo]'))
-        .some(card => window.aiLandscapeScores.getCachedScore(card.dataset.scoreRepo));
+        .filter(card => window.aiLandscapeScores.getCachedScore(card.dataset.scoreRepo)).length;
     }
-    if (scoresAlreadyCached()) onScoresReady();
-    const scoreCheck = setInterval(() => {
-      if (scoresAlreadyCached()) {
+    // Keep polling for the full window instead of stopping at the first
+    // cached batch: a slower batch may write scores after a faster one
+    // (or after another batch failed), and its chips still need placing.
+    let distributedCount = 0;
+    function distributeNewScores() {
+      const count = cachedScoreCount();
+      if (count > distributedCount) {
+        distributedCount = count;
         onScoresReady();
-        clearInterval(scoreCheck);
       }
-    }, 500);
+    }
+    distributeNewScores();
+    const scoreCheck = setInterval(distributeNewScores, 500);
     setTimeout(() => clearInterval(scoreCheck), 10000);
 
   </script>
