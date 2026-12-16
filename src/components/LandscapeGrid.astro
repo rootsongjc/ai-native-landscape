@@ -9,7 +9,6 @@ import {
   categoryName,
   getLandscape,
   localizedPath,
-  projectDescription,
   SITE,
   subCategoryName,
   ui,
@@ -36,16 +35,10 @@ const categoryHighlights = categories.map((category) => {
   return { category, projects, subcategories };
 });
 
-const searchIndex = landscape.projects.map((project) => ({
-  slug: project.slug,
-  name: project.name,
-  repoSlug: project.repoSlug,
-  statusKey: project.status,
-  categoryKey: project.category,
-  subCategoryKey: project.subCategory,
-  tags: project.tags || [],
-  description: projectDescription(project, lang),
-}));
+// The search index is intentionally not inlined here: it was embedded twice
+// (~590 KB of the homepage) while SearchModal already lazy-loads
+// /exports/projects.json on first open, and the grid filter below never
+// searches descriptions (applyFilters always passes an empty query).
 const canonical = localizedPath('/', lang);
 ---
 
@@ -133,9 +126,9 @@ const canonical = localizedPath('/', lang);
     </div>
   </main>
 
-  <SearchModal searchIndex={searchIndex} lang={lang} />
+  <SearchModal lang={lang} />
 
-  <script define:vars={{ searchIndex }}>
+  <script>
     const grid = document.querySelector('[data-landscape-grid]');
     const heatmap = document.querySelector('[data-heatmap]');
     const categorySelect = document.querySelector('[data-landscape-category]');
@@ -253,12 +246,10 @@ const canonical = localizedPath('/', lang);
           cards.forEach(card => {
             const name = (card.dataset.cardName || '').toLowerCase();
             const slug = (card.dataset.cardSlug || '').toLowerCase();
-            const entry = searchIndex.find(e => e.slug === slug);
-            const desc = (entry?.description || '').toLowerCase();
             const repo = card.dataset.scoreRepo;
             const cardStatus = window.aiLandscapeScores?.getProjectStatus?.(repo) || '';
 
-            const matchSearch = !query || name.includes(query) || desc.includes(query) || slug.includes(query);
+            const matchSearch = !query || name.includes(query) || slug.includes(query);
             const matchCategory = category === 'all' || categoryKey === category;
             const matchStatus = status === 'all' || cardStatus === status;
 
@@ -358,7 +349,8 @@ const canonical = localizedPath('/', lang);
       distributeHeatmapChips();
     });
     const scoreCheck = setInterval(() => {
-      if (window.aiLandscapeScores?.getCachedScore(searchIndex[0]?.repoSlug)) {
+      const probeRepo = document.querySelector('.landscape-card[data-score-repo]')?.dataset.scoreRepo;
+      if (probeRepo && window.aiLandscapeScores?.getCachedScore(probeRepo)) {
         hydrateTooltipStatuses();
         distributeHeatmapChips();
         clearInterval(scoreCheck);
