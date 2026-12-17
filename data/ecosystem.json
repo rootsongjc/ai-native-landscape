@@ -1684,9 +1684,6 @@
     "openevolve": [
       "sdk-framework"
     ],
-    "openfang": [
-      "agent-framework"
-    ],
     "openhands": [
       "coding-tools"
     ],
@@ -2099,9 +2096,6 @@
       "agent-orchestration",
       "coding-tools"
     ],
-    "tabby": [
-      "coding-tools"
-    ],
     "tale": [
       "agent-orchestration"
     ],
@@ -2176,9 +2170,6 @@
     ],
     "transformer-engine": [
       "gpu-kernel"
-    ],
-    "transformerlab-app": [
-      "fine-tuning"
     ],
     "transformers": [
       "training",
@@ -30135,81 +30126,6 @@
       ]
     },
     {
-      "id": "openfang-autogpt",
-      "source": "openfang",
-      "target": "autogpt",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from AutoGPT with the migration engine",
-        "zh": "使用迁移引擎从 AutoGPT 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "openfang-langchain",
-      "source": "openfang",
-      "target": "langchain",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from LangChain with the migration engine",
-        "zh": "使用迁移引擎从 LangChain 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "openfang-openclaw",
-      "source": "openfang",
-      "target": "openclaw",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Migrate from OpenClaw with the migration engine",
-        "zh": "使用迁移引擎从 OpenClaw 迁移"
-      },
-      "conditions": {
-        "en": "Through the openfang-migrate command.",
-        "zh": "通过 openfang-migrate 命令。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/RightNow-AI/openfang/blob/acf2587e46be174c10200489c9a2d23a39a98aeb/README.md#L248",
-          "summary": {
-            "en": "The project README states: “migration engine”",
-            "zh": "项目 README原文：“migration engine”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
       "id": "openhands-agent-sandbox",
       "source": "openhands",
       "target": "agent-sandbox",
@@ -38460,31 +38376,6 @@
       ]
     },
     {
-      "id": "tabby-llamafile",
-      "source": "tabby",
-      "target": "llamafile",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Deploy Tabby with Llamafile",
-        "zh": "配合 Llamafile 部署 Tabby"
-      },
-      "conditions": {
-        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
-        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/tabbyml/tabby/blob/21b29048d7bcf6b94f9f482f2d0fd05efadfd19f/README.md#L47",
-          "summary": {
-            "en": "The project README states: “Llamafile deployment integration”",
-            "zh": "项目 README原文：“Llamafile deployment integration”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
       "id": "tale-claude-code",
       "source": "tale",
       "target": "claude-code",
@@ -40079,156 +39970,6 @@
           "summary": {
             "en": "The official document README.rst states: “PyTorch and JAX APIs with autocast-style contexts and configurable low-precision recipes”",
             "zh": "官方文档 README.rst原文：“PyTorch and JAX APIs with autocast-style contexts and configurable low-precision recipes”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-mlx",
-      "source": "transformerlab-app",
-      "target": "mlx",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Run MLX as an inference backend",
-        "zh": "使用 MLX 作为推理后端"
-      },
-      "conditions": {
-        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
-        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L84",
-          "summary": {
-            "en": "The project README states: “Support for MLX, vLLM, Ollama, and HuggingFace Transformers”",
-            "zh": "项目 README原文：“Support for MLX, vLLM, Ollama, and HuggingFace Transformers”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-ollama",
-      "source": "transformerlab-app",
-      "target": "ollama",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Use models served by Ollama",
-        "zh": "使用 Ollama 提供的模型"
-      },
-      "conditions": {
-        "en": "Applies only when the documented Ollama connection is selected and configured; other setups are unaffected.",
-        "zh": "仅在按文档选择并配置了 Ollama 连接时适用，其他部署不受影响。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L84",
-          "summary": {
-            "en": "The project README states: “Support for MLX, vLLM, Ollama, and HuggingFace Transformers”",
-            "zh": "项目 README原文：“Support for MLX, vLLM, Ollama, and HuggingFace Transformers”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-skypilot",
-      "source": "transformerlab-app",
-      "target": "skypilot",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Submit training jobs to Skypilot",
-        "zh": "向 Skypilot 提交训练任务"
-      },
-      "conditions": {
-        "en": "Requires cloud credentials for the provider.",
-        "zh": "需要云提供方的凭据。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L67",
-          "summary": {
-            "en": "The project README states: “Submit jobs to **Slurm** clusters or **SkyPilot** clouds”",
-            "zh": "项目 README原文：“Submit jobs to **Slurm** clusters or **SkyPilot** clouds”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-slurm",
-      "source": "transformerlab-app",
-      "target": "slurm",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Submit training jobs to Slurm",
-        "zh": "向 Slurm 提交训练任务"
-      },
-      "conditions": {
-        "en": "Requires connection settings for the cluster.",
-        "zh": "需要配置集群连接信息。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L67",
-          "summary": {
-            "en": "The project README states: “Submit jobs to **Slurm** clusters or **SkyPilot** clouds”",
-            "zh": "项目 README原文：“Submit jobs to **Slurm** clusters or **SkyPilot** clouds”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-transformers",
-      "source": "transformerlab-app",
-      "target": "transformers",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Run Hugging Face Transformers as an inference backend",
-        "zh": "使用 Hugging Face Transformers 作为推理后端"
-      },
-      "conditions": {
-        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
-        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L84",
-          "summary": {
-            "en": "The project README states: “Support for MLX, vLLM, Ollama, and HuggingFace Transformers”",
-            "zh": "项目 README原文：“Support for MLX, vLLM, Ollama, and HuggingFace Transformers”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "transformerlab-app-vllm",
-      "source": "transformerlab-app",
-      "target": "vllm",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Run vLLM as an inference backend",
-        "zh": "使用 vLLM 作为推理后端"
-      },
-      "conditions": {
-        "en": "The backend is chosen per deployment; model and hardware support depend on the selected backend.",
-        "zh": "后端按部署选择，模型和硬件支持取决于所选后端。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/transformerlab/transformerlab-app/blob/db4ce30840db7ccbf52d637b15769d454d22cf15/README.md#L84",
-          "summary": {
-            "en": "The project README states: “Support for MLX, vLLM, Ollama, and HuggingFace Transformers”",
-            "zh": "项目 README原文：“Support for MLX, vLLM, Ollama, and HuggingFace Transformers”"
           },
           "verifiedOn": "2026-12-04"
         }
