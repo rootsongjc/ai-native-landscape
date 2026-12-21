@@ -17,8 +17,9 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
   assert.equal(new Set(entries.map(entry => entry.slug)).size, entries.length);
   for (const entry of entries) {
     assert.match(entry.slug, /^[a-z0-9-]+$/);
-    assert.ok(entry.name && entry.repo && entry.category && entry.listedSource && entry.removalSource);
-    assert.ok(date(entry.listedDate));
+    assert.ok(entry.name && entry.repo && entry.category && entry.removalSource);
+    // A listing that the Git history cannot date is left empty, never guessed.
+    assert.ok(entry.listedDate ? date(entry.listedDate) && entry.listedSource : noRemovalDate(entry.listedSource), `${entry.slug} needs a listing date with its source, or neither`);
     assert.ok(date(entry.checkedDate));
     assert.ok(['archived', 'available', '404', 'disabled', 'not checked'].includes(entry.checked.state));
     assert.ok(['archived', 'gone', 'removed', 'proposed'].includes(entry.outcome));
@@ -39,7 +40,7 @@ test('lifecycle records are sourced, unique, bilingual, dated and separated from
         assert.ok(fs.existsSync(file));
       } else {
         assert.ok(date(entry.removedDate));
-        assert.ok(entry.removedDate >= entry.listedDate);
+        assert.ok(!entry.listedDate || entry.removedDate >= entry.listedDate);
         // Phoenix was a correction to a different project, not a file deletion.
         if (entry.slug === 'phoenix-elixir') {
           assert.ok(!fs.readFileSync(file, 'utf8').includes(entry.repo), `${file} still lists removed repository`);

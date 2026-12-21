@@ -113,11 +113,12 @@ A repository the worker reports as not found (deleted, made private, or renamed)
 recorded under `unavailable` in the report and does not fail the run. The workflow
 then triggers `health-check`, which verifies every tracked repository against the
 GitHub API and opens a PR that removes projects whose repository was deleted or
-archived (both language files are deleted, nothing is kept under another status) and
-rewrites `repo` for renamed or transferred repositories. A maintainer reviews and
-merges that PR; the workflow never removes a project on its own. A rename
-whose new location is already listed under another slug is reported as a warning for
-manual cleanup. `health-check` also runs every Monday.
+archived (both language files are deleted, nothing is kept under another status, and
+the departure is recorded on the Tomb page) and rewrites `repo` for renamed or
+transferred repositories. A maintainer reviews and merges that PR; the workflow
+never removes a project on its own. A rename whose new location is already listed
+under another slug is reported as a warning for manual cleanup. `health-check` also
+runs every Monday.
 
 ## Deployment (Cloudflare Pages)
 
