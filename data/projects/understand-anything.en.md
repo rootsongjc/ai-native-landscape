@@ -2,7 +2,7 @@
 name: Understand Anything
 slug: understand-anything
 homepage: https://understand-anything.com
-repo: https://github.com/Egonex-AI/Understand-Anything
+repo: https://github.com/KnowifyLab/Understand-Anything
 license: MIT
 category: rag-knowledge
 subCategory: knowledge-graphs
