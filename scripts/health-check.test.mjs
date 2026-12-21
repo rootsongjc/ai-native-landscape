@@ -153,10 +153,16 @@ test('health-check gives each removed project a Tomb record from the API, the av
 });
 
 test('health-check --link-tomb-records cites the pull request and its creation date', (t) => {
+  // The pull request was created on 2026-02-03. Both records were proposed on 2026-04-05.
+  const proposed = (slug, listedDate) => ({ slug, outcome: 'archived', listedDate, removedDate: '2026-04-05', removalSource: null });
   for (const runUrl of [RUN, '']) {
     const f = fixture(t, {
       projects: { archived: { repo: 'https://github.com/org-a/archived' }, gone: { repo: 'https://github.com/org-a/gone' }, kept: { repo: 'https://github.com/org-a/kept' } },
-      records: [{ slug: 'old', outcome: 'archived', removedDate: '2025-06-01', removalSource: 'https://github.com/test/landscape/pull/1' }],
+      records: [
+        { slug: 'old', outcome: 'archived', removedDate: '2025-06-01', removalSource: 'https://github.com/test/landscape/pull/1' },
+        { ...proposed('earlier', '2026-01-01'), removalSource: runUrl || null },
+        { ...proposed('later', '2026-03-01'), removalSource: runUrl || null },
+      ],
       responses: Object.fromEntries([
         repo('org-a/archived', { archived: true }), repo('org-a/gone', 404), repo('org-a/kept'),
         ['https://api.github.com/repos/test/landscape/pulls/7', { html_url: PULL, created_at: '2026-02-03T23:30:00Z' }],
@@ -168,11 +174,14 @@ test('health-check --link-tomb-records cites the pull request and its creation d
     const result = f.run(['--link-tomb-records', PULL], { HEALTH_CHECK_RUN_URL: runUrl });
     assert.equal(result.status, 0, result.stderr);
     const tomb = f.json('data/lifecycle/records.json');
+    // A project listed after the pull request was opened keeps the day its removal was proposed.
     assert.deepEqual(tomb.map(record => [record.slug, record.removedDate, record.removalSource]), [
       ['old', '2025-06-01', 'https://github.com/test/landscape/pull/1'],
+      ['earlier', '2026-02-03', PULL],
+      ['later', '2026-04-05', PULL],
       ['archived', '2026-02-03', PULL],
       ['gone', '2026-02-03', PULL],
     ]);
-    assert.deepEqual(Object.keys(tomb[1]), ['slug', 'catalogSlug', 'name', 'repo', 'category', 'listedDate', 'listedSource', 'outcome', 'removedDate', 'removalSource', 'checked', 'checkedDate']);
+    assert.deepEqual(Object.keys(tomb.find(record => record.slug === 'archived')), ['slug', 'catalogSlug', 'name', 'repo', 'category', 'listedDate', 'listedSource', 'outcome', 'removedDate', 'removalSource', 'checked', 'checkedDate']);
   }
 });

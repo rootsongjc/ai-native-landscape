@@ -19,7 +19,8 @@
  * A Tomb record cites the change that removes the project, which is the pull
  * request. That does not exist when the record is written, so the record starts
  * with HEALTH_CHECK_RUN_URL as its removal source and today as its removal date.
- * --link-tomb-records replaces both with the pull request and its creation date.
+ * --link-tomb-records replaces both with the pull request and its creation date. A
+ * project listed after the pull request was opened keeps the day of the run.
  *
  * With --dry-run, prints what would change without writing files.
  * GITHUB_TOKEN enables authenticated requests (higher rate limit).
@@ -144,16 +145,20 @@ async function addTombRecords(removed) {
 }
 
 // Gives the records written by this run the pull request as their removal source and
-// its creation date as their removal date.
+// its creation date as their removal date. A project listed after the pull request was
+// opened keeps the day of the run, which proposed its removal: the pull request cannot
+// have removed a project before it was listed.
 async function linkTombRecords(url) {
   const pull = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)(?:[/?#].*)?$/);
   if (!pull) throw new Error(`Not a pull request URL: ${url}`);
   const { created_at: createdAt, html_url: pullUrl } = await getJson(`https://api.github.com/repos/${pull[1]}/${pull[2]}/pulls/${pull[3]}`);
+  const created = createdAt.slice(0, 10);
   const records = readJson(tombFile, []);
   let linked = 0;
   for (const [index, record] of records.entries()) {
     if (record.removalSource && record.removalSource !== runUrl) continue;
-    records[index] = { ...record, removedDate: createdAt.slice(0, 10), removalSource: pullUrl };
+    const removedDate = record.listedDate && created < record.listedDate ? record.removedDate || today() : created;
+    records[index] = { ...record, removedDate, removalSource: pullUrl };
     linked += 1;
   }
   if (linked > 0) fs.writeFileSync(tombFile, `${JSON.stringify(records, null, 2)}\n`);
