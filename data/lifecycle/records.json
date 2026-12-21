@@ -591,5 +591,81 @@
       "zh": "原条目误指 Elixir Web 框架，后更正为不同的项目 Arize AI Phoenix。"
     },
     "noteSource": "https://github.com/rootsongjc/ai-native-landscape/pull/55"
+  },
+  {
+    "slug": "local-deep-researcher",
+    "ownerAvatarId": 126733545,
+    "catalogSlug": "local-deep-researcher",
+    "name": "Local Deep Researcher",
+    "repo": "https://github.com/langchain-ai/local-deep-researcher",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-12-07",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/78",
+    "checked": {
+      "state": "archived",
+      "fullName": "langchain-ai/local-deep-researcher",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-21"
+  },
+  {
+    "slug": "openfang",
+    "ownerAvatarId": 226207176,
+    "catalogSlug": "openfang",
+    "name": "OpenFang",
+    "repo": "https://github.com/RightNow-AI/openfang",
+    "category": "agents",
+    "listedDate": "2026-06-06",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/8fcb0c39a3ebe90007260456139681cd6cfc1cb8",
+    "outcome": "archived",
+    "removedDate": "2026-12-07",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/78",
+    "checked": {
+      "state": "archived",
+      "fullName": "RightNow-AI/openfang",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-21"
+  },
+  {
+    "slug": "tabby",
+    "ownerAvatarId": 125617854,
+    "catalogSlug": "tabby",
+    "name": "Tabby",
+    "repo": "https://github.com/tabbyml/tabby",
+    "category": "coding-devtools",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-12-07",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/78",
+    "checked": {
+      "state": "archived",
+      "fullName": "TabbyML/tabby",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-21"
+  },
+  {
+    "slug": "transformerlab-app",
+    "ownerAvatarId": 148471416,
+    "catalogSlug": "transformerlab-app",
+    "name": "Transformer Lab",
+    "repo": "https://github.com/transformerlab/transformerlab-app",
+    "category": "training-optimization",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-12-07",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/78",
+    "checked": {
+      "state": "archived",
+      "fullName": "transformerlab/transformerlab-app",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-21"
   }
 ]
