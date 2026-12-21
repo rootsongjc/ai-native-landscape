@@ -62,7 +62,7 @@ jobs:
             echo "- A project whose repo returns 404 (deleted, private or suspended) or is archived on GitHub is **removed**: both language files are deleted and a record is added to \`data/lifecycle/records.json\`, the Tomb page."
             echo "- A repo that was renamed or transferred gets its \`repo\` rewritten."
             echo
-            echo "Check each removal before merging: a 404 can be temporary. To keep a project, restore both of its files and delete its Tomb record."
+            echo "Check each removal before merging: a 404 can be temporary. To keep a project, put back everything this pull request removed for it (both language files, its ecosystem entry and relationships, and its avatar entry), then delete its Tomb record."
             echo
             echo "## Changes"
             echo

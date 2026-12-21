@@ -11,8 +11,9 @@ const date = /^\d{4}-\d{2}-\d{2}$/;
 
 // A throwaway copy of the repository: the script, a few projects, a fake GitHub API and,
 // on request, data/avatars.json and existing Tomb records. With `history` the files sit
-// in two commits, so that a Tomb record can cite the first one as the listing.
-function fixture(t, { projects, responses, avatars, records, history = false }) {
+// in two commits, so that a Tomb record can cite the first one as the listing. `clock`
+// freezes the time of the run.
+function fixture(t, { projects, responses, avatars, records, history = false, clock = '' }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'landscape-health-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const dir of ['scripts', 'data/projects', 'data/lifecycle']) fs.mkdirSync(path.join(root, dir), { recursive: true });
@@ -23,7 +24,8 @@ function fixture(t, { projects, responses, avatars, records, history = false }) 
   }
   if (avatars) write('data/avatars.json', JSON.stringify(avatars));
   if (records) write('data/lifecycle/records.json', JSON.stringify(records));
-  write('mock.mjs', `const responses = ${JSON.stringify(responses)};\nglobalThis.fetch = async url => { const body = responses[url]; return body === 404 ? { status: 404, ok: false } : body ? { status: 200, ok: true, json: async () => body } : { status: 500, ok: false }; };`);
+  write('mock.mjs', `const responses = ${JSON.stringify(responses)};\nglobalThis.fetch = async url => { const body = responses[url]; return body === 404 ? { status: 404, ok: false } : body ? { status: 200, ok: true, json: async () => body } : { status: 500, ok: false }; };`
+    + (clock ? `\nconst now = ${JSON.stringify(clock)};\nglobalThis.Date = class extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return new Date(now).getTime(); } };` : ''));
   const git = (args, dates = {}) => spawnSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', ...args], {
     encoding: 'utf8',
     // The commits carry fixed dates and neither the developer's hooks nor signing.
@@ -168,9 +170,18 @@ test('health-check --link-tomb-records cites the pull request and its creation d
         ['https://api.github.com/repos/test/landscape/pulls/7', { html_url: PULL, created_at: '2026-02-03T23:30:00Z' }],
       ]),
     });
+    // The flag without a URL is an error, not a scan that would remove projects.
+    const missing = f.run(['--link-tomb-records']);
+    assert.equal(missing.status, 2, missing.stderr);
+    assert.match(missing.stderr, /needs the URL of the pull request/);
+    assert.ok(f.exists('data/projects/archived.en.md'));
     assert.equal(f.run([], { HEALTH_CHECK_RUN_URL: runUrl }).status, 1);
     // A link that is not a pull request is refused instead of written.
     assert.equal(f.run(['--link-tomb-records', 'https://github.com/test/landscape'], { HEALTH_CHECK_RUN_URL: runUrl }).status, 2);
+    // A dry run reports the links and writes nothing.
+    const before = fs.readFileSync(path.join(f.root, 'data/lifecycle/records.json'), 'utf8');
+    assert.equal(f.run(['--link-tomb-records', PULL, '--dry-run'], { HEALTH_CHECK_RUN_URL: runUrl }).status, 0);
+    assert.equal(fs.readFileSync(path.join(f.root, 'data/lifecycle/records.json'), 'utf8'), before);
     const result = f.run(['--link-tomb-records', PULL], { HEALTH_CHECK_RUN_URL: runUrl });
     assert.equal(result.status, 0, result.stderr);
     const tomb = f.json('data/lifecycle/records.json');
@@ -184,4 +195,23 @@ test('health-check --link-tomb-records cites the pull request and its creation d
     ]);
     assert.deepEqual(Object.keys(tomb.find(record => record.slug === 'archived')), ['slug', 'catalogSlug', 'name', 'repo', 'category', 'listedDate', 'listedSource', 'outcome', 'removedDate', 'removalSource', 'checked', 'checkedDate']);
   }
+});
+
+test('health-check never dates a removal before a listing that is a day ahead of UTC', (t) => {
+  // The first commit was made at 03:04 on 2 January in UTC+8, which is still 1 January in
+  // UTC. The run and the pull request are on that UTC day, one minute after the listing.
+  const f = fixture(t, {
+    history: true, clock: '2026-01-01T19:05:05Z',
+    projects: { archived: { repo: 'https://github.com/org-a/archived' } },
+    responses: Object.fromEntries([
+      repo('org-a/archived', { archived: true }),
+      ['https://api.github.com/repos/test/landscape/pulls/7', { html_url: PULL, created_at: '2026-01-01T23:30:00Z' }],
+    ]),
+  });
+  assert.equal(f.run([], { HEALTH_CHECK_RUN_URL: RUN }).status, 1);
+  let [record] = f.json('data/lifecycle/records.json');
+  assert.deepEqual([record.listedDate, record.removedDate, record.checkedDate], ['2026-01-02', '2026-01-02', '2026-01-01']);
+  assert.equal(f.run(['--link-tomb-records', PULL], { HEALTH_CHECK_RUN_URL: RUN }).status, 0);
+  [record] = f.json('data/lifecycle/records.json');
+  assert.deepEqual([record.removedDate, record.removalSource], ['2026-01-02', PULL]);
 });

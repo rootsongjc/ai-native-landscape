@@ -54,6 +54,9 @@ const git = (args) => {
   }
 };
 const today = () => new Date().toISOString().slice(0, 10);
+// The listing date is the author's calendar day, which can be a day ahead of the UTC
+// day of a run, so a removal is never dated before the listing.
+const removalDate = (listedDate) => (listedDate && listedDate > today() ? listedDate : today());
 
 function parseFrontmatter(content) {
   const match = content.match(/^---\n([\s\S]*?)\n---/);
@@ -112,36 +115,43 @@ async function tombRecord(change, avatars) {
   }
   const { listedDate, listedSource } = listing(change.file);
   return {
-    slug: change.slug,
-    ...(Number.isSafeInteger(ownerAvatarId) && ownerAvatarId > 0 ? { ownerAvatarId } : {}),
-    catalogSlug: change.slug,
-    name: change.name,
-    repo: `https://github.com/${change.repo}`,
-    category: change.category || null,
-    listedDate,
-    listedSource,
-    outcome: change.checked.state === '404' ? 'gone' : 'archived',
-    removedDate: today(),
-    removalSource: runUrl || null,
-    checked: change.checked,
-    checkedDate: today(),
+    unreadableOwner: !(Number.isSafeInteger(ownerAvatarId) && ownerAvatarId > 0),
+    record: {
+      slug: change.slug,
+      ...(Number.isSafeInteger(ownerAvatarId) && ownerAvatarId > 0 ? { ownerAvatarId } : {}),
+      catalogSlug: change.slug,
+      name: change.name,
+      repo: `https://github.com/${change.repo}`,
+      category: change.category || null,
+      listedDate,
+      listedSource,
+      outcome: change.checked.state === '404' ? 'gone' : 'archived',
+      removedDate: removalDate(listedDate),
+      removalSource: runUrl || null,
+      checked: change.checked,
+      checkedDate: today(),
+    },
   };
 }
 
-// Adds a Tomb record per removed project. A record that already exists for the slug,
-// such as an open proposal, is completed where it stands: the fields this script can
-// read are replaced and the rest, a first flag or a sourced note, is kept.
+// Adds a Tomb record per removed project and returns a warning for each record that has
+// no avatar ID. A record that already exists for the slug, such as an open proposal, is
+// completed where it stands: the fields this script can read are replaced and the rest,
+// a first flag or a sourced note, is kept.
 async function addTombRecords(removed) {
   const avatars = readJson(path.join(root, 'data', 'avatars.json'), {});
   const records = readJson(tombFile, []);
+  const warnings = [];
   for (const change of removed) {
-    const record = await tombRecord(change, avatars);
+    const { record, unreadableOwner } = await tombRecord(change, avatars);
+    if (unreadableOwner) warnings.push(`${change.slug}: cannot read the avatar ID of its owner. Its Tomb record has no logo until the ID is added or the exception is documented in scripts/lifecycle.test.mjs.`);
     const index = records.findIndex((entry) => entry.slug === change.slug);
     if (index === -1) records.push(record);
     else records[index] = { ...records[index], proposalReason: undefined, ...record };
   }
   fs.mkdirSync(path.dirname(tombFile), { recursive: true });
   fs.writeFileSync(tombFile, `${JSON.stringify(records, null, 2)}\n`);
+  return warnings;
 }
 
 // Gives the records written by this run the pull request as their removal source and
@@ -150,19 +160,20 @@ async function addTombRecords(removed) {
 // have removed a project before it was listed.
 async function linkTombRecords(url) {
   const pull = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)(?:[/?#].*)?$/);
-  if (!pull) throw new Error(`Not a pull request URL: ${url}`);
+  if (!pull) throw new Error(url ? `Not a pull request URL: ${url}` : '--link-tomb-records needs the URL of the pull request');
   const { created_at: createdAt, html_url: pullUrl } = await getJson(`https://api.github.com/repos/${pull[1]}/${pull[2]}/pulls/${pull[3]}`);
   const created = createdAt.slice(0, 10);
   const records = readJson(tombFile, []);
   let linked = 0;
   for (const [index, record] of records.entries()) {
     if (record.removalSource && record.removalSource !== runUrl) continue;
-    const removedDate = record.listedDate && created < record.listedDate ? record.removedDate || today() : created;
+    const removedDate = record.listedDate && created < record.listedDate ? record.removedDate || removalDate(record.listedDate) : created;
     records[index] = { ...record, removedDate, removalSource: pullUrl };
     linked += 1;
   }
-  if (linked > 0) fs.writeFileSync(tombFile, `${JSON.stringify(records, null, 2)}\n`);
-  console.log(`Linked ${linked} Tomb record${linked === 1 ? '' : 's'} to ${pullUrl}`);
+  if (linked > 0 && !dryRun) fs.writeFileSync(tombFile, `${JSON.stringify(records, null, 2)}\n`);
+  console.log(`${dryRun ? 'Would link' : 'Linked'} ${linked} Tomb record${linked === 1 ? '' : 's'} to ${pullUrl}`);
+  if (dryRun && linked > 0) console.log('\n[DRY RUN] No files were modified.');
 }
 
 // Drops owners that no remaining project uses from data/avatars.json.
@@ -278,7 +289,7 @@ async function main() {
 
   if (!dryRun && results.removed > 0) {
     // Before pruneAvatars(), which drops the avatar entries of the removed owners.
-    await addTombRecords(changes.filter(change => change.removed));
+    results.errors.push(...await addTombRecords(changes.filter(change => change.removed)));
     pruneAvatars();
     const ecosystemPath = path.join(root, 'data', 'ecosystem.json');
     if (fs.existsSync(ecosystemPath)) {
@@ -314,4 +325,6 @@ async function main() {
   process.exit(changes.length > 0 ? 1 : 0);
 }
 
-(linkUrl ? linkTombRecords(linkUrl) : main()).catch(err => { console.error(err); process.exit(2); });
+// The flag alone is an error. Falling back to the scan would remove projects when the
+// URL of a link step is missing.
+(linkArg !== -1 ? linkTombRecords(linkUrl) : main()).catch(err => { console.error(err); process.exit(2); });
