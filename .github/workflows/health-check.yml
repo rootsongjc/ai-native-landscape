@@ -20,8 +20,16 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # A Tomb record cites the pull request that removes the project, and that does not
+      # exist while the record is written. The record starts with this run instead, and
+      # the last step points it at the pull request.
+      HEALTH_CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # A Tomb record cites the commit that first added the project file.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -51,10 +59,10 @@ jobs:
           {
             echo "Automated health check against the GitHub API."
             echo
-            echo "- A project whose repo returns 404 (deleted, private or suspended) or is archived on GitHub is **removed**: both language files are deleted."
+            echo "- A project whose repo returns 404 (deleted, private or suspended) or is archived on GitHub is **removed**: both language files are deleted and a record is added to \`data/lifecycle/records.json\`, the Tomb page."
             echo "- A repo that was renamed or transferred gets its \`repo\` rewritten."
             echo
-            echo "Check each removal before merging: a 404 can be temporary. Drop a removal from this PR to keep the project."
+            echo "Check each removal before merging: a 404 can be temporary. To keep a project, put back everything this pull request removed for it (both language files, its ecosystem entry and relationships, and its avatar entry), then delete its Tomb record."
             echo
             echo "## Changes"
             echo
@@ -64,11 +72,33 @@ jobs:
           } > "$RUNNER_TEMP/health-check-pr.md"
 
       - name: Create PR for removals and repo changes
+        id: pr
         if: steps.health.outputs.has_changes == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
           branch: health-check/update-status
-          title: 'health-check: remove dead projects and update moved repos'
+          title: 'health-check: remove dead projects, record them on the Tomb and update moved repos'
           body-path: ${{ runner.temp }}/health-check-pr.md
-          commit-message: 'chore: remove dead projects and update moved repos from health check'
+          commit-message: 'chore: remove dead projects, record them on the Tomb and update moved repos'
           labels: health-check, automated
+
+      # The Tomb records are written before the pull request exists. Point them at it,
+      # date the removals by its creation, and push the commit to its branch.
+      - name: Link the Tomb records to the PR
+        if: steps.health.outputs.has_changes == 'true' && steps.pr.outputs.pull-request-url != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PULL_REQUEST_URL: ${{ steps.pr.outputs.pull-request-url }}
+        run: |
+          git fetch origin health-check/update-status
+          git checkout -B health-check/update-status FETCH_HEAD
+          node scripts/health-check.mjs --link-tomb-records "$PULL_REQUEST_URL"
+          if git diff --quiet; then
+            echo "No Tomb record waits for the pull request link."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/lifecycle/records.json
+          git commit -m 'chore: link the Tomb records to the pull request'
+          git push origin health-check/update-status
