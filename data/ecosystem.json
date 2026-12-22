@@ -903,6 +903,10 @@
     "flyte": [
       "workflow-automation"
     ],
+    "freefall": [
+      "application",
+      "mcp-tooling"
+    ],
     "freelm": [
       "gateway"
     ],
@@ -947,6 +951,11 @@
     ],
     "golem": [
       "platform"
+    ],
+    "google-ai-edge-gallery": [
+      "application",
+      "edge-inference",
+      "multimodal"
     ],
     "google-generative-ai": [
       "retrieval"
@@ -1821,6 +1830,11 @@
     ],
     "playwright-mcp": [
       "mcp-tooling"
+    ],
+    "pocketpal-ai": [
+      "application",
+      "edge-inference",
+      "speech-audio"
     ],
     "polyaxon": [
       "mlops"
@@ -15273,6 +15287,164 @@
       ]
     },
     {
+      "id": "freefall-claude-code",
+      "source": "freefall",
+      "target": "claude-code",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Let Claude Code use Freefall to observe the desktop and delegate tasks over MCP.",
+        "zh": "让 Claude Code 通过 MCP 使用 Freefall 观察桌面并转交任务。"
+      },
+      "conditions": {
+        "en": "Register Freefall as a local stdio MCP server in Claude Code. Freefall runs in dry-run mode when its desktop app is disconnected.",
+        "zh": "在 Claude Code 中将 Freefall 注册为本地 stdio MCP 服务。桌面应用未连接时，Freefall 以试运行模式执行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L352",
+          "summary": {
+            "en": "The Claude Code example registers Freefall using “claude mcp add freefall”.",
+            "zh": "Claude Code 示例使用“claude mcp add freefall”注册 Freefall。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "freefall-codex",
+      "source": "freefall",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the Codex CLI to plan desktop actions in Freefall.",
+        "zh": "通过 Codex CLI 为 Freefall 规划桌面操作。"
+      },
+      "conditions": {
+        "en": "Install Codex CLI, sign in with a ChatGPT plan, and select the ChatGPT provider in Freefall.",
+        "zh": "安装 Codex CLI，使用 ChatGPT 订阅登录，然后在 Freefall 中选择 ChatGPT 提供方。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L397",
+          "summary": {
+            "en": "The provider table says the ChatGPT option “runs the Codex CLI”.",
+            "zh": "提供方列表写明 ChatGPT 选项“runs the Codex CLI”，即调用 Codex CLI。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "freefall-ollama",
+      "source": "freefall",
+      "target": "ollama",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Plan desktop tasks using a model served by Ollama.",
+        "zh": "使用 Ollama 提供的模型规划桌面任务。"
+      },
+      "conditions": {
+        "en": "Run Ollama with a suitable model and select that model as Freefall's planner.",
+        "zh": "在 Ollama 中运行适合任务的模型，并在 Freefall 中选择该模型用于规划。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L396",
+          "summary": {
+            "en": "The provider table lists “`ollama:<model>`” for local or self-hosted servers.",
+            "zh": "提供方列表将“`ollama:<model>`”列为本地或自托管服务选项。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "freefall-sglang",
+      "source": "freefall",
+      "target": "sglang",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve Freefall's optional Nemotron decision model through SGLang.",
+        "zh": "用 SGLang 为 Freefall 提供可选的 Nemotron 决策模型。"
+      },
+      "conditions": {
+        "en": "Host NVIDIA Nemotron 3.5 Decision 8B and choose the Nemotron decision backend. This path handles text-only decisions.",
+        "zh": "部署 NVIDIA Nemotron 3.5 Decision 8B，并选择 Nemotron 决策后端。此后端仅处理文本决策输入。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L399",
+          "summary": {
+            "en": "The decision backend documentation lists a self-hosted “vLLM or SGLang server” for Nemotron.",
+            "zh": "决策后端文档列出了为 Nemotron 自托管的“vLLM or SGLang server”。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "freefall-vllm",
+      "source": "freefall",
+      "target": "vllm",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use a self-hosted vLLM model for task planning or for Nemotron decisions.",
+        "zh": "通过自托管的 vLLM 模型进行任务规划或 Nemotron 决策。"
+      },
+      "conditions": {
+        "en": "Configure a vLLM endpoint and select its model in Freefall. The Nemotron decision backend requires the matching model and handles text only.",
+        "zh": "配置 vLLM 服务地址并在 Freefall 中选用该模型。Nemotron 决策后端需要对应的模型，且仅处理文本输入。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L396",
+          "summary": {
+            "en": "The provider table lists “`vllm:<model>`” for local or self-hosted servers.",
+            "zh": "提供方列表将“`vllm:<model>`”列为本地或自托管服务选项。"
+          },
+          "verifiedOn": "2026-12-22"
+        },
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L399",
+          "summary": {
+            "en": "The Nemotron decision backend can use a self-hosted “vLLM or SGLang server”.",
+            "zh": "Nemotron 决策后端可使用自托管的“vLLM or SGLang server”。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "freefall-whisper-cpp",
+      "source": "freefall",
+      "target": "whisper-cpp",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Transcribe push-to-talk audio locally on the Mac through whisper.cpp.",
+        "zh": "通过 whisper.cpp 在 Mac 本机转写按键语音。"
+      },
+      "conditions": {
+        "en": "Run whisper-server on the same Mac and select whisper-local. The upstream example uses whisper.cpp v1.9.5. The transcript still goes to the chosen planner.",
+        "zh": "在同一台 Mac 上运行 whisper-server 并选择 whisper-local。上游示例使用 whisper.cpp v1.9.5，转写文本仍会发给所选规划模型。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md#L213",
+          "summary": {
+            "en": "Freefall documents local transcription and says it was “tested with whisper.cpp v1.9.5”.",
+            "zh": "Freefall 的本机转写文档注明“tested with whisper.cpp v1.9.5”。"
+          },
+          "verifiedOn": "2026-12-22"
+        }
+      ]
+    },
+    {
       "id": "freelm-cline",
       "source": "freelm",
       "target": "cline",
@@ -16369,6 +16541,39 @@
             "zh": "官方文档 docs/src/content/v1.6/how-to-guides/rust/golem-add-llm-rust.mdx原文：“Milvus, pgvector, Pinecone, Qdrant”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-edge-gallery-litert",
+      "source": "google-ai-edge-gallery",
+      "target": "litert",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the documented on-device speech pipeline on the LiteRT inference stack.",
+        "zh": "通过 LiteRT 推理栈运行文档所述的端侧语音流程。"
+      },
+      "conditions": {
+        "en": "Scoped to the documented speech recognition and text-to-speech paths. Google describes platform-specific use of ML Kit or MediaPipe Tasks on top of LiteRT.",
+        "zh": "限于文档所述的语音识别和语音合成路径。Google 介绍了不同平台如何在 LiteRT 之上使用 ML Kit 或 MediaPipe Tasks。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/google-ai-edge/gallery/blob/dbfb8ad6b20d0da060748d52b18de048829c537d/README.md#L71",
+          "summary": {
+            "en": "The Gallery README describes LiteRT as a “Lightweight runtime for optimized model execution”.",
+            "zh": "Gallery 的 README 将 LiteRT 描述为用于模型执行的轻量运行时，原文为“Lightweight runtime for optimized model execution”。"
+          },
+          "verifiedOn": "2026-12-10"
+        },
+        {
+          "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+          "summary": {
+            "en": "Google's engineering write-up describes how LiteRT underpins the ML Kit and MediaPipe Tasks speech paths demonstrated in Gallery.",
+            "zh": "Google 的技术文章说明了 Gallery 所展示的 ML Kit 和 MediaPipe Tasks 语音路径如何以 LiteRT 为底层推理基础。"
+          },
+          "verifiedOn": "2026-12-10"
         }
       ]
     },
@@ -32919,6 +33124,56 @@
             "zh": "项目 README原文：“Follow the MCP Servers [documentation](https://opencode.ai/docs/mcp-servers/)”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "pocketpal-ai-llama-cpp",
+      "source": "pocketpal-ai",
+      "target": "llama-cpp",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Generate chat responses by running GGUF language models on the device.",
+        "zh": "在设备上运行 GGUF 语言模型，生成对话回复。"
+      },
+      "conditions": {
+        "en": "Applies to local GGUF text generation through the llama.rn binding.",
+        "zh": "适用于通过 llama.rn 绑定进行的本地 GGUF 文本生成。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/d6058acc32e9bcadb7f3549129e9304a7586c21a/README.md#L268",
+          "summary": {
+            "en": "The PocketPal stack table identifies the local language model engine and format: “llama.cpp b12292 · GGUF”.",
+            "zh": "PocketPal 的技术栈表列出本地语言模型引擎和格式，原文为“llama.cpp b12292 · GGUF”。"
+          },
+          "verifiedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "pocketpal-ai-whisper-cpp",
+      "source": "pocketpal-ai",
+      "target": "whisper-cpp",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Transcribe dictated messages with on-device Whisper speech recognition.",
+        "zh": "通过端侧 Whisper 语音识别将口述消息转成文字。"
+      },
+      "conditions": {
+        "en": "Applies to voice input using a GGML speech recognition model through the whisper.rn binding.",
+        "zh": "适用于通过 whisper.rn 绑定调用 GGML 语音识别模型的语音输入功能。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/a-ghorbani/pocketpal-ai/blob/d6058acc32e9bcadb7f3549129e9304a7586c21a/README.md#L269",
+          "summary": {
+            "en": "The PocketPal stack table identifies the speech recognition engine and format: “whisper.cpp · GGML”.",
+            "zh": "PocketPal 的技术栈表列出语音识别引擎和格式，原文为“whisper.cpp · GGML”。"
+          },
+          "verifiedOn": "2026-12-10"
         }
       ]
     },
