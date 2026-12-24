@@ -243,6 +243,9 @@
     "agent-sandbox": [
       "sandbox"
     ],
+    "agent-skills": [
+      "agent-framework"
+    ],
     "agent-substrate": [
       "cloud-native"
     ],
@@ -482,6 +485,11 @@
     ],
     "cc-haha": [
       "application"
+    ],
+    "cc-switch": [
+      "application",
+      "developer-tool",
+      "mcp-tooling"
     ],
     "cc-workflow-studio": [
       "coding-tools"
@@ -1007,6 +1015,10 @@
     "gravitino": [
       "data-platform"
     ],
+    "gstack": [
+      "developer-tool",
+      "safety-guardrails"
+    ],
     "guidellm": [
       "evaluation"
     ],
@@ -1073,6 +1085,9 @@
     ],
     "iceberg": [
       "data-platform"
+    ],
+    "impeccable": [
+      "developer-tool"
     ],
     "infinity": [
       "engine"
@@ -2109,6 +2124,9 @@
     ],
     "tale": [
       "agent-orchestration"
+    ],
+    "taste-skill": [
+      "developer-tool"
     ],
     "taugrid": [
       "cloud-native"
@@ -7735,6 +7753,449 @@
             "zh": "项目 README原文：“是一个**桌面端 Claude Code 工作台**”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-claude-code",
+      "source": "cc-switch",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Switch Claude Code between API providers and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "在一个桌面应用里为 Claude Code 切换 API 供应商，并向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "Claude Code uses switch mode: one provider is active at a time, and CC Switch rewrites only the connection fields in its settings, so plugins, hooks, and MCP settings stay as they are. A switch takes effect without a restart. Local routing and aggregation are optional; aggregation requires Claude Code 2.1.243 or later.",
+        "zh": "Claude Code 使用切换模式：同一时间只有一个供应商生效，CC Switch 只改写其设置中的连接字段，插件、钩子和 MCP 配置保持不变。切换后无需重启即可生效。本地路由和聚合模式为可选项，聚合模式要求 Claude Code 2.1.243 或更高版本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L353",
+          "summary": {
+            "en": "The supported-features table has the row for Claude Code: “| Claude Code | Switch | ✓ | ✓ | Switch | ✓ | ✓ | CLAUDE.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 Claude Code 一行是“| Claude Code | Switch | ✓ | ✓ | Switch | ✓ | ✓ | CLAUDE.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L451",
+          "summary": {
+            "en": "The restart FAQ says Claude Code “supports hot-switching of provider data — no restart needed”.",
+            "zh": "常见问题写明 Claude Code “supports hot-switching of provider data — no restart needed”，即无需重启。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L405",
+          "summary": {
+            "en": "The aggregation notes say “Claude Code requires version 2.1.243 or later”.",
+            "zh": "聚合模式的注意事项写明“Claude Code requires version 2.1.243 or later”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-codex",
+      "source": "cc-switch",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Switch Codex between API providers and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "在一个桌面应用里为 Codex 切换 API 供应商，并向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "Codex uses switch mode: one provider is active at a time, and only the connection fields in its config change. Restart the terminal or the CLI after a switch; after the aggregated model list changes, Codex needs a full restart. Local routing and aggregation are optional.",
+        "zh": "Codex 使用切换模式：同一时间只有一个供应商生效，且只有配置中的连接字段会变化。切换后需重启终端或命令行工具；聚合模型列表变化后，Codex 需要完全重启。本地路由和聚合模式为可选项。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L355",
+          "summary": {
+            "en": "The supported-features table has the row for Codex: “| Codex | Switch | ✓ | ✓ | Switch | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 Codex 一行是“| Codex | Switch | ✓ | ✓ | Switch | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L452",
+          "summary": {
+            "en": "The restart FAQ entry for Codex, Gemini CLI, and Grok Build says to “restart your terminal or the CLI tool for changes to take effect”.",
+            "zh": "常见问题中针对 Codex、Gemini CLI 和 Grok Build 的条目要求“restart your terminal or the CLI tool for changes to take effect”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L119",
+          "summary": {
+            "en": "The manual says that after the aggregated model list changes, “Codex needs a full restart to see the new model list”.",
+            "zh": "手册写明，聚合模型列表变化后“Codex needs a full restart to see the new model list”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-copilot-cli",
+      "source": "cc-switch",
+      "target": "copilot-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add bring-your-own-model providers to GitHub Copilot CLI's configuration and sync MCP servers, Skills, and instructions to it from one desktop app.",
+        "zh": "把自带模型的供应商写入 GitHub Copilot CLI 的配置，并从一个桌面应用向它同步 MCP 服务、Skills 和指令文件。"
+      },
+      "conditions": {
+        "en": "GitHub Copilot CLI uses coexist mode for bring-your-own-model cards: CC Switch writes several providers into `~/.copilot/providers.json`, and you pick the model inside the CLI. Its official sign-in card only opens a terminal and does not write the config. Local routing and aggregation are not available.",
+        "zh": "GitHub Copilot CLI 的自带模型卡片使用共存模式：CC Switch 把多个供应商写入 `~/.copilot/providers.json`，由用户在命令行工具内选择模型。官方登录卡片只会打开终端，不写入配置。不支持本地路由和聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L196",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to GitHub Copilot CLI: “| GitHub Copilot CLI | Add / Remove | `~/.copilot/providers.json` (the official sign-in card can only \"Open Terminal\") |”.",
+            "zh": "用户手册的共存应用表写明了写入 GitHub Copilot CLI 的位置：“| GitHub Copilot CLI | Add / Remove | `~/.copilot/providers.json` (the official sign-in card can only \"Open Terminal\") |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L367",
+          "summary": {
+            "en": "The supported-features table has the row for GitHub Copilot CLI: “| GitHub Copilot CLI | Coexist / Open terminal | – | – | Add | ✓ | ✓ | copilot-instructions.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 GitHub Copilot CLI 一行是“| GitHub Copilot CLI | Coexist / Open terminal | – | – | Add | ✓ | ✓ | copilot-instructions.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L373",
+          "summary": {
+            "en": "The feature list explains the two card kinds: “GitHub Copilot CLI's bring-your-own-model (BYOK) cards coexist, while its official login card only opens a terminal”.",
+            "zh": "功能列表解释了两种卡片的区别：“GitHub Copilot CLI's bring-your-own-model (BYOK) cards coexist, while its official login card only opens a terminal”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-deepseek-harness",
+      "source": "cc-switch",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to DeepSeek Harness's native configuration and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "把 API 供应商写入 DeepSeek Harness 的原生配置，并从一个桌面应用向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "DeepSeek Harness uses coexist mode: CC Switch writes providers into the `cordis.patch.yml` of every initialized profile at the same time, and you pick the model inside DeepSeek Harness. It connects to the native client directly, without local routing; aggregation is not available.",
+        "zh": "DeepSeek Harness 使用共存模式：CC Switch 把多个供应商同时写入每个已初始化 profile 的 `cordis.patch.yml`，由用户在 DeepSeek Harness 内选择模型。它直接连接原生客户端，不经过本地路由，也不支持聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L194",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to DeepSeek Harness: “| DeepSeek Harness | Add / Remove | `~/.dsh/profiles/<name>/cordis.patch.yml` (every initialized profile) |”.",
+            "zh": "用户手册的共存应用表写明了写入 DeepSeek Harness 的位置：“| DeepSeek Harness | Add / Remove | `~/.dsh/profiles/<name>/cordis.patch.yml` (every initialized profile) |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L364",
+          "summary": {
+            "en": "The supported-features table has the row for DeepSeek Harness: “| DeepSeek Harness | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 DeepSeek Harness 一行是“| DeepSeek Harness | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/deepseek-harness-integration-zh.md#L3",
+          "summary": {
+            "en": "The DeepSeek Harness integration guide describes the approach it follows: “供应商共存，直接连接原生客户端，不启用 CC Switch 本地路由”.",
+            "zh": "DeepSeek Harness 接入指南说明了采用的接入方式：“供应商共存，直接连接原生客户端，不启用 CC Switch 本地路由”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-gemini-cli",
+      "source": "cc-switch",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Switch Gemini CLI between API providers and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "在一个桌面应用里为 Gemini CLI 切换 API 供应商，并向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "Gemini CLI uses switch mode: one provider is active at a time, and CC Switch changes only the key-field lines in `.env` and the auth method and model name in `settings.json`. Restart the terminal or the CLI after a switch. Local routing is optional; aggregation is not available.",
+        "zh": "Gemini CLI 使用切换模式：同一时间只有一个供应商生效，CC Switch 只修改 `.env` 中的关键字段行，以及 `settings.json` 中的认证方式和模型名。切换后需重启终端或命令行工具。本地路由为可选项，不支持聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L356",
+          "summary": {
+            "en": "The supported-features table has the row for Gemini CLI: “| Gemini CLI | Switch | ✓ | – | Switch | ✓ | ✓ | GEMINI.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 Gemini CLI 一行是“| Gemini CLI | Switch | ✓ | – | Switch | ✓ | ✓ | GEMINI.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L158",
+          "summary": {
+            "en": "The manual describes what changes in the Gemini CLI files: “In `.env`, only the key-field lines change; in `settings.json`, only the auth method (`security.auth.selectedType`) and the model name (`model.name`) change.”",
+            "zh": "手册说明了 Gemini CLI 配置文件中会变化的内容：“In `.env`, only the key-field lines change; in `settings.json`, only the auth method (`security.auth.selectedType`) and the model name (`model.name`) change.”"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-hermes-agent",
+      "source": "cc-switch",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to Hermes Agent's configuration and sync MCP servers and Skills to it from one desktop app.",
+        "zh": "把 API 供应商写入 Hermes Agent 的配置，并从一个桌面应用向它同步 MCP 服务和 Skills。"
+      },
+      "conditions": {
+        "en": "Hermes Agent, named Hermes in CC Switch, uses coexist mode: CC Switch writes several providers into `custom_providers` in `~/.hermes/config.yaml` at the same time, and you pick the model inside Hermes Agent. Prompts cover SOUL.md and memory files. Local routing, aggregation, and usage statistics are not available, and the session list shows only the 500 most recent sessions.",
+        "zh": "Hermes Agent（CC Switch 中写作 Hermes）使用共存模式：CC Switch 把多个供应商同时写入 `~/.hermes/config.yaml` 的 `custom_providers`，由用户在 Hermes Agent 内选择模型。提示词功能覆盖 SOUL.md 和记忆文件。不支持本地路由、聚合模式和用量统计，会话列表只显示最近 500 个会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L190",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to Hermes: “| Hermes | Add / Remove | `custom_providers` in `~/.hermes/config.yaml` |”.",
+            "zh": "用户手册的共存应用表写明了写入 Hermes 的位置：“| Hermes | Add / Remove | `custom_providers` in `~/.hermes/config.yaml` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L360",
+          "summary": {
+            "en": "The supported-features table has the row for Hermes: “| Hermes | Coexist | – | – | Add | ✓ | ✓ | SOUL.md, Memory | ✓ | – |”.",
+            "zh": "README 的功能支持表中 Hermes 一行是“| Hermes | Coexist | – | – | Add | ✓ | ✓ | SOUL.md, Memory | ✓ | – |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L427",
+          "summary": {
+            "en": "The memory editor for Hermes can “Edit Hermes's MEMORY.md and USER.md”.",
+            "zh": "面向 Hermes 的记忆编辑器可以“Edit Hermes's MEMORY.md and USER.md”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L377",
+          "summary": {
+            "en": "On sessions, the feature list notes that “Hermes shows only the 500 most recent sessions”.",
+            "zh": "功能列表的会话一项注明“Hermes shows only the 500 most recent sessions”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-kimi-code",
+      "source": "cc-switch",
+      "target": "kimi-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to Kimi Code's own configuration and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "把 API 供应商写入 Kimi Code 自身的配置，并从一个桌面应用向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "Kimi Code uses coexist mode: CC Switch writes several providers into `~/.kimi-code/config.toml` at the same time, and you pick the model inside Kimi Code. Local routing and aggregation are not available.",
+        "zh": "Kimi Code 使用共存模式：CC Switch 把多个供应商同时写入 `~/.kimi-code/config.toml`，由用户在 Kimi Code 内选择模型。不支持本地路由和聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L193",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to Kimi Code: “| Kimi Code | Add / Remove | `~/.kimi-code/config.toml` |”.",
+            "zh": "用户手册的共存应用表写明了写入 Kimi Code 的位置：“| Kimi Code | Add / Remove | `~/.kimi-code/config.toml` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L363",
+          "summary": {
+            "en": "The supported-features table has the row for Kimi Code: “| Kimi Code | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 Kimi Code 一行是“| Kimi Code | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/kimi-code-integration-zh.md#L3",
+          "summary": {
+            "en": "The Kimi Code integration guide names the upstream repository and data directory: “接入面向当前的 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)，使用 `~/.kimi-code`”.",
+            "zh": "Kimi Code 接入指南写明了上游仓库和数据目录：“接入面向当前的 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)，使用 `~/.kimi-code`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-openclaw",
+      "source": "cc-switch",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to OpenClaw's configuration and edit its agent files and sessions from one desktop app.",
+        "zh": "把 API 供应商写入 OpenClaw 的配置，并从一个桌面应用编辑它的智能体文件和会话。"
+      },
+      "conditions": {
+        "en": "OpenClaw uses coexist mode: CC Switch writes several providers into `~/.openclaw/openclaw.json` at the same time, and you pick the model inside OpenClaw. It offers a workspace editor for agent files and daily memory and a session browser, but no MCP or Skills sync, no local routing or aggregation, and no usage statistics.",
+        "zh": "OpenClaw 使用共存模式：CC Switch 把多个供应商同时写入 `~/.openclaw/openclaw.json`，由用户在 OpenClaw 内选择模型。它提供用于编辑智能体文件和每日记忆的工作区编辑器以及会话浏览器，但不支持 MCP 和 Skills 同步、本地路由和聚合模式，也不统计用量。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L189",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to OpenClaw: “| OpenClaw | Add / Remove | `~/.openclaw/openclaw.json` |”.",
+            "zh": "用户手册的共存应用表写明了写入 OpenClaw 的位置：“| OpenClaw | Add / Remove | `~/.openclaw/openclaw.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L359",
+          "summary": {
+            "en": "The supported-features table has the row for OpenClaw: “| OpenClaw | Coexist | – | – | Add | – | – | Workspace editor | ✓ | – |”.",
+            "zh": "README 的功能支持表中 OpenClaw 一行是“| OpenClaw | Coexist | – | – | Add | – | – | Workspace editor | ✓ | – |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L426",
+          "summary": {
+            "en": "The session and workspace section lists the OpenClaw workspace editor, which can “Edit agent files (AGENTS.md, SOUL.md, etc.) and daily memory”.",
+            "zh": "会话与工作区一节列出了 OpenClaw 工作区编辑器，用来“Edit agent files (AGENTS.md, SOUL.md, etc.) and daily memory”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-opencode",
+      "source": "cc-switch",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to OpenCode's own configuration and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "把 API 供应商写入 OpenCode 自身的配置，并从一个桌面应用向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "OpenCode uses coexist mode: CC Switch writes several providers into `~/.config/opencode/opencode.json` at the same time, and you pick the model inside OpenCode. Local routing and aggregation are not available.",
+        "zh": "OpenCode 使用共存模式：CC Switch 把多个供应商同时写入 `~/.config/opencode/opencode.json`，由用户在 OpenCode 内选择模型。不支持本地路由和聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L188",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to OpenCode: “| OpenCode | Add / Remove | `~/.config/opencode/opencode.json` |”.",
+            "zh": "用户手册的共存应用表写明了写入 OpenCode 的位置：“| OpenCode | Add / Remove | `~/.config/opencode/opencode.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L358",
+          "summary": {
+            "en": "The supported-features table has the row for OpenCode: “| OpenCode | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 OpenCode 一行是“| OpenCode | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-pi",
+      "source": "cc-switch",
+      "target": "pi",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to Pi's own configuration and sync MCP servers, Skills, and prompt files to it from one desktop app.",
+        "zh": "把 API 供应商写入 Pi 自身的配置，并从一个桌面应用向它同步 MCP 服务、Skills 和提示词文件。"
+      },
+      "conditions": {
+        "en": "Pi uses coexist mode: CC Switch writes several providers into `~/.pi/agent/models.json` at the same time, and you pick the model inside Pi. Besides AGENTS.md, prompts can also be written to SYSTEM.md, APPEND_SYSTEM.md, and prompt templates. Local routing and aggregation are not available.",
+        "zh": "Pi 使用共存模式：CC Switch 把多个供应商同时写入 `~/.pi/agent/models.json`，由用户在 Pi 内选择模型。除 AGENTS.md 外，提示词还可以写入 SYSTEM.md、APPEND_SYSTEM.md 和提示词模板。不支持本地路由和聚合模式。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L191",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to Pi: “| Pi | Enable / Remove | `~/.pi/agent/models.json` |”.",
+            "zh": "用户手册的共存应用表写明了写入 Pi 的位置：“| Pi | Enable / Remove | `~/.pi/agent/models.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L361",
+          "summary": {
+            "en": "The supported-features table has the row for Pi: “| Pi | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md, SYSTEM.md, prompt templates | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 Pi 一行是“| Pi | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md, SYSTEM.md, prompt templates | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L412",
+          "summary": {
+            "en": "On prompts, the feature list says “Pi can also edit SYSTEM.md, APPEND_SYSTEM.md, and prompt templates”.",
+            "zh": "功能列表的提示词一项写明“Pi can also edit SYSTEM.md, APPEND_SYSTEM.md, and prompt templates”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-zcode",
+      "source": "cc-switch",
+      "target": "zcode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Add API providers to ZCode's own configuration and sync MCP servers, Skills, and prompts to it from one desktop app.",
+        "zh": "把 API 供应商写入 ZCode 自身的配置，并从一个桌面应用向它同步 MCP 服务、Skills 和提示词。"
+      },
+      "conditions": {
+        "en": "ZCode uses coexist mode: CC Switch writes several providers into `~/.zcode/v2/provider_config.json` at the same time, and you pick the model inside ZCode. Local routing and aggregation are not available, and ZCode sessions can be browsed but not resumed.",
+        "zh": "ZCode 使用共存模式：CC Switch 把多个供应商同时写入 `~/.zcode/v2/provider_config.json`，由用户在 ZCode 内选择模型。不支持本地路由和聚合模式；ZCode 的会话可以浏览，但不能恢复。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/docs/user-manual/en/2-providers/2.2-switch.md#L199",
+          "summary": {
+            "en": "The user manual's table of coexist apps names what is written to ZCode: “| ZCode | Add / Remove | `~/.zcode/v2/provider_config.json` |”.",
+            "zh": "用户手册的共存应用表写明了写入 ZCode 的位置：“| ZCode | Add / Remove | `~/.zcode/v2/provider_config.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L370",
+          "summary": {
+            "en": "The supported-features table has the row for ZCode: “| ZCode | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”.",
+            "zh": "README 的功能支持表中 ZCode 一行是“| ZCode | Coexist | – | – | Add | ✓ | ✓ | AGENTS.md | ✓ | ✓ |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/farion1231/cc-switch/blob/04d62a086c3fc31a286b909b2e9e3767a2f8649e/README.md#L377",
+          "summary": {
+            "en": "On sessions, the feature list notes that “resuming OpenClaw, Hermes, DeepSeek Harness, WorkBuddy, and ZCode sessions isn't supported yet”.",
+            "zh": "功能列表的会话一项注明“resuming OpenClaw, Hermes, DeepSeek Harness, WorkBuddy, and ZCode sessions isn't supported yet”。"
+          },
+          "verifiedOn": "2026-12-23"
         }
       ]
     },
@@ -17478,6 +17939,310 @@
       ]
     },
     {
+      "id": "gstack-bun",
+      "source": "gstack",
+      "target": "bun",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's setup, which builds its compiled local tools, on Bun.",
+        "zh": "用 Bun 运行 gstack 的安装脚本，由它构建 gstack 的本地编译工具。"
+      },
+      "conditions": {
+        "en": "Bun 1.4.2 or later is the tested version for setup, which compiles the local tools; Node.js is additionally required on Windows because of a Bun bug with Playwright’s pipe transport there.",
+        "zh": "安装脚本以 Bun 1.4.2 或更高版本为测试版本，由它编译本地工具；Windows 上还需要 Node.js，因为 Bun 在该平台上的 Playwright 管道传输存在已知问题。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/README.md#L73",
+          "summary": {
+            "en": "The requirements line of the install details names “[Git](https://git-scm.com/) and [Bun](https://bun.sh/) v1.4.2+ (plus [Node.js](https://nodejs.org/) on Windows)”.",
+            "zh": "安装详情的要求一项列出了“[Git](https://git-scm.com/) and [Bun](https://bun.sh/) v1.4.2+ (plus [Node.js](https://nodejs.org/) on Windows)”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/install.md#L142",
+          "summary": {
+            "en": "The Windows note in the install documentation says “Node.js is required in addition to Bun”.",
+            "zh": "安装文档中关于 Windows 的说明写明“Node.js is required in addition to Bun”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-claude-code",
+      "source": "gstack",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's review, QA, planning, and shipping skills inside Claude Code as slash commands, with a destructive-command guard hook.",
+        "zh": "在 Claude Code 中以斜杠命令使用 gstack 的评审、QA、方案规划和发布技能，并启用破坏性命令守卫钩子。"
+      },
+      "conditions": {
+        "en": "Claude Code is the default host, at the full tier. `./setup` links the Core-10 skills into `~/.claude/skills/` and adds two hooks to `~/.claude/settings.json`; a Claude Code plugin can be installed from the `garrytan/gstack` marketplace instead. Setup needs Git and Bun.",
+        "zh": "Claude Code 是默认宿主，支持等级为完整。`./setup` 把 Core-10 技能链接到 `~/.claude/skills/`，并向 `~/.claude/settings.json` 写入两个钩子；也可以改从 `garrytan/gstack` 市场安装 Claude Code 插件。安装需要 Git 和 Bun。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/README.md#L70",
+          "summary": {
+            "en": "The install instructions for Claude Code say to run “git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup”.",
+            "zh": "面向 Claude Code 的安装说明要求运行“git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/README.md#L81",
+          "summary": {
+            "en": "The README also offers a Claude Code plugin: “`/plugin marketplace add garrytan/gstack` and `/plugin install gstack@gstack`”.",
+            "zh": "README 还提供 Claude Code 插件：“`/plugin marketplace add garrytan/gstack` and `/plugin install gstack@gstack`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/README.md#L102",
+          "summary": {
+            "en": "Of the default setup, the README says it “adds two hooks to `~/.claude/settings.json` non-interactively — the destructive-command guard (`PreToolUse` on Bash/PowerShell)”.",
+            "zh": "README 写明默认安装会“adds two hooks to `~/.claude/settings.json` non-interactively — the destructive-command guard (`PreToolUse` on Bash/PowerShell)”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L35",
+          "summary": {
+            "en": "The host matrix rates Claude Code at the full tier: “| Claude Code | full | `--host claude` (default) | `/office-hours` | enforced (hooks block) | Codex CLI, signed in | `./setup --host claude` |”.",
+            "zh": "宿主矩阵把 Claude Code 列为完整支持：“| Claude Code | full | `--host claude` (default) | `/office-hours` | enforced (hooks block) | Codex CLI, signed in | `./setup --host claude` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-codex",
+      "source": "gstack",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's skills inside Codex CLI through `$` mentions, with the destructive-command guard enforced once its hooks are trusted.",
+        "zh": "在 Codex CLI 中通过 `$` 引用使用 gstack 的技能；信任其钩子后，破坏性命令守卫会强制生效。"
+      },
+      "conditions": {
+        "en": "Codex CLI is supported at the full tier. Install with `./setup --host codex`, which writes the skills under `${CODEX_HOME:-~/.codex}/skills/`, and invoke them as `$office-hours` or `$review`. The guard is enforced after you trust gstack's hooks on Codex 0.170 or later.",
+        "zh": "Codex CLI 的支持等级为完整。使用 `./setup --host codex` 安装，技能写入 `${CODEX_HOME:-~/.codex}/skills/`，以 `$office-hours`、`$review` 这样的形式调用。在 Codex 0.170 或更高版本中信任 gstack 的钩子后，守卫才会强制生效。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/README.md#L71",
+          "summary": {
+            "en": "For Codex CLI, the install instructions end with “then invoke skills with `$` mentions such as `$review`, `$gstack-ship`, and `$office-hours`”.",
+            "zh": "面向 Codex CLI 的安装说明最后要求“then invoke skills with `$` mentions such as `$review`, `$gstack-ship`, and `$office-hours`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L36",
+          "summary": {
+            "en": "The host matrix starts its Codex CLI row with “| OpenAI Codex CLI | full | `--host codex`”.",
+            "zh": "宿主矩阵中 Codex CLI 一行以如下内容开头：“| OpenAI Codex CLI | full | `--host codex`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L36",
+          "summary": {
+            "en": "In that row, the safety column says the guard is “enforced once you trust gstack's hooks on Codex 0.170+”.",
+            "zh": "该行的安全一栏写明守卫“enforced once you trust gstack's hooks on Codex 0.170+”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-copilot-cli",
+      "source": "gstack",
+      "target": "copilot-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's skills inside GitHub Copilot CLI as `/gstack-*` commands.",
+        "zh": "在 GitHub Copilot CLI 中以 `/gstack-*` 命令使用 gstack 的技能。"
+      },
+      "conditions": {
+        "en": "GitHub Copilot CLI is an experimental host: it installs and passes the conformance tests but has no certification run yet. `./setup --host copilot` writes the skills to `~/.copilot/skills/`, and the first invocation is `/gstack-office-hours`. Safety skills are advisory, not blocking.",
+        "zh": "GitHub Copilot CLI 是实验性宿主：可以安装并通过一致性测试，但还没有认证运行。`./setup --host copilot` 把技能写入 `~/.copilot/skills/`，首次调用使用 `/gstack-office-hours`。安全类技能只提供建议，不做拦截。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L41",
+          "summary": {
+            "en": "The host matrix starts its GitHub Copilot CLI row with “| GitHub Copilot CLI | experimental | `--host copilot` → `~/.copilot/skills/gstack-*/` | `/gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host copilot` |”.",
+            "zh": "宿主矩阵中 GitHub Copilot CLI 一行以如下内容开头：“| GitHub Copilot CLI | experimental | `--host copilot` → `~/.copilot/skills/gstack-*/` | `/gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host copilot` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L30",
+          "summary": {
+            "en": "The host page defines the experimental tier as one that “installs and passes the conformance tests but has no certification run yet”.",
+            "zh": "宿主说明页对实验性等级的定义是“installs and passes the conformance tests but has no certification run yet”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-gemini-cli",
+      "source": "gstack",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's skills inside Gemini CLI by asking for a `gstack-*` skill.",
+        "zh": "在 Gemini CLI 中通过点名 `gstack-*` 技能来使用 gstack。"
+      },
+      "conditions": {
+        "en": "Gemini CLI is an experimental host: it installs and passes the conformance tests but has no certification run yet. `./setup --host gemini` writes the skills to `~/.gemini/skills/`; there is no slash command, so the first invocation is a request for `gstack-office-hours`. Safety skills are advisory, not blocking.",
+        "zh": "Gemini CLI 是实验性宿主：可以安装并通过一致性测试，但还没有认证运行。`./setup --host gemini` 把技能写入 `~/.gemini/skills/`；没有斜杠命令，首次调用时直接提出使用 `gstack-office-hours`。安全类技能只提供建议，不做拦截。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L43",
+          "summary": {
+            "en": "The host matrix starts its Gemini CLI row with “| Gemini CLI | experimental | `--host gemini` (or `--host gemini-cli`) → `~/.gemini/skills/gstack-*/` | ask for `gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host gemini` |”.",
+            "zh": "宿主矩阵中 Gemini CLI 一行以如下内容开头：“| Gemini CLI | experimental | `--host gemini` (or `--host gemini-cli`) → `~/.gemini/skills/gstack-*/` | ask for `gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host gemini` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L30",
+          "summary": {
+            "en": "The host page defines the experimental tier as one that “installs and passes the conformance tests but has no certification run yet”.",
+            "zh": "宿主说明页对实验性等级的定义是“installs and passes the conformance tests but has no certification run yet”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-hermes-agent",
+      "source": "gstack",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Register gstack's enabled skills in Hermes Agent's skills folder.",
+        "zh": "在 Hermes Agent 的技能目录中注册 gstack 的已启用技能。"
+      },
+      "conditions": {
+        "en": "Hermes Agent, named Hermes in gstack's host matrix, is an experimental host: it installs and passes the conformance tests but has no certification run yet. `./setup --host hermes` registers every enabled skill as `gstack-<skill>` in `${HERMES_HOME:-~/.hermes}/skills/gstack`. Safety skills are advisory, not blocking. A new registration also adds a start-hook plugin, which can be turned off.",
+        "zh": "Hermes Agent（在 gstack 的宿主矩阵中写作 Hermes）是实验性宿主：可以安装并通过一致性测试，但还没有认证运行。`./setup --host hermes` 把每个已启用的技能以 `gstack-<skill>` 的名称注册到 `${HERMES_HOME:-~/.hermes}/skills/gstack`。安全类技能只提供建议，不做拦截。新注册还会添加一个启动钩子插件，可以关闭。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L46",
+          "summary": {
+            "en": "The host matrix starts its Hermes row with “| Hermes | experimental | `--host hermes`”.",
+            "zh": "宿主矩阵中 Hermes 一行以如下内容开头：“| Hermes | experimental | `--host hermes`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L30",
+          "summary": {
+            "en": "The host page defines the experimental tier as one that “installs and passes the conformance tests but has no certification run yet”.",
+            "zh": "宿主说明页对实验性等级的定义是“installs and passes the conformance tests but has no certification run yet”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L106",
+          "summary": {
+            "en": "The harness table says where the skills go: “as `gstack-<skill>` in one `gstack` category, in `${HERMES_HOME:-~/.hermes}/skills/gstack`”.",
+            "zh": "宿主表写明了技能的注册位置：“as `gstack-<skill>` in one `gstack` category, in `${HERMES_HOME:-~/.hermes}/skills/gstack`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-openclaw",
+      "source": "gstack",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Register gstack's task skills and a router skill in OpenClaw's skills folder.",
+        "zh": "在 OpenClaw 的技能目录中注册 gstack 的任务技能和一个路由技能。"
+      },
+      "conditions": {
+        "en": "OpenClaw is an experimental host: it installs and passes the conformance tests but has no certification run yet. `./setup --host openclaw` registers `gstack-review`, `gstack-qa`, `gstack-ship`, and `gstack-plan-eng-review` plus one `gstack` router skill in `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills`. Safety skills are advisory, not blocking. A new registration also adds a start-hook plugin, which can be turned off.",
+        "zh": "OpenClaw 是实验性宿主：可以安装并通过一致性测试，但还没有认证运行。`./setup --host openclaw` 在 `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills` 中注册 `gstack-review`、`gstack-qa`、`gstack-ship`、`gstack-plan-eng-review` 四个任务技能和一个 `gstack` 路由技能。安全类技能只提供建议，不做拦截。新注册还会添加一个启动钩子插件，可以关闭。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L45",
+          "summary": {
+            "en": "The host matrix starts its OpenClaw row with “| OpenClaw | experimental | `--host openclaw`”.",
+            "zh": "宿主矩阵中 OpenClaw 一行以如下内容开头：“| OpenClaw | experimental | `--host openclaw`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L30",
+          "summary": {
+            "en": "The host page defines the experimental tier as one that “installs and passes the conformance tests but has no certification run yet”.",
+            "zh": "宿主说明页对实验性等级的定义是“installs and passes the conformance tests but has no certification run yet”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L105",
+          "summary": {
+            "en": "The harness table names the folder the skills are registered in: “in `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills`”.",
+            "zh": "宿主表给出了注册技能的目录：“in `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "gstack-opencode",
+      "source": "gstack",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run gstack's skills inside OpenCode as `/gstack-*` commands.",
+        "zh": "在 OpenCode 中以 `/gstack-*` 命令使用 gstack 的技能。"
+      },
+      "conditions": {
+        "en": "OpenCode is an experimental host: it installs and passes the conformance tests but has no certification run yet. `./setup --host opencode` writes the skills to `~/.config/opencode/skills/` and adds `/gstack-*` commands. Safety skills are advisory, not blocking.",
+        "zh": "OpenCode 是实验性宿主：可以安装并通过一致性测试，但还没有认证运行。`./setup --host opencode` 把技能写入 `~/.config/opencode/skills/`，并添加 `/gstack-*` 命令。安全类技能只提供建议，不做拦截。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L37",
+          "summary": {
+            "en": "The host matrix starts its OpenCode row with “| OpenCode | experimental | `--host opencode` → `~/.config/opencode/skills/gstack-*/` + `/gstack-*` commands | `/gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host opencode` |”.",
+            "zh": "宿主矩阵中 OpenCode 一行以如下内容开头：“| OpenCode | experimental | `--host opencode` → `~/.config/opencode/skills/gstack-*/` + `/gstack-*` commands | `/gstack-office-hours` | advisory, not blocked | Codex CLI, signed in | `./setup --host opencode` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/garrytan/gstack/blob/bc08421d88ec3893fe40090d989327ce57ca2709/docs/hosts.md#L30",
+          "summary": {
+            "en": "The host page defines the experimental tier as one that “installs and passes the conformance tests but has no certification run yet”.",
+            "zh": "宿主说明页对实验性等级的定义是“installs and passes the conformance tests but has no certification run yet”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
       "id": "guidellm-vllm",
       "source": "guidellm",
       "target": "vllm",
@@ -19349,6 +20114,317 @@
             "zh": "官方文档 .github/install/INSTALL.zh-CN.md原文：“<summary><strong>GitHub Copilot (VS Code and Copilot CLI)</strong></summary>”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-claude-code",
+      "source": "impeccable",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside Claude Code and run its design hook on the UI files the agent edits.",
+        "zh": "在 Claude Code 中使用 Impeccable 的设计指令，并用它的设计钩子检查智能体编辑的界面文件。"
+      },
+      "conditions": {
+        "en": "Install with `npx impeccable install` or as a Claude Code plugin. The skills go into `.claude/skills/` or `~/.claude/skills/`, and the optional design hook is a `PostToolUse` entry in the project's `.claude/settings.json`. Installed hooks run even when you deny the model's own commands.",
+        "zh": "通过 `npx impeccable install` 或 Claude Code 插件安装。技能位于 `.claude/skills/` 或 `~/.claude/skills/`，可选的设计钩子是项目 `.claude/settings.json` 中的一个 `PostToolUse` 条目。已安装的钩子在你拒绝模型自己的命令时仍会运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L143",
+          "summary": {
+            "en": "The plugin section gives the Claude Code install commands: “**Claude Code:** `/plugin marketplace add pbakaus/impeccable`, then open `/plugin` and install Impeccable.”",
+            "zh": "插件一节给出了 Claude Code 的安装命令：“**Claude Code:** `/plugin marketplace add pbakaus/impeccable`, then open `/plugin` and install Impeccable.”"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L168",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| Claude Code | `.claude/` | `~/.claude/skills/` |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| Claude Code | `.claude/` | `~/.claude/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L80",
+          "summary": {
+            "en": "The hook table names the manifest location for Claude Code: “| Claude Code | Yes (`PostToolUse`) | No | `.claude/settings.json` |”.",
+            "zh": "钩子表给出了 Claude Code 的清单位置：“| Claude Code | Yes (`PostToolUse`) | No | `.claude/settings.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L242",
+          "summary": {
+            "en": "The README warns that “In Claude Code, installed command hooks run even when you deny the model's own commands”.",
+            "zh": "README 提醒“In Claude Code, installed command hooks run even when you deny the model's own commands”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-codex",
+      "source": "impeccable",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside Codex CLI through `$impeccable` and run its design hook there.",
+        "zh": "在 Codex CLI 中通过 `$impeccable` 使用 Impeccable 的设计指令，并在其中运行它的设计钩子。"
+      },
+      "conditions": {
+        "en": "Invoke the skill with `$impeccable` instead of a slash command; it is installed with the `.agents/skills/impeccable` payload. The design hook is a project-level `.codex/hooks.json` manifest that needs `/hooks` approval, again after an update that changes it.",
+        "zh": "调用技能时使用 `$impeccable`，而不是斜杠命令；技能随 `.agents/skills/impeccable` 载荷一起安装。设计钩子是项目级的 `.codex/hooks.json` 清单，需要通过 `/hooks` 批准，更新改动钩子后需再次批准。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L13",
+          "summary": {
+            "en": "The quick start names the Codex form of the command: “(`$impeccable init` on Codex)”.",
+            "zh": "快速上手给出了 Codex 中的命令形式：“(`$impeccable init` on Codex)”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L136",
+          "summary": {
+            "en": "Before the hook runs, the README says: “In Codex, open `/hooks` and approve the project hook (again after an update that changes it)”.",
+            "zh": "README 写明钩子运行之前需要：“In Codex, open `/hooks` and approve the project hook (again after an update that changes it)”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L81",
+          "summary": {
+            "en": "The hook table names the manifest location for Codex CLI: “| Codex CLI | Yes (`PostToolUse`) | No | `.codex/hooks.json` |”.",
+            "zh": "钩子表给出了 Codex CLI 的清单位置：“| Codex CLI | Yes (`PostToolUse`) | No | `.codex/hooks.json` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-deepseek-harness",
+      "source": "impeccable",
+      "target": "deepseek-harness",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside DeepSeek Harness and run its design hook as a plugin bundle.",
+        "zh": "在 DeepSeek Harness 中使用 Impeccable 的设计指令，并以插件包的形式运行它的设计钩子。"
+      },
+      "conditions": {
+        "en": "Skills are installed to `.dsh/skills/`. The design hook is a bundle shipped inside the skill that you add once from Plugins → Add plugin. A global copy is managed only when `DSH_HOME` is inside your home directory.",
+        "zh": "技能安装到 `.dsh/skills/`。设计钩子是随技能一起分发的插件包，在 Plugins → Add plugin 中添加一次即可。只有当 `DSH_HOME` 位于主目录内时，才会管理全局副本。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L177",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| DeepSeek Harness | `.dsh/` | `${DSH_HOME:-$HOME/.dsh}/skills/` |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| DeepSeek Harness | `.dsh/` | `${DSH_HOME:-$HOME/.dsh}/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L18",
+          "summary": {
+            "en": "The harness reference names the upstream repository of the tool: “| DeepSeek Harness | https://github.com/deepseek-ai/deepseek-harness |”.",
+            "zh": "宿主参考表给出了该工具的上游仓库：“| DeepSeek Harness | https://github.com/deepseek-ai/deepseek-harness |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L136",
+          "summary": {
+            "en": "Before the hook runs, the README says: “In DeepSeek Harness the hook is a bundle shipped inside the skill: add `~/.dsh/skills/impeccable/dsh-plugin` (or the project's `.dsh` copy) once from Plugins → Add plugin”.",
+            "zh": "README 写明钩子运行之前需要：“In DeepSeek Harness the hook is a bundle shipped inside the skill: add `~/.dsh/skills/impeccable/dsh-plugin` (or the project's `.dsh` copy) once from Plugins → Add plugin”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L194",
+          "summary": {
+            "en": "A manual-copy note says “`impeccable install` and `update` manage a DeepSeek Harness global copy only when `DSH_HOME` is inside your home directory”.",
+            "zh": "手动安装的注意事项写明“`impeccable install` and `update` manage a DeepSeek Harness global copy only when `DSH_HOME` is inside your home directory”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-gemini-cli",
+      "source": "impeccable",
+      "target": "gemini-cli",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside Gemini CLI.",
+        "zh": "在 Gemini CLI 中使用 Impeccable 的设计指令。"
+      },
+      "conditions": {
+        "en": "Skills are installed to `.gemini/skills/`. The design hook is not available on Gemini CLI, and Agent Skills may need to be enabled in settings first.",
+        "zh": "技能安装到 `.gemini/skills/`。Gemini CLI 上不提供设计钩子，并且可能需要先在设置中启用 Agent Skills。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L173",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| Gemini CLI | `.gemini/` | |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| Gemini CLI | `.gemini/` | |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L97",
+          "summary": {
+            "en": "The skills directory table names the native folder for Gemini CLI: “| Gemini CLI | `.gemini/skills/` | `.agents/skills/` |”.",
+            "zh": "技能目录表给出了 Gemini CLI 的原生目录：“| Gemini CLI | `.gemini/skills/` | `.agents/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L192",
+          "summary": {
+            "en": "A manual-copy note says “Grok Build and Gemini CLI may need Agent Skills enabled in settings”.",
+            "zh": "手动安装的注意事项写明“Grok Build and Gemini CLI may need Agent Skills enabled in settings”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-hermes-agent",
+      "source": "impeccable",
+      "target": "hermes-agent",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside Hermes Agent and run its design hook as a Hermes plugin.",
+        "zh": "在 Hermes Agent 中使用 Impeccable 的设计指令，并以 Hermes 插件的形式运行它的设计钩子。"
+      },
+      "conditions": {
+        "en": "Skills are installed to `.hermes/skills/`, and Hermes asks you to trust project-local skills once. The design hook is a plugin that you enable once with `hermes plugins enable impeccable-design-hook`.",
+        "zh": "技能安装到 `.hermes/skills/`，Hermes 会要求你对项目内的技能信任一次。设计钩子是一个插件，用 `hermes plugins enable impeccable-design-hook` 启用一次即可。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L176",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| Hermes Agent | `.hermes/` | `${HERMES_HOME:-$HOME/.hermes}/skills/` |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| Hermes Agent | `.hermes/` | `${HERMES_HOME:-$HOME/.hermes}/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L191",
+          "summary": {
+            "en": "A manual-copy note says “Hermes asks you to trust project-local skills once: run `hermes skills trust` from the project root”.",
+            "zh": "手动安装的注意事项写明“Hermes asks you to trust project-local skills once: run `hermes skills trust` from the project root”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L136",
+          "summary": {
+            "en": "Before the hook runs, the README says: “In Hermes Agent, the hook is a plugin: run `hermes plugins enable impeccable-design-hook` once”.",
+            "zh": "README 写明钩子运行之前需要：“In Hermes Agent, the hook is a plugin: run `hermes plugins enable impeccable-design-hook` once”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-opencode",
+      "source": "impeccable",
+      "target": "opencode",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside OpenCode.",
+        "zh": "在 OpenCode 中使用 Impeccable 的设计指令。"
+      },
+      "conditions": {
+        "en": "Skills are installed to `.opencode/skills/`. OpenCode also needs `.opencode/commands/impeccable.md` for the `/impeccable` command. The design hook is not available on OpenCode.",
+        "zh": "技能安装到 `.opencode/skills/`。OpenCode 还需要 `.opencode/commands/impeccable.md` 来提供 `/impeccable` 命令。OpenCode 上不提供设计钩子。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L175",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| OpenCode | `.opencode/` | |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| OpenCode | `.opencode/` | |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L102",
+          "summary": {
+            "en": "The skills directory table names the native folder for OpenCode: “| OpenCode | `.opencode/skills/` | `.agents/skills/`, `.claude/skills/` |”.",
+            "zh": "技能目录表给出了 OpenCode 的原生目录：“| OpenCode | `.opencode/skills/` | `.agents/skills/`, `.claude/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L190",
+          "summary": {
+            "en": "A manual-copy note says “OpenCode also needs `.opencode/commands/impeccable.md` copied into your project's `.opencode/commands/` to provide `/impeccable`”.",
+            "zh": "手动安装的注意事项写明“OpenCode also needs `.opencode/commands/impeccable.md` copied into your project's `.opencode/commands/` to provide `/impeccable`”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L78",
+          "summary": {
+            "en": "The design hook section lists the tools that support the hook; OpenCode is not among them: “It's available on Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi, and DeepSeek Harness”.",
+            "zh": "设计钩子一节列出了支持钩子的工具，其中没有 OpenCode：“It's available on Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi, and DeepSeek Harness”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "impeccable-pi",
+      "source": "impeccable",
+      "target": "pi",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Impeccable's design commands inside Pi and run its design hook as a Pi extension.",
+        "zh": "在 Pi 中使用 Impeccable 的设计指令，并以 Pi 扩展的形式运行它的设计钩子。"
+      },
+      "conditions": {
+        "en": "Skills are installed to `.pi/skills/`. The design hook is an extension under `.pi/extensions/impeccable-design-hook/` that needs Pi 0.87.0 or later; Pi loads it on the next start or `/reload`, and a project copy runs only once Pi trusts the project.",
+        "zh": "技能安装到 `.pi/skills/`。设计钩子是位于 `.pi/extensions/impeccable-design-hook/` 的扩展，需要 Pi 0.87.0 或更高版本；Pi 会在下次启动或 `/reload` 时加载它，项目内的副本要到 Pi 信任该项目后才会运行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/README.md#L178",
+          "summary": {
+            "en": "The manual-copy table names the repo folder for the tool: “| Pi | `.pi/` | |”.",
+            "zh": "手动安装表给出了该工具对应的仓库目录：“| Pi | `.pi/` | |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L103",
+          "summary": {
+            "en": "The skills directory table names the native folder for Pi: “| Pi | `.pi/skills/` (project), `~/.pi/agent/skills/` (global) | `.agents/skills/` |”.",
+            "zh": "技能目录表给出了 Pi 的原生目录：“| Pi | `.pi/skills/` (project), `~/.pi/agent/skills/` (global) | `.agents/skills/` |”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/pbakaus/impeccable/blob/0ae0abc79f53c182228eacf443b5bb262d797ff1/docs/HARNESSES.md#L84",
+          "summary": {
+            "en": "The hook table states the version floor of the Pi hook: “Needs Pi 0.87.0 or later, the release that added `agent_before_settle`”.",
+            "zh": "钩子表写明了 Pi 钩子的最低版本：“Needs Pi 0.87.0 or later, the release that added `agent_before_settle`”。"
+          },
+          "verifiedOn": "2026-12-23"
         }
       ]
     },
@@ -38699,6 +39775,170 @@
             "zh": "项目 README原文：“Tale includes Claude Code, Codex, Cursor, Gemini CLI, Hermes, OpenClaw, OpenCode, Pi, and Qwen Code”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "taste-skill-agent-skills",
+      "source": "taste-skill",
+      "target": "agent-skills",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Install Taste Skill with the `npx skills` CLI from Agent Skills.",
+        "zh": "用 Agent Skills 提供的 `npx skills` 命令行安装 Taste Skill。"
+      },
+      "conditions": {
+        "en": "One of several documented install paths, next to the Claude Code and Codex plugins, Pi's package manager, and `install.sh`; the compact package itself needs no global installation, account, API key, or package install.",
+        "zh": "这是文档列出的安装方式之一，另外还有 Claude Code 和 Codex 插件、Pi 的包管理器以及 `install.sh`；精简包本身无需全局安装、账号、API 密钥或额外安装软件包。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L140",
+          "summary": {
+            "en": "Under the install command, the README says “That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.”",
+            "zh": "安装命令下方，README 写明“That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.”"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "taste-skill-claude-code",
+      "source": "taste-skill",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Taste Skill's design and copywriting skills inside Claude Code, as a namespaced plugin or linked from a clone, with an optional Stop hook.",
+        "zh": "在 Claude Code 中使用 Taste Skill 的设计和文案技能，可通过带命名空间的插件或从克隆仓库链接安装，并带有可选的 Stop 钩子。"
+      },
+      "conditions": {
+        "en": "Install the plugin with `/plugin marketplace add Leonxlnx/taste-skill` and `/plugin install taste-skill@taste-skill`. The plugin ships the compact package without the full kit's templates, asset library, and hook; the Claude hook exists only in a full clone running an armed kit build.",
+        "zh": "用 `/plugin marketplace add Leonxlnx/taste-skill` 和 `/plugin install taste-skill@taste-skill` 安装插件。插件提供的是精简包，不含完整套件的模板、素材库和钩子；Claude 钩子只在完整克隆运行已启用的套件构建时存在。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L146",
+          "summary": {
+            "en": "The plugin section opens with “Run these inside Claude Code. The skill is namespaced under `taste-skill:`, so it does not collide with your other skills.”",
+            "zh": "插件一节开头写明“Run these inside Claude Code. The skill is namespaced under `taste-skill:`, so it does not collide with your other skills.”"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L149",
+          "summary": {
+            "en": "The first plugin command is “/plugin marketplace add Leonxlnx/taste-skill”.",
+            "zh": "插件的第一条命令是“/plugin marketplace add Leonxlnx/taste-skill”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L187",
+          "summary": {
+            "en": "An alternative install option says “From a clone, `./install.sh` links both design and copywriting into Claude Code.”",
+            "zh": "另一种安装方式写明“From a clone, `./install.sh` links both design and copywriting into Claude Code.”"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L153",
+          "summary": {
+            "en": "On the plugin, the README notes that “The compact package excludes the full kit’s templates, asset library and hook”.",
+            "zh": "关于该插件，README 注明“The compact package excludes the full kit’s templates, asset library and hook”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L637",
+          "summary": {
+            "en": "The FAQ adds that “The full Claude hook checks only an armed kit build”.",
+            "zh": "常见问题补充说明“The full Claude hook checks only an armed kit build”。"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "taste-skill-codex",
+      "source": "taste-skill",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Taste Skill's design and copywriting skills inside Codex, as a plugin or linked from a clone.",
+        "zh": "在 Codex 中使用 Taste Skill 的设计和文案技能，可通过插件或从克隆仓库链接安装。"
+      },
+      "conditions": {
+        "en": "Install the plugin with `codex plugin marketplace add Leonxlnx/taste-skill` and `codex plugin add taste-skill@taste-skill`, then start a new Codex session so the skill is loaded. From a clone, `./install.sh --codex` links the skills instead.",
+        "zh": "用 `codex plugin marketplace add Leonxlnx/taste-skill` 和 `codex plugin add taste-skill@taste-skill` 安装插件，之后新开一个 Codex 会话以加载技能。从克隆仓库安装时，可改用 `./install.sh --codex` 建立链接。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L161",
+          "summary": {
+            "en": "The Codex plugin section gives the command “codex plugin marketplace add Leonxlnx/taste-skill”.",
+            "zh": "Codex 插件一节给出的命令是“codex plugin marketplace add Leonxlnx/taste-skill”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L165",
+          "summary": {
+            "en": "After installing, it says to “Start a new Codex session afterwards so the skill is loaded.”",
+            "zh": "安装之后，文档要求“Start a new Codex session afterwards so the skill is loaded.”"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L187",
+          "summary": {
+            "en": "The linked-install option adds “Use `--codex` for Codex or `--all-agents` for both.”",
+            "zh": "链接安装的方式补充道“Use `--codex` for Codex or `--all-agents` for both.”"
+          },
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "taste-skill-pi",
+      "source": "taste-skill",
+      "target": "pi",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run Taste Skill's design and copywriting skills inside Pi, installed with Pi's package manager.",
+        "zh": "在 Pi 中使用 Taste Skill 的设计和文案技能，通过 Pi 的包管理器安装。"
+      },
+      "conditions": {
+        "en": "Install with `pi install git:github.com/Leonxlnx/taste-skill`, then start a new Pi session or run `/reload`; invoke the skill with `/skill:design-taste-frontend`. The Claude hook applies only to builds using the full kit.",
+        "zh": "用 `pi install git:github.com/Leonxlnx/taste-skill` 安装，之后新开一个 Pi 会话或运行 `/reload`；用 `/skill:design-taste-frontend` 调用技能。Claude 钩子只在使用完整套件的构建中生效。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L175",
+          "summary": {
+            "en": "The Pi Agent section installs the skill with “pi install git:github.com/Leonxlnx/taste-skill”.",
+            "zh": "Pi Agent 一节使用下面的命令安装技能：“pi install git:github.com/Leonxlnx/taste-skill”。"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L178",
+          "summary": {
+            "en": "After installing, it says to “Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.”",
+            "zh": "安装之后，文档要求“Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.”"
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/README.md#L180",
+          "summary": {
+            "en": "The same section notes that “The Claude hook applies only to builds using the full kit.”",
+            "zh": "同一节注明“The Claude hook applies only to builds using the full kit.”"
+          },
+          "verifiedOn": "2026-12-23"
         }
       ]
     },
