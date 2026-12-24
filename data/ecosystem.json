@@ -1817,9 +1817,7 @@
       "observability"
     ],
     "pi": [
-      "coding-tools"
-    ],
-    "pi-mono": [
+      "coding-tools",
       "developer-tool"
     ],
     "picoclaw": [
@@ -41318,27 +41316,27 @@
       ]
     },
     {
-      "id": "traceroot-pi-mono",
+      "id": "traceroot-pi",
       "source": "traceroot",
-      "target": "pi-mono",
+      "target": "pi",
       "type": "runtime-dependency",
       "direction": "directed",
       "purpose": {
-        "en": "Depend on Pi Monorepo at runtime",
-        "zh": "运行时依赖 Pi Monorepo"
+        "en": "Run traceroot's agent on the Pi agent runtime.",
+        "zh": "用 Pi 的智能体运行时驱动 traceroot 的智能体。"
       },
       "conditions": {
-        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
-        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
+        "en": "The agent runtime only: the traceroot README credits Pi, under its former repository name pi-mono, with powering it.",
+        "zh": "仅限智能体运行时：traceroot 的 README 称其智能体运行时由 Pi 驱动，文中使用的是该仓库的旧名 pi-mono。"
       },
       "evidence": [
         {
           "url": "https://github.com/traceroot-ai/traceroot/blob/38e94189d59fc07cd59e5489b2cb4ab9fa3382bc/README.md#L225",
           "summary": {
-            "en": "The project README states: “which powers our agent runtime”",
-            "zh": "项目 README原文：“which powers our agent runtime”"
+            "en": "The project README states: “Special thanks to [pi-mono](https://github.com/badlogic/pi-mono), which powers our agent runtime”",
+            "zh": "项目 README 原文：“Special thanks to [pi-mono](https://github.com/badlogic/pi-mono), which powers our agent runtime”"
           },
-          "verifiedOn": "2026-12-04"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },

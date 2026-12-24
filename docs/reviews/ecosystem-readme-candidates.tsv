@@ -357,7 +357,7 @@ nvitop	nvtop	https://github.com/XuehaiPan/nvitop/blob/c8f71e39803f5ccf6b975b0f1e
 obot	agent-substrate	https://github.com/obot-platform/obot/blob/2119e72afd32cbf40dfba77333dd0206175cda97/README.md
 obsidian-second-brain	hermes-agent	https://github.com/eugeniughelbur/obsidian-second-brain/blob/8c74eaebd2f8a20a7e784f05d5ec6da087204d31/README.md
 officecli	aion-ui	https://github.com/iOfficeAI/OfficeCLI/blob/257d8763d4ef5d464d998380c044dcf9866b094a/README.md
-oh-my-opencode	pi-mono	https://github.com/code-yeongyu/oh-my-openagent/blob/20c2dc1dc00f1ec5ecd31630ac5b625f47c84cb6/README.md
+oh-my-opencode	pi	https://github.com/code-yeongyu/oh-my-openagent/blob/20c2dc1dc00f1ec5ecd31630ac5b625f47c84cb6/README.md
 olares	dify	https://github.com/beclab/Olares/blob/0d8a85ff880bb4de0352009ec47ed689bc287d83/README.md
 ollama	anythingllm	https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/README.md
 ollama	astrbot	https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/README.md
@@ -409,7 +409,7 @@ open-design	hermes-agent	https://github.com/nexu-io/open-design/blob/de4359c6ee6
 open-design	hyperframes	https://github.com/nexu-io/open-design/blob/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/README.md
 open-design	multica	https://github.com/nexu-io/open-design/blob/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/README.md
 open-design	openclaw	https://github.com/nexu-io/open-design/blob/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/README.md
-open-design	pi-mono	https://github.com/nexu-io/open-design/blob/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/README.md
+open-design	pi	https://github.com/nexu-io/open-design/blob/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/README.md
 open-interpreter	cua	https://github.com/openinterpreter/openinterpreter/blob/c2bd7c76eb153b20970e1439309996a7a51752ba/README.md
 open-swe	deepagents	https://github.com/langchain-ai/open-swe/blob/bb4d8a120505dc64d81f3d91a8e700b455324c4a/README.md
 open-swe	langgraph	https://github.com/langchain-ai/open-swe/blob/bb4d8a120505dc64d81f3d91a8e700b455324c4a/README.md
@@ -458,7 +458,6 @@ paseo	opencode	https://github.com/getpaseo/paseo/blob/41e21d8d5f6af6dffa5a37c43f
 perplexica	ollama	https://github.com/ItzCrazyKns/Vane/blob/81b04e803e4b286f5be6b4a937d4d5904542b298/README.md
 pgvector	faiss	https://github.com/pgvector/pgvector/blob/1197b7050956ef44035042006b1e24583df0544b/README.md
 pi	openclaw	https://github.com/earendil-works/pi/blob/08a6827fdcbfcdf9f78d9c6406644d48a9a2b836/README.md
-pi-mono	openclaw	https://github.com/earendil-works/pi/blob/08a6827fdcbfcdf9f78d9c6406644d48a9a2b836/README.md
 picoclaw	nanobot	https://github.com/sipeed/picoclaw/blob/bbf6893ca7afad27f1d00a0f5a45982a549c6ed6/README.md
 picoclaw	searxng	https://github.com/sipeed/picoclaw/blob/bbf6893ca7afad27f1d00a0f5a45982a549c6ed6/README.md
 planning-with-files	anthropic-skills	https://github.com/OthmanAdi/planning-with-files/blob/26dd3ebf266a91e877470da4cc35f56fefa63cf1/README.md
@@ -525,7 +524,6 @@ torchtune	lm-evaluation-harness	https://github.com/meta-pytorch/torchtune/blob/a
 torchtune	peft	https://github.com/meta-pytorch/torchtune/blob/adf8db3311f433ad0cf1cd4cf2792e9aa284ea52/README.md
 torchtune	torchtitan	https://github.com/meta-pytorch/torchtune/blob/adf8db3311f433ad0cf1cd4cf2792e9aa284ea52/README.md
 torchtune	trl	https://github.com/meta-pytorch/torchtune/blob/adf8db3311f433ad0cf1cd4cf2792e9aa284ea52/README.md
-traceroot	pi-mono	https://github.com/traceroot-ai/traceroot/blob/113d74ff78405762226f9f5e973e688d43f90df5/README.md
 tradingagents-cn	trading-agents	https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/README.md
 transformersjs	nanochat	https://github.com/huggingface/transformers.js/blob/367b140f273584c35c2c70aecc2c44c38aa33b9c/README.md
 transformersjs	transformers	https://github.com/huggingface/transformers.js/blob/367b140f273584c35c2c70aecc2c44c38aa33b9c/README.md
