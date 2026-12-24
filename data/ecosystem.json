@@ -1923,6 +1923,10 @@
     "react-grab": [
       "coding-tools"
     ],
+    "recall": [
+      "memory",
+      "retrieval"
+    ],
     "reef": [
       "agent-orchestration"
     ],
@@ -35737,6 +35741,56 @@
             "zh": "官方来源原文：“It works in Claude Code, Codex, and Cursor.”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "recall-claude-code",
+      "source": "recall",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Let Claude Code retrieve previously indexed coding conversations through Recall's read-only MCP server.",
+        "zh": "让 Claude Code 通过 Recall 的只读 MCP 服务检索已索引的编码对话。"
+      },
+      "conditions": {
+        "en": "Register Recall with the Claude installer target and sync sessions before querying; MCP reads the existing index.",
+        "zh": "使用安装器的 claude 目标注册 Recall，并在查询前同步会话；MCP 仅读取现有索引。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/recall-org/Recall/blob/2d5c6182f56b3337189bbed7cfd0606dc32974d2/README.md#L80-L105",
+          "summary": {
+            "en": "The Recall README lists claude as a supported MCP installer target and explains that the server reads the existing index without refreshing it.",
+            "zh": "Recall 的 README 将 claude 列为 MCP 安装器支持的目标，并说明服务读取现有索引，不会刷新它。"
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "recall-codex",
+      "source": "recall",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Let Codex search and cite messages from previously indexed coding conversations through Recall's read-only MCP server.",
+        "zh": "让 Codex 通过 Recall 的只读 MCP 服务搜索并引用已索引的编码对话消息。"
+      },
+      "conditions": {
+        "en": "Put Recall and Codex on PATH, sync sessions, register Recall with Codex, and start a new Codex session.",
+        "zh": "确保 Recall 和 Codex 位于 PATH 中，同步会话并向 Codex 注册 Recall，然后启动新的 Codex 会话。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/recall-org/Recall/blob/2d5c6182f56b3337189bbed7cfd0606dc32974d2/README.md#L80-L95",
+          "summary": {
+            "en": "The Recall README documents Codex registration and shows a query asking Codex to quote a past discussion and identify the source session.",
+            "zh": "Recall 的 README 给出了 Codex 注册步骤，并演示如何让 Codex 引用历史讨论并标明来源会话。"
+          },
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
