@@ -35960,12 +35960,12 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/alibaba/roll/blob/cbc9af8463e99c2f0df5171229b8c465efcdb5d5/README.md#L36",
+          "url": "https://github.com/alibaba/roll/blob/344f0838734a18def8f60a27e4b965b63cca9afe/README.md#L36",
           "summary": {
             "en": "The project README states: “ROLL integrates cutting-edge technologies like Megatron-Core, SGLang and vLLM”",
             "zh": "项目 README原文：“ROLL integrates cutting-edge technologies like Megatron-Core, SGLang and vLLM”"
           },
-          "verifiedOn": "2026-12-04"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -35985,12 +35985,12 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/alibaba/roll/blob/cbc9af8463e99c2f0df5171229b8c465efcdb5d5/README.md#L143",
+          "url": "https://github.com/alibaba/roll/blob/344f0838734a18def8f60a27e4b965b63cca9afe/README.md#L143",
           "summary": {
             "en": "The project README states: “Inference/Generation supports vLLM, SGLang.”",
             "zh": "项目 README原文：“Inference/Generation supports vLLM, SGLang.”"
           },
-          "verifiedOn": "2026-12-04"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -36010,12 +36010,12 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/alibaba/roll/blob/cbc9af8463e99c2f0df5171229b8c465efcdb5d5/README.md#L143",
+          "url": "https://github.com/alibaba/roll/blob/344f0838734a18def8f60a27e4b965b63cca9afe/README.md#L143",
           "summary": {
             "en": "The project README states: “Inference/Generation supports vLLM, SGLang.”",
             "zh": "项目 README原文：“Inference/Generation supports vLLM, SGLang.”"
           },
-          "verifiedOn": "2026-12-04"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -39812,10 +39812,10 @@
         {
           "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L86",
           "summary": {
-            "en": "The provider table says the Welcome page installs Claude Code and signs in, or users can run `claude auth login`.",
-            "zh": "提供方表格说明可在欢迎页安装并登录 Claude Code，或运行 `claude auth login`。"
+            "en": "The official document docs/user/install.md states: “**Set up** on the Welcome page installs [Claude Code](https://claude.com/product/claude-code) and signs in, or run `claude auth login`.”",
+            "zh": "官方文档 docs/user/install.md原文：“**Set up** on the Welcome page installs [Claude Code](https://claude.com/product/claude-code) and signs in, or run `claude auth login`.”"
           },
-          "verifiedOn": "2026-12-07"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -39837,10 +39837,10 @@
         {
           "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L85",
           "summary": {
-            "en": "The provider table says the Welcome page installs Codex CLI and signs in, or users can run `codex login`.",
-            "zh": "提供方表格说明可在欢迎页安装并登录 Codex CLI，或运行 `codex login`。"
+            "en": "The official document docs/user/install.md states: “**Set up** on the Welcome page installs [Codex CLI](https://developers.openai.com/codex/cli) and signs in, or run `codex login`.”",
+            "zh": "官方文档 docs/user/install.md原文：“**Set up** on the Welcome page installs [Codex CLI](https://developers.openai.com/codex/cli) and signs in, or run `codex login`.”"
           },
-          "verifiedOn": "2026-12-07"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -39862,10 +39862,10 @@
         {
           "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L89",
           "summary": {
-            "en": "The provider table instructs users to install OpenCode and run `opencode auth login`.",
-            "zh": "提供方表格指导用户安装 OpenCode 并运行 `opencode auth login`。"
+            "en": "The official document docs/user/install.md states: “Install [OpenCode](https://opencode.ai) and run `opencode auth login`.”",
+            "zh": "官方文档 docs/user/install.md原文：“Install [OpenCode](https://opencode.ai) and run `opencode auth login`.”"
           },
-          "verifiedOn": "2026-12-07"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -39887,10 +39887,10 @@
         {
           "url": "https://github.com/pingdotgg/t3code/blob/67aa03c29e2a9dd81dfa6cee9988432a1e8259ac/docs/user/install.md#L91",
           "summary": {
-            "en": "The provider table instructs users to install Pi and use `/login` to authenticate.",
-            "zh": "提供方表格指导用户安装 Pi 并使用 `/login` 完成身份验证。"
+            "en": "The official document docs/user/install.md states: “Install [Pi](./providers-pi.md) (Node.js 22.19+) and run `pi` → `/login`.”",
+            "zh": "官方文档 docs/user/install.md原文：“Install [Pi](./providers-pi.md) (Node.js 22.19+) and run `pi` → `/login`.”"
           },
-          "verifiedOn": "2026-12-07"
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
