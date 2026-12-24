@@ -1152,6 +1152,11 @@
     "keras": [
       "training"
     ],
+    "kern": [
+      "browser-automation",
+      "mcp-tooling",
+      "sandbox"
+    ],
     "khoj": [
       "retrieval"
     ],
@@ -2170,6 +2175,11 @@
     ],
     "tinygrad": [
       "engine"
+    ],
+    "tiptour": [
+      "application",
+      "productivity",
+      "speech-audio"
     ],
     "tokenhub": [
       "gateway"
@@ -21273,6 +21283,31 @@
             "zh": "官方文档 documentation/docs/advanced/litellm.md原文：“Using LiteLLM with Khoj makes it possible to turn any LLM behind an API into your personal AI agent”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "kern-open-sandbox",
+      "source": "kern",
+      "target": "open-sandbox",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve the OpenSandbox API with Kern containers as the sandbox backend",
+        "zh": "提供 OpenSandbox API，并以 Kern 容器作为沙箱后端"
+      },
+      "conditions": {
+        "en": "Run the optional OpenSandbox adapter and point the SDK or CLI at its local endpoint; the documented protocol is OpenSandbox 1.3.0.",
+        "zh": "启用可选的 OpenSandbox 适配器，将 SDK 或 CLI 指向其本地端点；文档所述协议版本为 OpenSandbox 1.3.0。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/getkern/kern/blob/19603ee0214e0f5c33915e015dbc5bd585e97969/docs/OPENSANDBOX.md#L5",
+          "summary": {
+            "en": "The upstream documentation states: “sandboxes are kern boxes: no server to deploy, no container engine, no root.”",
+            "zh": "上游文档原文：“sandboxes are kern boxes: no server to deploy, no container engine, no root.”"
+          },
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
@@ -40937,6 +40972,56 @@
             "zh": "官方文档 extra/runbook_digitalocean_mi350x.md原文：“examples/mlperf/dataloader.py”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "tiptour-codex",
+      "source": "tiptour",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Ask Codex to identify a visible control and choose one desktop action",
+        "zh": "让 Codex 识别可见控件并选择一次桌面操作"
+      },
+      "conditions": {
+        "en": "Only the optional ChatGPT mode uses this integration. It requires a signed-in Codex CLI and an eligible ChatGPT plan; TipTour performs the desktop input.",
+        "zh": "仅可选的 ChatGPT 模式使用此集成，需要已登录的 Codex CLI 和符合条件的 ChatGPT 订阅；实际桌面输入由 TipTour 执行。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/milind-soni/tiptour-macos/blob/f2740fc0f54dc5eabd231b0975aa934faad216a9/README.md#L29",
+          "summary": {
+            "en": "The upstream documentation states: “TipTour asks Codex for a single control and action. TipTour handles desktop input.”",
+            "zh": "上游文档原文：“TipTour asks Codex for a single control and action. TipTour handles desktop input.”"
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "tiptour-cua",
+      "source": "tiptour",
+      "target": "cua",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use Cua's Rust computer-use driver for desktop controls",
+        "zh": "使用 Cua 的 Rust 桌面操作驱动"
+      },
+      "conditions": {
+        "en": "The documented Apple silicon macOS build fetches and verifies Cua Rust driver 0.76.3 on its first Xcode build.",
+        "zh": "文档所述面向 Apple 芯片 Mac 的构建流程在首次用 Xcode 构建时获取并验证 0.76.3 版 Cua Rust 驱动。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/milind-soni/tiptour-macos/blob/f2740fc0f54dc5eabd231b0975aa934faad216a9/README.md#L61",
+          "summary": {
+            "en": "The upstream documentation states: “CUA Rust driver 0.76.3”",
+            "zh": "上游文档原文：“CUA Rust driver 0.76.3”"
+          },
+          "verifiedOn": "2026-12-24"
         }
       ]
     },
