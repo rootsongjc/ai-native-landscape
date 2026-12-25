@@ -37,6 +37,8 @@ Automatic cleanup is deliberately limited to confirmed catalog removals. It does
 
 The existing validator blocks dangling IDs, self-loops, duplicate pairs, invalid type/direction, missing bilingual text or evidence, invalid HTTPS URLs and invalid verification dates. These checks establish data integrity, not the truth of a source.
 
+An evidence summary quotes the cited line as written between “ and ”: the weekly report looks for that quote, in the English summary first and in the Chinese one as a fallback, so both carry the same quote. The Chinese summary may explain the quote in Chinese before it, as in `提供方表格说明可在欢迎页安装并登录 Claude Code。原文：“…”`. A quote keeps the inline Markdown of its source, such as code, bold text and links. The ecosystem views render it, and resolve a relative link against the cited file in the same repository at the same revision; a relative link that would leave them is shown as its text.
+
 ## Review schedule and withdrawal policy
 
 For the pilot, the maintainer reviews the evidence register monthly and rechecks each edge at least every 90 days. Recheck earlier when either project changes its runtime/backend support, makes a major release, changes ownership, or announces deprecation. The [weekly report](#weekly-maintenance-report) lists the evidence that has passed that age and the sources that no longer carry their quote. The review itself is an editorial decision and stays manual.

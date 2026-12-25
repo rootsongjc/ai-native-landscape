@@ -94,3 +94,52 @@ export function neighborhood(data, id, expanded = false) {
   const visible = expanded ? neighbors : neighbors.slice(0, DEFAULT_NEIGHBORS);
   return { edges: edges.filter(e => visible.includes(e.neighbor)), neighbors: visible, total: neighbors.length, hidden: neighbors.length - visible.length };
 }
+
+// The inline Markdown that a quoted line carries: a code span, bold text or a link.
+const INLINE_MARKDOWN = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^()\s]*)\)/g;
+// A file of a repository at a revision: https://github.com/<owner>/<repo>/blob/<revision>/<path>.
+const REVISION = /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[^/]+\//;
+const withoutMarkers = text => text.replace(/`([^`]*)`/g, '$1').replace(/\*\*/g, '');
+
+// An evidence summary quotes its source as written, markers included, because the weekly report looks for the
+// quote between “ and ”. This splits a summary into what a page renders: strings, { text, code },
+// { text, strong } and { text, href }. An absolute link is kept as written. A relative link is resolved
+// against the cited file and kept only inside its revision: the base of any other one would be a guess,
+// so the link is shown as its text.
+export function summaryParts(summary, source) {
+  const parts = [];
+  const push = (text, mark) => {
+    if (!text) return;
+    const last = parts.at(-1);
+    if (!mark && typeof last === 'string') parts[parts.length - 1] = last + text;
+    else parts.push(mark ? { text, ...mark } : text);
+  };
+  const link = (label, href) => {
+    const text = withoutMarkers(label);
+    const revision = typeof source === 'string' ? source.match(REVISION)?.[0] : null;
+    let target = /^[a-z][a-z0-9+.-]*:/i.test(href) ? href : null;
+    if (!target && revision && href) {
+      // A relative reference with an invalid host throws: it stays text like any other unresolved link.
+      try {
+        const resolved = new URL(href, source).href;
+        if (resolved.startsWith(revision)) target = resolved;
+      } catch {}
+    }
+    return /^https?:\/\//i.test(target || '') ? { text, href: target } : text;
+  };
+  let last = 0;
+  for (const match of summary.matchAll(INLINE_MARKDOWN)) {
+    const [whole, code, bold, label, href] = match;
+    push(summary.slice(last, match.index));
+    if (code !== undefined) push(code, { code: true });
+    else if (bold === undefined) {
+      const part = link(label, href);
+      if (typeof part === 'string') push(part); else parts.push(part);
+    }
+    // Bold text around a link or a code span keeps that mark; its own words become strong.
+    else for (const part of summaryParts(bold, source)) typeof part === 'string' ? push(part, { strong: true }) : parts.push(part);
+    last = match.index + whole.length;
+  }
+  push(summary.slice(last));
+  return parts;
+}

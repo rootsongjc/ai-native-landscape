@@ -1,5 +1,5 @@
 ---
-import { ecosystemCopy, RELATION_TYPES, splitRelationships, DEFAULT_NEIGHBORS } from '../lib/ecosystem.mjs';
+import { ecosystemCopy, RELATION_TYPES, splitRelationships, DEFAULT_NEIGHBORS, summaryParts } from '../lib/ecosystem.mjs';
 const { center, nodes, data, lang } = Astro.props;
 const copy = ecosystemCopy(lang);
 // Only the leading edges are rendered here; the rest arrive through the JSON endpoint.
@@ -44,7 +44,7 @@ const position = new Map(edges.map((edge, i) => [edge.id, i]));
               <details data-proof={edge.id}>
                 <summary>{copy.evidence}</summary>
                 <p><strong>{copy.conditions}</strong><br />{edge.conditions[lang]}</p>
-                {edge.evidence.map((evidence,j)=>(<div class="eco-evidence"><a href={evidence.url} target="_blank" rel="noopener noreferrer">{copy.source} {j+1} ↗ <small>{new URL(evidence.url).hostname}</small></a><p>{evidence.summary[lang]}</p><small>{copy.verified}: <time datetime={evidence.verifiedOn}>{evidence.verifiedOn}</time></small></div>))}
+                {edge.evidence.map((evidence,j)=>(<div class="eco-evidence"><a href={evidence.url} target="_blank" rel="noopener noreferrer">{copy.source} {j+1} ↗ <small>{new URL(evidence.url).hostname}</small></a><p>{summaryParts(evidence.summary[lang],evidence.url).map(part=>typeof part==='string'?part:part.href?<a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>:part.code?<code>{part.text}</code>:<strong>{part.text}</strong>)}</p><small>{copy.verified}: <time datetime={evidence.verifiedOn}>{evidence.verifiedOn}</time></small></div>))}
               </details>
             </article>
           );})}
