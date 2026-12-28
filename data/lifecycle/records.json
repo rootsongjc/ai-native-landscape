@@ -679,7 +679,7 @@
     "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
     "outcome": "gone",
     "removedDate": "2026-12-28",
-    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/actions/runs/52288385849",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/91",
     "checked": {
       "state": "404"
     },
@@ -696,7 +696,7 @@
     "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
     "outcome": "archived",
     "removedDate": "2026-12-28",
-    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/actions/runs/52288385849",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/91",
     "checked": {
       "state": "archived",
       "fullName": "mudler/LocalAGI",
