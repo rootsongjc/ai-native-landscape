@@ -667,5 +667,41 @@
       "redirected": false
     },
     "checkedDate": "2026-12-21"
+  },
+  {
+    "slug": "inkeep-agents",
+    "ownerAvatarId": 123133689,
+    "catalogSlug": "inkeep-agents",
+    "name": "Inkeep Agents",
+    "repo": "https://github.com/inkeep/agents",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "gone",
+    "removedDate": "2026-12-28",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/91",
+    "checked": {
+      "state": "404"
+    },
+    "checkedDate": "2026-12-28"
+  },
+  {
+    "slug": "localagi",
+    "ownerAvatarId": 2420543,
+    "catalogSlug": "localagi",
+    "name": "LocalAGI",
+    "repo": "https://github.com/mudler/localagi",
+    "category": "agents",
+    "listedDate": "2026-05-29",
+    "listedSource": "https://github.com/rootsongjc/ai-native-landscape/commit/206fed2b26d516201367e9876f91bd3774fad70b",
+    "outcome": "archived",
+    "removedDate": "2026-12-28",
+    "removalSource": "https://github.com/rootsongjc/ai-native-landscape/pull/91",
+    "checked": {
+      "state": "archived",
+      "fullName": "mudler/LocalAGI",
+      "redirected": false
+    },
+    "checkedDate": "2026-12-28"
   }
 ]

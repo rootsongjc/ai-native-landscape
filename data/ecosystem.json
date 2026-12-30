@@ -1092,9 +1092,6 @@
     "infinity": [
       "engine"
     ],
-    "inkeep-agents": [
-      "agent-framework"
-    ],
     "insforge": [
       "productivity"
     ],
@@ -1325,9 +1322,6 @@
     ],
     "lobe-chat": [
       "application"
-    ],
-    "localagi": [
-      "agent-framework"
     ],
     "localgpt": [
       "retrieval"
@@ -20445,31 +20439,6 @@
       ]
     },
     {
-      "id": "inkeep-agents-vercel-ai",
-      "source": "inkeep-agents",
-      "target": "vercel-ai",
-      "type": "runtime-dependency",
-      "direction": "directed",
-      "purpose": {
-        "en": "Depend on Vercel AI at runtime",
-        "zh": "运行时依赖 Vercel AI"
-      },
-      "conditions": {
-        "en": "Scoped to the documented feature or execution path; it is not a dependency of every deployment.",
-        "zh": "仅限于文档所述功能或执行路径，并非所有部署都依赖它。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/inkeep/agents/blob/80faf044ec1a22af82ea6bf59b427fef71dbfdfe/README.md#L82",
-          "summary": {
-            "en": "The project README states: “the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”",
-            "zh": "项目 README原文：“the framework uses the [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) for interfacing with LLM providers”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
       "id": "insforge-claude-code",
       "source": "insforge",
       "target": "claude-code",
@@ -24464,31 +24433,6 @@
           "summary": {
             "en": "The project README states: “Bring in Claude Code, Codex, OpenClaw, Hermes and more”",
             "zh": "项目 README原文：“Bring in Claude Code, Codex, OpenClaw, Hermes and more”"
-          },
-          "verifiedOn": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "localagi-localrecall",
-      "source": "localagi",
-      "target": "localrecall",
-      "type": "integration",
-      "direction": "directed",
-      "purpose": {
-        "en": "Use LocalRecall as the knowledge base",
-        "zh": "将 LocalRecall 用作知识库"
-      },
-      "conditions": {
-        "en": "Applies only when the documented LocalRecall connection is selected and configured; other setups are unaffected.",
-        "zh": "仅在按文档选择并配置了 LocalRecall 连接时适用，其他部署不受影响。"
-      },
-      "evidence": [
-        {
-          "url": "https://github.com/mudler/localrecall/blob/09926f78c8cf087e53ded3fd5be708a1fee34516/README.md#L22",
-          "summary": {
-            "en": "The project README states: “It can easily integrate with LocalAI, LocalAGI, and other agent frameworks”",
-            "zh": "项目 README原文：“It can easily integrate with LocalAI, LocalAGI, and other agent frameworks”"
           },
           "verifiedOn": "2026-12-04"
         }

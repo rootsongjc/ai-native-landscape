@@ -2,7 +2,7 @@
 name: MockingBird
 slug: mockingbird
 homepage: null
-repo: https://github.com/babysor/mockingbird
+repo: https://github.com/babysor/UniversalThroat
 license: MIT
 category: models-modalities
 subCategory: audio-speech
