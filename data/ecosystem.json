@@ -1743,6 +1743,10 @@
     "openspec": [
       "coding-tools"
     ],
+    "openui": [
+      "application",
+      "sdk-framework"
+    ],
     "openvino": [
       "engine"
     ],
@@ -32460,6 +32464,547 @@
             "zh": "项目 README原文：“and Codex as `$openspec-propose`”"
           },
           "verifiedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "openui-a2ui",
+      "source": "openui",
+      "target": "a2ui",
+      "type": "compatibility",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Keep the A2UI v1.0 protocol lifecycle and envelopes intact while representing component lists as OpenUI Lang statements.",
+        "zh": "保持 A2UI v1.0 协议的生命周期和消息封装不变，只用 OpenUI Lang 语句表示组件列表。"
+      },
+      "conditions": {
+        "en": "Experimental: the `@openuidev/a2ui` package is a framework-neutral A2UI v1.0 protocol client, installed with `zod`, with an optional React adapter. Every message other than the component list keeps its A2UI v1.0 shape.",
+        "zh": "实验性：`@openuidev/a2ui` 是与框架无关的 A2UI v1.0 协议客户端，与 `zod` 一起安装，另有可选的 React 适配器。除组件列表外，其余消息都保持 A2UI v1.0 的结构。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/a2ui/README.md#L3",
+          "summary": {
+            "en": "The `@openuidev/a2ui` README opens with “An experimental A2UI v1.0 profile that keeps the protocol lifecycle and envelopes intact while representing component lists as OpenUI Lang statements.”",
+            "zh": "包 @openuidev/a2ui 的 README 以一句话开头。原文：“An experimental A2UI v1.0 profile that keeps the protocol lifecycle and envelopes intact while representing component lists as OpenUI Lang statements.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L116",
+          "summary": {
+            "en": "The README package table has the row “| [`@openuidev/a2ui`](./packages/a2ui) | A2UI with OpenUI Lang component payloads | Framework-agnostic A2UI v1.0 protocol client with an optional React renderer |”.",
+            "zh": "README 的软件包表中有这一行。原文：“| [`@openuidev/a2ui`](./packages/a2ui) | A2UI with OpenUI Lang component payloads | Framework-agnostic A2UI v1.0 protocol client with an optional React renderer |”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-ag-ui",
+      "source": "openui",
+      "target": "ag-ui",
+      "type": "runtime-dependency",
+      "direction": "directed",
+      "purpose": {
+        "en": "Carry OpenUI Lang from LangGraph and Mastra agents to Agent Interface as an AG-UI stream.",
+        "zh": "以 AG-UI 流把 OpenUI Lang 从 LangGraph 和 Mastra 智能体传给 Agent Interface。"
+      },
+      "conditions": {
+        "en": "Only the agent backends that speak AG-UI: `@openuidev/langchain` relays LangGraph events as AG-UI SSE, the Mastra example streams AG-UI events from a `MastraAgent`, and Agent Interface decodes them with `agUIAdapter()`. Other backends use OpenAI-compatible or AI SDK streams instead.",
+        "zh": "仅限使用 AG-UI 的智能体后端：`@openuidev/langchain` 把 LangGraph 事件转成 AG-UI SSE，Mastra 示例从 `MastraAgent` 流式输出 AG-UI 事件，Agent Interface 用 `agUIAdapter()` 解码。其他后端改用 OpenAI 兼容流或 AI SDK 流。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/langchain/README.md#L4",
+          "summary": {
+            "en": "Under a first line that names LangChain and LangGraph, the package README says it streams OpenUI “generative interfaces over AG-UI.”",
+            "zh": "软件包 README 在第一行点明 LangChain 和 LangGraph 之后，第二行说明了流式输出的内容。原文：“generative interfaces over AG-UI.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/examples/agent-frameworks/mastra/README.md#L10",
+          "summary": {
+            "en": "The Mastra example lists among the points it demonstrates “- Streaming AG-UI protocol events from the server to the client via SSE”.",
+            "zh": "Mastra 示例的演示内容中有这样一条。原文：“- Streaming AG-UI protocol events from the server to the client via SSE”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/examples/agent-frameworks/mastra/README.md#L7",
+          "summary": {
+            "en": "It also lists “- Using `agUIAdapter()` as the `streamAdapter` in the `llm` config of OpenUI's `<AgentInterface />` component”.",
+            "zh": "其中还有这样一条。原文：“- Using `agUIAdapter()` as the `streamAdapter` in the `llm` config of OpenUI's `<AgentInterface />` component”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-agent-skills",
+      "source": "openui",
+      "target": "agent-skills",
+      "type": "co-use",
+      "direction": "undirected",
+      "purpose": {
+        "en": "Ship an agent skill that follows the Agent Skills standard and install it with the `npx skills` CLI.",
+        "zh": "提供遵循 Agent Skills 标准的 Agent Skill，并用 `npx skills` 命令行安装。"
+      },
+      "conditions": {
+        "en": "The skill lives in `thesysdev/skills`, not in the OpenUI repository. The `skills` CLI install is the documented recommended path, and any agent that supports the agentskills.io standard can use the skill.",
+        "zh": "该技能放在 `thesysdev/skills`，不在 OpenUI 仓库中。用 skills 命令行安装是文档推荐的方式，任何支持 agentskills.io 标准的智能体都可以使用它。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L281",
+          "summary": {
+            "en": "The README installs the skill with the skills CLI: “npx skills add thesysdev/skills --skill openui”.",
+            "zh": "README 用 skills 命令行安装该技能。原文：“npx skills add thesysdev/skills --skill openui”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L10",
+          "summary": {
+            "en": "The coding agent setup page says of the OpenUI agent skill: “Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”",
+            "zh": "智能体编程工具设置页这样介绍 OpenUI 的 Agent Skill。原文：“Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L12",
+          "summary": {
+            "en": "The skill itself is kept elsewhere: “The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”",
+            "zh": "设置页另外写明了该技能的维护位置。原文：“The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-assistant-ui",
+      "source": "openui",
+      "target": "assistant-ui",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Render OpenUI Lang inside an existing assistant-ui chat while assistant-ui stays in charge of the conversation.",
+        "zh": "在现有的 assistant-ui 聊天界面中渲染 OpenUI Lang，会话仍由 assistant-ui 负责。"
+      },
+      "conditions": {
+        "en": "The change is in one place, the assistant message's text part: `MessagePrimitive.Parts` receives the OpenUI renderer in place of its Markdown text renderer, and the thread, composer, runtime and message layout stay the same.",
+        "zh": "只需改动一处，即助手消息的文本部分：把传给 `MessagePrimitive.Parts` 的 Markdown 文本渲染器换成 OpenUI 渲染器，消息线程、输入框、运行时和消息布局保持不变。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/index.mdx#L74",
+          "summary": {
+            "en": "The Build agents overview introduces the assistant-ui option: “Keep assistant-ui in charge of the conversation while OpenUI renders the assistant's responses.”",
+            "zh": "Build agents 概览这样介绍 assistant-ui 选项。原文：“Keep assistant-ui in charge of the conversation while OpenUI renders the assistant's responses.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/assistant-ui.mdx#L6",
+          "summary": {
+            "en": "The assistant-ui guide opens with “This guide assumes the application already has a working [assistant-ui](https://www.assistant-ui.com) chat, and that its backend responds with OpenUI Lang.”",
+            "zh": "assistant-ui 指南开头这样写。原文：“This guide assumes the application already has a working [assistant-ui](https://www.assistant-ui.com) chat, and that its backend responds with OpenUI Lang.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L108",
+          "summary": {
+            "en": "The README package table has the row “| [`@openuidev/assistant-ui`](./packages/assistant-ui) | assistant-ui apps | Tool UI renderers and instruction wiring for streaming OpenUI Lang inside assistant-ui |”.",
+            "zh": "README 的软件包表中有这一行。原文：“| [`@openuidev/assistant-ui`](./packages/assistant-ui) | assistant-ui apps | Tool UI renderers and instruction wiring for streaming OpenUI Lang inside assistant-ui |”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-claude-code",
+      "source": "openui",
+      "target": "claude-code",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the OpenUI agent skill in Claude Code to scaffold projects, define components, generate system prompts, wire up the renderer and debug malformed LLM output.",
+        "zh": "在 Claude Code 中使用 OpenUI 的 Agent Skill，用来脚手架生成项目、定义组件、生成系统提示词、接好渲染器并调试格式错误的 LLM 输出。"
+      },
+      "conditions": {
+        "en": "Through the agent skill, which is maintained in the separate `thesysdev/skills` repository and installed with `npx skills add thesysdev/skills --skill openui`. `openui create` adds the skill to a new project unless `--no-skill` is passed.",
+        "zh": "通过 Agent Skill 实现，该技能维护在单独的 `thesysdev/skills` 仓库，用 `npx skills add thesysdev/skills --skill openui` 安装。除非传入 `--no-skill`，`openui create` 会把技能加进新项目。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L10",
+          "summary": {
+            "en": "The coding agent setup page says of the OpenUI agent skill: “Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”",
+            "zh": "智能体编程工具设置页这样介绍 OpenUI 的 Agent Skill。原文：“Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L273",
+          "summary": {
+            "en": "The README states “OpenUI ships an [Agent Skill](https://agentskills.io) so AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.) can help you scaffold, build, and debug Generative UI apps using OpenUI Lang.”",
+            "zh": "README 这样介绍该技能。原文：“OpenUI ships an [Agent Skill](https://agentskills.io) so AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.) can help you scaffold, build, and debug Generative UI apps using OpenUI Lang.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L12",
+          "summary": {
+            "en": "The skill itself is kept elsewhere: “The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”",
+            "zh": "设置页另外写明了该技能的维护位置。原文：“The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/openui-cli/README.md#L59",
+          "summary": {
+            "en": "The CLI README lists the option that leaves the skill out: “- `--no-skill`: Skip the [OpenUI agent skill](https://www.openui.com/docs/mcp#install-via-the-skills-cli-recommended) for AI coding assistants”",
+            "zh": "CLI README 列出了不加入该技能的选项。原文：“- `--no-skill`: Skip the [OpenUI agent skill](https://www.openui.com/docs/mcp#install-via-the-skills-cli-recommended) for AI coding assistants”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-codex",
+      "source": "openui",
+      "target": "codex",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the OpenUI agent skill in Codex to scaffold projects, define components, generate system prompts, wire up the renderer and debug malformed LLM output.",
+        "zh": "在 Codex 中使用 OpenUI 的 Agent Skill，用来脚手架生成项目、定义组件、生成系统提示词、接好渲染器并调试格式错误的 LLM 输出。"
+      },
+      "conditions": {
+        "en": "Through the agent skill, which is maintained in the separate `thesysdev/skills` repository and installed with `npx skills add thesysdev/skills --skill openui`. `openui create` adds the skill to a new project unless `--no-skill` is passed.",
+        "zh": "通过 Agent Skill 实现，该技能维护在单独的 `thesysdev/skills` 仓库，用 `npx skills add thesysdev/skills --skill openui` 安装。除非传入 `--no-skill`，`openui create` 会把技能加进新项目。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L10",
+          "summary": {
+            "en": "The coding agent setup page says of the OpenUI agent skill: “Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”",
+            "zh": "智能体编程工具设置页这样介绍 OpenUI 的 Agent Skill。原文：“Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L273",
+          "summary": {
+            "en": "The README states “OpenUI ships an [Agent Skill](https://agentskills.io) so AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.) can help you scaffold, build, and debug Generative UI apps using OpenUI Lang.”",
+            "zh": "README 这样介绍该技能。原文：“OpenUI ships an [Agent Skill](https://agentskills.io) so AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.) can help you scaffold, build, and debug Generative UI apps using OpenUI Lang.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/mcp/index.mdx#L12",
+          "summary": {
+            "en": "The skill itself is kept elsewhere: “The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”",
+            "zh": "设置页另外写明了该技能的维护位置。原文：“The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/openui-cli/README.md#L59",
+          "summary": {
+            "en": "The CLI README lists the option that leaves the skill out: “- `--no-skill`: Skip the [OpenUI agent skill](https://www.openui.com/docs/mcp#install-via-the-skills-cli-recommended) for AI coding assistants”",
+            "zh": "CLI README 列出了不加入该技能的选项。原文：“- `--no-skill`: Skip the [OpenUI agent skill](https://www.openui.com/docs/mcp#install-via-the-skills-cli-recommended) for AI coding assistants”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-copilotkit",
+      "source": "openui",
+      "target": "copilotkit",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Render OpenUI Lang in an existing CopilotKit chat.",
+        "zh": "在现有的 CopilotKit 聊天界面中渲染 OpenUI Lang。"
+      },
+      "conditions": {
+        "en": "The change is in CopilotKit's `assistantMessage.markdownRenderer` slot of `CopilotChat`, which receives the OpenUI renderer; the chat, agent and runtime stay the same.",
+        "zh": "只需改动 `CopilotChat` 的 `assistantMessage.markdownRenderer` 插槽，把 OpenUI 渲染器传入其中；聊天、智能体和运行时保持不变。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/index.mdx#L77",
+          "summary": {
+            "en": "The Build agents overview introduces the CopilotKit option: “Add OpenUI rendering to an application whose chat is built with CopilotKit.”",
+            "zh": "Build agents 概览这样介绍 CopilotKit 选项。原文：“Add OpenUI rendering to an application whose chat is built with CopilotKit.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/copilotkit.mdx#L6",
+          "summary": {
+            "en": "The CopilotKit guide opens with “This guide assumes the application already has a working [CopilotKit](https://docs.copilotkit.ai) chat built with `CopilotChat`, and that its agent responds with OpenUI Lang.”",
+            "zh": "CopilotKit 指南开头这样写。原文：“This guide assumes the application already has a working [CopilotKit](https://docs.copilotkit.ai) chat built with `CopilotChat`, and that its agent responds with OpenUI Lang.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-langchain",
+      "source": "openui",
+      "target": "langchain",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Stream OpenUI generative interfaces from LangChain and LangGraph agents over AG-UI with the `@openuidev/langchain` package.",
+        "zh": "用 `@openuidev/langchain` 软件包，让 LangChain 和 LangGraph 智能体通过 AG-UI 流式输出 OpenUI 生成式界面。"
+      },
+      "conditions": {
+        "en": "The package supplies a LangGraph stream transformer and server helpers. `@langchain/langgraph` is an optional peer dependency, installed only by applications that use the agent-side transformer, and the server helpers talk to LangGraph over HTTP without loading the LangGraph runtime; the documented example agent is built with DeepAgents and `@langchain/openai`.",
+        "zh": "该软件包提供 LangGraph 流式转换器和服务端辅助函数。`@langchain/langgraph` 是可选的同级依赖，只有使用智能体侧转换器的应用才需要安装；服务端辅助函数通过 HTTP 与 LangGraph 通信，不加载 LangGraph 运行时。文档中的示例智能体用 DeepAgents 和 `@langchain/openai` 构建。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/langchain/README.md#L3",
+          "summary": {
+            "en": "The `@openuidev/langchain` README opens with “Supported LangChain and LangGraph integration primitives for streaming OpenUI” over AG-UI.",
+            "zh": "包 @openuidev/langchain 的 README 以一句话开头。原文：“Supported LangChain and LangGraph integration primitives for streaming OpenUI”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L103",
+          "summary": {
+            "en": "The README package table has the row “| [`@openuidev/langchain`](./packages/langchain) | LangChain and LangGraph agents | Agent transformer and server helpers that stream OpenUI through AG-UI |”.",
+            "zh": "README 的软件包表中有这一行。原文：“| [`@openuidev/langchain`](./packages/langchain) | LangChain and LangGraph agents | Agent transformer and server helpers that stream OpenUI through AG-UI |”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/langchain/README.md#L32",
+          "summary": {
+            "en": "Of the LangGraph package, the README says “`@langchain/langgraph` is an optional peer dependency.”",
+            "zh": "关于 LangGraph 软件包，README 另有一句说明。原文：“`@langchain/langgraph` is an optional peer dependency.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-langgraph",
+      "source": "openui",
+      "target": "langgraph",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Connect a LangGraph agent to OpenUI's Agent Interface, which renders the agent's responses as generative UI.",
+        "zh": "把 LangGraph 智能体接入 OpenUI 的 Agent Interface，由它把智能体的回复渲染成生成式 UI。"
+      },
+      "conditions": {
+        "en": "The LangGraph Platform path through `@openuidev/langchain`: a stream transformer maps LangGraph protocol-v2 `messages` and `tools` events to AG-UI events, and the server helpers need an agent-protocol-v2 server. The tested baseline is `@langchain/langgraph-cli` 1.4.x; older servers that reject the `lifecycle` channel are not supported.",
+        "zh": "限通过 `@openuidev/langchain` 的 LangGraph Platform 路径：流式转换器把 LangGraph protocol-v2 的 `messages` 和 `tools` 事件映射为 AG-UI 事件，服务端辅助函数需要支持 agent-protocol-v2 的服务器。测试基线是 `@langchain/langgraph-cli` 1.4.x，不支持拒绝 `lifecycle` 通道的旧服务器。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/frameworks/langgraph.mdx#L7",
+          "summary": {
+            "en": "The LangGraph Platform guide says its example connects a DeepAgents “agent running on LangGraph to `<AgentInterface />`”.",
+            "zh": "LangGraph Platform 指南写明，其示例把一个 DeepAgents 智能体接入界面。原文：“agent running on LangGraph to `<AgentInterface />`”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/frameworks/langgraph.mdx#L8",
+          "summary": {
+            "en": "The same guide says the supported `@openuidev/langchain` integration “converts LangGraph protocol events into the AG-UI stream consumed by Agent Interface”.",
+            "zh": "同一份指南介绍了受支持的 @openuidev/langchain 集成所做的事。原文：“converts LangGraph protocol events into the AG-UI stream consumed by Agent Interface”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/langchain/README.md#L3",
+          "summary": {
+            "en": "The `@openuidev/langchain` README opens with “Supported LangChain and LangGraph integration primitives for streaming OpenUI” over AG-UI.",
+            "zh": "包 @openuidev/langchain 的 README 以一句话开头。原文：“Supported LangChain and LangGraph integration primitives for streaming OpenUI”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/index.mdx#L61",
+          "summary": {
+            "en": "The Build agents overview lists its agent framework guides: “Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”",
+            "zh": "Build agents 概览列出了智能体框架指南。原文：“Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-mastra",
+      "source": "openui",
+      "target": "mastra",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Wire a Mastra agent backend to OpenUI's generative UI frontend over the AG-UI protocol.",
+        "zh": "通过 AG-UI 协议把 Mastra 智能体后端接到 OpenUI 的生成式 UI 前端。"
+      },
+      "conditions": {
+        "en": "An official example rather than a step-by-step guide: a Mastra `Agent` with `createTool` tools is wrapped by `@ag-ui/mastra`'s `MastraAgent` in a Next.js API route, its events are streamed as AG-UI over SSE, and the model reaches OpenUI Cloud through a custom gateway. Running it needs an OpenUI Cloud key.",
+        "zh": "这是一个官方示例，不是分步指南：在 Next.js API 路由中用 `@ag-ui/mastra` 的 `MastraAgent` 包装一个带 `createTool` 工具的 Mastra `Agent`，事件以 AG-UI 经 SSE 流式传输，模型通过自定义 gateway 访问 OpenUI Cloud。运行它需要 OpenUI Cloud 密钥。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/examples/agent-frameworks/mastra/README.md#L3",
+          "summary": {
+            "en": "The example README says “An [OpenUI](https://openui.com) example showing how to wire a [Mastra](https://mastra.ai) agent backend to OpenUI's generative UI frontend using the [AG-UI protocol](https://docs.ag-ui.com).”",
+            "zh": "示例 README 的第一句这样写。原文：“An [OpenUI](https://openui.com) example showing how to wire a [Mastra](https://mastra.ai) agent backend to OpenUI's generative UI frontend using the [AG-UI protocol](https://docs.ag-ui.com).”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/examples/agent-frameworks/mastra/README.md#L36",
+          "summary": {
+            "en": "Of the server, it says “The server (`src/app/api/chat/route.ts`) wraps a Mastra `Agent` with `@ag-ui/mastra`'s `MastraAgent`, which emits AG-UI protocol events.”",
+            "zh": "关于服务端，它有这样一句说明。原文：“The server (`src/app/api/chat/route.ts`) wraps a Mastra `Agent` with `@ag-ui/mastra`'s `MastraAgent`, which emits AG-UI protocol events.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-openclaw",
+      "source": "openui",
+      "target": "openclaw",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Serve an OpenUI-powered workspace inside OpenClaw through the `@openuidev/openclaw-os-plugin` extension.",
+        "zh": "通过 `@openuidev/openclaw-os-plugin` 扩展，在 OpenClaw 中提供由 OpenUI 驱动的 workspace。"
+      },
+      "conditions": {
+        "en": "OpenClaw OS only: the plugin lives in the `thesysdev/openclaw-os` repository rather than the OpenUI monorepo, requires `openclaw >= 2026.4.12`, and prepends the OpenUI Lang spec only to the prompts of sessions keyed `:openclaw-os`.",
+        "zh": "仅限 OpenClaw OS：该插件放在 `thesysdev/openclaw-os` 仓库，不在 OpenUI 单仓库中，要求 `openclaw >= 2026.4.12`，并且只给会话键为 `:openclaw-os` 的提示词前置 OpenUI Lang 规格。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/README.md#L121",
+          "summary": {
+            "en": "The README package table has the row “| [`@openuidev/openclaw-os-plugin`](https://github.com/thesysdev/openclaw-os/tree/main/packages/claw-plugin) | OpenClaw workspaces | OpenClaw OS plugin for serving OpenUI-powered OpenClaw workspaces |”.",
+            "zh": "README 的软件包表中有这一行。原文：“| [`@openuidev/openclaw-os-plugin`](https://github.com/thesysdev/openclaw-os/tree/main/packages/claw-plugin) | OpenClaw workspaces | OpenClaw OS plugin for serving OpenUI-powered OpenClaw workspaces |”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openclaw-os/blob/076ae63478fa2417d38c39b5b6d13f9188b8580b/packages/claw-plugin/README.md#L3",
+          "summary": {
+            "en": "The plugin README calls itself “The [OpenClaw](https://github.com/openclaw/openclaw) plugin behind [OpenClaw OS](../../README.md).”",
+            "zh": "插件 README 的第一句这样描述自己。原文：“The [OpenClaw](https://github.com/openclaw/openclaw) plugin behind [OpenClaw OS](../../README.md).”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openclaw-os/blob/076ae63478fa2417d38c39b5b6d13f9188b8580b/packages/claw-plugin/README.md#L5",
+          "summary": {
+            "en": "Of OpenClaw it says “Requires `openclaw >= 2026.4.12`.”",
+            "zh": "关于 OpenClaw 版本，它另有要求。原文：“Requires `openclaw >= 2026.4.12`.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openclaw-os/blob/076ae63478fa2417d38c39b5b6d13f9188b8580b/packages/claw-plugin/README.md#L13",
+          "summary": {
+            "en": "It then explains that “A `before_prompt_build` hook prepends the full inline-UI OpenUI Lang spec plus surface-routing guidance”.",
+            "zh": "随后它解释了提示词钩子的作用。原文：“A `before_prompt_build` hook prepends the full inline-UI OpenUI Lang spec plus surface-routing guidance”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-pi",
+      "source": "openui",
+      "target": "pi",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Run the pi coding agent behind OpenUI's Agent Interface, so its replies render as generative UI.",
+        "zh": "让 pi 编程智能体驱动 OpenUI 的 Agent Interface，把它的回复渲染成生成式 UI。"
+      },
+      "conditions": {
+        "en": "The Pi guide's harness example embeds the pi SDK (`@earendil-works/pi-coding-agent`) in a Next.js route that drives a pi `AgentSession` against OpenUI Gateway Completions and re-emits its events as NDJSON OpenAI chunks. Pi keeps its default `read`, `bash`, `edit` and `write` tools on the workspace chosen at launch.",
+        "zh": "限 Pi 指南中的 harness 示例：在 Next.js 路由中内嵌 pi SDK（`@earendil-works/pi-coding-agent`），驱动 pi 的 `AgentSession` 调用 OpenUI Gateway Completions，再把事件重新输出为 NDJSON 格式的 OpenAI 数据块。pi 保留默认的 `read`、`bash`、`edit`、`write` 工具，作用于启动时选定的 workspace。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/frameworks/pi.mdx#L6",
+          "summary": {
+            "en": "The Pi guide says “This example connects [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) (`@earendil-works/pi-coding-agent`), running its default `read` / `bash` / `edit` / `write` tools, to `<AgentInterface>`.”",
+            "zh": "Pi 指南这样介绍它的示例。原文：“This example connects [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) (`@earendil-works/pi-coding-agent`), running its default `read` / `bash` / `edit` / `write` tools, to `<AgentInterface>`.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/frameworks/pi.mdx#L32",
+          "summary": {
+            "en": "Its connection table has the row “| Agent | `@earendil-works/pi-coding-agent` | The pi coding agent: `read` / `bash` / `edit` / `write` on the workspace you choose at launch. |”.",
+            "zh": "它的连接表中有这一行。原文：“| Agent | `@earendil-works/pi-coding-agent` | The pi coding agent: `read` / `bash` / `edit` / `write` on the workspace you choose at launch. |”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/index.mdx#L61",
+          "summary": {
+            "en": "The Build agents overview lists it among its agent framework guides: “Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”",
+            "zh": "Build agents 概览把它列在智能体框架指南中。原文：“Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”"
+          },
+          "verifiedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "openui-vercel-ai",
+      "source": "openui",
+      "target": "vercel-ai",
+      "type": "integration",
+      "direction": "directed",
+      "purpose": {
+        "en": "Use the Vercel AI SDK as the agent backend and render its UIMessage stream as generative UI in Agent Interface.",
+        "zh": "把 Vercel AI SDK 用作智能体后端，在 Agent Interface 中把它的 UIMessage 流渲染成生成式 UI。"
+      },
+      "conditions": {
+        "en": "The Vercel AI SDK guide's example calls `streamText` with tools defined by `tool()` through OpenUI Gateway, lets the AI SDK run tools server-side for up to 5 steps, and decodes the UIMessage stream with `vercelAIAdapter()`. The SDK is also one of the backends that `openui create` scaffolds.",
+        "zh": "限 Vercel AI SDK 指南中的示例：通过 OpenUI Gateway 调用 `streamText`，用 `tool()` 定义工具，由 AI SDK 在服务端执行工具，最多 5 步，再用 `vercelAIAdapter()` 解码 UIMessage 流。它也是 `openui create` 可以脚手架生成的后端之一。"
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/frameworks/vercel-ai-sdk.mdx#L6",
+          "summary": {
+            "en": "The Vercel AI SDK guide says “This example uses the [Vercel AI SDK](https://ai-sdk.dev/) (`streamText`, `tool()`, `toUIMessageStreamResponse()`) as the agent backend and OpenUI's `<AgentInterface />` as the chat UI. The browser decodes the AI SDK UIMessage stream with `vercelAIAdapter()`.”",
+            "zh": "Vercel AI SDK 指南这样介绍它的示例。原文：“This example uses the [Vercel AI SDK](https://ai-sdk.dev/) (`streamText`, `tool()`, `toUIMessageStreamResponse()`) as the agent backend and OpenUI's `<AgentInterface />` as the chat UI. The browser decodes the AI SDK UIMessage stream with `vercelAIAdapter()`.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/docs/content/docs/build-agents/index.mdx#L61",
+          "summary": {
+            "en": "The Build agents overview lists it among its agent framework guides: “Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”",
+            "zh": "Build agents 概览把它列在智能体框架指南中。原文：“Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.”"
+          },
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/thesysdev/openui/blob/b9ed7d22afcdb964241ae584d20343eef964e049/packages/openui-cli/README.md#L57",
+          "summary": {
+            "en": "The CLI README lists the backend options of the scaffolder: “- `--backend-framework <framework>`: `langgraph` (default), `vercel-ai-sdk`, or `vercel-eve`”",
+            "zh": "CLI README 列出了脚手架工具的后端选项。原文：“- `--backend-framework <framework>`: `langgraph` (default), `vercel-ai-sdk`, or `vercel-eve`”"
+          },
+          "verifiedOn": "2026-12-28"
         }
       ]
     },
