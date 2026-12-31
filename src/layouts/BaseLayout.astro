@@ -10,6 +10,7 @@ const {
   lang = 'en',
   alternate = alternatePath(canonical, lang),
   autoRedirectLanguage = true,
+  trackWithA7s = true,
 } = Astro.props;
 
 const copy = ui(lang);
@@ -93,6 +94,7 @@ const structuredData = {
     <script is:inline define:vars={{
       pageLanguage: lang,
       languageRedirectPath: autoRedirectLanguage ? alternate : null,
+      a7sOrigin: import.meta.env.PROD && trackWithA7s ? SITE.url : null,
     }}>
       (() => {
         // The legacy key stored inferred languages. This key tracks menu choices only.
@@ -105,23 +107,55 @@ const structuredData = {
           } catch {}
         });
 
-        if (!languageRedirectPath) return;
+        if (languageRedirectPath) {
+          let preference;
+          try {
+            preference = localStorage.getItem(key);
+          } catch {}
 
-        let preference;
+          if (preference !== 'en' && preference !== 'zh') {
+            const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+            preference = languages
+              .map((language) => language.toLowerCase().split('-')[0])
+              .find((language) => language === 'en' || language === 'zh');
+          }
+
+          // The destination document owns the pageview for a language redirect.
+          if ((preference || 'en') !== pageLanguage) {
+            location.replace(languageRedirectPath + location.search + location.hash);
+            return;
+          }
+        }
+
+        if (location.origin !== a7sOrigin || navigator.globalPrivacyControl === true) return;
+        const dnt = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
+        if (dnt.some((value) => value === '1' || value === 'yes')) return;
+        if (window['ga-disable-G-SG22N163D3'] === true) return;
         try {
-          preference = localStorage.getItem(key);
-        } catch {}
-
-        if (preference !== 'en' && preference !== 'zh') {
-          const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-          preference = languages
-            .map((language) => language.toLowerCase().split('-')[0])
-            .find((language) => language === 'en' || language === 'zh');
+          if (localStorage.getItem('a7s_ignore') === 'true') return;
+        } catch {
+          return;
         }
 
-        if ((preference || 'en') !== pageLanguage) {
-          location.replace(languageRedirectPath + location.search + location.hash);
-        }
+        // Standard mode also retains some campaign parameters. Send only the URL path.
+        window.landscapeA7sBeforeSend = (event) => {
+          if (!['pageview', 'engagement', 'outbound'].includes(event.name)) return null;
+          return { ...event, url: event.url.split(/[?#]/, 1)[0] };
+        };
+
+        const tracker = document.createElement('script');
+        tracker.defer = true;
+        tracker.dataset.site = 's_lszlpct7';
+        tracker.dataset.scrollDepth = '';
+        tracker.dataset.outboundLinks = '';
+        tracker.dataset.urlPrivacy = 'standard';
+        tracker.dataset.beforeSend = 'landscapeA7sBeforeSend';
+        tracker.referrerPolicy = 'no-referrer';
+        tracker.src = 'https://a7s.ai/js/a7s-privacy.js';
+        document.addEventListener('DOMContentLoaded', () => document.head.append(tracker), { once: true });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) window.a7s?.('pageview');
+        });
       })();
     </script>
     <!-- Google tag (gtag.js) -->
