@@ -18,7 +18,7 @@ export default function copy(r, f, lang) {
   const archived = maintenance.departures.filter((item) => item.outcome === 'archived').length;
   const yearly = f.times(totals.commits / totals.previousCommits);
   const withinYear = f.times(totals.monthlyCommits[11] / totals.monthlyCommits[0]);
-  const shrinking = momentum.established - momentum.growingCount;
+  const shrinking = momentum.shrinkingCount;
   const [first, second, third] = hubs.top;
   const commitsWhere = (test) => median(r.projects.filter(test).map((project) => project.commitsTotal));
   const byAge = { young: commitsWhere((project) => project.born === r.year), older: commitsWhere((project) => project.born < r.year) };
@@ -46,7 +46,7 @@ export default function copy(r, f, lang) {
       nav: '署名', title: 'AI 开始在提交记录里署名',
       body: [`平均每个项目带 AI 署名的提交，从 1 月的 ${f.pct(ai.monthly[0].share)} 升到 ${peak + 1} 月的 ${f.pct(ai.monthly[peak].share)}，12 月是 ${f.pct(ai.monthly[11].share)}。${f.pct(ai.projectsWithAny / totals.projects)} 的项目在抽样里至少出现过一次。`,
         `这是下限。不少工具默认不署名，开发者也可以关掉它，真实比例应当更高。有 ${ai.projectsMajority} 个项目，超过一半的抽样提交带着 AI 署名。`],
-      chart: '平均每个项目带 AI 署名的提交占比', tools: `带署名的提交里，${f.pct(ai.agents[0].commits / signed)} 出自 ${ai.agents[0].name}。各工具的默认署名设置不同，这里看到的是谁留下了名字，不是市场份额。`,
+      chart: '平均每个项目带 AI 署名的提交占比', tools: `AI 署名中，${f.pct(ai.agents[0].commits / signed)} 出自 ${ai.agents[0].name}。各工具的默认署名设置不同，这里看到的是谁留下了名字，不是市场份额。`,
       note: `每个项目每月取最后 ${r.samplePerMonth} 次提交，共 ${f.int(ai.sampledCommits)} 次。只认作者、Co-authored-by 与 Assisted-by 这类明确署名。`,
     },
     readers: {
@@ -102,11 +102,11 @@ export default function copy(r, f, lang) {
     method: {
       nav: '方法', title: '这份报告是怎么做的',
       items: [
-        ['范围', `本站在采集当天收录的 ${totals.projects} 个开源项目。收录时间不参与任何排名或计算。`],
+        ['范围', `本站在采集当天收录的 ${totals.projects} 个开源项目（同一 GitHub 仓库只计一次）。收录时间不参与任何排名或计算。`],
         ['目录沿革', '项目资料自 2025 年 7 月起在主站的 AI 资源目录整理。2026 年 5 月，目录迁入 AI Native Landscape 独立站。'],
         ['时间', `提交、合并的 PR、Issue 与发布统计 ${r.period[0]} 至 ${r.period[1]}（UTC）。Stars、Fork 和仓库文件是 ${r.collectedAt} 的读数。`],
         ['来源', 'GitHub 公开接口、本站的健康度评分、本站审核的项目关系与项目墓地。'],
-        ['没有包含', 'GitHub 已不再开放 Star 的历史记录，所以老项目无法准确给出“今年新增 Stars”。日均新增 Stars 按项目整个生命周期计算。'],
+        ['没有包含', '本期未采集 Stars 历史数据，不报告当年新增 Stars。日均 Stars 为截至采集日的生命周期平均值。'],
         ['局限', '收录名单由人工维护，不是全部开源项目的随机样本。提交数受合并方式影响，适合看趋势，不适合比较两个项目谁更努力。'],
       ],
     },
@@ -126,7 +126,7 @@ export default function copy(r, f, lang) {
     surge: {
       nav: 'Pace', title: `Commits grew to ${yearly} last year’s. The median project grew ${f.pct(momentum.medianGrowth)}.`,
       body: [`The ${totals.projects} projects made ${f.big(totals.commits)} commits in ${r.year}, up from ${f.big(totals.previousCommits)} the year before. The pace rose within the year too: December had ${withinYear} the commits of January.`,
-        `A few projects account for much of that speed. Ten of them made up ${f.pct(momentum.topTenOfIncrease)} of the net increase, and ${shrinking} of ${momentum.established} comparable older projects made fewer commits than last year. The total nearly tripled, and four in ten of those projects still slowed down.`],
+        `A few projects account for much of that speed. Ten of them made up ${f.pct(momentum.topTenOfIncrease)} of the net increase, and ${shrinking} of ${momentum.established} comparable older projects made fewer commits than last year. The total nearly tripled, yet ${f.pct(shrinking / momentum.established)} of those projects still slowed down.`],
       histogram: `Commits compared with last year, ${momentum.established} older projects`,
       note: 'Comparable older projects made at least 200 commits in the previous year. The catalog takes popularity into account, so its total grew faster than open source as a whole.',
     },
@@ -197,11 +197,11 @@ export default function copy(r, f, lang) {
     method: {
       nav: 'Method', title: 'How this report was made',
       items: [
-        ['Scope', `The ${totals.projects} open source projects listed in this catalog on the day of collection. The date a project was listed plays no part in any ranking or calculation.`],
+        ['Scope', `The ${totals.projects} open source projects listed in this catalog on the day of collection, counting each GitHub repository once. The date a project was listed plays no part in any ranking or calculation.`],
         ['Catalog history', 'We began compiling the catalog in the main site’s AI resources directory in July 2025. It moved to the standalone AI Native Landscape site in May 2026.'],
         ['Period', `Commits, merged pull requests, issues and releases cover ${r.period[0]} to ${r.period[1]} (UTC). On ${r.collectedAt} we read stars, forks and repository files.`],
         ['Sources', 'GitHub’s public API, this site’s health scores, and its reviewed project relationships and Tomb records.'],
-        ['Not included', 'GitHub no longer exposes the history of stars, so stars gained this year cannot be given accurately for older projects. Stars per day is averaged over a project’s whole life.'],
+        ['Not included', 'This edition did not collect historical star data or report stars gained during the year. Stars per day is a lifetime average as of the collection date.'],
         ['Limits', 'The catalog is maintained by hand and is not a random sample of open source. Commit counts depend on how a project merges. They suit trends, not comparing the effort of two projects.'],
       ],
     },

@@ -8,7 +8,7 @@ const figures = [
   ['commits', f.big(r.totals.commits), zh ? '次提交' : 'commits'],
   ['merged', f.big(r.totals.mergedPullRequests), zh ? '个合并的 PR' : 'pull requests merged'],
   ['newcomers', f.int(r.newcomers.count), zh ? `个项目创建于 ${r.year}` : `projects created in ${r.year}`],
-  ['ai', f.pct(r.ai.averageShare), zh ? '的提交有 AI 署名' : 'of commits signed by AI'],
+  ['ai', f.pct(r.ai.averageShare), zh ? '项目平均抽样提交 AI 署名占比' : 'average AI-signed share of sampled commits per project'],
   ['ready', f.pct(r.agentFiles.anyShare), zh ? '的仓库有智能体说明' : 'of repositories brief agents'],
 ];
 ---

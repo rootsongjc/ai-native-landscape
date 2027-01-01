@@ -30,7 +30,7 @@ for (const summit of summits) {
   placed.push({ ...summit, lift, minor });
 }
 ---
-<div class="ar-terrain" role="img" aria-label={c.terrain} data-terrain data-columns={JSON.stringify(columns.map(({ project, x }) => [project.slug, Number(x.toFixed(2))]))}>
+<div class="ar-terrain" role="group" aria-label={c.terrain} data-terrain data-columns={JSON.stringify(columns.map(({ project, x }) => [project.slug, Number(x.toFixed(2))]))}>
   <TerrainRidges ridges={ridges} />
   {massifs.map(({ key, from, to }) => <i class="ar-massif" data-massif={key} style={`left:${from}%;width:${to - from}%`} />)}
   {placed.map(({ project, x, top, lift, month, minor }) => (

@@ -62,6 +62,7 @@ function groupStats(projects) {
 export function deriveReport(snapshot) {
   const { year } = snapshot;
   const yearEnd = Date.UTC(year + 1, 0, 1);
+  const collectionDate = Date.parse(snapshot.collectedAt);
   const degrees = snapshot.integrations?.degrees || {};
   const projects = snapshot.projects.map((project) => {
     const sampled = sum(project.sampled);
@@ -72,7 +73,7 @@ export function deriveReport(snapshot) {
       born: Number(project.createdAt.slice(0, 4)),
       newcomer: project.createdAt.startsWith(`${year}-`),
       ageDays: Math.max(1, Math.round((yearEnd - Date.parse(project.createdAt)) / 86400000)),
-      starsPerDay: project.stars / Math.max(1, (yearEnd - Date.parse(project.createdAt)) / 86400000),
+      starsPerDay: project.stars / Math.max(1, ((Number.isFinite(collectionDate) ? collectionDate : yearEnd) - Date.parse(project.createdAt)) / 86400000),
       growth: project.previousCommits ? commitsTotal / project.previousCommits - 1 : null,
       aiShare: sampled >= MIN_YEAR_SAMPLE ? sum(project.aiCommits) / sampled : null,
       connections: degrees[project.slug] || 0,
@@ -190,7 +191,7 @@ export function deriveReport(snapshot) {
       signedCommits,
       averageShare: mean(withSample.map((project) => project.aiShare)),
       projectsWithAny: projects.filter((project) => sum(project.aiCommits) > 0).length,
-      projectsMajority: withSample.filter((project) => project.aiShare >= 0.5).length,
+      projectsMajority: withSample.filter((project) => project.aiShare > 0.5).length,
       sampledProjects: withSample.length,
       agents,
       top: top(withSample.filter((project) => project.commitsTotal >= 300), (project) => project.aiShare, 12),
@@ -207,6 +208,7 @@ export function deriveReport(snapshot) {
       established: established.length,
       medianGrowth: median(established.map((project) => project.growth)),
       growingCount: established.filter((project) => project.growth > 0).length,
+      shrinkingCount: established.filter((project) => project.growth < 0).length,
       topTenOfIncrease: share(sum(increases.slice(0, 10)), sum(increases)),
       accelerating: established.filter((project) => project.growth >= 1).length,
       halved: established.filter((project) => project.growth <= -0.5).length,

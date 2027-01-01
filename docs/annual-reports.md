@@ -47,7 +47,7 @@ Collect in the first days of January. Commits, pull requests, issues and release
 - Growth compares projects with at least 200 commits in the previous year (50 for subfields).
 - The AI-signed share reads a sample of each month's commits and counts explicit signatures only. It averages projects, not commits, and is a lower bound. The rules are in `src/lib/annual-report-signals.mjs`.
 - A project depends on one account when that account made at least 75% of its sampled commits. Bots, release accounts and coding agents are left out.
-- Stars gained during the year are not reported, because GitHub no longer exposes the history of stars. Stars per day is an average over a project's whole life. Once there are two snapshots, the change in stars can be computed by comparing them.
+- This edition does not collect historical star data or report stars gained during the year. Stars per day is a lifetime average as of the collection date. Once there are two snapshots, the change in stars can be computed by comparing them.
 
 ## Where things are
 

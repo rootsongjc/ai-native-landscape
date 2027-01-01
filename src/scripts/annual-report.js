@@ -191,6 +191,7 @@ function renderExplorer() {
     }
     if (!dot) continue;
     dot.hidden = !visible;
+    dot.tabIndex = visible && query && inLens(project) && matches(project, query) ? 0 : -1;
     if (!visible) continue;
     dot.style.left = `${left.toFixed(2)}%`;
     dot.style.bottom = `${bottom.toFixed(2)}%`;
@@ -252,5 +253,11 @@ try {
   $$('.ar-controls').forEach((controls) => { controls.outerHTML = `<p class="ar-note">${t.dataError}</p>`; });
   rankMore.hidden = true;
 }
-const requested = new URL(location.href).searchParams.get('field');
-if (client.categories[requested]) setLens(requested);
+if (state.projects.length) {
+  const requested = new URL(location.href).searchParams.get('field');
+  if (client.categories[requested] && requested !== state.lens) {
+    setLens(requested);
+  } else {
+    renderFigures(); renderRank(); renderExplorer();
+  }
+}

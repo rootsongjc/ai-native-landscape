@@ -87,10 +87,32 @@ async function collectRepository(client, repo, year) {
   return { facts, months: await readMonths([...Array(12).keys()]) };
 }
 
+export function canonicalRepository(project) {
+  return project.repo.replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, '').toLowerCase();
+}
+
+// Resolve aliases using the repository identity returned by GitHub, not the
+// catalog URL, which can still point to an old name that redirects.
+export function uniqueReadablesByRepository(readable) {
+  const selected = new Map();
+  for (const item of readable) {
+    const repository = item.raw.facts.nameWithOwner.toLowerCase();
+    const current = selected.get(repository);
+    const basename = repository.split('/').at(-1);
+    if (!current || item.project.slug === basename) selected.set(repository, item);
+  }
+  return [...selected.values()];
+}
+
 export function searchBatchCacheKey(repos) {
   // Search results are positional: both batch membership and order matter.
   const digest = createHash('sha256').update(JSON.stringify(repos.map((repo) => repo.toLowerCase()))).digest('hex');
   return `search-batch-${digest}`;
+}
+
+export function completeSearchBatch(result, size) {
+  return Array.isArray(result) && result.length === size && result.every((entry) =>
+    ['merged', 'opened', 'closed'].every((key) => Number.isInteger(entry?.[key]) && entry[key] >= 0));
 }
 
 async function collectSearchCounts(client, repos, year) {
@@ -173,6 +195,8 @@ async function main() {
     concurrency: { type: 'string', default: '6' },
   } });
   const year = Number(values.year);
+  const concurrency = Number(values.concurrency);
+  if (!Number.isSafeInteger(concurrency) || concurrency < 1) throw new Error('--concurrency must be a positive integer');
   if (!Number.isInteger(year) || year < 2000 || year > 2100) throw new Error('--year must be a four-digit year');
   if (Date.now() < Date.UTC(year + 1, 0, 1)) throw new Error(`${year} is not over yet: collect the report after 31 December, UTC.`);
 
@@ -181,20 +205,22 @@ async function main() {
   if (values.refresh) fs.rmSync(cacheDir, { recursive: true, force: true });
   fs.mkdirSync(cacheDir, { recursive: true });
   // An interrupted run resumes from the repositories it has already read.
-  const cached = async (key, read) => {
+  const cached = async (key, read, isComplete = Boolean) => {
     const file = path.join(cacheDir, `${key.replace('/', '__').toLowerCase()}.json`);
-    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (fs.existsSync(file)) {
+      const value = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (isComplete(value)) return value;
+    }
     const value = await read();
-    if (value) fs.writeFileSync(file, JSON.stringify(value));
+    if (isComplete(value)) fs.writeFileSync(file, JSON.stringify(value));
     return value;
   };
 
   const projects = loadProjects();
-  const repoOf = (project) => project.repo.replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, '');
   const failures = [];
   let done = 0;
-  const raw = await mapPool(projects, Number(values.concurrency), async (project) => {
-    const repo = repoOf(project);
+  const raw = await mapPool(projects, concurrency, async (project) => {
+    const repo = canonicalRepository(project);
     try {
       const value = await cached(repo, () => collectRepository(client, repo, year));
       if (!value) failures.push(`${repo}: repository is not available`);
@@ -209,13 +235,14 @@ async function main() {
     }
   });
 
-  const readable = projects.map((project, index) => ({ project, raw: raw[index] })).filter((item) => item.raw);
+  const readable = uniqueReadablesByRepository(projects.map((project, index) => ({ project, raw: raw[index] })).filter((item) => item.raw));
   const batches = Array.from({ length: Math.ceil(readable.length / SEARCH_BATCH) }, (_, index) => readable.slice(index * SEARCH_BATCH, (index + 1) * SEARCH_BATCH));
   const counts = (await mapPool(batches, 3, async (batch, index) => {
     const repos = batch.map((item) => item.raw.facts.nameWithOwner);
     if (index % 20 === 0) console.log(`Pull request and issue counts ${index * SEARCH_BATCH}/${readable.length}`);
-    const result = await cached(searchBatchCacheKey(repos), () => collectSearchCounts(client, repos, year));
-    if (result.some((entry) => Object.values(entry).includes(null))) failures.push(`search counts missing near ${repos[0]}`);
+    const isComplete = (result) => completeSearchBatch(result, repos.length);
+    const result = await cached(searchBatchCacheKey(repos), () => collectSearchCounts(client, repos, year), isComplete);
+    if (!isComplete(result)) failures.push(`search counts missing near ${repos[0]}`);
     return result;
   })).flat();
 
@@ -225,7 +252,7 @@ async function main() {
     collectedAt: new Date().toISOString().slice(0, 10),
     samplePerMonth: SAMPLE_PER_MONTH,
     unavailable: failures,
-    ...catalogContext(projects, year),
+    ...catalogContext(readable.map(({ project }) => project), year),
     projects: readable.map((item, index) => toRecord(item.project, item.raw, counts[index], year)).sort((a, b) => a.slug.localeCompare(b.slug)),
   };
   // One project per line: a later correction stays readable in a diff.

@@ -1,9 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyCommit, humanAuthor } from '../src/lib/annual-report-signals.mjs';
-import { searchBatchCacheKey } from './build-annual-report.mjs';
+import { completeSearchBatch, searchBatchCacheKey, uniqueReadablesByRepository } from './build-annual-report.mjs';
 import { deriveReport } from '../src/lib/annual-report.mjs';
 
+test('annual snapshots keep one record per canonical repository', () => {
+  const projects = uniqueReadablesByRepository([
+    { project: { slug: 'old-name' }, raw: { facts: { nameWithOwner: 'acme/new-name' } } },
+    { project: { slug: 'new-name' }, raw: { facts: { nameWithOwner: 'acme/new-name' } } },
+    { project: { slug: 'other' }, raw: { facts: { nameWithOwner: 'acme/other' } } },
+  ]);
+  assert.deepEqual(projects.map(({ project }) => project.slug), ['new-name', 'other']);
+});
+
+test('incomplete search batches are not accepted as complete cache entries', () => {
+  assert.equal(completeSearchBatch([{ merged: 1, opened: 2, closed: null }], 1), false);
+  assert.equal(completeSearchBatch([{ merged: 1, opened: 2, closed: 3 }], 1), true);
+});
 test('resumed search batches cannot reuse positional counts for different repositories', () => {
   const original = ['org/first', 'org/second', 'org/third'];
   const resumed = ['org/first', 'org/recovered', 'org/second'];
