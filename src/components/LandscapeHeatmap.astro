@@ -41,7 +41,7 @@ const tierMeta = SCORE_TIERS;
           <div class="heatmap__cell" data-tier={tier.key}></div>
         ))}
         <div class="heatmap__staging" data-staging hidden>
-          {projects.slice(0, 50).map((p) => {
+          {projects.map((p) => {
             const icon = projectIconUrl(p, 64);
             const href = localizedPath(`/projects/${p.slug}/`, lang);
             const desc = projectDescription(p, lang);

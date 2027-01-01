@@ -45,6 +45,8 @@ Collect in the first days of January. Commits, pull requests, issues and release
 - The date a project was listed plays no part in any ranking.
 - `src/lib/annual-report.mjs` derives every figure. The page, the PDF and the text all read its result.
 - Growth compares projects with at least 200 commits in the previous year (50 for subfields).
+- Time to merge is the median of up to 50 pull requests that merged in the target UTC year, ordered by most recently updated. A project needs at least five sampled merges.
+- Release counts are based on the first 100 releases returned by GitHub, filtered by publication year. If more pages exist, the count is flagged as potentially incomplete.
 - The AI-signed share reads a sample of each month's commits and counts explicit signatures only. It averages projects, not commits, and is a lower bound. The rules are in `src/lib/annual-report-signals.mjs`.
 - A project depends on one account when that account made at least 75% of its sampled commits. Bots, release accounts and coding agents are left out.
 - This edition does not collect historical star data or report stars gained during the year. Stars per day is a lifetime average as of the collection date. Once there are two snapshots, the change in stars can be computed by comparing them.

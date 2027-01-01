@@ -31,21 +31,38 @@ function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-async function startServer() {
-  const port = 4174;
-  const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', path.join(root, 'dist')], {
-    cwd: root,
-    stdio: 'ignore',
-  });
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    try {
-      const response = await fetch(`http://127.0.0.1:${port}/reports/`);
-      if (response.status < 500) return { server, baseUrl: `http://127.0.0.1:${port}` };
-    } catch {}
+async function startServer(year) {
+  const script = [
+    'import http.server, sys',
+    'root = sys.argv[1]',
+    'server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), lambda *args, **kwargs: http.server.SimpleHTTPRequestHandler(*args, directory=str(root), **kwargs))',
+    'print(server.server_port, flush=True)',
+    'server.serve_forever()',
+  ].join('; ');
+  const server = spawn('python3', ['-c', script, path.join(root, 'dist')], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  let failure;
+  let stderr = '';
+  let output = '';
+  server.on('error', (error) => { failure = error; });
+  server.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
+  server.stdout.setEncoding('utf8');
+  server.stdout.on('data', (chunk) => { output += chunk; });
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    if (failure || server.exitCode !== null || server.signalCode !== null) break;
+    const port = Number(output.trim().split(/\s+/)[0]);
+    if (port) {
+      const baseUrl = `http://127.0.0.1:${port}`;
+      try {
+        const response = await fetch(`${baseUrl}/reports/${year}/print/index.html`, { signal: AbortSignal.timeout(1000) });
+        await response.body?.cancel();
+        if (response.ok && server.exitCode === null && server.signalCode === null) return { server, baseUrl };
+      } catch {}
+    }
     await wait(100);
   }
+  const error = failure?.message || stderr.trim();
   server.kill();
-  throw new Error('Could not start a local HTTP server for PDF generation.');
+  throw new Error(`Could not start the local HTTP server for PDF generation${error ? `: ${error}` : ''}.`);
 }
 
 function printPdf(chrome, url, output) {
@@ -70,7 +87,7 @@ async function main() {
   const chrome = findChrome();
   if (!chrome) throw new Error('Chrome/Chromium is required for report:pdf. Set CHROME_BIN to its executable path.');
 
-  const { server, baseUrl } = await startServer();
+  const { server, baseUrl } = await startServer(year);
   try {
     for (const [lang, route] of [['en', 'reports'], ['zh', 'zh/reports']]) {
       const input = path.join(root, 'dist', route, year, 'print/index.html');

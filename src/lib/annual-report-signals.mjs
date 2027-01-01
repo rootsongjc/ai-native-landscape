@@ -5,13 +5,13 @@
 // `identity` is matched against names and addresses, where a bare word could be a person;
 // `tool` is matched only in lines that exist to name a tool, such as `Assisted-by`.
 export const CODING_AGENTS = [
-  { key: 'claude', name: 'Claude', identity: /@anthropic\.com|\bclaude(\[bot\]|[ -]code)?\s*<|claude[-/ ](code|opus|sonnet|haiku|fable)/i, tool: /claude|anthropic/i },
+  { key: 'claude', name: 'Claude', identity: /\bclaude(\[bot\]|[ -]code)?\s*<|claude[-/ ](code|opus|sonnet|haiku|fable)/i, tool: /claude|anthropic/i },
   { key: 'codex', name: 'Codex / GPT', identity: /(noreply|codex)@openai\.com|\bcodex(\[bot\]|-connector\[bot\])?\s*<|\bgpt-\d/i, tool: /codex|gpt|openai/i },
   { key: 'copilot', name: 'GitHub Copilot', identity: /\+copilot@users\.noreply\.github\.com|copilot-swe-agent|\bcopilot(\[bot\])?\s*</i, tool: /copilot/i },
   { key: 'cursor', name: 'Cursor', identity: /cursoragent@cursor\.com|\bcursor agent\s*</i, tool: /\bcursor\b/i },
-  { key: 'devin', name: 'Devin', identity: /devin-ai-integration|@cognition\.ai/i, tool: /\bdevin\b/i },
+  { key: 'devin', name: 'Devin', identity: /devin-ai-integration|\bdevin(-ai)?(\[bot\]|\s*<)/i, tool: /\bdevin\b/i },
   { key: 'gemini', name: 'Gemini', identity: /gemini-code-assist|gemini-cli|google-labs-jules|\bgemini[- ]\d/i, tool: /gemini|\bjules\b/i },
-  { key: 'other', name: 'Other', identity: /openhands@all-hands\.dev|amp@ampcode\.com|\(aider\)|aider@aider\.chat|noreply@opencode\.ai|\bopencode(-agent)?(\[bot\])?\s*<|factory-droid|@factory\.ai|agent@warp\.dev|capy-ai\[bot\]|\bhermes agent\s*<|qwen-coder/i, tool: /\S/ },
+  { key: 'other', name: 'Other', identity: /openhands@all-hands\.dev|amp@ampcode\.com|\(aider\)|aider@aider\.chat|noreply@opencode\.ai|\bopencode(-agent)?(\[bot\])?\s*<|factory-droid|agent@warp\.dev|capy-ai\[bot\]|\bhermes agent\s*<|qwen-coder/i, tool: /\S/ },
 ];
 
 // Files that a repository keeps for agents rather than for people.

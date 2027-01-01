@@ -5,7 +5,8 @@ const { ctx } = Astro.props;
 const { r, f, t, categoryNames } = ctx;
 const named = r.languages.slice(0, 6);
 const values = (name) => r.eras.map((era) => era.languages[name] || 0);
-const max = 0.6;
+const max = Math.min(1, Math.max(0.2, Math.ceil(Math.max(0, ...named.flatMap(({ name }) => values(name))) * 5) / 5));
+const ticks = Array.from({ length: Math.round(max * 5) }, (_, index) => (index + 1) / 5);
 const x = (index) => (index / (r.eras.length - 1)) * 100;
 const labels = spread(named.map(({ name }) => ({ name, end: 100 - (values(name).at(-1) / max) * 100 })), 6.5);
 const matrix = r.languages.slice(0, 7);
@@ -16,7 +17,7 @@ const most = Math.max(...matrix.flatMap((language) => r.categories.map((category
   <figcaption>{t.ofNewProjects}</figcaption>
   <div class="ar-area ar-eras">
     <div class="ar-plot" style="--h:380px">
-      {[0.2, 0.4, 0.6].map((value) => <i class="ar-grid" style={`bottom:${(value / max) * 100}%`}><em>{f.pct(value)}</em></i>)}
+      {ticks.map((value) => <i class="ar-grid" style={`bottom:${(value / max) * 100}%`}><em>{f.pct(value)}</em></i>)}
       <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
         {named.map(({ name }) => <path class="ar-era" data-language={name} d={`M${values(name).map((value, index) => `${x(index) * 10},${400 - (value / max) * 400}`).join('L')}`} vector-effect="non-scaling-stroke" />)}
       </svg>
@@ -30,6 +31,6 @@ const most = Math.max(...matrix.flatMap((language) => r.categories.map((category
   <figcaption>{t.byDomain}</figcaption>
   <div class="ar-scroll"><table class="ar-matrix">
     <thead><tr><th scope="col"><span class="ar-sr">{t.domain}</span></th>{matrix.map(({ name }) => <th scope="col">{name}</th>)}<th scope="col">{t.other}</th></tr></thead>
-    <tbody>{r.categories.map((category) => <tr data-c={category.key}><th scope="row">{categoryNames[category.key]}</th>{matrix.map((language) => { const count = language.byCategory[category.key]; return <td style={`--v:${((count / category.count) / most * 100).toFixed(0)}%`} class:list={[count / category.count / most > 0.8 && 'is-strong', !count && 'is-none']} data-tip={`${categoryNames[category.key]} · ${language.name}\n${count} ${t.projects}  ${f.pct(count / category.count)}`}>{count || '·'}</td>; })}<td class="is-rest">{rest(category) || '·'}</td></tr>)}</tbody>
+    <tbody>{r.categories.map((category) => <tr data-c={category.key}><th scope="row">{categoryNames[category.key]}</th>{matrix.map((language) => { const count = language.byCategory[category.key]; return <td style={`--v:${((count / category.count) / most * 100).toFixed(0)}%`} class:list={[count / category.count / most > 0.8 && 'is-strong', !count && 'is-none']} data-tip={`${categoryNames[category.key]} · ${language.name}\n${count} ${t.projects}  ${f.pct(count / category.count)}`}><span class="ar-matrix-count">{count || '·'}</span></td>; })}<td class="is-rest">{rest(category) || '·'}</td></tr>)}</tbody>
   </table></div>
 </figure>

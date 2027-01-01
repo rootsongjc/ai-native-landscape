@@ -34,8 +34,7 @@ const factsQuery = (year) => `query($owner:String!,$name:String!){repository(own
   repositoryTopics(first:20){nodes{topic{name}}}
   openIssues:issues(states:OPEN){totalCount}
   openPullRequests:pullRequests(states:OPEN){totalCount}
-  releases(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{publishedAt}}
-  pullRequests(first:50,states:MERGED,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{createdAt mergedAt}}
+  releases(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{publishedAt} pageInfo{hasNextPage}}
   ${AGENT_FILES.map(({ key, path: file }) => `${key}:object(expression:"HEAD:${file}"){__typename}`).join('\n')}
   defaultBranchRef{target{... on Commit{previous:history(since:"${year - 1}-01-01T00:00:00Z",until:"${year - 1}-12-31T23:59:59Z"){totalCount}}}}
 }}`;
@@ -107,28 +106,35 @@ export function uniqueReadablesByRepository(readable) {
 export function searchBatchCacheKey(repos) {
   // Search results are positional: both batch membership and order matter.
   const digest = createHash('sha256').update(JSON.stringify(repos.map((repo) => repo.toLowerCase()))).digest('hex');
-  return `search-batch-${digest}`;
+  return `search-batch-v2-${digest}`;
 }
 
 export function completeSearchBatch(result, size) {
   return Array.isArray(result) && result.length === size && result.every((entry) =>
-    ['merged', 'opened', 'closed'].every((key) => Number.isInteger(entry?.[key]) && entry[key] >= 0));
+    ['merged', 'opened', 'closed'].every((key) => Number.isInteger(entry?.[key]) && entry[key] >= 0)
+    && Array.isArray(entry.mergedNodes));
 }
 
-async function collectSearchCounts(client, repos, year) {
+export async function collectSearchCounts(client, repos, year) {
   const range = `${year}-01-01..${year}-12-31`;
   const fields = { merged: `is:pr is:merged merged:${range}`, opened: `is:issue created:${range}`, closed: `is:issue closed:${range}` };
   const body = repos.map((repo, index) => Object.entries(fields)
-    .map(([key, query]) => `${key}${index}:search(type:ISSUE,query:"repo:${repo} ${query}"){issueCount}`).join('\n')).join('\n');
+    .map(([key, query]) => {
+      const sample = key === 'merged';
+      return `${key}${index}:search(type:ISSUE,query:"repo:${repo} ${query}${sample ? ' sort:updated-desc' : ''}",first:${sample ? 50 : 1}){issueCount${sample ? ' nodes{... on PullRequest{createdAt mergedAt}}' : ''}}`;
+    }).join('\n')).join('\n');
   const payload = await graphql(client, `{${body}}`);
-  return repos.map((_, index) => Object.fromEntries(Object.keys(fields).map((key) => [key, payload.data?.[`${key}${index}`]?.issueCount ?? null])));
+  return repos.map((_, index) => ({
+    ...Object.fromEntries(Object.keys(fields).map((key) => [key, payload.data?.[`${key}${index}`]?.issueCount ?? null])),
+    mergedNodes: payload.data?.[`merged${index}`]?.nodes?.filter((node) => node?.mergedAt) ?? null,
+  }));
 }
 
 export function toRecord(project, raw, counts, year) {
   const { facts, months } = raw;
   const inYear = (value) => String(value || '').startsWith(`${year}-`);
   const releases = facts.releases.nodes.filter((node) => inYear(node.publishedAt)).length;
-  const mergeHours = facts.pullRequests.nodes.filter((node) => inYear(node.mergedAt))
+  const mergeHours = (counts.mergedNodes ?? []).filter((node) => inYear(node.mergedAt))
     .map((node) => (Date.parse(node.mergedAt) - Date.parse(node.createdAt)) / 3600000);
   const authors = {};
   for (const month of months) for (const [key, value] of Object.entries(month.authors)) if (!isAutomation(key)) authors[key] = (authors[key] || 0) + value;
@@ -164,7 +170,7 @@ export function toRecord(project, raw, counts, year) {
     sampledAuthors: authorCounts.length,
     topAuthorShare: authored >= MIN_AUTHORED ? Math.round((authorCounts[0] / authored) * 1000) / 1000 : null,
     releases,
-    releasesCapped: releases === 100,
+    releasesCapped: facts.releases.pageInfo?.hasNextPage === true,
     mergeHours: mergeHours.length >= 5 ? Math.round(median(mergeHours) * 10) / 10 : null,
     mergedPullRequests: counts.merged,
     issuesOpened: counts.opened,
@@ -222,7 +228,7 @@ async function main() {
   const raw = await mapPool(projects, concurrency, async (project) => {
     const repo = canonicalRepository(project);
     try {
-      const value = await cached(repo, () => collectRepository(client, repo, year));
+      const value = await cached(`repo-v2-${repo}`, () => collectRepository(client, repo, year));
       if (!value) failures.push(`${repo}: repository is not available`);
       return value;
     } catch (error) {

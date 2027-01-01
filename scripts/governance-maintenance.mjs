@@ -4,7 +4,8 @@ import { createRequester } from './github-client.mjs';
 import { classifyPage } from './ecosystem-maintenance.mjs';
 
 const plain = value => value.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-  .replace(/<[^>]*>|&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  .replace(/<\/?(?:p|div|li|h[1-6]|tr|td|th|br|hr|section|article|ul|ol|table)\b[^>]*>|&nbsp;|&#160;/gi, ' ')
+  .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
 // Report only. A changed excerpt or a fetch failure is not proof of a change in governance.
 export async function governanceSourceChecks(data, get) {

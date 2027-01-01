@@ -231,8 +231,9 @@ html[data-theme='dark'] :is(.ar, .report-banner), .ar .is-night {
 .ar-matrix th { padding: 5px 6px; font-weight: 600; text-align: center; white-space: nowrap; }
 .ar-matrix tbody th { padding-left: 0; text-align: left; }
 .ar-matrix td { height: 38px; min-width: 46px; text-align: center; background: color-mix(in srgb, var(--c) var(--v), color-mix(in srgb, var(--ink) 4%, var(--paper))); }
-.ar-matrix td.is-strong { color: #fff; font-weight: 700; }
-html[data-theme='dark'] .ar-matrix td.is-strong { color: #10151d; }
+.ar-matrix-count { display: inline-block; min-width: 2ch; padding: 0 0.25em; border-radius: 0.2em; background: #fff; color: #141c28; }
+.ar-matrix td.is-strong { font-weight: 700; }
+.ar-matrix td.is-none .ar-matrix-count { background: none; color: inherit; }
 .ar-matrix td:is(.is-none, .is-rest) { color: var(--soft); background: none; }
 
 /* Gravity */

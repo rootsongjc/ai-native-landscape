@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyCommit, humanAuthor } from '../src/lib/annual-report-signals.mjs';
-import { completeSearchBatch, searchBatchCacheKey, uniqueReadablesByRepository } from './build-annual-report.mjs';
+import { collectSearchCounts, completeSearchBatch, searchBatchCacheKey, toRecord, uniqueReadablesByRepository } from './build-annual-report.mjs';
 import { deriveReport } from '../src/lib/annual-report.mjs';
 
 test('annual snapshots keep one record per canonical repository', () => {
@@ -15,7 +15,7 @@ test('annual snapshots keep one record per canonical repository', () => {
 
 test('incomplete search batches are not accepted as complete cache entries', () => {
   assert.equal(completeSearchBatch([{ merged: 1, opened: 2, closed: null }], 1), false);
-  assert.equal(completeSearchBatch([{ merged: 1, opened: 2, closed: 3 }], 1), true);
+  assert.equal(completeSearchBatch([{ merged: 1, opened: 2, closed: 3, mergedNodes: [] }], 1), true);
 });
 test('resumed search batches cannot reuse positional counts for different repositories', () => {
   const original = ['org/first', 'org/second', 'org/third'];
@@ -27,7 +27,36 @@ test('resumed search batches cannot reuse positional counts for different reposi
   assert.equal(cache.get(searchBatchCacheKey(['org/first', 'org/third', 'org/second'])), undefined);
 });
 
+test('merged PRs are sampled inside the target year and newer releases do not clear the cap', async () => {
+  const merged = { createdAt: '2026-06-01T00:00:00Z', mergedAt: '2026-06-01T06:00:00Z' };
+  const [counts] = await collectSearchCounts({ request: async (_, { body }) => {
+    assert.match(body.query, /repo:org\/repo is:pr is:merged merged:2026-01-01\.\.2026-12-31 sort:updated-desc",first:50/);
+    return { ok: true, json: () => ({ data: {
+      merged0: { issueCount: 5, nodes: Array(5).fill(merged) },
+      opened0: { issueCount: 0 }, closed0: { issueCount: 0 },
+    } }) };
+  } }, ['org/repo'], 2026);
+  const facts = {
+    createdAt: '2025-01-01', owner: {}, languages: { edges: [] }, repositoryTopics: { nodes: [] },
+    watchers: {}, openIssues: {}, openPullRequests: {}, releases: {
+      nodes: [{ publishedAt: '2027-01-01' }, { publishedAt: '2026-12-31' }], pageInfo: { hasNextPage: true },
+    },
+  };
+  const result = toRecord({}, { facts, months: [] }, counts, 2026);
+  assert.equal(result.mergeHours, 6);
+  assert.equal(result.releases, 1);
+  assert.equal(result.releasesCapped, true);
+});
+
 const person = { name: 'Ada', email: 'ada@example.com', user: { login: 'ada' } };
+
+test('a company email domain alone does not identify an agent', () => {
+  for (const domain of ['anthropic.com', 'cognition.ai', 'factory.ai']) {
+    const author = { ...person, email: `ada@${domain}` };
+    assert.deepEqual(classifyCommit({ message: 'Fix', author }), []);
+    assert.equal(humanAuthor({ author }), 'ada');
+  }
+});
 
 test('a commit counts as agent-written only when it carries an explicit signature', () => {
   const cases = [
