@@ -32,6 +32,9 @@ const footerCopyright = `© ${SITE.copyrightStartYear}-${currentYear} Jimmy Song
 const mainSiteBase = lang === 'zh' ? `${SITE.mainSite}/zh` : SITE.mainSite;
 const footerBlogUrl = `${mainSiteBase}/blog`;
 const footerBookUrl = `${mainSiteBase}/book`;
+const reportModules = import.meta.glob('../../data/annual-reports/*.json', { eager: true, import: 'default' });
+const latestReport = Object.values(reportModules).sort((a, b) => Number(a.year) - Number(b.year)).at(-1);
+const latestReportPath = localizedPath(`/reports/${latestReport?.year || 2026}/`, lang);
 const languageOptions = [
   { code: 'en', label: 'English', href: localizedPath(canonical, 'en') },
   { code: 'zh', label: '中文', href: localizedPath(canonical, 'zh') },
@@ -97,9 +100,23 @@ const structuredData = {
       (() => {
         // The legacy key stored inferred languages. This key tracks menu choices only.
         const key = 'ai-landscape-language-preference';
+        function syncLanguageLinks() {
+          for (const link of document.querySelectorAll('[data-language-option]')) {
+            const url = new URL(link.href);
+            url.search = location.search;
+            url.hash = location.hash;
+            link.href = url.href;
+          }
+        }
+        document.addEventListener('DOMContentLoaded', syncLanguageLinks, { once: true });
+        window.addEventListener('popstate', syncLanguageLinks);
+        document.addEventListener('focusin', (event) => {
+          if (event.target.closest('[data-language-menu]')) syncLanguageLinks();
+        });
         document.addEventListener('click', (event) => {
           const option = event.target.closest('[data-language-option]');
           if (!option) return;
+          syncLanguageLinks();
           try {
             localStorage.setItem(key, option.dataset.languageOption);
           } catch {}
@@ -388,6 +405,10 @@ const structuredData = {
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
             <span>{copy.navBrowseProjects}</span>
           </a>
+          <a class="site-nav__link" href={latestReportPath}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/></svg>
+            <span>{lang === 'zh' ? '年度报告' : 'Annual Report'}</span>
+          </a>
           <a class="site-nav__link" href={localizedPath('/tomb/', lang)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M10 10h4"/></svg>
             <span>{copy.navTomb}</span>
@@ -491,6 +512,10 @@ const structuredData = {
               <span class="footer-brand__title">{copy.footerTitle}</span>
             </a>
             <p class="footer-brand__desc">{copy.footerDescription}</p>
+            <p class="footer-brand__since">
+              {lang === 'zh' ? '始于 ' : 'Since '}
+              <time datetime="2025-07">{lang === 'zh' ? '2025 年 7 月' : 'July 2025'}</time>
+            </p>
           </div>
           <div class="footer-nav">
             <div class="footer-nav__group">
@@ -512,6 +537,12 @@ const structuredData = {
                   <a href={footerBookUrl} target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
                     <span>{copy.footerBook}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={latestReportPath}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/></svg>
+                    <span>{lang === 'zh' ? '年度报告' : 'Annual Report'}</span>
                   </a>
                 </li>
                 <li>

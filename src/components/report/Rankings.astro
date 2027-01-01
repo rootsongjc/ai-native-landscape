@@ -1,0 +1,28 @@
+---
+import Spark from './Spark.astro';
+import { MEASURES } from '../../lib/annual-report-charts.mjs';
+
+const { ctx } = Astro.props;
+const { r, t, href, measure, categoryNames, print } = ctx;
+const tabs = ['stars', 'growth', 'commits', 'merged', 'starsPerDay', 'connections', 'aiShare', 'health'];
+const ranked = (key, count) => r.projects.map((project) => ({ project, value: MEASURES[key].value(project) })).filter(({ value }) => Number.isFinite(value)).sort((a, b) => b.value - a.value || b.project.stars - a.project.stars).slice(0, count);
+---
+{print ? (
+  <div class="ar-boards">{['stars', 'growth', 'commits', 'starsPerDay'].map((key) => {
+    const rows = ranked(key, 10);
+    return <section><h4>{t.measures[key]}</h4><ol class="ar-list ar-list--share">{rows.map(({ project, value }) => <li data-c={project.category} style={`--v:${(value / rows[0].value) * 100}%`}><a href={href(project.slug)}>{project.name.split(/[:(]/)[0].trim()}</a><b>{measure(key, value)}</b></li>)}</ol></section>;
+  })}</div>
+) : (
+  <div class="ar-rank" data-rank>
+    <div class="ar-controls">
+      <div class="ar-tabs" role="group" aria-label={t.rank}>{tabs.map((key, index) => <button type="button" data-rank-by={key} aria-pressed={String(index === 0)}>{t.measures[key]}</button>)}</div>
+      <input type="search" name="rank-find" data-rank-search placeholder={t.search} aria-label={t.search} autocomplete="off" />
+    </div>
+    <div class="ar-scroll"><table class="ar-table">
+      <thead><tr><th scope="col">{t.rank}</th><th scope="col">{t.project}</th><th scope="col" class="is-wide">{t.domain}</th><th scope="col" class="is-wide">{t.language}</th><th scope="col" class="is-wide">{t.trend}</th><th scope="col" class="is-num" data-rank-head>{t.measures.stars}</th></tr></thead>
+      <tbody data-rank-body>{ranked('stars', 12).map(({ project, value }, index) => <tr data-c={project.category}><td>{index + 1}</td><th scope="row"><a href={href(project.slug)} data-p={project.slug}>{project.name}</a></th><td class="is-wide"><span class="ar-field">{categoryNames[project.category]}</span></td><td class="is-wide">{project.language || '–'}</td><td class="is-wide"><Spark values={project.commits} /></td><td class="is-num">{measure('stars', value)}</td></tr>)}</tbody>
+    </table></div>
+    <p class="ar-empty" data-rank-empty hidden>{t.noMatch}</p>
+    <button class="ar-more" type="button" data-rank-more>{t.showMore}</button>
+  </div>
+)}

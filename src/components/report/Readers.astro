@@ -1,0 +1,23 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, categoryNames, print } = ctx;
+const files = [{ key: 'any', path: t.anyFile, count: r.agentFiles.any, share: r.agentFiles.anyShare }, ...r.agentFiles.files];
+---
+<figure class="ar-fig ar-readers" data-readers data-file="any">
+  <div class="ar-files" role={print ? undefined : 'group'}>
+    {files.map((file) => print
+      ? <span class="ar-file"><code>{file.path}</code><b>{f.pct(file.share)}</b><i style={`--v:${file.share * 100}%`} /></span>
+      : <button class="ar-file" type="button" data-file-button={file.key} aria-pressed={String(file.key === 'any')}><code>{file.path}</code><b>{f.pct(file.share)}</b><i style={`--v:${file.share * 100}%`} /></button>)}
+  </div>
+  <div class="ar-waffle">
+    {r.categories.map(({ key, count }) => {
+      const own = r.projects.filter((project) => project.category === key).sort((a, b) => b.agentFiles.length - a.agentFiles.length || b.stars - a.stars);
+      return (
+        <div data-c={key}>
+          <h4>{categoryNames[key]}<b data-waffle-share>{f.pct(own.filter((project) => project.agentFiles.length).length / count)}</b></h4>
+          <p>{own.map((project) => <i class:list={[project.agentFiles.length && 'is-on']} data-p={project.slug} data-files={project.agentFiles.join(' ')} />)}</p>
+        </div>
+      );
+    })}
+  </div>
+</figure>

@@ -1,0 +1,22 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, href, bySlug, print } = ctx;
+const order = Object.fromEntries(r.categories.map(({ key }, index) => [key, index]));
+const rows = r.hubs.top.slice(0, 14).map((hub) => {
+  const linked = new Set(r.hubs.edges.flatMap(([source, target]) => (source === hub.slug ? [target] : target === hub.slug ? [source] : [])));
+  return { hub, linked: [...linked].map((slug) => bySlug.get(slug)).filter(Boolean).sort((a, b) => order[a.category] - order[b.category] || b.stars - a.stars) };
+});
+const max = Math.max(...rows.map(({ hub }) => hub.connections));
+---
+<figure class="ar-fig">
+  <figcaption>{t.tick}</figcaption>
+  <div class="ar-hubs">
+    {rows.map(({ hub, linked }) => (
+      <div class="ar-hub">
+        <a href={href(hub.slug)} data-p={hub.slug}>{hub.name.split(/[:(]/)[0].trim()}</a>
+        <p style={`--span:${(hub.connections / max) * 100}%`}>{linked.map((project) => <i data-c={project.category} data-p={project.slug} />)}</p>
+        <b>{f.int(hub.connections)}</b>
+      </div>
+    ))}
+  </div>
+</figure>

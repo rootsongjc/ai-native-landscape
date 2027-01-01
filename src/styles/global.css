@@ -275,6 +275,13 @@ html[data-theme='dark'] .footer-brand__link:hover {
   text-wrap: balance;
 }
 
+.footer-brand__since {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
 .footer-nav {
   display: contents;
 }

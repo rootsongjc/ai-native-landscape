@@ -51,6 +51,7 @@ const tierMeta = SCORE_TIERS;
                 href={href}
                 data-score-repo={p.repoSlug || ''}
                 data-card-name={p.name}
+                data-heatmap-slug={p.slug}
                 title={`${p.name}${desc ? ' – ' + desc : ''}`}
               >
                 {icon ? (
@@ -78,6 +79,7 @@ const tierMeta = SCORE_TIERS;
 </div>
 
 <style>
+  .heatmap__chip.heatmap__chip--filtered { display: none; }
   .heatmap {
     display: grid;
     gap: 0;

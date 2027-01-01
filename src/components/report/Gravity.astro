@@ -1,0 +1,21 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, c, lang, categoryNames } = ctx;
+const rows = r.subCategories.filter((sub) => sub.growthBase >= 5).map((sub) => ({ ...sub, ratio: 1 + sub.medianGrowth })).sort((a, b) => b.ratio - a.ratio);
+const low = Math.log2(Math.min(...rows.map(({ ratio }) => ratio))) - 0.72;
+const high = Math.log2(Math.max(...rows.map(({ ratio }) => ratio))) + 0.1;
+const at = (ratio) => ((Math.log2(ratio) - low) / (high - low)) * 100;
+const zero = at(1);
+---
+<figure class="ar-fig">
+  <figcaption>{c.gravity.chart}</figcaption>
+  <div class="ar-gravity">
+    <div class="ar-gravity-axis" aria-hidden="true"><div>{[0.5, 1, 2, 4].map((ratio) => <span style={`left:${at(ratio)}%`}>{f.times(ratio).replace('.0', '').replace('0.50', '0.5')}</span>)}</div></div>
+    {rows.map((row) => (
+      <div class="ar-gravity-row" data-c={row.category} data-tip={`${row.name[lang]}\n${categoryNames[row.category]}\n${f.times(row.ratio)} · ${row.growthBase} ${t.comparable}`}>
+        <span>{row.name[lang]} <small>({row.growthBase})</small></span>
+        <div style={`--zero:${zero}%`}><i style={`left:${Math.min(zero, at(row.ratio))}%;width:${Math.abs(at(row.ratio) - zero)}%`} /><b class:list={[row.ratio < 1 && 'is-down']} style={`left:${at(row.ratio)}%`}>{f.times(row.ratio)}</b></div>
+      </div>
+    ))}
+  </div>
+</figure>

@@ -1,0 +1,39 @@
+---
+import { linePath } from '../../lib/annual-report-charts.mjs';
+
+const { ctx } = Astro.props;
+const { r, f, t, c, href, print } = ctx;
+const values = r.ai.monthly.map(({ share }) => share);
+const max = Math.ceil(Math.max(...values, ...r.categories.flatMap(({ aiMonthly }) => aiMonthly)) * 20) / 20;
+const tools = r.ai.agents.filter(({ key }) => key !== 'other').slice(0, 7);
+const other = r.ai.agents.find(({ key }) => key === 'other');
+const top = Math.max(...tools.map(({ commits }) => commits));
+const line = linePath(values, 1000, 400, max);
+---
+<figure class="ar-fig">
+  <figcaption>{c.authorship.chart}</figcaption>
+  <div class="ar-plot ar-signed" style="--h:360px">
+    {Array.from({ length: Math.floor(max / 0.05) }, (_, index) => (index + 1) * 0.05).map((value) => <i class="ar-grid" style={`bottom:${(value / max) * 100}%`}>{Math.abs(value - values[0]) > 0.012 && <em>{f.pct(value)}</em>}</i>)}
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+      {r.categories.map(({ key, aiMonthly }) => <path class="ar-thread" data-c={key} d={linePath(aiMonthly, 1000, 400, max)} vector-effect="non-scaling-stroke" />)}
+      <path class="ar-signed-line" d={line} vector-effect="non-scaling-stroke" />
+    </svg>
+    {values.map((value, month) => <i class:list={['ar-dot', ([0, 11].includes(month) || value === Math.max(...values)) && 'is-named', month === 0 && 'is-first', month === 11 && 'is-last']} style={`left:${(month / 11) * 100}%;bottom:${(value / max) * 100}%`} data-tip={`${f.month(month)}\n${f.pct(value, 1)}`}><b>{f.pct(value)}</b></i>)}
+    <div class="ar-months">{[0, 2, 4, 6, 8, 11].map((month) => <span style={`left:${(month / 11) * 100}%`}>{f.month(month)}</span>)}</div>
+  </div>
+</figure>
+<div class="ar-pair">
+  <figure class="ar-fig">
+    <figcaption>{t.tools}</figcaption>
+    <ul class="ar-bars">
+      {[...tools, other].map((tool) => <li data-tip={`${tool.key === 'other' ? t.other : tool.name}\n${f.int(tool.commits)} ${t.perMonth}\n${tool.projects} ${t.projects}`}><span>{tool.key === 'other' ? t.other : tool.name}</span><i style={`--v:${(tool.commits / top) * 100}%`} /><b>{f.int(tool.commits)}</b></li>)}
+    </ul>
+    <p class="ar-aside">{c.authorship.tools}</p>
+  </figure>
+  <figure class="ar-fig">
+    <figcaption>{t.agentTop}</figcaption>
+    <ol class="ar-list">
+      {r.ai.top.slice(0, 10).map((project) => <li data-c={project.category}><a href={href(project.slug)} data-p={project.slug}>{project.name}</a><b>{f.pct(project.aiShare)}</b></li>)}
+    </ol>
+  </figure>
+</div>

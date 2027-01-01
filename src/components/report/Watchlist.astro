@@ -1,0 +1,5 @@
+---
+const { ctx } = Astro.props;
+const { t, c } = ctx;
+---
+<ol class="ar-calls">{c.watchlist.items.map(([call, baseline]) => <li><p>{call}</p><span>{t.baseline} <b>{baseline}</b></span></li>)}</ol>

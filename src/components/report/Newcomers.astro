@@ -1,0 +1,36 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, c, href } = ctx;
+const strips = [['countShare', t.projectCount], ['starShare', t.stars], ['commitShare', t.commitsWord]];
+const own = r.projects.filter((project) => project.newcomer).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+const start = Date.UTC(r.year, 0, 1);
+const span = Date.UTC(r.year + 1, 0, 1) - start;
+const max = Math.max(...own.map((project) => project.stars)) * 1.02;
+const at = (project) => ((Date.parse(project.createdAt) - start) / span) * 100;
+const height = (stars) => Math.sqrt(stars / max) * 100;
+const named = [];
+for (const project of r.newcomers.top) {
+  const box = { project, x: at(project), y: height(project.stars) };
+  if (named.every((other) => Math.abs(other.x - box.x) > 11 || Math.abs(other.y - box.y) > 9)) named.push(box);
+}
+---
+<figure class="ar-fig">
+  <div class="ar-strips">
+    {strips.map(([key, label]) => (
+      <div class="ar-strip"><span>{label}</span><div>
+        {r.cohorts.map((cohort, index) => <i class:list={[cohort.born === r.year && 'is-now']} style={`flex-grow:${cohort[key] * 1000};--age:${index}`} data-tip={`${t.createdIn} ${cohort.open ? t.eraBefore(cohort.born) : cohort.born}\n${label}  ${f.pct(cohort[key], 1)}`}>
+          {cohort[key] > 0.055 && <b>{cohort.born === r.year ? <>{cohort.born}<em>{f.pct(cohort[key])}</em></> : cohort.open ? `≤${cohort.born}` : cohort.born}</b>}
+        </i>)}
+      </div></div>
+    ))}
+  </div>
+</figure>
+<figure class="ar-fig">
+  <figcaption>{c.newcomers.timeline}</figcaption>
+  <div class="ar-plot ar-births" style="--h:400px">
+    {[10000, 50000, 100000, 250000, 500000].filter((value) => value < max).map((value) => <i class="ar-grid" style={`bottom:${height(value)}%`}><em>{f.big(value)}</em></i>)}
+    {own.map((project) => <a class="ar-birth" href={href(project.slug)} data-p={project.slug} data-c={project.category} aria-label={`${project.name}, ${f.int(project.stars)} ${t.stars}`} style={`left:${at(project)}%;height:${height(project.stars)}%`} tabindex="-1" />)}
+    {named.map(({ project, x, y }) => <span class:list={['ar-birth-name', x > 84 && 'is-end']} data-c={project.category} style={`left:${x}%;bottom:${y}%`}>{project.name.split(/[:(]/)[0].trim()}</span>)}
+    <div class="ar-months">{[0, 2, 4, 6, 8, 10].map((month) => <span style={`left:${((Date.UTC(r.year, month, 1) - start) / span) * 100}%`}>{f.month(month)}</span>)}</div>
+  </div>
+</figure>

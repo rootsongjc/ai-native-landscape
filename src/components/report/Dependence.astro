@@ -1,0 +1,25 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, href, categoryNames, print } = ctx;
+const maxX = Math.ceil(Math.max(...r.categories.map(({ medianStars }) => medianStars)) / 10000) * 10000;
+const maxY = Math.ceil(Math.max(...r.categories.map(({ solo }) => solo)) * 20 + 0.4) / 20;
+const points = r.categories.map((category) => ({ ...category, x: (category.medianStars / maxX) * 100, y: (category.solo / maxY) * 100 })).sort((a, b) => b.y - a.y)
+  .map((point, index, all) => ({ ...point, flip: point.x > 70 || all.slice(0, index).some((other) => point.x > 30 && Math.abs(other.y - point.y) < 4 && Math.abs(other.x - point.x) < 12) }));
+---
+<div class="ar-pair ar-pair--wide">
+  <figure class="ar-fig">
+    <figcaption>{t.soloShare}</figcaption>
+    <div class="ar-plot ar-quadrant" style="--h:400px">
+      {Array.from({ length: Math.round(maxY / 0.1) }, (_, index) => (index + 1) * 0.1).filter((value) => value <= maxY).map((value) => <i class="ar-grid" style={`bottom:${(value / maxY) * 100}%`}><em>{f.pct(value)}</em></i>)}
+      {points.map((point) => <i class:list={['ar-bubble', point.flip && 'is-end']} data-c={point.key} style={`left:${point.x}%;bottom:${point.y}%`} data-tip={`${categoryNames[point.key]}\n${t.soloShare}  ${f.pct(point.solo, 1)}\n${t.medianStars}  ${f.int(point.medianStars)}`}><b>{categoryNames[point.key]}</b></i>)}
+      <div class="ar-months">{[0, 0.25, 0.5, 0.75, 1].map((part) => <span style={`left:${part * 100}%`}>{f.big(part * maxX)}</span>)}</div>
+    </div>
+    <p class="ar-axis-name">{t.medianStars} →</p>
+  </figure>
+  <figure class="ar-fig">
+    <figcaption>{t.soloTop}</figcaption>
+    <ol class="ar-list ar-list--share">
+      {r.concentration.soloTop.slice(0, 10).map((project) => <li data-c={project.category} style={`--v:${project.topAuthorShare * 100}%`}><a href={href(project.slug)} data-p={project.slug}>{project.name.split(':')[0]}</a><b>{f.pct(project.topAuthorShare)}</b></li>)}
+    </ol>
+  </figure>
+</div>

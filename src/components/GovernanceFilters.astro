@@ -1,0 +1,75 @@
+---
+import { governanceCopy, SPECIAL_GOVERNANCE_FILTERS, TECHNICAL_TYPES } from '../lib/governance.mjs';
+import { categoryName, ui } from '../lib/landscape.mjs';
+
+const { lang, categories, organizations } = Astro.props;
+const copy = governanceCopy(lang);
+const labels = ui(lang);
+---
+
+<div class="governance-filters" data-home-filters role="group" aria-label={copy.title}>
+  <label>
+    {copy.foundationFilter}
+    <select data-home-foundation>
+      <option value="">{copy.all}</option>
+      <optgroup label={copy.filterGroups.organizations}>
+        {Object.entries(organizations).map(([id, organization]) => (
+          <option value={id}>{organization.name[lang]}</option>
+        ))}
+      </optgroup>
+      <optgroup label={copy.filterGroups.types}>
+        {SPECIAL_GOVERNANCE_FILTERS.map(id => <option value={id}>{copy.filters[id]}</option>)}
+      </optgroup>
+    </select>
+  </label>
+  <label>
+    {copy.technicalFilter}
+    <select data-home-technical>
+      <option value="">{copy.allTechnical}</option>
+      {TECHNICAL_TYPES.map(type => <option value={type}>{copy.technicalTypes[type]}</option>)}
+      <option value="unverified">{copy.unverifiedTechnical}</option>
+    </select>
+  </label>
+  <label>
+    {lang === 'zh' ? '分类' : 'Category'}
+    <select data-landscape-category>
+      <option value="">{labels.allCategories}</option>
+      {categories.map(category => <option value={category.key}>{categoryName(category, lang)}</option>)}
+    </select>
+  </label>
+  <label class="governance-filters__scope" data-home-scope hidden>
+    <input type="checkbox" data-home-foundation-family />
+    {copy.includeLinuxFamily}
+  </label>
+  <p class="governance-filters__count" aria-live="polite" data-home-filter-count data-template={copy.matches}></p>
+</div>
+
+<style>
+  .governance-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    column-gap: 14px;
+    row-gap: 10px;
+    margin-bottom: -26px;
+  }
+  label { display: grid; gap: 4px; font-size: .78rem; font-weight: 600; min-width: 0; max-width: 100%; }
+  select {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    min-height: 36px;
+    max-width: 100%;
+  }
+  .governance-filters__scope:not([hidden]) { display: inline-flex; align-items: center; min-height: 36px; gap: 6px; }
+  .governance-filters__count { margin: 0; font-size: .78rem; color: var(--muted); min-height: 36px; align-content: center; }
+  .governance-filters__count:empty { display: none; }
+  @media (max-width: 600px) {
+    .governance-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    select { width: 100%; }
+    label:first-child, .governance-filters__scope, .governance-filters__count { grid-column: 1 / -1; }
+  }
+</style>

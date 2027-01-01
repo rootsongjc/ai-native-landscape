@@ -1,0 +1,16 @@
+---
+import { TERRAIN } from '../../lib/annual-report-charts.mjs';
+
+const { ridges, idPrefix = 'ridge' } = Astro.props;
+const stops = [0, 16, 36, 62, 92];
+---
+<svg viewBox={`0 0 ${TERRAIN.width} ${TERRAIN.height}`} preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    {ridges.map(({ month }) => (
+      <linearGradient id={`${idPrefix}-${month}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={TERRAIN.height - 18 - month * TERRAIN.step} y2={TERRAIN.height - 18 - month * TERRAIN.step - TERRAIN.amplitude}>
+        {stops.map((offset, index) => <stop offset={`${offset}%`} style={`stop-color:color-mix(in oklab, var(--tint-${index + 1}) ${100 - month * 3.2}%, var(--sky))`} />)}
+      </linearGradient>
+    ))}
+  </defs>
+  {ridges.map(({ month, path }) => <path class="ar-ridge" style={`--m:${month}`} d={path} fill={`url(#${idPrefix}-${month})`} vector-effect="non-scaling-stroke" />)}
+</svg>

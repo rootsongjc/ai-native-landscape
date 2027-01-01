@@ -1,7 +1,7 @@
 ---
 import { ui } from '../lib/landscape.mjs';
 
-const { lang = 'en', categories = [] } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const copy = ui(lang);
 ---
 
@@ -12,13 +12,6 @@ const copy = ui(lang);
     <option value="name">{copy.toolbarSortName}</option>
     <option value="added">{copy.toolbarSortAdded}</option>
     <option value="oss-date">{copy.toolbarSortOssDate}</option>
-  </select>
-
-  <select class="landscape-toolbar__select" data-landscape-category>
-    <option value="all">{copy.allCategories}</option>
-    {categories.map((category) => (
-      <option value={category.key}>{lang === 'zh' ? category.name?.zh : category.name?.en}</option>
-    ))}
   </select>
 
   <select class="landscape-toolbar__select" data-landscape-status>

@@ -10,6 +10,8 @@ import {
 } from '../lib/landscape.mjs';
 import { MAX_POINTS } from '../lib/levels.mjs';
 import avatarIds from '../../data/avatars.json';
+import governanceData from '../../data/governance.json';
+import { governanceBadges, governanceCopy } from '../lib/governance.mjs';
 
 const { lang = 'en' } = Astro.props;
 const copy = ui(lang);
@@ -86,7 +88,9 @@ const projectData = {};
 categories.forEach((category) => {
   category.subcategories.forEach((subcategory) => {
     subcategory.projects.forEach((project) => {
+      const badges = governanceBadges(governanceData, project.slug, lang);
       projectData[project.slug] = {
+        ...(badges.length && { g: badges }),
         n: project.name,
         d: projectDescription(project, lang),
         r: project.repoSlug || '',
@@ -217,6 +221,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     ))}
   </div>
 
+  <p data-lmap-empty hidden>{governanceCopy(lang).empty}</p>
   <p class="lmap__note">{copy.lmapNote}</p>
 
   <div class="lmap__pop" data-lmap-pop role="dialog" aria-live="polite" hidden></div>
@@ -226,6 +231,8 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 </section>
 
 <script>
+  import { onMapProjectFilter } from '../lib/home-filters.mjs';
+
   const root = document.querySelector('[data-lmap]');
   if (root) initLandscapeMap(root);
 
@@ -305,6 +312,11 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
       stars.hidden = true;
       meta.append(stars);
       if (project.l) meta.append(el('span', 'lmap__pop-chip', `${labels.license}: ${project.l}`));
+      for (const badge of project.g || []) {
+        const chip = el('span', badge.type === 'technical' ? 'lmap__pop-chip' : 'lmap__pop-chip lmap__pop-chip--accent', badge.text);
+        chip.title = badge.title;
+        meta.append(chip);
+      }
       project.t.forEach((tag) => meta.append(el('span', 'lmap__pop-chip lmap__pop-chip--tag', tag)));
       pop.append(meta);
 
@@ -470,17 +482,73 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
         return [tile, [project.n, project.d, project.a, project.r, project.s, project.c, ...(project.t || [])].join(' ').toLowerCase()];
       }),
     );
-    searchInput.addEventListener('input', () => {
+    const empty = root.querySelector('[data-lmap-empty]');
+    const groups = [...body.querySelectorAll('[data-lmap-cat]')].map(cat => ({
+      cat, count: cat.querySelector('[data-lmap-cat-count]'),
+      subs: [...cat.querySelectorAll('[data-lmap-sub]')].map(sub => ({
+        sub, count: sub.querySelector('[data-lmap-sub-count]'), tiles: [...sub.querySelectorAll('[data-lmap-tile]')],
+      })),
+    }));
+    let filteredSlugs = null;
+    let exporting = false;
+
+    function updateExportAvailability() {
+      const disabled = exporting || filteredSlugs?.size === 0;
+      for (const button of root.querySelectorAll('[data-lmap-export]')) button.disabled = disabled;
+    }
+
+    function highlightSearch() {
       const query = searchInput.value.trim().toLowerCase();
       let count = 0;
       tiles.forEach((tile) => {
-        const match = Boolean(query) && haystack.get(tile).includes(query);
+        const match = !tile.hidden && Boolean(query) && haystack.get(tile).includes(query);
         tile.classList.toggle('is-match', match);
         if (match) count += 1;
       });
       root.classList.toggle('lmap--filtering', Boolean(query));
       matches.textContent = query ? labels.matches.replace('{count}', String(count)) : '';
-    });
+    }
+    searchInput.addEventListener('input', highlightSearch);
+
+    function applyProjectFilter(slugs) {
+      filteredSlugs = slugs;
+      let count = 0;
+      const visibleCategories = [];
+      for (const group of groups) {
+        let categoryCount = 0;
+        for (const sub of group.subs) {
+          let subCount = 0;
+          let units = 0;
+          for (const tile of sub.tiles) {
+            tile.hidden = Boolean(slugs && !slugs.has(tile.dataset.lmapTile));
+            if (!tile.hidden) {
+              subCount++;
+              units += tile.classList.contains('lmap__tile--large') ? 4 : 1;
+            }
+          }
+          sub.sub.hidden = subCount === 0;
+          sub.count.textContent = String(subCount);
+          if (slugs) sub.sub.style.setProperty('--filtered-units', String(units));
+          else sub.sub.style.removeProperty('--filtered-units');
+          categoryCount += subCount;
+        }
+        group.cat.hidden = categoryCount === 0;
+        group.count.textContent = String(categoryCount);
+        group.cat.style.removeProperty('--filtered-span');
+        if (categoryCount) visibleCategories.push(group.cat);
+        count += categoryCount;
+      }
+      if (slugs) visibleCategories.forEach((cat, i) => {
+        const lastUnpaired = i % 2 === 0 && i === visibleCategories.length - 1;
+        cat.style.setProperty('--filtered-span', lastUnpaired ? '12' : '6');
+      });
+      if (activeTile?.hidden) hidePopover();
+      else reposition();
+      highlightSearch();
+      empty.hidden = count > 0;
+      updateExportAvailability();
+    }
+    onMapProjectFilter(root, applyProjectFilter);
 
     // ---- Zoom and fullscreen --------------------------------------------
     const TILE_SIZES = [24, 30, 36, 44, 54, 66];
@@ -580,13 +648,14 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     }
 
     async function renderCanvas(onProgress) {
-      const sources = new Map(tiles.map((tile) => [tile.dataset.lmapTile, tile.querySelector('img')?.src || '']));
+      const sources = new Map(tiles.filter(tile => !tile.hidden).map((tile) => [tile.dataset.lmapTile, tile.querySelector('img')?.src || '']));
+      const summary = filteredSlugs ? labels.matches.replace('{count}', String(sources.size)) : config.summary;
+      const clone = body.cloneNode(true);
+      clone.querySelectorAll('[data-lmap-cat][hidden], [data-lmap-sub][hidden], [data-lmap-tile][hidden], img').forEach(node => node.remove());
       const images = await loadImages([...sources.values()], onProgress);
 
       const stage = el('div', 'lmap-export-stage');
       stage.style.width = `${EXPORT_WIDTH}px`;
-      const clone = body.cloneNode(true);
-      clone.querySelectorAll('img').forEach((image) => image.remove());
       clone.querySelectorAll('.is-match, .is-active').forEach((node) => node.classList.remove('is-match', 'is-active'));
       stage.append(clone);
       document.body.append(stage);
@@ -645,7 +714,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
         ctx.fillText(config.title, EXPORT_PADDING, 42);
         ctx.fillStyle = palette.muted;
         ctx.font = font(400, 16);
-        ctx.fillText(`${config.summary} · ${new Date().toISOString().slice(0, 10)}`, EXPORT_PADDING, 76);
+        ctx.fillText(`${summary} · ${new Date().toISOString().slice(0, 10)}`, EXPORT_PADDING, 76);
         ctx.textAlign = 'right';
         ctx.font = font(600, 18);
         ctx.fillText(config.siteHost, width - EXPORT_PADDING, 46);
@@ -739,7 +808,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     let renderedKey = '';
 
     async function exportAs(format, onProgress) {
-      const key = `${document.documentElement.dataset.theme || ''}`;
+      const key = JSON.stringify([document.documentElement.dataset.theme, filteredSlugs && [...filteredSlugs]]);
       if (!rendered || renderedKey !== key) {
         rendered = await renderCanvas(onProgress);
         renderedKey = key;
@@ -769,7 +838,8 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
       const label = button.querySelector('[data-lmap-export-label]');
       const idleText = label.textContent;
       button.addEventListener('click', async () => {
-        exportButtons.forEach((other) => { other.disabled = true; });
+        exporting = true;
+        updateExportAvailability();
         label.textContent = `${labels.generating}…`;
         try {
           await exportAs(button.dataset.lmapExport, (progress) => {
@@ -781,7 +851,8 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
           label.textContent = labels.exportFailed;
           setTimeout(() => { label.textContent = idleText; }, 3000);
         } finally {
-          exportButtons.forEach((other) => { other.disabled = false; });
+          exporting = false;
+          updateExportAvailability();
         }
       });
     });
@@ -954,6 +1025,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     cursor: default;
   }
 
+  .lmap [data-lmap-cat][hidden], .lmap [data-lmap-sub][hidden], .lmap [data-lmap-tile][hidden] { display: none; }
   .lmap__body {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -961,8 +1033,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   }
 
   .lmap__cat {
-    grid-column: span var(--span, 12);
-    display: flex;
+    grid-column: span var(--filtered-span, var(--span, 12));
     flex-direction: column;
     min-width: 0;
     border: 1.5px solid var(--cat);
@@ -1011,7 +1082,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   }
 
   .lmap__sub {
-    flex: var(--units) 1 calc(var(--cols) * (var(--lmap-tile) + var(--lmap-gap)) + 10px);
+    flex: var(--filtered-units, var(--units)) 1 calc(min(var(--cols), max(2, var(--filtered-units, 14))) * (var(--lmap-tile) + var(--lmap-gap)) + 10px);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -1296,7 +1367,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   }
 
   .lmap-export-stage .lmap__cat {
-    grid-column: span var(--span, 12);
+    grid-column: span var(--filtered-span, var(--span, 12));
   }
 
   .lmap-export-stage .lmap__tile {
@@ -1318,7 +1389,7 @@ const safeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
     }
 
     .lmap-export-stage .lmap__body > .lmap__cat {
-      grid-column: span var(--span, 12);
+      grid-column: span var(--filtered-span, var(--span, 12));
     }
   }
 

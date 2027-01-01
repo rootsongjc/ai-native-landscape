@@ -1,0 +1,42 @@
+---
+import { terrainLayout, terrainRidges, terrainSummit } from '../../lib/annual-report-charts.mjs';
+import TerrainRidges from './TerrainRidges.astro';
+
+const { ctx, labels = 12 } = Astro.props;
+const { r, f, c, href } = ctx;
+const { columns, massifs } = terrainLayout(r.projects, r.categories);
+const ridges = terrainRidges(columns, massifs);
+
+// Every massif names its own peak; the rest of the labels go to the next highest projects that
+// still have room around them.
+const chosen = massifs.map(({ peak }) => peak);
+for (const column of [...columns].sort((a, b) => b.project.commitsTotal - a.project.commitsTotal)) {
+  if (chosen.length >= labels || column.project.commitsTotal < 12000) break;
+  if (chosen.every(({ x }) => Math.abs(x - column.x) > 3)) chosen.push(column);
+}
+const tops = columns.map((column) => ({ x: column.x, top: terrainSummit(columns, column.project) }));
+const summits = chosen.map((column) => {
+  const top = terrainSummit(columns, column.project);
+  const around = Math.min(...tops.filter(({ x }) => Math.abs(x - column.x) < 2.6).map((item) => item.top));
+  const month = column.project.commits.indexOf(Math.max(...column.project.commits));
+  return { ...column, top, month, lift: top - around + 2.5 };
+}).sort((a, b) => a.top - b.top);
+const placed = [];
+for (const summit of summits) {
+  let { lift } = summit;
+  while (placed.some((other) => Math.abs(other.x - summit.x) < 9 && Math.abs((other.top - other.lift) - (summit.top - lift)) < 7)) lift += 2;
+  // On a phone a label takes about a fifth of the width, so only those that do not collide are kept.
+  const minor = placed.some((other) => !other.minor && Math.abs(other.x - summit.x) < 22 && Math.abs((other.top - other.lift) - (summit.top - lift)) < 13);
+  placed.push({ ...summit, lift, minor });
+}
+---
+<div class="ar-terrain" role="img" aria-label={c.terrain} data-terrain data-columns={JSON.stringify(columns.map(({ project, x }) => [project.slug, Number(x.toFixed(2))]))}>
+  <TerrainRidges ridges={ridges} />
+  {massifs.map(({ key, from, to }) => <i class="ar-massif" data-massif={key} style={`left:${from}%;width:${to - from}%`} />)}
+  {placed.map(({ project, x, top, lift, month, minor }) => (
+    <a class:list={['ar-summit', x > 94 && 'is-end', x > 88 && 'is-far', x < 4 && 'is-start', minor && 'is-minor']} href={href(project.slug)} data-p={project.slug} data-c={project.category} style={`left:${x}%;top:${top - lift}%;--lift:${lift}`}>
+      <b>{project.name.split(/[:(]/)[0].trim()}</b><span>{f.month(month)} {f.big(project.commits[month])}</span>
+    </a>
+  ))}
+  <i class="ar-plumb" data-plumb hidden></i>
+</div>

@@ -1,0 +1,17 @@
+---
+const { ctx } = Astro.props;
+const { r, f, t, lang } = ctx;
+const zh = lang === 'zh';
+const figures = [
+  ['count', f.int(r.totals.projects), zh ? '个开源项目' : 'open source projects'],
+  ['stars', f.big(r.totals.stars), zh ? 'GitHub Stars' : 'GitHub stars'],
+  ['commits', f.big(r.totals.commits), zh ? '次提交' : 'commits'],
+  ['merged', f.big(r.totals.mergedPullRequests), zh ? '个合并的 PR' : 'pull requests merged'],
+  ['newcomers', f.int(r.newcomers.count), zh ? `个项目创建于 ${r.year}` : `projects created in ${r.year}`],
+  ['ai', f.pct(r.ai.averageShare), zh ? '的提交有 AI 署名' : 'of commits signed by AI'],
+  ['ready', f.pct(r.agentFiles.anyShare), zh ? '的仓库有智能体说明' : 'of repositories brief agents'],
+];
+---
+<dl class="ar-figures" aria-live="polite">
+  {figures.map(([key, value, label]) => <div><dt>{label}</dt><dd data-figure={key}>{value}</dd></div>)}
+</dl>

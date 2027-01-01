@@ -32,6 +32,10 @@ function sitemapPriority(pathname) {
   if (pathname.includes('/projects/')) {
     return { changefreq: 'monthly', priority: 0.6 };
   }
+  // Annual reports
+  if (pathname.includes('/reports/')) {
+    return { changefreq: 'yearly', priority: 0.9 };
+  }
   // Submit page
   if (pathname.includes('/submit')) {
     return { changefreq: 'monthly', priority: 0.4 };
@@ -49,6 +53,8 @@ export default defineConfig({
         // Exclude legacy category alias pages (301 redirected by middleware)
         const match = page.match(/\/categories\/([a-z_]+)\/$/);
         if (match && LEGACY_CATEGORIES.has(match[1])) return false;
+        // The print edition is only the source of the report PDFs
+        if (/\/reports\/\d{4}\/print\/$/.test(page)) return false;
         // Exclude 404 page
         if (page.endsWith('/404/')) return false;
         return true;

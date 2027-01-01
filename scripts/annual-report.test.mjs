@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { classifyCommit, humanAuthor } from '../src/lib/annual-report-signals.mjs';
+import { deriveReport } from '../src/lib/annual-report.mjs';
+
+const person = { name: 'Ada', email: 'ada@example.com', user: { login: 'ada' } };
+
+test('a commit counts as agent-written only when it carries an explicit signature', () => {
+  const cases = [
+    ['Fix\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>', ['claude']],
+    ['Fix\n\nAssisted-by: Claude Opus 5.6', ['claude']],
+    ['Fix\n\nCo-authored-by: harness (codex/gpt-6-astra) <noreply@iii.dev>', ['codex']],
+    ['Fix\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>', ['copilot', 'cursor']],
+    ['Fix\n\nAssisted-by: some-local-model', ['other']],
+    ['Add Claude and Gemini providers\n\nSupport gpt-6 and Cursor rules', []],
+    ['Fix\n\nCo-authored-by: Jean-Claude Martin <jc@example.com>', []],
+    ['Bump\n\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>', []],
+  ];
+  for (const [message, expected] of cases) assert.deepEqual(classifyCommit({ message, author: person }), expected, message);
+  assert.deepEqual(classifyCommit({ message: 'Fix', author: { name: 'copilot-swe-agent[bot]', email: 'x@users.noreply.github.com' } }), ['copilot']);
+});
+
+test('automation and agents are not counted as people', () => {
+  assert.equal(humanAuthor({ author: person }), 'ada');
+  for (const login of ['dependabot[bot]', 'actions-user', 'google-ml-automation', 'cloud-ix-copybara', 'k8s-ci-robot', 'kortix-agent']) {
+    assert.equal(humanAuthor({ author: { name: 'x', email: 'x', user: { login } } }), null, login);
+  }
+  for (const login of ['robotdad', 'goranai', 'luciano']) assert.equal(humanAuthor({ author: { name: 'x', email: 'x', user: { login } } }), login);
+  assert.equal(humanAuthor({ author: { name: 'Claude', email: 'noreply@anthropic.com' } }), null);
+});
+
+const fill = (value) => Array(12).fill(value);
+const project = (slug, values = {}) => ({
+  slug, name: slug, repo: `o/${slug}`, category: 'tools', subCategory: 'cli', level: 'growing', health: 70, contributors: 5,
+  createdAt: '2024-01-01', owner: 'org', language: 'Python', languages: { Python: 1 }, stars: 100, commits: fill(20), previousCommits: 240,
+  sampled: fill(10), aiCommits: fill(0), agents: {}, topAuthorShare: 0.2, mergeHours: 1, mergedPullRequests: 0, issuesOpened: 0, issuesClosed: 0,
+  releases: 0, agentFiles: [], ...values,
+});
+const snapshot = (projects) => ({
+  year: 2026, projects, departures: [], integrations: { degrees: {} },
+  taxonomy: { categories: [{ key: 'tools', name: { en: 'Tools', zh: '工具' }, subCategories: [{ key: 'cli', name: { en: 'CLI', zh: 'CLI' } }] }] },
+});
+
+test('the AI-signed share averages projects, so one busy repository cannot set it', () => {
+  const { ai } = deriveReport(snapshot([
+    project('busy', { sampled: fill(30), aiCommits: fill(30) }),
+    project('quiet'),
+    project('too-few-commits', { sampled: fill(1), aiCommits: fill(1) }),
+  ]));
+  assert.deepEqual(ai.monthly[0], { projects: 2, share: 0.5 });
+  assert.equal(ai.sampledProjects, 2);
+});
+
+test('growth compares established projects only', () => {
+  const { momentum, newcomers } = deriveReport(snapshot([
+    project('doubled', { commits: fill(40) }),
+    project('halved', { commits: fill(10) }),
+    project('flat'),
+    project('tiny-base', { commits: fill(100), previousCommits: 3 }),
+    project('born-this-year', { createdAt: '2026-03-01', commits: fill(100), previousCommits: 0 }),
+  ]));
+  assert.equal(momentum.established, 3);
+  assert.equal(momentum.medianGrowth, 0);
+  assert.equal(momentum.rising[0].slug, 'doubled');
+  assert.equal(momentum.halved, 1);
+  assert.equal(newcomers.count, 1);
+});
+
+test('dependence on one account leaves out projects whose authors could not be read', () => {
+  const { concentration } = deriveReport(snapshot([project('solo', { topAuthorShare: 0.75 }), project('shared'), project('unknown', { topAuthorShare: null })]));
+  assert.equal(concentration.soloShare, 0.5);
+});
