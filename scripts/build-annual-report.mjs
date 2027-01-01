@@ -6,6 +6,7 @@
 // Calendar-year figures (commits, pull requests, issues, releases, AI co-authorship) come from
 // GitHub with explicit date bounds, so a late run gives the same answer. Stars and forks are
 // only available as of the moment of collection, which is recorded as `collectedAt`.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -84,6 +85,12 @@ async function collectRepository(client, repo, year) {
     return [...await readMonths(months.slice(0, half)), ...await readMonths(months.slice(half))];
   };
   return { facts, months: await readMonths([...Array(12).keys()]) };
+}
+
+export function searchBatchCacheKey(repos) {
+  // Search results are positional: both batch membership and order matter.
+  const digest = createHash('sha256').update(JSON.stringify(repos.map((repo) => repo.toLowerCase()))).digest('hex');
+  return `search-batch-${digest}`;
 }
 
 async function collectSearchCounts(client, repos, year) {
@@ -207,11 +214,9 @@ async function main() {
   const counts = (await mapPool(batches, 3, async (batch, index) => {
     const repos = batch.map((item) => item.raw.facts.nameWithOwner);
     if (index % 20 === 0) console.log(`Pull request and issue counts ${index * SEARCH_BATCH}/${readable.length}`);
-    return Object.values(await cached(`search-${repos[0]}-${repos.length}`, async () => {
-      const result = await collectSearchCounts(client, repos, year);
-      if (result.some((entry) => Object.values(entry).includes(null))) failures.push(`search counts missing near ${repos[0]}`);
-      return result;
-    }));
+    const result = await cached(searchBatchCacheKey(repos), () => collectSearchCounts(client, repos, year));
+    if (result.some((entry) => Object.values(entry).includes(null))) failures.push(`search counts missing near ${repos[0]}`);
+    return result;
   })).flat();
 
   const snapshot = {

@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyCommit, humanAuthor } from '../src/lib/annual-report-signals.mjs';
+import { searchBatchCacheKey } from './build-annual-report.mjs';
 import { deriveReport } from '../src/lib/annual-report.mjs';
+
+test('resumed search batches cannot reuse positional counts for different repositories', () => {
+  const original = ['org/first', 'org/second', 'org/third'];
+  const resumed = ['org/first', 'org/recovered', 'org/second'];
+  const cache = new Map([[searchBatchCacheKey(original), [11, 22, 33]]]);
+
+  assert.deepEqual(cache.get(searchBatchCacheKey([...original])), [11, 22, 33]);
+  assert.equal(cache.get(searchBatchCacheKey(resumed)), undefined);
+  assert.equal(cache.get(searchBatchCacheKey(['org/first', 'org/third', 'org/second'])), undefined);
+});
 
 const person = { name: 'Ada', email: 'ada@example.com', user: { login: 'ada' } };
 
