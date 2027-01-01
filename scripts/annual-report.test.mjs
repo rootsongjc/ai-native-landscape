@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyCommit, humanAuthor } from '../src/lib/annual-report-signals.mjs';
-import { collectSearchCounts, completeSearchBatch, searchBatchCacheKey, toRecord, uniqueReadablesByRepository } from './build-annual-report.mjs';
+import { collectSearchCounts, completeSearchBatch, reportIntegrations, searchBatchCacheKey, toRecord, uniqueReadablesByRepository } from './build-annual-report.mjs';
 import { deriveReport } from '../src/lib/annual-report.mjs';
 
 test('annual snapshots keep one record per canonical repository', () => {
@@ -11,6 +11,22 @@ test('annual snapshots keep one record per canonical repository', () => {
     { project: { slug: 'other' }, raw: { facts: { nameWithOwner: 'acme/other' } } },
   ]);
   assert.deepEqual(projects.map(({ project }) => project.slug), ['new-name', 'other']);
+});
+
+test('relationships survive repository aliases without duplicate or self edges', () => {
+  const readable = [['old-name', 'new-name'], ['new-name', 'new-name'], ['other', 'other']].map(([slug, name]) => ({
+    project: { slug }, raw: { facts: { nameWithOwner: `org/${name}` } },
+  }));
+  const inputs = [
+    ['old-name', 'other', 'directed'], ['other', 'old-name', 'directed'],
+    ['old-name', 'other', 'undirected'], ['other', 'new-name', 'undirected'],
+    ['old-name', 'new-name', 'directed'], ['old-name', 'missing', 'directed'],
+  ].map(([source, target, direction]) => ({ source, target, direction, type: direction }));
+  assert.deepEqual(reportIntegrations(inputs, readable, uniqueReadablesByRepository(readable)), {
+    relationships: 3, degrees: { 'new-name': 3, other: 3 }, edges: [
+      ['new-name', 'other', 'directed'], ['other', 'new-name', 'directed'], ['new-name', 'other', 'undirected'],
+    ],
+  });
 });
 
 test('incomplete search batches are not accepted as complete cache entries', () => {
@@ -49,6 +65,13 @@ test('merged PRs are sampled inside the target year and newer releases do not cl
 });
 
 const person = { name: 'Ada', email: 'ada@example.com', user: { login: 'ada' } };
+
+test('Devin as a surname is not an agent signature', () => {
+  const author = { ...person, name: 'Alex Devin' };
+  assert.deepEqual(classifyCommit({ message: 'Fix', author }), []);
+  assert.equal(humanAuthor({ author }), 'ada');
+  assert.deepEqual(classifyCommit({ message: 'Fix', author: { ...author, user: { login: 'devin-ai-integration[bot]' } } }), ['devin']);
+});
 
 test('a company email domain alone does not identify an agent', () => {
   for (const domain of ['anthropic.com', 'cognition.ai', 'factory.ai']) {

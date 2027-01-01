@@ -179,16 +179,33 @@ export function toRecord(project, raw, counts, year) {
   };
 }
 
-// Catalog facts that change after the year ends are copied too, so an old report never moves.
-function catalogContext(projects, year) {
-  const read = (file) => JSON.parse(fs.readFileSync(path.join(getRoot(), file), 'utf8'));
-  const listed = new Set(projects.map((project) => project.slug));
-  const relationships = read('data/ecosystem.json').relationships.filter(({ source, target }) => listed.has(source) && listed.has(target));
+export function reportIntegrations(relationships, readable, selected) {
+  const slugs = new Map(selected.map(({ project, raw }) => [raw.facts.nameWithOwner.toLowerCase(), project.slug]));
+  const aliases = new Map(readable.map(({ project, raw }) => [project.slug, slugs.get(raw.facts.nameWithOwner.toLowerCase())]));
+  const seen = new Set();
   const degrees = {};
-  for (const { source, target } of relationships) for (const slug of new Set([source, target])) degrees[slug] = (degrees[slug] || 0) + 1;
+  const edges = [];
+  for (const relationship of relationships) {
+    let source = aliases.get(relationship.source);
+    let target = aliases.get(relationship.target);
+    if (!source || !target || source === target) continue;
+    if (relationship.direction === 'undirected' && source > target) [source, target] = [target, source];
+    const edge = [source, target, relationship.type];
+    const key = JSON.stringify(edge);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    edges.push(edge);
+    for (const slug of [source, target]) degrees[slug] = (degrees[slug] || 0) + 1;
+  }
+  return { relationships: edges.length, degrees, edges };
+}
+
+// Catalog facts that change after the year ends are copied too, so an old report never moves.
+function catalogContext(readable, selected, year) {
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(getRoot(), file), 'utf8'));
   return {
     taxonomy: { categories: loadTaxonomy().categories.map(({ key, name, subcategories }) => ({ key, name, subCategories: subcategories.map((sub) => ({ key: sub.key, name: sub.name })) })) },
-    integrations: { relationships: relationships.length, degrees, edges: relationships.map(({ source, target, type }) => [source, target, type]) },
+    integrations: reportIntegrations(read('data/ecosystem.json').relationships, readable, selected),
     departures: read('data/lifecycle/records.json').filter((record) => record.removedDate?.startsWith(`${year}-`))
       .map(({ slug, name, category, outcome, removedDate }) => ({ slug, name, category, outcome, removedDate })),
   };
@@ -241,7 +258,8 @@ async function main() {
     }
   });
 
-  const readable = uniqueReadablesByRepository(projects.map((project, index) => ({ project, raw: raw[index] })).filter((item) => item.raw));
+  const allReadable = projects.map((project, index) => ({ project, raw: raw[index] })).filter((item) => item.raw);
+  const readable = uniqueReadablesByRepository(allReadable);
   const batches = Array.from({ length: Math.ceil(readable.length / SEARCH_BATCH) }, (_, index) => readable.slice(index * SEARCH_BATCH, (index + 1) * SEARCH_BATCH));
   const counts = (await mapPool(batches, 3, async (batch, index) => {
     const repos = batch.map((item) => item.raw.facts.nameWithOwner);
@@ -258,7 +276,7 @@ async function main() {
     collectedAt: new Date().toISOString().slice(0, 10),
     samplePerMonth: SAMPLE_PER_MONTH,
     unavailable: failures,
-    ...catalogContext(readable.map(({ project }) => project), year),
+    ...catalogContext(allReadable, readable, year),
     projects: readable.map((item, index) => toRecord(item.project, item.raw, counts[index], year)).sort((a, b) => a.slug.localeCompare(b.slug)),
   };
   // One project per line: a later correction stays readable in a diff.
