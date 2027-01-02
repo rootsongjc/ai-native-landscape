@@ -1725,11 +1725,11 @@
       "affiliations": [
         {
           "organization": "linux-foundation",
-          "type": "support",
+          "type": "hosted",
           "evidence": {
-            "url": "https://valkey.io/",
-            "verifiedOn": "2027-01-01",
-            "marker": "The project is backed by the Linux Foundation"
+            "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+            "verifiedOn": "2027-01-02",
+            "marker": "a project at the Linux Foundation"
           }
         }
       ],
@@ -1796,8 +1796,8 @@
             "marker": "xLLM项目"
           },
           "donation": {
-            "url": "https://www.openatom.org/projects",
-            "verifiedOn": "2027-01-01",
+            "url": "https://openatom.org/journalism/detail/0uZHDVIiwISV",
+            "verifiedOn": "2027-01-02",
             "marker": "xLLM"
           }
         }
