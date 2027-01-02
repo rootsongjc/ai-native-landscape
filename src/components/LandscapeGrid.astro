@@ -139,7 +139,7 @@ const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
   <SearchModal lang={lang} />
 
   <script>
-    import { LINUX_FOUNDATION, matchesGovernance } from '../lib/governance.mjs';
+    import { matchesGovernance } from '../lib/governance.mjs';
     import { readHomeFilters, setMapProjectFilter, writeHomeFilters } from '../lib/home-filters.mjs';
 
     const grid = document.querySelector('[data-landscape-grid]');
@@ -149,8 +149,6 @@ const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
     const sortSelect = document.querySelector('[data-landscape-sort]');
     const foundationSelect = document.querySelector('[data-home-foundation]');
     const technicalSelect = document.querySelector('[data-home-technical]');
-    const familyCheckbox = document.querySelector('[data-home-foundation-family]');
-    const scopeLabel = document.querySelector('[data-home-scope]');
     const matchCount = document.querySelector('[data-home-filter-count]');
     const listEmpty = document.querySelector('[data-home-list-empty]');
     const map = document.querySelector('[data-lmap]');
@@ -169,7 +167,6 @@ const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
       foundationSelect.value = state.foundation;
       technicalSelect.value = state.technical;
       categorySelect.value = state.category;
-      familyCheckbox.checked = state.includeLinuxFamily;
     }
     restoreHomeFilters();
 
@@ -333,9 +330,7 @@ const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
       const { value: foundation } = foundationSelect;
       const { value: technical } = technicalSelect;
       const { value: category } = categorySelect;
-      scopeLabel.hidden = foundation !== LINUX_FOUNDATION;
-      if (scopeLabel.hidden) familyCheckbox.checked = false;
-      const state = { foundation, technical, category, includeLinuxFamily: familyCheckbox.checked };
+      const state = { foundation, technical, category };
       visibleProjects = foundation || technical || category ? new Set(entries.filter(entry =>
         (!category || entry.category === category) && matchesGovernance(governance, entry.slug, state),
       ).map(entry => entry.slug)) : null;
@@ -356,7 +351,7 @@ const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
       applyFilters();
     }
 
-    for (const control of [categorySelect, foundationSelect, technicalSelect, familyCheckbox]) {
+    for (const control of [categorySelect, foundationSelect, technicalSelect]) {
       control.addEventListener('change', () => applyHomeFilters(true));
     }
     window.addEventListener('popstate', () => {
