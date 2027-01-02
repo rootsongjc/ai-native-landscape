@@ -1,5 +1,3 @@
-import { LINUX_FOUNDATION } from './governance.mjs';
-
 export function readHomeFilters(params, { foundations, technicalTypes, categories }) {
   const foundation = params.get('foundation');
   const technical = params.get('governance');
@@ -8,14 +6,12 @@ export function readHomeFilters(params, { foundations, technicalTypes, categorie
     foundation: foundations.has(foundation) ? foundation : '',
     technical: technicalTypes.has(technical) ? technical : '',
     category: categories.has(category) ? category : '',
-    includeLinuxFamily: foundation === LINUX_FOUNDATION && foundations.has(foundation) && params.get('foundationScope') === 'family',
   };
 }
 
-export function writeHomeFilters(params, { foundation, technical, category, includeLinuxFamily }) {
-  for (const [key, value] of Object.entries({
-    foundation, governance: technical, category, foundationScope: foundation === LINUX_FOUNDATION && includeLinuxFamily ? 'family' : '',
-  })) {
+export function writeHomeFilters(params, { foundation, technical, category }) {
+  params.delete('foundationScope'); // Retired: organization filters no longer include parent foundations.
+  for (const [key, value] of Object.entries({ foundation, governance: technical, category })) {
     if (value) params.set(key, value);
     else params.delete(key);
   }

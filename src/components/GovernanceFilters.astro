@@ -37,10 +37,6 @@ const labels = ui(lang);
       {categories.map(category => <option value={category.key}>{categoryName(category, lang)}</option>)}
     </select>
   </label>
-  <label class="governance-filters__scope" data-home-scope hidden>
-    <input type="checkbox" data-home-foundation-family />
-    {copy.includeLinuxFamily}
-  </label>
   <p class="governance-filters__count" aria-live="polite" data-home-filter-count data-template={copy.matches}></p>
 </div>
 
@@ -64,12 +60,11 @@ const labels = ui(lang);
     min-height: 36px;
     max-width: 100%;
   }
-  .governance-filters__scope:not([hidden]) { display: inline-flex; align-items: center; min-height: 36px; gap: 6px; }
   .governance-filters__count { margin: 0; font-size: .78rem; color: var(--muted); min-height: 36px; align-content: center; }
   .governance-filters__count:empty { display: none; }
   @media (max-width: 600px) {
     .governance-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     select { width: 100%; }
-    label:first-child, .governance-filters__scope, .governance-filters__count { grid-column: 1 / -1; }
+    label:first-child, .governance-filters__count { grid-column: 1 / -1; }
   }
 </style>

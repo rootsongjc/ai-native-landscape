@@ -14,17 +14,16 @@ function registry() {
   return {
     organizations: {
       'linux-foundation': { name: known, url: evidence.url },
-      child: { name: known, url: evidence.url, parent: 'linux-foundation' },
-      grandchild: { name: known, url: evidence.url, parent: 'child' },
+      cncf: { name: known, url: evidence.url },
       standalone: { name: known, url: evidence.url, independent: true },
     },
     projects: {
       direct: { affiliations: [{ organization: 'linux-foundation', type: 'hosted', evidence, donation: evidence }] },
-      indirect: { affiliations: [{ organization: 'grandchild', type: 'hosted', stage: 'sandbox', evidence }] },
+      'cncf-project': { affiliations: [{ organization: 'cncf', type: 'hosted', stage: 'sandbox', evidence }] },
       own: { affiliations: [{ organization: 'standalone', type: 'hosted', evidence }] },
       supported: { affiliations: [{ organization: 'standalone', type: 'support', evidence }] },
       fiscal: { affiliations: [{ organization: 'standalone', type: 'fiscal', evidence }] },
-      announced: { affiliations: [{ organization: 'grandchild', type: 'announced', evidence }] },
+      announced: { affiliations: [{ organization: 'cncf', type: 'announced', evidence }] },
       technical: { technical: { type: 'maintainer-led', summary: known, evidence } },
     },
   };
@@ -44,24 +43,58 @@ test('checked-in governance records describe existing catalog slugs with bilingu
   assert.equal(governanceBadges(seed, 'modelcontextprotocol', 'en').at(-1).type, 'technical');
 });
 
+test('confirmed indirect hosting, support, and technical-only claims stay separate', () => {
+  const index = governanceFilterIndex(seed);
+  const gateway = 'gateway-api-inference-extension';
+  const [affiliation] = seed.projects[gateway].affiliations;
+  assert.equal(affiliation.via.en, 'Kubernetes SIG Network subproject');
+  assert.equal(affiliation.stage, undefined);
+  assert.equal(affiliation.donation, undefined);
+  assert.match(governanceBadges(seed, gateway, 'zh')[0].title, /Kubernetes SIG Network 子项目/);
+  assert(matchesGovernance(index, gateway, { foundation: 'cncf' }));
+  assert(!matchesGovernance(index, gateway, { foundation: 'linux-foundation' }));
+  assert.deepEqual(seed.projects['jupyter-notebook'].affiliations.map(record => record.organization), ['lf-charities']);
+  assert(matchesGovernance(index, 'jupyter-notebook', { foundation: 'lf-charities' }));
+  assert(!matchesGovernance(index, 'jupyter-notebook', { foundation: 'linux-foundation' }));
+  assert(!matchesGovernance(index, 'jupyter-notebook', { foundation: 'support' }));
+  assert(matchesGovernance(index, 'marimo', { foundation: 'support', technical: 'maintainer-led' }));
+  assert(!matchesGovernance(index, 'marimo', { foundation: 'fiscal' }));
+  assert(matchesGovernance(index, 'litert', { foundation: 'unverified', technical: 'vendor-led' }));
+  assert(matchesGovernance(index, 'docling', { foundation: 'donated', technical: 'committee' }));
+});
+
+test('technical evidence distinguishes maintainer, committee, vendor and unverified projects', () => {
+  const index = governanceFilterIndex(seed);
+  for (const [slug, foundation, technical] of [
+    ['dask', 'fiscal', 'maintainer-led'],
+    ['ray', 'pytorch-foundation', 'committee'],
+    ['hyperframes', 'unverified', 'vendor-led'],
+    ['modelcontextprotocol', 'aaif', 'maintainer-led'],
+    ['fastmcp', 'unverified', 'maintainer-led'],
+    ['warp', 'unverified', 'vendor-led'],
+    ['milvus', 'lf-ai-data', 'unverified'],
+  ]) {
+    assert(matchesGovernance(index, slug, { foundation, technical }), slug);
+  }
+});
+
 test('affiliation, donation and decision-making filters have distinct semantics', () => {
   const data = registry();
   const index = governanceFilterIndex(data);
   const match = (slug, state) => matchesGovernance(index, slug, state);
   assert(match('direct', { foundation: 'linux-foundation' }));
-  assert(!match('indirect', { foundation: 'linux-foundation' }));
-  assert(match('indirect', { foundation: 'linux-foundation', includeLinuxFamily: true }));
-  assert(match('indirect', { foundation: 'grandchild' }));
+  assert(!match('cncf-project', { foundation: 'linux-foundation' }));
+  assert(match('cncf-project', { foundation: 'cncf' }));
   assert(match('direct', { foundation: 'donated' }));
-  assert(!match('indirect', { foundation: 'donated' }));
+  assert(!match('cncf-project', { foundation: 'donated' }));
   assert(match('own', { foundation: 'independent' }));
   assert(!match('supported', { foundation: 'independent' }));
   assert(match('supported', { foundation: 'support' }));
   assert(match('fiscal', { foundation: 'fiscal' }));
   assert(!match('fiscal', { foundation: 'hosted' }));
   assert(match('announced', { foundation: 'announced' }));
-  assert(!match('announced', { foundation: 'linux-foundation', includeLinuxFamily: true }));
-  assert(!match('announced', { foundation: 'grandchild' }));
+  assert(!match('announced', { foundation: 'linux-foundation' }));
+  assert(!match('announced', { foundation: 'cncf' }));
   assert(!match('announced', { foundation: 'unverified' }));
   assert(match('technical', { foundation: 'unverified', technical: 'maintainer-led' }));
   assert(!match('technical', { foundation: 'standalone', technical: 'maintainer-led' }));
@@ -69,7 +102,7 @@ test('affiliation, donation and decision-making filters have distinct semantics'
   assert(match('constructor', { foundation: 'unverified', technical: 'unverified' }));
 });
 
-test('slug removal, reserved IDs, bad evidence and hierarchy errors fail validation', () => {
+test('slug removal, reserved IDs, bad evidence and multiple affiliations fail validation', () => {
   const data = registry();
   const slugs = new Set(Object.keys(data.projects));
   assert.deepEqual(validateGovernance(data, slugs), []);
@@ -77,25 +110,26 @@ test('slug removal, reserved IDs, bad evidence and hierarchy errors fail validat
   const fiscal = data.projects.fiscal.affiliations[0];
   fiscal.evidence = { url: 'http://example.org', verifiedOn: '2026-02-30' };
   fiscal.donation = evidence;
-  data.projects.indirect.affiliations.push(data.projects.indirect.affiliations[0]);
-  data.organizations.child.parent = 'grandchild';
+  data.projects['cncf-project'].affiliations.push(data.projects.direct.affiliations[0]);
+  data.organizations.cncf.parent = 'linux-foundation';
   data.organizations.unverified = data.organizations.standalone;
   const errors = validateGovernance(data, slugs).join('\n');
-  for (const error of [/own.*not a catalog project/, /official HTTPS/, /verification date/, /documented donation/, /duplicate organization/, /cyclic.*hierarchy/, /unverified.*reserved ID/]) {
+  for (const error of [/own.*not a catalog project/, /official HTTPS/, /verification date/, /documented donation/, /cncf-project.*exactly one foundation affiliation/, /cncf\.parent: unknown field/, /unverified.*reserved ID/]) {
     assert.match(errors, error);
   }
 });
 
-test('shared URL state restores exact filters, rejects stale values and preserves the view', () => {
+test('shared URL state ignores legacy foundation scope and preserves the view', () => {
   const choices = { foundations: new Set(['linux-foundation', 'aaif']), technicalTypes: new Set(['committee']), categories: new Set(['inference-serving']) };
   const params = new URLSearchParams('display=list&view=heatmap&foundation=linux-foundation&foundationScope=family&category=inference-serving&governance=committee');
-  assert.deepEqual(readHomeFilters(params, choices), {
-    foundation: 'linux-foundation', technical: 'committee', includeLinuxFamily: true, category: 'inference-serving',
-  });
-  writeHomeFilters(params, { foundation: 'aaif', technical: '', includeLinuxFamily: true, category: '' });
+  const state = readHomeFilters(params, choices);
+  assert.deepEqual(state, { foundation: 'linux-foundation', technical: 'committee', category: 'inference-serving' });
+  writeHomeFilters(params, state);
+  assert.equal(params.toString(), 'display=list&view=heatmap&foundation=linux-foundation&category=inference-serving&governance=committee');
+  writeHomeFilters(params, { foundation: 'aaif', technical: '', category: '' });
   assert.equal(params.toString(), 'display=list&view=heatmap&foundation=aaif');
-  assert.deepEqual(readHomeFilters(new URLSearchParams('foundation=gone&foundationScope=family&category=old&governance=wrong'), choices), {
-    foundation: '', technical: '', includeLinuxFamily: false, category: '',
+  assert.deepEqual(readHomeFilters(new URLSearchParams('foundation=gone&category=old&governance=wrong'), choices), {
+    foundation: '', technical: '', category: '',
   });
 });
 

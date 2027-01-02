@@ -37,21 +37,12 @@ export function validateGovernance(data, slugs) {
   if (!object(organizations) || !object(projects)) return [...errors, 'governance: organizations and projects must be objects'];
   for (const [key, org] of Object.entries(organizations)) {
     const where = `organizations.${key}`;
-    if (!id(key) || [...SPECIAL_GOVERNANCE_FILTERS, 'linux-family'].includes(key)) errors.push(`${where}: invalid or reserved ID`);
-    if (!fields(org, where, ['name', 'url', 'short', 'parent', 'independent'])) continue;
+    if (!id(key) || SPECIAL_GOVERNANCE_FILTERS.includes(key)) errors.push(`${where}: invalid or reserved ID`);
+    if (!fields(org, where, ['name', 'url', 'short', 'independent'])) continue;
     bilingual(org.name, `${where}.name`);
     if (!https(org.url)) errors.push(`${where}: invalid website`);
     if ('short' in org && !text(org.short)) errors.push(`${where}: invalid short name`);
     if ('independent' in org && typeof org.independent !== 'boolean') errors.push(`${where}: independent must be a boolean`);
-    if (org.independent && org.parent) errors.push(`${where}: independent organization cannot have a parent`);
-    if ('parent' in org && (!id(org.parent) || !Object.hasOwn(organizations, org.parent))) errors.push(`${where}: unknown parent`);
-    const seen = new Set([key]);
-    let parent = org.parent;
-    while (typeof parent === 'string' && Object.hasOwn(organizations, parent)) {
-      if (seen.has(parent)) { errors.push(`${where}: cyclic organization hierarchy`); break; }
-      seen.add(parent);
-      parent = organizations[parent]?.parent;
-    }
   }
   for (const [slug, project] of Object.entries(projects)) {
     const where = `projects.${slug}`;
@@ -60,16 +51,13 @@ export function validateGovernance(data, slugs) {
     const { affiliations, technical } = project;
     if (!('affiliations' in project) && !('technical' in project)) errors.push(`${where}: no affiliation or technical governance`);
     if ('affiliations' in project) {
-      if (!Array.isArray(affiliations) || !affiliations.length) errors.push(`${where}: expected at least one affiliation`);
+      if (!Array.isArray(affiliations) || affiliations.length !== 1) errors.push(`${where}: expected exactly one foundation affiliation`);
       else {
-        const seen = new Set();
         for (const [i, record] of affiliations.entries()) {
           const row = `${where}.affiliations[${i}]`;
           if (!fields(record, row, ['organization', 'type', 'stage', 'via', 'evidence', 'donation'])) continue;
           if (!id(record.organization) || !Object.hasOwn(organizations, record.organization)) errors.push(`${row}: unknown organization`);
           if (!AFFILIATION_TYPES.includes(record.type)) errors.push(`${row}: unknown affiliation type`);
-          if (seen.has(record.organization)) errors.push(`${row}: duplicate organization`);
-          seen.add(record.organization);
           if ('stage' in record && (record.type !== 'hosted' || !FOUNDATION_STAGES.includes(record.stage))) errors.push(`${row}: invalid foundation stage`);
           if ('via' in record) bilingual(record.via, `${row}.via`);
           evidence(record.evidence, `${row}.evidence`);

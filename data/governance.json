@@ -6,8 +6,7 @@
         "zh": "云原生计算基金会（CNCF）"
       },
       "short": "CNCF",
-      "url": "https://www.cncf.io/projects/",
-      "parent": "linux-foundation"
+      "url": "https://www.cncf.io/projects/"
     },
     "aaif": {
       "name": {
@@ -15,16 +14,14 @@
         "zh": "Agentic AI 基金会（AAIF）"
       },
       "short": "AAIF",
-      "url": "https://aaif.io/projects",
-      "parent": "linux-foundation"
+      "url": "https://aaif.io/projects"
     },
     "pytorch-foundation": {
       "name": {
         "en": "PyTorch Foundation",
         "zh": "PyTorch 基金会"
       },
-      "url": "https://pytorch.org/foundation/",
-      "parent": "linux-foundation"
+      "url": "https://pytorch.org/foundation/"
     },
     "lf-ai-data": {
       "name": {
@@ -32,8 +29,7 @@
         "zh": "LF AI & Data 基金会"
       },
       "short": "LF AI & Data",
-      "url": "https://lfaidata.foundation/projects/",
-      "parent": "linux-foundation"
+      "url": "https://lfaidata.foundation/projects/"
     },
     "linux-foundation": {
       "name": {
@@ -65,21 +61,20 @@
       },
       "url": "https://numfocus.org/sponsored-projects"
     },
-    "jupyter-foundation": {
-      "name": {
-        "en": "Jupyter Foundation",
-        "zh": "Jupyter 基金会"
-      },
-      "url": "https://jupyterfoundation.org/",
-      "parent": "linux-foundation"
-    },
     "lf-charities": {
       "name": {
         "en": "LF Charities",
         "zh": "LF Charities"
       },
-      "url": "https://www.linuxfoundation.org/press/lf-charities-welcomes-project-jupyter-expanding-role-in-data-science-and-furthering-community-innovation",
-      "parent": "linux-foundation"
+      "url": "https://www.linuxfoundation.org/press/lf-charities-welcomes-project-jupyter-expanding-role-in-data-science-and-furthering-community-innovation"
+    },
+    "openatom": {
+      "name": {
+        "en": "OpenAtom International Foundation",
+        "zh": "开放原子国际开源基金会"
+      },
+      "short": "OpenAtom",
+      "url": "https://www.openatom.org/projects"
     }
   },
   "projects": {
@@ -92,9 +87,25 @@
             "url": "https://aaif.io/projects/agent2agent",
             "verifiedOn": "2027-01-01",
             "marker": "AAIF"
+          },
+          "donation": {
+            "url": "https://github.com/a2aproject/A2A",
+            "verifiedOn": "2027-01-01",
+            "marker": "contributed by Google"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee coordinates technical direction and makes project decisions under the charter’s voting rules.",
+          "zh": "技术指导委员会协调技术方向，并按章程的表决规则作出项目决策。"
+        },
+        "evidence": {
+          "url": "https://github.com/a2aproject/A2A/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "agent-router": {
       "affiliations": [
@@ -107,7 +118,18 @@
             "marker": "AAIF"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The technical charter assigns project-wide technical oversight to the Technical Steering Committee.",
+          "zh": "技术章程规定，由技术指导委员会负责整个项目的技术监督。"
+        },
+        "evidence": {
+          "url": "https://github.com/theagentrouter/agent-router/blob/main/Technical_Charter.pdf",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "agentgateway": {
       "affiliations": [
@@ -120,7 +142,18 @@
             "marker": "AAIF"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee oversees technical direction and votes on maintainer appointments.",
+          "zh": "技术指导委员会负责技术方向，并表决维护者的任免。"
+        },
+        "evidence": {
+          "url": "https://github.com/agentgateway/agentgateway/blob/main/CHARTER.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "agentskills": {
       "affiliations": [
@@ -133,7 +166,18 @@
             "marker": "AAIF"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core maintainers steer the specification and vote when consensus fails; lead maintainers retain final authority and veto power.",
+          "zh": "核心维护者负责规范方向，不能达成共识时表决；首席维护者保留最终决定权和否决权。"
+        },
+        "evidence": {
+          "url": "https://github.com/agentskills/agentskills/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "apache-spark": {
       "affiliations": [
@@ -170,7 +214,19 @@
             "marker": "NumFOCUS Sponsored Project"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The project generally defers to community consensus and the Steering Council. The project lead (BDFL) retains final authority and rarely uses it, typically when the council is deadlocked or asks for a ruling.",
+          "zh": "项目通常遵循社区共识与指导委员会的决定。项目负责人（BDFL）保留最终裁决权，通常只在委员会陷入僵局或请求其裁决时使用。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/dask/governance/main/governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "the authority to make all final decisions for The Project"
+        }
+      }
     },
     "deepspeed": {
       "affiliations": [
@@ -183,7 +239,18 @@
             "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee coordinates technical direction and oversees the project under its charter.",
+          "zh": "技术指导委员会按章程协调技术方向并监督项目。"
+        },
+        "evidence": {
+          "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "doris": {
       "affiliations": [
@@ -221,7 +288,19 @@
             "marker": "incubating maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "Fluid’s published governance model assigns major project decisions and unresolved disputes to its own Technical Oversight Committee.",
+          "zh": "Fluid 的公开治理文件规定，重大项目决策及无法达成共识的争议由项目自己的技术监督委员会处理。"
+        },
+        "evidence": {
+          "url": "https://github.com/fluid-cloudnative/fluid/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "makes all major decisions for the future with respect to Fluid"
+        }
+      }
     },
     "flyte": {
       "affiliations": [
@@ -233,6 +312,11 @@
             "url": "https://lfaidata.foundation/projects/flyte/",
             "verifiedOn": "2027-01-01",
             "marker": "is a graduated-stage project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/flyte/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Contributed by: Lyft"
           }
         }
       ],
@@ -265,7 +349,18 @@
             "marker": "Block is contributing its open source agent"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core maintainers set technical direction and can resolve an impasse by a simple-majority vote.",
+          "zh": "核心维护者设定技术方向，并可用简单多数表决解决僵局。"
+        },
+        "evidence": {
+          "url": "https://github.com/aaif-goose/goose/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "hami": {
       "affiliations": [
@@ -279,7 +374,18 @@
             "marker": "incubating maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The project governance document names its maintainers as its current governing body.",
+          "zh": "项目治理文件明确，现阶段由维护者组成治理主体。"
+        },
+        "evidence": {
+          "url": "https://github.com/Project-HAMi/community/blob/main/governance.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "iceberg": {
       "affiliations": [
@@ -291,23 +397,22 @@
             "verifiedOn": "2027-01-01"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Apache Iceberg Project Management Committee (PMC) oversees project development and maintenance. Under Apache policy, the PMC sets project technical direction, not the foundation board.",
+          "zh": "Apache Iceberg 项目管理委员会（PMC）负责监督项目开发和维护。根据 Apache 的治理规则，项目技术方向由 PMC 而非基金会董事会决定。"
+        },
+        "evidence": {
+          "url": "https://www.apache.org/foundation/board/minutes/2020/board_minutes_2020_05_20.html#section-7G",
+          "verifiedOn": "2027-01-01",
+          "marker": "to be known as the \"Apache Iceberg Project\""
+        }
+      }
     },
     "jupyter-notebook": {
       "affiliations": [
-        {
-          "organization": "jupyter-foundation",
-          "type": "support",
-          "via": {
-            "en": "via Project Jupyter",
-            "zh": "通过 Project Jupyter"
-          },
-          "evidence": {
-            "url": "https://jupyterfoundation.org/",
-            "verifiedOn": "2027-01-01",
-            "marker": "Supporting Project Jupyter"
-          }
-        },
         {
           "organization": "lf-charities",
           "type": "hosted",
@@ -347,7 +452,18 @@
             "marker": "sandbox maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers oversee technical direction and decide core changes through the project governance process.",
+          "zh": "维护者监督技术方向，并按项目治理流程决定核心变更。"
+        },
+        "evidence": {
+          "url": "https://github.com/kai-scheduler/KAI-Scheduler/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "kaito": {
       "affiliations": [
@@ -361,7 +477,18 @@
             "marker": "sandbox maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers review routine changes and participate in the decision process for significant changes.",
+          "zh": "维护者审查日常变更，并参与重大变更的决策。"
+        },
+        "evidence": {
+          "url": "https://github.com/kaito-project/kaito/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "koordinator": {
       "affiliations": [
@@ -375,7 +502,19 @@
             "marker": "sandbox maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers make design decisions and define milestones and releases. Subproject approvers own designated areas; the Steering Committee handles sensitive topics.",
+          "zh": "维护者负责设计决策并制定里程碑和发布计划。子项目审批者负责各自领域，指导委员会处理敏感议题。"
+        },
+        "evidence": {
+          "url": "https://koordinator.sh/community/membership",
+          "verifiedOn": "2027-01-01",
+          "marker": "Make and approve technical design decisions for the community"
+        }
+      }
     },
     "kserve": {
       "affiliations": [
@@ -389,7 +528,18 @@
             "marker": "incubating maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "KServe’s technical charter assigns technical oversight to the project’s Technical Steering Committee.",
+          "zh": "KServe 的技术章程规定，由项目技术指导委员会负责技术监督。"
+        },
+        "evidence": {
+          "url": "https://github.com/kserve/community/blob/main/KServe%20Technical%20Charter%20Final.pdf",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "kuberay": {
       "affiliations": [
@@ -403,7 +553,18 @@
             "marker": "sandbox maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee is responsible for all technical oversight of KubeRay.",
+          "zh": "技术指导委员会负责 KubeRay 的技术监督。"
+        },
+        "evidence": {
+          "url": "https://github.com/kuberay-project/kuberay/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "llm-d": {
       "affiliations": [
@@ -417,7 +578,18 @@
             "marker": "sandbox maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Technical leads act as project maintainers, align technical direction, and resolve disagreements; lazy consensus is the default.",
+          "zh": "技术负责人以项目维护者身份协调技术方向、处理分歧，默认采用无异议共识。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/llm-d/llm-d/main/PROJECT.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "milvus": {
       "affiliations": [
@@ -429,6 +601,11 @@
             "url": "https://lfaidata.foundation/projects/milvus/",
             "verifiedOn": "2027-01-01",
             "marker": "is a graduated-stage project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/milvus/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Contributed by: Zilliz"
           }
         }
       ]
@@ -449,7 +626,18 @@
             "marker": "contribute MLflow to the Linux Foundation"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The project charter assigns technical oversight to the Technical Steering Committee.",
+          "zh": "项目章程将技术监督交由技术指导委员会负责。"
+        },
+        "evidence": {
+          "url": "https://github.com/mlflow/mlflow/blob/master/mlflow-charter.pdf",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "modelcontextprotocol": {
       "affiliations": [
@@ -469,15 +657,15 @@
         }
       ],
       "technical": {
-        "type": "committee",
+        "type": "maintainer-led",
         "summary": {
-          "en": "The project publishes maintainer roles and the responsibilities of its MCP Steering Group.",
-          "zh": "项目公开了各级维护者的角色以及 MCP 指导小组的职责。"
+          "en": "Core Maintainers set the overall direction and vote on proposals. Lead Maintainers hold final authority and can veto decisions by Core Maintainers or Maintainers.",
+          "zh": "核心维护者负责整体方向并对提案投票；首席维护者拥有最终决定权，可否决核心维护者或其他维护者的决定。"
         },
         "evidence": {
           "url": "https://modelcontextprotocol.io/community/governance",
           "verifiedOn": "2027-01-01",
-          "marker": "MCP Steering Group"
+          "marker": "Lead Maintainers hold final authority"
         }
       }
     },
@@ -490,9 +678,25 @@
             "url": "https://lfaidata.foundation/projects/onnx/",
             "verifiedOn": "2027-01-01",
             "marker": "ONNX is an open format"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/onnx/",
+            "verifiedOn": "2027-01-01",
+            "marker": "ONNX Community and their representative companies"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Steering Committee oversees the project and charters special interest groups; it uses majority voting when consensus is not possible.",
+          "zh": "指导委员会监督项目并授权成立专项兴趣小组；不能达成共识时以多数票作出决策。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/onnx/onnx/main/community/readme.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "open-sandbox": {
       "affiliations": [
@@ -505,7 +709,18 @@
             "marker": "AAIF"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee oversees technical direction under the charter; maintainers handle changes within their areas.",
+          "zh": "技术指导委员会按章程监督技术方向，维护者负责各自范围内的变更。"
+        },
+        "evidence": {
+          "url": "https://github.com/opensandbox-group/OpenSandbox/blob/main/CHARTER.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "openclaw": {
       "affiliations": [
@@ -531,7 +746,18 @@
             "marker": "AAIF"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee is responsible for technical oversight and coordinates project direction.",
+          "zh": "技术指导委员会负责技术监督，并协调项目方向。"
+        },
+        "evidence": {
+          "url": "https://github.com/openenv/OpenEnv/blob/main/TECHNICAL_CHARTER.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "pandas": {
       "affiliations": [
@@ -544,7 +770,18 @@
             "marker": "NumFOCUS Sponsored Project"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The core team normally decides by consensus; the project’s designated BDFL retains final authority.",
+          "zh": "核心团队通常以共识作出决定；项目指定的 BDFL 保留最终决定权。"
+        },
+        "evidence": {
+          "url": "https://pandas.pydata.org/about/governance.html",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "pytorch": {
       "affiliations": [
@@ -582,7 +819,19 @@
             "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee oversees Ray and approves enhancement proposals. If it cannot reach consensus on a difficult decision, lead maintainers decide by majority vote.",
+          "zh": "技术指导委员会负责 Ray 的技术监督和增强提案审批。遇到难以达成共识的决策时，由首席维护者以多数票裁决。"
+        },
+        "evidence": {
+          "url": "https://docs.ray.io/en/latest/ray-governance/index.html",
+          "verifiedOn": "2027-01-01",
+          "marker": "responsible for all technical oversight of Ray"
+        }
+      }
     },
     "superset": {
       "affiliations": [
@@ -595,7 +844,19 @@
             "marker": "https://github.com/apache/superset.git"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Apache Superset Project Management Committee (PMC) oversees project development and maintenance. Under Apache policy, the PMC sets project technical direction, not the foundation board.",
+          "zh": "Apache Superset 项目管理委员会（PMC）负责监督项目开发和维护。根据 Apache 的治理规则，项目技术方向由 PMC 而非基金会董事会决定。"
+        },
+        "evidence": {
+          "url": "https://www.apache.org/foundation/board/minutes/2020/board_minutes_2020_11_18.html#section-7C",
+          "verifiedOn": "2027-01-01",
+          "marker": "to be known as the \"Apache Superset Project\""
+        }
+      }
     },
     "vllm": {
       "affiliations": [
@@ -634,7 +895,18 @@
             "marker": "incubating maturity level"
           }
         }
-      ]
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers seek consensus; the project lead has the final say when a dispute cannot be resolved.",
+          "zh": "维护者优先寻求共识；争议无法解决时由项目负责人作最终决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/volcano-sh/community/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
     },
     "yunikorn": {
       "affiliations": [
@@ -647,7 +919,1407 @@
             "marker": "https://github.com/apache/yunikorn-core.git"
           }
         }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Apache YuniKorn Project Management Committee (PMC) oversees project development and maintenance. Under Apache policy, the PMC sets project technical direction, not the foundation board.",
+          "zh": "Apache YuniKorn 项目管理委员会（PMC）负责监督项目开发和维护。根据 Apache 的治理规则，项目技术方向由 PMC 而非基金会董事会决定。"
+        },
+        "evidence": {
+          "url": "https://www.apache.org/foundation/board/minutes/2022/board_minutes_2022_03_16.html#section-7D",
+          "verifiedOn": "2027-01-01",
+          "marker": "to be known as the \"Apache YuniKorn Project\""
+        }
+      }
+    },
+    "agent-sandbox": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "via": {
+            "en": "Kubernetes SIG Apps subproject",
+            "zh": "Kubernetes SIG Apps 子项目"
+          },
+          "evidence": {
+            "url": "https://github.com/kubernetes/community/blob/master/sig-apps/README.md",
+            "verifiedOn": "2027-01-01",
+            "marker": "agent-sandbox"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "As a Kubernetes SIG Apps subproject, its technical direction and design decisions are handled by subproject leads, or by subproject owners where no leads are defined.",
+          "zh": "作为 Kubernetes SIG Apps 的子项目，其技术方向和设计决策由子项目负责人决定；未设负责人时，由子项目所有者履行同样职责。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/kubernetes/community/master/committee-steering/governance/sig-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Subproject Leads are the technical authority"
+        }
+      }
+    },
+    "agent-substrate": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/agent-substrate/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers approve changes and decide maintainer appointments by majority vote.",
+          "zh": "维护者审批变更，并以多数票决定维护者任命。"
+        },
+        "evidence": {
+          "url": "https://github.com/agent-substrate/substrate/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "agentmemory": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers review changes and vote on project-level decisions.",
+          "zh": "维护者审查变更，并就项目级决策表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/rohitg00/agentmemory/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "agentskit": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The project maintainer has final authority over the roadmap, scope, and architecture.",
+          "zh": "项目维护者对路线图、范围和架构拥有最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/AgentsKit-io/agentskit/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "aicr": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers decide by lazy consensus: proposals can proceed unless a maintainer raises a blocking objection within the review window.",
+          "zh": "维护者按无异议共识作出决定：如在审查期内没有维护者提出阻止性异议，提案可继续推进。"
+        },
+        "evidence": {
+          "url": "https://github.com/NVIDIA/aicr/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "areal": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers normally use lazy consensus and can call a vote when discussion does not resolve an issue.",
+          "zh": "维护者通常采用无异议共识；讨论无法解决分歧时，可发起表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/areal-project/community/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "astron-agent": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core maintainers guide architecture; the project’s designated BDFLs retain ultimate decision-making authority.",
+          "zh": "核心维护者负责架构方向；项目指定的 BDFL 角色保留最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/iflytek/astron-agent/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "bentoml": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The core team leads the roadmap; the project’s designated BDFL can override a decision if consensus is not reached.",
+          "zh": "核心团队负责路线图；无法达成共识时，项目指定的 BDFL 可行使最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/bentoml/BentoML/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "buzz": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Maintainers normally review and merge changes. Block’s Open Source Governance Committee has final authority over technical direction.",
+          "zh": "维护者通常负责审查和合并变更；Block 的开源治理委员会对技术方向拥有最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/block/.github/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "data-prep-kit": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/data-prep-kit/",
+            "verifiedOn": "2027-01-01",
+            "marker": "incubation-stage project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/data-prep-kit/",
+            "verifiedOn": "2027-01-01",
+            "marker": "IBM donated Data-Prep-Kit"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee coordinates the project and votes on committer and maintainer nominations.",
+          "zh": "技术指导委员会协调项目工作，并对提交者和维护者的提名进行表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/data-prep-kit/data-prep-kit/blob/dev/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "dlrover": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/dl-rover/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox-stage project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/dl-rover/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Contributed by"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The technical charter assigns project-wide technical oversight to the Technical Steering Committee.",
+          "zh": "技术章程规定，由技术指导委员会负责整个项目的技术监督。"
+        },
+        "evidence": {
+          "url": "https://github.com/intelligent-machine-learning/dlrover/blob/master/DLRover%20Technical%20Charter%20Final%2011-14-2024.pdf",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "docling": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "graduated",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/docling/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Graduate-tier project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/docling/",
+            "verifiedOn": "2027-01-01",
+            "marker": "IBM donated Docling"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee participates in strategic planning, approves governance changes, and votes on maintainer nominations.",
+          "zh": "技术指导委员会参与战略规划、审批治理规则变更，并对维护者提名进行表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/docling-project/community/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "dra-driver-nvidia-gpu": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "via": {
+            "en": "Kubernetes SIG Node subproject",
+            "zh": "Kubernetes SIG Node 子项目"
+          },
+          "evidence": {
+            "url": "https://github.com/kubernetes/community/blob/master/sig-node/README.md",
+            "verifiedOn": "2027-01-01",
+            "marker": "dra-driver-nvidia-gpu"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "As a Kubernetes SIG Node subproject, its technical direction and design decisions are handled by subproject leads, or by subproject owners where no leads are defined.",
+          "zh": "作为 Kubernetes SIG Node 的子项目，其技术方向和设计决策由子项目负责人决定；未设负责人时，由子项目所有者履行同样职责。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/kubernetes/community/master/committee-steering/governance/sig-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Subproject Leads are the technical authority"
+        }
+      }
+    },
+    "gateway-api-inference-extension": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "via": {
+            "en": "Kubernetes SIG Network subproject",
+            "zh": "Kubernetes SIG Network 子项目"
+          },
+          "evidence": {
+            "url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+            "verifiedOn": "2027-01-01",
+            "marker": "gateway-api-inference-extension"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "As a Kubernetes SIG Network subproject, its technical direction and design decisions are handled by subproject leads, or by subproject owners where no leads are defined.",
+          "zh": "作为 Kubernetes SIG Network 的子项目，其技术方向和设计决策由子项目负责人决定；未设负责人时，由子项目所有者履行同样职责。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/kubernetes/community/master/committee-steering/governance/sig-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Subproject Leads are the technical authority"
+        }
+      }
+    },
+    "gravitino": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/gravitino.json",
+            "verifiedOn": "2027-01-01",
+            "marker": "Apache Gravitino PMC"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The ASF directory lists a chartered Project Management Committee charged with creating and maintaining Apache Gravitino software.",
+          "zh": "ASF 官方目录所列的项目管理委员会负责创建和维护 Apache Gravitino 软件。"
+        },
+        "evidence": {
+          "url": "https://projects.apache.org/json/foundation/committees.json",
+          "verifiedOn": "2027-01-01",
+          "marker": "Apache Gravitino"
+        }
+      }
+    },
+    "higress": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/higress/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers seek lazy consensus on technical proposals and can vote when consensus cannot be reached.",
+          "zh": "维护者优先以无异议共识处理技术提案；不能达成共识时可发起表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/higress-group/community/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "holmesgpt": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/holmesgpt/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers approve changes and settle unresolved disputes; formal votes normally use a simple majority.",
+          "zh": "维护者审批变更并解决未决争议；正式表决通常采用简单多数。"
+        },
+        "evidence": {
+          "url": "https://github.com/HolmesGPT/holmesgpt/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "jax": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The JAX core team leads the project and decides whether to accept changes and enhancements.",
+          "zh": "JAX 核心团队领导项目，并决定是否接受变更和改进提案。"
+        },
+        "evidence": {
+          "url": "https://docs.jax.dev/en/latest/about.html",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "k8sgpt": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/k8sgpt/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers seek consensus; significant changes such as changes to governance require a formal vote.",
+          "zh": "维护者优先寻求共识，治理规则变更等重大事项须正式表决。"
+        },
+        "evidence": {
+          "url": "https://github.com/k8sgpt-ai/k8sgpt/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "kagent": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kagent/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Kagent generally uses lazy consensus. Eligible maintainers decide contested votes by simple majority and changes to governance by a two-thirds majority.",
+          "zh": "Kagent 通常采用无异议共识。需要表决时，具备投票资格的维护者以简单多数决定；治理规则变更须获三分之二多数。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/kagent-dev/community/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "the Maintainers may need to vote"
+        }
+      }
+    },
+    "kepler": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kepler/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Project maintainers review changes; the project lead makes final decisions on major proposals and conflicts.",
+          "zh": "项目维护者审查变更；项目负责人对重大提案和争议拥有最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/sustainable-computing-io/kepler/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "kitops": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kitops/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers vote on project decisions; changes to governance require two-thirds approval.",
+          "zh": "维护者对项目事项进行表决；修改治理规则须获三分之二票同意。"
+        },
+        "evidence": {
+          "url": "https://github.com/kitops-ml/kitops/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "kueue": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "via": {
+            "en": "Kubernetes SIG Scheduling subproject",
+            "zh": "Kubernetes SIG Scheduling 子项目"
+          },
+          "evidence": {
+            "url": "https://github.com/kubernetes/community/blob/master/sig-scheduling/README.md",
+            "verifiedOn": "2027-01-01",
+            "marker": "kueue"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "As a Kubernetes SIG Scheduling subproject, its technical direction and design decisions are handled by subproject leads, or by subproject owners where no leads are defined.",
+          "zh": "作为 Kubernetes SIG Scheduling 的子项目，其技术方向和设计决策由子项目负责人决定；未设负责人时，由子项目所有者履行同样职责。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/kubernetes/community/master/committee-steering/governance/sig-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Subproject Leads are the technical authority"
+        }
+      }
+    },
+    "litert": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Google retains final authority over technical direction, roadmap, and other project decisions.",
+          "zh": "Google 对技术方向、路线图和其他项目决策保留最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/google-ai-edge/LiteRT/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "marimo": {
+      "affiliations": [
+        {
+          "organization": "numfocus",
+          "type": "support",
+          "evidence": {
+            "url": "https://numfocus.org/sponsored-projects/affiliated-projects",
+            "verifiedOn": "2027-01-01",
+            "marker": "marimo is a reactive Python notebook"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Project maintainers have final authority over marimo’s direction.",
+          "zh": "项目维护者对 marimo 的发展方向拥有最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/marimo-team/marimo/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "newton": {
+      "affiliations": [
+        {
+          "organization": "linux-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://raw.githubusercontent.com/newton-physics/newton-governance/main/README.md",
+            "verifiedOn": "2027-01-01"
+          },
+          "donation": {
+            "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-contribution-of-newton-by-disney-research-google-deepmind-and-nvidia-to-accelerate-open-robot-learning",
+            "verifiedOn": "2027-01-01",
+            "marker": "Linux Foundation Announces Contribution of Newton"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Technical Steering Committee oversees Newton’s overall technical direction.",
+          "zh": "技术指导委员会负责监督 Newton 的整体技术方向。"
+        },
+        "evidence": {
+          "url": "https://github.com/newton-physics/newton-governance/blob/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "nvidia-gpu-operator": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintenance policy gives maintainers the final say on significant technical changes after community feedback.",
+          "zh": "治理文件规定，重大技术变更征求社区反馈后由维护者作最终决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/NVIDIA/gpu-operator/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "nvidia-k8s-device-plugin": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers oversee technical direction and make final decisions on core changes.",
+          "zh": "维护者监督技术方向，并对核心变更作最终决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/NVIDIA/k8s-device-plugin/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "open-code-review": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers review changes; the project lead retains final decision authority when consensus fails.",
+          "zh": "维护者审查变更；无法达成共识时，项目负责人保留最终决定权。"
+        },
+        "evidence": {
+          "url": "https://github.com/alibaba/open-code-review/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "open-memory": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers decide by pull-request review and consensus; substantive changes require a documented proposal and at least two maintainer approvals when available.",
+          "zh": "维护者通过拉取请求审查和共识作出决定；重大变更需有书面提案，并在条件允许时至少获两名维护者批准。"
+        },
+        "evidence": {
+          "url": "https://github.com/CaviraOSS/LongMemory/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "opencost": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/opencost/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Incubating maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers seek consensus on proposals; major project decisions are surfaced for wider community discussion.",
+          "zh": "维护者优先以共识处理提案；重大项目决策会提交社区广泛讨论。"
+        },
+        "evidence": {
+          "url": "https://github.com/opencost/opencost/blob/develop/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "openllmetry": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers seek consensus and can use majority voting, with one vote per maintainer.",
+          "zh": "维护者优先寻求共识，也可按一人一票以多数表决决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/traceloop/openllmetry/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "openshell": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/openshell/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Sandbox maturity level"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The Maintainer Council, made up of all project maintainers, governs the project. Most decisions use lazy consensus; formal votes normally require a simple majority.",
+          "zh": "全体维护者组成维护者委员会，负责项目治理。多数事项采用无异议共识；正式表决通常须获简单多数。"
+        },
+        "evidence": {
+          "url": "https://github.com/ai-openshell/openshell/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "pytorch-lightning": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers discuss proposals; the project’s designated BDFL has final decision authority.",
+          "zh": "维护者讨论提案；项目指定的 BDFL 拥有最终决定权。"
+        },
+        "evidence": {
+          "url": "https://lightning.ai/docs/pytorch/stable/reference/community/governance",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "recall": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers handle routine changes by lazy consensus and follow a documented public review process for larger changes.",
+          "zh": "维护者按无异议共识处理日常变更，较大变更按公开审查流程处理。"
+        },
+        "evidence": {
+          "url": "https://github.com/recall-org/Recall/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "run-ai": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Maintainers handle routine decisions; unresolved escalations go to NVIDIA engineering leadership.",
+          "zh": "维护者作出日常决策；无法解决的争议最终可提交 NVIDIA 工程负责人裁决。"
+        },
+        "evidence": {
+          "url": "https://github.com/dsx-ai-factory/run-ai/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "semantic-router": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Area owners approve changes; maintainers seek consensus on changes that cut across areas.",
+          "zh": "各领域负责人批准变更；跨领域变更由维护者寻求共识。"
+        },
+        "evidence": {
+          "url": "https://github.com/vllm-project/semantic-router/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "spring-ai-alibaba": {
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Project Management Committee oversees technical work and manages committer membership.",
+          "zh": "项目管理委员会负责技术监督和提交者管理。"
+        },
+        "evidence": {
+          "url": "https://github.com/alibaba/spring-ai-alibaba/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "taugrid": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Microsoft leads the project; designated Azure maintainers approve changes and hold merge authority.",
+          "zh": "Microsoft 主导项目，由 Azure 指定的维护者审批变更并掌握合并权限。"
+        },
+        "evidence": {
+          "url": "https://github.com/Azure/taugrid/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "unitycatalog": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/unity-catalog/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox-stage project"
+          },
+          "donation": {
+            "url": "https://lfaidata.foundation/projects/unity-catalog/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Contributed by Databricks"
+          }
+        }
       ]
+    },
+    "valkey": {
+      "affiliations": [
+        {
+          "organization": "linux-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+            "verifiedOn": "2027-01-02",
+            "marker": "a project at the Linux Foundation"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "A Technical Steering Committee made up of repository maintainers oversees technical matters and uses majority voting.",
+          "zh": "由仓库维护者组成的技术指导委员会监督技术事务，并按多数表决规则作出决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/valkey-io/valkey/blob/unstable/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "vespa": {
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Vespa Board has final decision authority and decides by majority vote.",
+          "zh": "Vespa 委员会拥有最终决定权，并以多数票作出决策。"
+        },
+        "evidence": {
+          "url": "https://github.com/vespa-engine/vespa/blob/master/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "vm-operator": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers use lazy consensus for routine decisions; a supermajority decides unresolved disputes.",
+          "zh": "维护者以无异议共识处理日常决策；无法协商解决的争议以超多数票决定。"
+        },
+        "evidence": {
+          "url": "https://github.com/vmware-tanzu/vm-operator/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "xgrammar": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core maintainers handle unresolved technical disputes and can hold a public vote requiring more than half of core maintainers to approve.",
+          "zh": "核心维护者处理未决技术争议；必要时可发起公开表决，须获过半核心维护者同意。"
+        },
+        "evidence": {
+          "url": "https://github.com/mlc-ai/xgrammar/blob/main/GOVERNANCE.md",
+          "verifiedOn": "2027-01-01"
+        }
+      }
+    },
+    "xllm": {
+      "affiliations": [
+        {
+          "organization": "openatom",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.openatom.org/journalism/detail/gZ8sPt92lCeF",
+            "verifiedOn": "2027-01-01",
+            "marker": "xLLM项目"
+          },
+          "donation": {
+            "url": "https://openatom.org/journalism/detail/0uZHDVIiwISV",
+            "verifiedOn": "2027-01-02",
+            "marker": "xLLM"
+          }
+        }
+      ]
+    },
+    "agent-governance-toolkit": {
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The project charter assigns technical direction and approval of significant design changes to the Technical Steering Committee, made up of the Project Lead and Core Maintainers.",
+          "zh": "项目章程规定，由项目负责人和核心维护者组成的技术指导委员会确定技术方向，并审批重大设计变更。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/microsoft/agent-governance-toolkit/main/CHARTER.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Set technical direction and architectural priorities"
+        }
+      }
+    },
+    "agentscope": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The core team sets technical direction and is responsible for overall design and quality. The public roadmap reflects those decisions.",
+          "zh": "核心团队确定技术方向，并对整体设计和质量负责；公开路线图反映其决策。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/agentscope-ai/agentscope/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "technical direction set by the core team"
+        }
+      }
+    },
+    "anythingllm": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers approve new feature proposals before implementation and agree on scope and architecture with contributors.",
+          "zh": "新功能须在编写代码前获得维护者批准，维护者与贡献者先就范围和架构达成一致。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "a maintainer has approved before any code is written"
+        }
+      }
+    },
+    "archify": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Behavior changes need explicit maintainer agreement on the problem, value, and intended scope before substantial implementation.",
+          "zh": "涉及行为的变更在开始实质性实现之前，须由维护者明确认可问题、价值和预定范围。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/tt-a1i/archify/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "explicit maintainer agreement on the problem"
+        }
+      }
+    },
+    "cudf": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers prioritize and schedule changes for releases. New features go through design discussion, and the team must agree on the plan before implementation.",
+          "zh": "维护者确定变更的优先级和发布安排。新功能先经过设计讨论，团队同意方案后再开始实现。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/NVIDIA/cudf/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "The maintainers evaluate and triage issues"
+        }
+      }
+    },
+    "graphiti": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The Graphiti team approves feature designs before implementation. A maintainer records the team’s approval on the proposal issue.",
+          "zh": "Graphiti 团队在功能开始实现前审批其设计。维护者在提案议题中记录团队的批准决定。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/getzep/graphiti/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "has discussed the issue and approved the design"
+        }
+      }
+    },
+    "hyperframes": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "HeyGen’s core maintainers make the final decisions on project direction, API design, and merges. Community members can contribute ideas, RFCs, and code.",
+          "zh": "HeyGen 的核心维护者对项目方向、API 设计和代码合并拥有最终决定权。社区成员可以提出点子和 RFC，也可以贡献代码。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "The core maintainers at HeyGen have final say"
+        }
+      }
+    },
+    "ironclaw": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers prioritize proposed features and decide whether they fit the roadmap before implementation work begins.",
+          "zh": "在开始实现之前，维护者确定功能提案的优先级，并判断其是否符合路线图。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/nearai/ironclaw/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "so maintainers can prioritize the work"
+        }
+      }
+    },
+    "librechat": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Project maintainers approve features in advance. Features outside the approved roadmap should be proposed for review before implementation.",
+          "zh": "项目维护者事先审批新功能。不在已批准路线图内的功能，应在实现前先提交提案供维护者审议。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/.github/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "prior approval from the project maintainers"
+        }
+      }
+    },
+    "odysseus": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The project names a product owner with final authority over product direction. Maintainers decide technical feasibility, implementation, and safety and can approve small, reversible features within the roadmap.",
+          "zh": "项目设有产品负责人，对产品方向有最终决定权。维护者负责判断技术可行性、实现方式与安全性，并可批准路线图内规模小、可回退的功能。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/odysseus-dev/odysseus/main/docs/maintainers/product-and-features.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Maintainers own technical feasibility, implementation, and safety"
+        }
+      }
+    },
+    "open-webui": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers decide what implementation work enters the project and when. With the localization exception, contributors need an explicit maintainer request before submitting a code pull request.",
+          "zh": "维护者决定哪些实现工作可以纳入项目、何时纳入。除本地化例外，提交代码拉取请求前须先收到维护者的明确邀请。"
+        },
+        "evidence": {
+          "url": "https://docs.openwebui.com/contributing/",
+          "verifiedOn": "2027-01-01",
+          "marker": "establishes who decides what implementation work enters the project"
+        }
+      }
+    },
+    "openclaude": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers direct the roadmap and evaluate whether proposed additions fit the project’s priorities before contributors implement them.",
+          "zh": "维护者主导路线图，并在贡献者实现新功能前评估提案是否符合项目优先事项。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/Twigpine/openclaude/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "maintainer-directed roadmap"
+        }
+      }
+    },
+    "paperclip": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The project team manages the core feature roadmap. External contributors are asked to discuss proposals before implementation; uncoordinated core feature PRs may be closed.",
+          "zh": "项目团队管理核心功能路线图。外部贡献者应先讨论提案再实施；未经协调的核心功能拉取请求可能被关闭。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "We actively manage the core Paperclip feature roadmap"
+        }
+      }
+    },
+    "pdfly": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The governance document describes a BDFL model: a lead maintainer has full technical permissions and steers the project, and other maintainers may share certain permissions.",
+          "zh": "治理文档采用 BDFL 模式：拥有完整技术权限的首席维护者负责项目方向，其他维护者可分担部分权限。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/py-pdf/pdfly/main/docs/meta/project-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "The benevolent dictator is a maintainer"
+        }
+      }
+    },
+    "reef": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers own roadmap work. Material design changes go through an RFC that must be explicitly accepted before implementation is treated as project work.",
+          "zh": "维护者负责路线图。实质性设计变更须经过 RFC 流程并获得明确批准，实现工作才被纳入项目。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Roadmaps are for maintainers"
+        }
+      }
+    },
+    "tensorflow": {
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "Under the published RFC process, significant changes to core TensorFlow are reviewed by contributors with relevant expertise. The review committee decides by consensus whether to approve, reject, or request changes.",
+          "zh": "根据公开的 RFC 流程，TensorFlow 核心的重大变更由具备相关领域经验的贡献者评审。评审委员会以共识决定批准、驳回或要求修改。"
+        },
+        "evidence": {
+          "url": "https://www.tensorflow.org/community/contribute/rfc_process?hl=en",
+          "verifiedOn": "2027-01-01",
+          "marker": "The review committee decides on a consensus basis"
+        }
+      }
+    },
+    "terax-ai": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The contribution guide describes a solo-maintainer project. It says contributions are judged on fit with the project direction as well as technical quality.",
+          "zh": "贡献指南说明项目由一名活跃维护者负责。评估贡献时既看技术质量，也看是否符合项目方向。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/crynta/terax-ai/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Terax has one active maintainer"
+        }
+      }
+    },
+    "triton": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core maintainers set Triton’s roadmap. Module maintainers develop their areas, and the lead core maintainer resolves decisions when the core group cannot reach consensus.",
+          "zh": "核心维护者制定 Triton 的路线图，模块维护者推进各自领域的开发；核心维护者无法达成共识时，由首席核心维护者裁决。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/triton-lang/triton/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "set the roadmap for the project"
+        }
+      }
+    },
+    "vllm-omni": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Lead maintainers set the overall direction and strategy. Active committers guide contributions in their areas and have merge rights.",
+          "zh": "首席维护者负责项目整体方向与策略；活跃提交者指导各自领域的贡献，并拥有合并权限。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/vllm-project/vllm-omni/main/docs/community/governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Lead maintainers are responsible for the overall direction"
+        }
+      }
+    },
+    "vscode": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Microsoft’s VS Code team sets the roadmap and prioritizes work for monthly development milestones. The project accepts public feedback and feature proposals.",
+          "zh": "Microsoft 的 VS Code 团队制定路线图，为每月开发里程碑确定工作优先级。项目接受公开反馈和功能提案。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/wiki/microsoft/vscode/Development-Process.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "we will prioritize features to implement and bugs to fix"
+        }
+      }
+    },
+    "xyflow": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The core team decides the direction of React Flow, Svelte Flow, and Vue Flow and which features they ship, after discussion with the community.",
+          "zh": "核心团队听取社区意见后，决定 React Flow、Svelte Flow 和 Vue Flow 的发展方向以及纳入哪些功能。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/xyflow/xyflow/main/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "The core team decides the direction"
+        }
+      }
+    },
+    "zeroclaw": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core Team members cast binding RFC votes and participate in governance decisions. Community members and other contributors can give input but cannot cast binding votes.",
+          "zh": "核心团队成员可以对 RFC 投出有约束力的票，并参与治理决策。社区成员和其他贡献者可以提出意见，但没有约束性投票权。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/docs/book/src/foundations/fnd-003-governance.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Cast binding votes on RFCs"
+        }
+      }
+    },
+    "composio": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The contribution policy requires maintainer agreement on the technical approach before an external contributor starts implementing a large change. The project may decline proposals for new providers it cannot maintain.",
+          "zh": "贡献指南要求，外部贡献者实施重大变更前，须先获维护者对技术方案的同意。项目可以拒绝无法持续维护的新服务提供方接入提案。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/ComposioHQ/composio/52e94b70149d1cc7fed5e58b253f89819096459f/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "get maintainer agreement on the approach before you start implementation"
+        }
+      }
+    },
+    "datatrove": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers approve proposed work and explicitly assign it before contributors submit a pull request. Changes to the defaults, executors, or document model are discussed on the issue before implementation.",
+          "zh": "维护者先批准拟议工作并明确分配，贡献者再提交拉取请求。默认设置、执行器或文档模型的变更须在编写代码前先通过议题讨论。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/huggingface/datatrove/441859a817523971db38ced2612b08f80b194d76/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Wait for a maintainer to approve it"
+        }
+      }
+    },
+    "vibe-trading": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "The contribution policy names Warren (@warren618) as the person who confirms the direction and scope of new features before implementation. Routine bug fixes do not need that advance approval.",
+          "zh": "贡献指南规定，新功能开始实现前，须由 Warren（@warren618）确认方向和范围；常规缺陷修复无需事先审批。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/HKUDS/Vibe-Trading/63869165ae9f9e8e65349ae064934683641f1273/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "I only accept new features in the six areas"
+        }
+      }
+    },
+    "vllm-production-stack": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Major features and architectural changes go through a proposal before implementation. The maintainers review proposals, discuss revisions with contributors, and decide whether to approve them.",
+          "zh": "重大功能与架构变更须在实现前提交提案。维护者负责审议，与贡献者讨论修改，并决定是否批准提案。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/vllm-project/production-stack/405a2fa79992754d31f754c31b1eabb7183a540e/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "your proposal will be reviewed by the maintainers"
+        }
+      }
+    },
+    "warp": {
+      "technical": {
+        "type": "vendor-led",
+        "summary": {
+          "en": "Contributors must get product and technical specs approved before implementing larger features. Automation provides an initial review; Warp team experts perform the final human review of both spec and code pull requests.",
+          "zh": "较大的功能须先通过产品与技术规格评审，才能开始实现。自动化工具只做初审；规格和代码拉取请求最终由 Warp 团队的领域专家人工评审。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/warpdotdev/warp/c1f5e4b3c180cfd3755ca86eb54ca5b20b6f7592/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Warp team subject-matter expert for a final human review"
+        }
+      }
+    },
+    "toolhive": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "ToolHive assigns technical direction to maintainers. They author and review proposals and contribute to architectural decisions for the CLI, Kubernetes Operator, and MCP server management.",
+          "zh": "ToolHive 将确定技术方向列为维护者的职责。维护者编写和评审技术提案，并参与 CLI、Kubernetes Operator 与 MCP 服务器管理的架构决策。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/stacklok/toolhive/91a17d6873569c5ce25c88130f0e0e760f88a75e/MAINTAINERS.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Set Technical Direction"
+        }
+      }
+    },
+    "ultrarag": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Repository owners are the point of contact for proposed changes. The project explicitly requires maintainers to approve the scope of new built-in search integrations before implementation.",
+          "zh": "变更提案先与仓库负责人讨论。新增内置搜索集成则有明确的审批流程：维护者先批准范围，贡献者再开始实现。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/5f48fff03c749c04b804cd2b0505836b03ca1a1d/docs/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "wait for explicit maintainer agreement on the scope"
+        }
+      }
+    },
+    "herdr": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers choose the project direction. New features and substantial changes to behavior, interface, persistence, or architecture need maintainer approval before implementation.",
+          "zh": "维护者决定项目方向。新功能以及涉及行为、界面、持久化或架构的重大变更，均须先获维护者批准。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/herdrdev/herdr/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "require discussion and maintainer approval first"
+        }
+      }
+    },
+    "ramalama": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers are responsible for project-wide strategy and policy, decide priorities, and vote in decision-making meetings.",
+          "zh": "维护者负责全项目的策略与政策，参与确定优先事项，并可在决策会议上投票。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/containers/ramalama/504a81a7e301b3cab1eaa6e5fd2ba1766ef96d40/CONTRIBUTOR_LADDER.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Determining strategy and policy for RamaLama"
+        }
+      }
+    },
+    "rlinf": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Lead maintainers set the overall direction and make project-wide decisions. Area owners are responsible for routine technical decisions within their approved domains.",
+          "zh": "首席维护者负责整体方向及全项目决策；领域负责人负责已划定范围内的日常技术决策。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/RLinf/RLinf/ddb24157b2c94f74a145d2c7ba739df7b9561f9c/docs/source-en/rst_source/resources/maintainer_policy.rst",
+          "verifiedOn": "2027-01-01",
+          "marker": "responsible for the project's overall direction and project-wide decisions"
+        }
+      }
+    },
+    "strata": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Substantial features, new backends, architectural rewrites, and default changes need advance maintainer approval of scope on a project issue.",
+          "zh": "重大功能、新后端、架构重写以及默认行为变更，都须先在项目议题中取得维护者对范围的批准。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/Niko1221/Strata/0ad1f3d24c201765f14a0946cff9b4547b2c0daf/.github/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Get maintainer agreement on scope in an issue"
+        }
+      }
+    },
+    "fastmcp": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers decide changes to supported behavior and APIs, as well as releases and whether changes are ready to merge. Automated triage cannot make or override those decisions.",
+          "zh": "维护者负责决定受支持的行为与 API 是否变更、何时发布，以及变更是否达到合并条件。自动分流工具不能作出或推翻这些决定。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/PrefectHQ/fastmcp/66129630c4cb0bae2dd09c7bf5d8280d8d52a349/docs/development/contributing.mdx",
+          "verifiedOn": "2027-01-01",
+          "marker": "Maintainers decide merge readiness, changes to supported behavior or APIs"
+        }
+      }
+    },
+    "peft": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "A PEFT maintainer or Hugging Face member must explicitly approve a proposed contribution before a pull request is opened, unless maintainers have designated a standing discussion as an exception.",
+          "zh": "提出变更后，须由 PEFT 维护者或 Hugging Face 成员明确批准，再开启拉取请求；维护者指定的长期讨论议题可例外。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/huggingface/peft/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/docs/source/developer_guides/contributing.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Wait for a PEFT maintainer or Hugging Face member to explicitly approve the proposal"
+        }
+      }
+    },
+    "nemoclaw": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers decide whether contributions can add officially supported integrations, workflows, or third-party stacks before an implementation or documentation pull request is opened.",
+          "zh": "新增受官方支持的集成、工作流或第三方技术栈，须先取得维护者同意，再开启实现或文档的拉取请求。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/NVIDIA/NemoClaw/ff1bc0e77e9a392c8d5f97cc52128a3c6234a009/docs/resources/community-contributions.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "get maintainer agreement on that product decision"
+        }
+      }
+    },
+    "openui": {
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Maintainers approve the issue and confirm the proposed direction before contributors open a pull request, including for features, refactors, and package changes.",
+          "zh": "包括新功能、重构和软件包变更在内，贡献者须先由维护者批准议题并确认方向，再开启拉取请求。"
+        },
+        "evidence": {
+          "url": "https://raw.githubusercontent.com/thesysdev/openui/bc6ce32001122192aefd327786685fc941cc9ad5/CONTRIBUTING.md",
+          "verifiedOn": "2027-01-01",
+          "marker": "Wait for a maintainer to approve the issue or suggest a direction"
+        }
+      }
     }
   }
 }

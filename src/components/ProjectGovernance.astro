@@ -17,7 +17,6 @@ const { affiliations = [], technical } = projectGovernance(data, slug);
         <ul>
           {affiliations.map(({ organization, type, stage, via, evidence, donation }) => {
             const org = data.organizations[organization];
-            const parent = org.parent && data.organizations[org.parent];
             return (
               <li>
                 <div>
@@ -28,7 +27,7 @@ const { affiliations = [], technical } = projectGovernance(data, slug);
                   {stage && ` · ${copy.stages[stage]}`}
                   {org.independent && type === 'hosted' && ` · ${copy.independent}`}
                 </div>
-                {(parent || via) && <div class="project-governance__meta">{[via?.[lang], parent?.name[lang]].filter(Boolean).join(' · ')}</div>}
+                {via && <div class="project-governance__meta">{via[lang]}</div>}
                 <div class="project-governance__meta">
                   <a href={evidence.url}>{copy.source}</a> · {copy.verified} <time datetime={evidence.verifiedOn}>{evidence.verifiedOn}</time>
                 </div>
