@@ -32,7 +32,13 @@ npm run sync:avatars         # Resolve new GitHub owners into data/avatars.json 
 
 # Project levels
 npm run sync:levels          # Snapshot score API signals into data/signals.json and report level changes (--dry-run to preview)
+
+# Annual report (docs/annual-reports.md)
+npm run report:build -- --year 2026  # Collect the year's snapshot into data/annual-reports/<year>.json (network, GitHub token)
+npm run report:pdf -- --year 2026    # Print both PDFs from the built site (run npm run build first; needs Chrome)
 ```
+
+An annual report edition is a snapshot plus hand-written text in `data/annual-reports/<year>.copy.mjs`. Every figure comes from `src/lib/annual-report.mjs`; never type one into the text.
 
 Script unit tests use the Node.js built-in runner: `npm test` (files matching `scripts/*.test.mjs`).
 

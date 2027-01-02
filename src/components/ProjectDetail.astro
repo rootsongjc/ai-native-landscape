@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EcosystemSidebar from './EcosystemSidebar.astro';
 import ProjectEcosystem from './ProjectEcosystem.astro';
+import ProjectGovernance from './ProjectGovernance.astro';
 import ecosystemData from '../../data/ecosystem.json';
 import { relationshipsFor } from '../lib/ecosystem.mjs';
 import {
@@ -193,6 +194,7 @@ const relatedProjects = allProjects
         <a href="#ecosystem" id="tab-ecosystem" data-project-tab="ecosystem">{zh ? '项目生态' : 'Ecosystem'}</a>
       </nav>
       <article class="content-card" id="overview" aria-label={zh ? '项目介绍' : 'About this project'}>
+        <ProjectGovernance slug={project.slug} lang={lang} />
         <div class="content-body markdown" set:html={html} />
 
         <!-- Share -->

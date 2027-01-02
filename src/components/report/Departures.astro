@@ -1,0 +1,24 @@
+---
+import { localizedPath, SITE } from '../../lib/landscape.mjs';
+
+const { ctx } = Astro.props;
+const { r, f, t, href, print, lang } = ctx;
+const cooled = r.momentum.cooling.slice(0, 10);
+const max = Math.max(...cooled.map(({ previousCommits }) => previousCommits));
+const departures = [...r.maintenance.departures].sort((a, b) => a.name.localeCompare(b.name));
+---
+<div class="ar-pair ar-pair--wide">
+  <figure class="ar-fig">
+    <figcaption>{t.cooled}<span class="ar-key"><i class="is-was" />{r.year - 1}<i class="is-is" />{r.year}</span></figcaption>
+    <ul class="ar-cooled">
+      {cooled.map((project) => <li data-c={project.category}><a href={href(project.slug)} data-p={project.slug}>{project.name.split(/[:(]/)[0].trim()}</a><div><i class="is-was" style={`--v:${(project.previousCommits / max) * 100}%`} /><i class="is-is" style={`--v:${(project.commitsTotal / max) * 100}%`} /></div><b>{f.int(project.previousCommits)} → {f.int(project.commitsTotal)}</b></li>)}
+    </ul>
+  </figure>
+  <figure class="ar-fig">
+    <figcaption>{lang === 'zh' ? `${departures.length} 个项目${t.left}` : `${departures.length} projects ${t.left}`}</figcaption>
+    <ul class="ar-left">
+      {departures.map((item) => <li data-c={item.category} data-tip={`${item.name}\n${t.outcomes[item.outcome] || ''}\n${item.removedDate || ''}`}>{item.name}</li>)}
+    </ul>
+    {!print && <p><a class="ar-link" href={localizedPath('/tomb/', lang)}>{t.tomb}</a></p>}
+  </figure>
+</div>

@@ -4,6 +4,10 @@ import LandscapeCategory from './LandscapeCategory.astro';
 import LandscapeHeatmap from './LandscapeHeatmap.astro';
 import LandscapeMap from './LandscapeMap.astro';
 import LandscapeToolbar from './LandscapeToolbar.astro';
+import AnnualReportBanner from './report/AnnualReportBanner.astro';
+import GovernanceFilters from './GovernanceFilters.astro';
+import governanceData from '../../data/governance.json';
+import { governanceCopy, governanceFilterIndex } from '../lib/governance.mjs';
 import SearchModal from './SearchModal.astro';
 import {
   categoryName,
@@ -38,15 +42,18 @@ const categoryHighlights = categories.map((category) => {
 // The search index is intentionally not inlined here: it was embedded twice
 // (~590 KB of the homepage) while SearchModal already lazy-loads
 // /exports/projects.json on first open, and the grid filter below never
-// searches descriptions (applyFilters always passes an empty query).
+// searches descriptions.
 const canonical = localizedPath('/', lang);
+const governance = governanceCopy(lang);
+const governanceIndex = JSON.stringify(governanceFilterIndex(governanceData));
 ---
 
 <BaseLayout title={SITE.title} description={copy.metaDescription} canonical={canonical} lang={lang}>
   <main class="landscape-page" data-landscape-page>
     <h1 class="sr-only" id="landscape-title">{copy.homeHeroHeadline}</h1>
+    <AnnualReportBanner lang={lang} />
 
-    <div class="landscape-views" data-home-view="map" data-home-views>
+    <div class="landscape-views" id="explore-projects" tabindex="-1" data-home-view="map" data-home-views>
       <script is:inline>
         (function () {
           var params = new URLSearchParams(location.search);
@@ -70,6 +77,8 @@ const canonical = localizedPath('/', lang);
         </button>
       </div>
 
+    <GovernanceFilters lang={lang} categories={categories} organizations={governanceData.organizations} />
+    <script is:inline type="application/json" data-governance-index set:html={governanceIndex} />
     <LandscapeMap lang={lang} />
 
     <section class="landscape-categories" id="landscape-categories" aria-labelledby="landscape-categories-title">
@@ -114,9 +123,10 @@ const canonical = localizedPath('/', lang);
           <h2 id="landscape-search-title">{copy.browseFilterTitle}</h2>
           <p>{copy.searchSectionDescription}</p>
         </div>
-        <LandscapeToolbar lang={lang} categories={categories} />
+        <LandscapeToolbar lang={lang} />
       </section>
 
+      <p data-home-list-empty hidden>{governance.empty}</p>
       <div class="landscape-category-grid" data-landscape-grid>
         {categories.map((cat) => <LandscapeCategory category={cat} lang={lang} />)}
       </div>
@@ -129,11 +139,39 @@ const canonical = localizedPath('/', lang);
   <SearchModal lang={lang} />
 
   <script>
+    import { LINUX_FOUNDATION, matchesGovernance } from '../lib/governance.mjs';
+    import { readHomeFilters, setMapProjectFilter, writeHomeFilters } from '../lib/home-filters.mjs';
+
     const grid = document.querySelector('[data-landscape-grid]');
     const heatmap = document.querySelector('[data-heatmap]');
     const categorySelect = document.querySelector('[data-landscape-category]');
     const statusSelect = document.querySelector('[data-landscape-status]');
     const sortSelect = document.querySelector('[data-landscape-sort]');
+    const foundationSelect = document.querySelector('[data-home-foundation]');
+    const technicalSelect = document.querySelector('[data-home-technical]');
+    const familyCheckbox = document.querySelector('[data-home-foundation-family]');
+    const scopeLabel = document.querySelector('[data-home-scope]');
+    const matchCount = document.querySelector('[data-home-filter-count]');
+    const listEmpty = document.querySelector('[data-home-list-empty]');
+    const map = document.querySelector('[data-lmap]');
+    const directory = document.querySelector('#landscape-directory');
+    const governance = JSON.parse(document.querySelector('[data-governance-index]').textContent);
+    const categories = new Set([...categorySelect.options].map(option => option.value));
+    const foundations = new Set([...foundationSelect.options].map(option => option.value));
+    const technicalTypes = new Set([...technicalSelect.options].map(option => option.value));
+    const entries = [...grid.querySelectorAll('.landscape-card')].map(card => ({
+      slug: card.dataset.cardSlug, category: card.closest('.landscape-cat').dataset.category,
+    }));
+    let visibleProjects = null;
+
+    function restoreHomeFilters() {
+      const state = readHomeFilters(new URLSearchParams(location.search), { foundations, technicalTypes, categories });
+      foundationSelect.value = state.foundation;
+      technicalSelect.value = state.technical;
+      categorySelect.value = state.category;
+      familyCheckbox.checked = state.includeLinuxFamily;
+    }
+    restoreHomeFilters();
 
     // Homepage view: landscape map (default) or the list-style directory
     const homeViews = document.querySelector('[data-home-views]');
@@ -144,10 +182,11 @@ const canonical = localizedPath('/', lang);
     homeViewBtns.forEach(b => b.addEventListener('click', () => {
       const view = b.dataset.homeViewBtn;
       homeViews.dataset.homeView = view;
+      if (view === 'list' && visibleProjects !== null) directory.open = true;
       try { localStorage.setItem('landscape-home-view', view); } catch {}
       const url = new URL(location);
       // A ?view=heatmap link implies the list view, so the map needs an explicit override.
-      if (view === 'map' && url.searchParams.get('view') !== 'heatmap') url.searchParams.delete('display');
+      if (view === 'map' && visibleProjects === null && url.searchParams.get('view') !== 'heatmap') url.searchParams.delete('display');
       else url.searchParams.set('display', view);
       history.replaceState(null, '', url);
       syncHomeViewBtns();
@@ -228,12 +267,12 @@ const canonical = localizedPath('/', lang);
       cards.forEach(c => gridEl.appendChild(c));
     }
 
-    function filterCategoryContainer(container, category, status, query, sortMode) {
+    function filterCategoryContainer(container, status, sortMode) {
       const sections = container?.querySelectorAll('.landscape-cat') || [];
-      const hasActiveFilters = Boolean(query || category !== 'all' || status !== 'all');
+      const hasActiveFilters = visibleProjects !== null || status !== 'all';
+      let total = 0;
 
       sections.forEach(section => {
-        const categoryKey = section.dataset.category || '';
         const subcategories = section.querySelectorAll('.landscape-subcat');
         let visibleCount = 0;
 
@@ -244,16 +283,12 @@ const canonical = localizedPath('/', lang);
           let visibleSubcategoryCount = 0;
 
           cards.forEach(card => {
-            const name = (card.dataset.cardName || '').toLowerCase();
-            const slug = (card.dataset.cardSlug || '').toLowerCase();
             const repo = card.dataset.scoreRepo;
             const cardStatus = window.aiLandscapeScores?.getProjectStatus?.(repo) || '';
-
-            const matchSearch = !query || name.includes(query) || slug.includes(query);
-            const matchCategory = category === 'all' || categoryKey === category;
+            const matchesShared = !visibleProjects || visibleProjects.has(card.dataset.cardSlug);
             const matchStatus = status === 'all' || cardStatus === status;
 
-            if (matchSearch && matchCategory && matchStatus) {
+            if (matchesShared && matchStatus) {
               card.style.display = '';
               visibleSubcategoryCount++;
               visibleCount++;
@@ -282,20 +317,52 @@ const canonical = localizedPath('/', lang);
         });
 
         section.style.display = visibleCount === 0 ? 'none' : '';
+        total += visibleCount;
       });
+      listEmpty.hidden = total > 0;
     }
 
     function applyFilters() {
-      const category = categorySelect?.value || 'all';
       const status = statusSelect?.value || 'all';
       const sortMode = sortSelect?.value || 'default';
-
-      filterCategoryContainer(grid, category, status, '', sortMode);
-
+      filterCategoryContainer(grid, status, sortMode);
       updateAllTooltipOffsets();
     }
 
-    if (categorySelect) categorySelect.addEventListener('change', applyFilters);
+    function applyHomeFilters(save = false) {
+      const { value: foundation } = foundationSelect;
+      const { value: technical } = technicalSelect;
+      const { value: category } = categorySelect;
+      scopeLabel.hidden = foundation !== LINUX_FOUNDATION;
+      if (scopeLabel.hidden) familyCheckbox.checked = false;
+      const state = { foundation, technical, category, includeLinuxFamily: familyCheckbox.checked };
+      visibleProjects = foundation || technical || category ? new Set(entries.filter(entry =>
+        (!category || entry.category === category) && matchesGovernance(governance, entry.slug, state),
+      ).map(entry => entry.slug)) : null;
+
+      setMapProjectFilter(map, visibleProjects);
+      matchCount.textContent = visibleProjects ? matchCount.dataset.template.replace('{count}', String(visibleProjects.size)) : '';
+      if (visibleProjects && homeViews.dataset.homeView === 'list') directory.open = true;
+      for (const chip of heatmap.querySelectorAll('[data-heatmap-slug]')) {
+        chip.classList.toggle('heatmap__chip--filtered', Boolean(visibleProjects && !visibleProjects.has(chip.dataset.heatmapSlug)));
+      }
+      if (save) {
+        const url = new URL(location);
+        writeHomeFilters(url.searchParams, state);
+        // An explicitly shared filter link should not depend on the recipient’s saved view.
+        if (visibleProjects) url.searchParams.set('display', homeViews.dataset.homeView);
+        history.replaceState(null, '', url);
+      }
+      applyFilters();
+    }
+
+    for (const control of [categorySelect, foundationSelect, technicalSelect, familyCheckbox]) {
+      control.addEventListener('change', () => applyHomeFilters(true));
+    }
+    window.addEventListener('popstate', () => {
+      restoreHomeFilters();
+      applyHomeFilters();
+    });
     if (statusSelect) statusSelect.addEventListener('change', applyFilters);
     if (sortSelect) sortSelect.addEventListener('change', applyFilters);
 
@@ -328,7 +395,7 @@ const canonical = localizedPath('/', lang);
       document.querySelectorAll('.landscape-card').forEach(card => updateTooltipOffset(card));
     }
 
-    updateAllTooltipOffsets();
+    applyHomeFilters();
     window.addEventListener('resize', updateAllTooltipOffsets);
 
     function hydrateTooltipStatuses() {
@@ -347,6 +414,7 @@ const canonical = localizedPath('/', lang);
     function onScoresReady() {
       hydrateTooltipStatuses();
       distributeHeatmapChips();
+      if (statusSelect && statusSelect.value !== 'all') applyFilters();
     }
     window.addEventListener('ai-landscape:scores-ready', onScoresReady);
     // The grid script is a deferred module, so scores may already be cached
@@ -384,6 +452,7 @@ const canonical = localizedPath('/', lang);
   }
 
   .landscape-views {
+    scroll-margin-top: 5rem;
     display: grid;
     gap: 48px;
     min-width: 0;

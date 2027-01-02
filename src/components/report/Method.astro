@@ -1,0 +1,4 @@
+---
+const { ctx } = Astro.props;
+---
+<dl class="ar-method">{ctx.c.method.items.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>

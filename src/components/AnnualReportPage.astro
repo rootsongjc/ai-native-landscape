@@ -1,0 +1,93 @@
+---
+import '../styles/annual-report.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizedPath } from '../lib/landscape.mjs';
+import { CHAPTERS, reportContext, reportYears } from './report/context.mjs';
+import Terrain from './report/Terrain.astro';
+import Surge from './report/Surge.astro';
+import Newcomers from './report/Newcomers.astro';
+import Authorship from './report/Authorship.astro';
+import Readers from './report/Readers.astro';
+import Languages from './report/Languages.astro';
+import Gravity from './report/Gravity.astro';
+import Hubs from './report/Hubs.astro';
+import Dependence from './report/Dependence.astro';
+import Rankings from './report/Rankings.astro';
+import Explorer from './report/Explorer.astro';
+import Departures from './report/Departures.astro';
+import Watchlist from './report/Watchlist.astro';
+import Method from './report/Method.astro';
+import KeyFigures from './report/KeyFigures.astro';
+
+const { lang = 'en', year } = Astro.props;
+const ctx = await reportContext(year, lang);
+const { r, t, c, pdf, categoryNames } = ctx;
+const charts = { surge: Surge, newcomers: Newcomers, authorship: Authorship, readers: Readers, languages: Languages, gravity: Gravity, hubs: Hubs, dependence: Dependence, rankings: Rankings, explorer: Explorer, departures: Departures, watchlist: Watchlist, method: Method };
+const wide = new Set(['readers', 'dependence', 'rankings', 'explorer', 'departures']);
+const night = new Set(['authorship', 'readers', 'watchlist']);
+const chapters = CHAPTERS.map((id) => ({ id, ...c[id], Chart: charts[id], wide: wide.has(id) }));
+const path = localizedPath(`/reports/${year}/`, lang);
+const client = { lang, categories: categoryNames, data: `/reports/${year}/data.json`, projectBase: localizedPath('/projects/', lang) };
+const editions = reportYears().filter((edition) => edition !== String(year));
+const lensRules = r.categories.map(({ key }) => `.ar[data-lens='${key}'] [data-c]:not([data-c='${key}']){opacity:var(--dim,.12)}.ar[data-lens='${key}'] .ar-massif:not([data-massif='${key}']){opacity:.86}`).join('');
+---
+<BaseLayout title={c.title} description={c.description} canonical={path} lang={lang}>
+  <style is:inline set:html={lensRules}></style>
+  <article class="ar" data-report data-lens="all" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+    <header class="ar-cover">
+      <div class="ar-cover-text">
+        <p class="ar-edition"><b>{year}</b>{t.reportName}</p>
+        <h1>{c.thesis}</h1>
+        <p class="ar-deck">{c.description}</p>
+        <p class="ar-actions"><a class="ar-button" href="#surge">{t.start}</a><a class="ar-link" href={pdf} download>{t.download}</a></p>
+      </div>
+      <Terrain ctx={ctx} />
+    </header>
+
+    <nav class="ar-bar" aria-label={t.chapters} data-bar>
+      <div class="ar-bar-inner">
+        <ul data-chapters>{chapters.map(({ id, nav }) => <li><a href={`#${id}`}>{nav}</a></li>)}</ul>
+        <label><span class="ar-sr">{t.lens}</span><select name="field" data-lens-select><option value="all">{t.all}</option>{r.categories.map(({ key }) => <option value={key}>{categoryNames[key]}</option>)}</select></label>
+      </div>
+      <i class="ar-progress" data-progress></i>
+    </nav>
+
+    <section class="ar-opening">
+      <KeyFigures ctx={ctx} />
+      <div class="ar-lens" role="group" aria-label={t.lens}>
+        <button type="button" data-lens-button="all" aria-pressed="true">{t.all}</button>
+        {r.categories.map(({ key, count }) => <button type="button" data-lens-button={key} style={`--c:var(--c-${key})`} aria-pressed="false">{categoryNames[key]}<small>{count}</small></button>)}
+      </div>
+      <p class="ar-note">{c.terrain}</p>
+    </section>
+
+    {chapters.map(({ id, title, body = [], note, Chart, wide }) => (
+      <section id={id} class:list={['ar-chapter', wide && 'is-wide', night.has(id) && 'is-night', `ar-chapter--${id}`]} data-chapter>
+        <h2>{title}</h2>
+        <div class="ar-text">
+          {body.map((paragraph) => <p>{paragraph}</p>)}
+          {!wide && note && <p class="ar-note">{note}</p>}
+        </div>
+        <div class="ar-charts">
+          <Chart ctx={ctx} />
+          {wide && note && <p class="ar-note">{note}</p>}
+        </div>
+      </section>
+    ))}
+
+    <footer class="ar-end">
+      <p>{c.title}</p>
+      <div class="ar-actions">
+        <a class="ar-button" href={`${localizedPath('/', lang)}#explore-projects`}>{lang === 'zh' ? '探索全部项目' : 'Explore the landscape'}</a>
+        <a class="ar-link" href={pdf} download>{t.download}</a>
+        <a class="ar-link" href={`/reports/${year}/data.json`} download={`ai-native-landscape-${year}.json`}>{t.openData}</a>
+        {editions.map((edition) => <a class="ar-link" href={localizedPath(`/reports/${edition}/`, lang)}>{edition}</a>)}
+      </div>
+    </footer>
+    <div class="ar-tip" data-tip-box role="status" hidden></div>
+    <script is:inline type="application/json" data-report-client set:html={JSON.stringify(client).replaceAll('<', '\\u003c')}></script>
+  </article>
+</BaseLayout>
+<script>
+  import '../scripts/annual-report.js';
+</script>

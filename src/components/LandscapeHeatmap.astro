@@ -41,7 +41,7 @@ const tierMeta = SCORE_TIERS;
           <div class="heatmap__cell" data-tier={tier.key}></div>
         ))}
         <div class="heatmap__staging" data-staging hidden>
-          {projects.slice(0, 50).map((p) => {
+          {projects.map((p) => {
             const icon = projectIconUrl(p, 64);
             const href = localizedPath(`/projects/${p.slug}/`, lang);
             const desc = projectDescription(p, lang);
@@ -51,6 +51,7 @@ const tierMeta = SCORE_TIERS;
                 href={href}
                 data-score-repo={p.repoSlug || ''}
                 data-card-name={p.name}
+                data-heatmap-slug={p.slug}
                 title={`${p.name}${desc ? ' – ' + desc : ''}`}
               >
                 {icon ? (
@@ -78,6 +79,7 @@ const tierMeta = SCORE_TIERS;
 </div>
 
 <style>
+  .heatmap__chip.heatmap__chip--filtered { display: none; }
   .heatmap {
     display: grid;
     gap: 0;

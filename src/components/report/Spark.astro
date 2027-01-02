@@ -1,0 +1,7 @@
+---
+const { values } = Astro.props;
+const max = Math.max(...values, 1);
+---
+<svg class="ar-spark" viewBox="0 0 48 16" preserveAspectRatio="none" aria-hidden="true">
+  {values.map((value, index) => { const h = value ? Math.max((value / max) * 16, 0.8) : 0.4; return <rect x={index * 4} y={16 - h} width="3" height={h} />; })}
+</svg>

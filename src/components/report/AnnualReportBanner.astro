@@ -1,0 +1,176 @@
+---
+import '../../styles/annual-report.css';
+import { localizedPath } from '../../lib/landscape.mjs';
+import { terrainLayout, terrainRidges } from '../../lib/annual-report-charts.mjs';
+import { reportContext, reportYears } from './context.mjs';
+import TerrainRidges from './TerrainRidges.astro';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const year = reportYears().at(-1);
+const ctx = year ? await reportContext(year, lang) : null;
+const ridges = ctx ? (() => {
+  const { columns, massifs } = terrainLayout(ctx.r.projects, ctx.r.categories);
+  return terrainRidges(columns, massifs, { bucketWidth: 1.5 });
+})() : [];
+---
+
+{ctx && (
+  <section class="report-banner" aria-labelledby="annual-report-banner-title" lang={zh ? 'zh-CN' : 'en'}>
+    <div class="banner-copy">
+      <p class="banner-edition">
+        <span class="banner-badge">{zh ? '最新发布' : 'Latest release'}</span>
+        <span>{ctx.c.title} · {ctx.t.reportName}</span>
+      </p>
+      <h2 id="annual-report-banner-title">{ctx.c.thesis}</h2>
+      <p class="banner-description">{ctx.c.description}</p>
+      <div class="banner-actions">
+        <a class="banner-read" href={localizedPath(`/reports/${year}/`, lang)}>
+          {zh ? '阅读年度报告' : 'Read the annual report'} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="banner-explore" href="#explore-projects">
+          {zh ? '探索全部项目' : 'Explore the landscape'} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="banner-art" aria-hidden="true">
+      <span class="banner-year">{year}</span>
+      <TerrainRidges ridges={ridges} idPrefix="home-report-ridge" />
+      <span class="banner-key">{zh ? '地形图 / 月度提交量' : 'Terrain / Monthly commits'}</span>
+    </div>
+  </section>
+)}
+
+<style>
+  .report-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(115deg, var(--paper) 16%, var(--sky));
+  }
+  .banner-copy {
+    z-index: 1;
+    padding: clamp(24px, 3.5vw, 52px);
+  }
+  .banner-edition {
+    display: flex;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin: 0 0 19px;
+    font-size: 0.82rem;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+  .banner-badge {
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 2px 7px;
+    color: var(--hot);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h2 {
+    max-width: 17ch;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.85rem, 3.65vw, 3.65rem);
+    font-weight: 800;
+    font-stretch: 86%;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .report-banner[lang='zh-CN'] h2 {
+    max-width: 13em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .banner-description {
+    max-width: 43ch;
+    margin: 15px 0 0;
+    color: var(--soft);
+    font-size: 0.97rem;
+    line-height: 1.55;
+  }
+  .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 21px;
+  }
+  .banner-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 44px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .banner-read {
+    padding: 9px 13px;
+    border-radius: 3px;
+    color: var(--paper);
+    background: var(--ink);
+    text-decoration: none;
+  }
+  .banner-read:hover { color: var(--paper); background: var(--hot); }
+  .banner-explore { padding: 6px 2px; color: var(--ink); text-underline-offset: 4px; }
+  .banner-explore:hover { color: var(--hot); }
+  .banner-actions a:focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
+  .banner-art {
+    position: relative;
+    display: grid;
+    align-items: start;
+    min-width: 0;
+    padding: 20px clamp(20px, 3vw, 40px);
+    color: var(--ink);
+    text-align: end;
+  }
+  .banner-year {
+    font-size: clamp(3.8rem, 9vw, 9rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.92;
+    letter-spacing: -0.07em;
+    opacity: 0.18;
+  }
+  .banner-art :global(svg) {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 80%;
+  }
+  .banner-art :global(.ar-ridge) { stroke: color-mix(in srgb, var(--sky) 50%, transparent); stroke-width: 0.6px; }
+  .banner-key {
+    position: absolute;
+    inset: auto 12px 12px auto;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--paper);
+    font-size: 0.67rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 700px) {
+    .report-banner { grid-template-columns: minmax(0, 1fr); }
+    .banner-copy { padding: 23px 20px 4px; }
+    .banner-edition { margin-bottom: 13px; }
+    h2 { max-width: 24ch; }
+    .banner-actions { margin-top: 15px; }
+    .banner-art { height: clamp(112px, 25vw, 145px); padding: 0 18px; }
+    .banner-year { font-size: 3.6rem; }
+    .banner-art :global(svg) { height: 92%; }
+    .banner-key { inset: auto 8px 7px auto; }
+  }
+</style>

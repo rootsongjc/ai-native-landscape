@@ -291,10 +291,18 @@ async function main() {
     // Before pruneAvatars(), which drops the avatar entries of the removed owners.
     results.errors.push(...await addTombRecords(changes.filter(change => change.removed)));
     pruneAvatars();
+    const removed = new Set(changes.filter(change => change.removed).map(change => change.slug));
+    const governancePath = path.join(root, 'data', 'governance.json');
+    if (fs.existsSync(governancePath)) {
+      const governance = JSON.parse(fs.readFileSync(governancePath, 'utf8'));
+      const projects = Object.fromEntries(Object.entries(governance.projects).filter(([slug]) => !removed.has(slug)));
+      if (Object.keys(projects).length !== Object.keys(governance.projects).length) {
+        fs.writeFileSync(governancePath, `${JSON.stringify({ ...governance, projects }, null, 2)}\n`);
+      }
+    }
     const ecosystemPath = path.join(root, 'data', 'ecosystem.json');
     if (fs.existsSync(ecosystemPath)) {
       const ecosystem = JSON.parse(fs.readFileSync(ecosystemPath, 'utf-8'));
-      const removed = new Set(changes.filter(change => change.removed).map(change => change.slug));
       ecosystem.projects = Object.fromEntries(Object.entries(ecosystem.projects).filter(([id]) => !removed.has(id)));
       ecosystem.relationships = ecosystem.relationships.filter(edge => !removed.has(edge.source) && !removed.has(edge.target));
       fs.writeFileSync(ecosystemPath, `${JSON.stringify(ecosystem, null, 2)}\n`);

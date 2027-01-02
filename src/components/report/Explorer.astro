@@ -1,0 +1,32 @@
+---
+import { axis, MEASURES } from '../../lib/annual-report-charts.mjs';
+
+const { ctx } = Astro.props;
+const { r, t, href, measure, print } = ctx;
+const keys = Object.keys(MEASURES);
+const [xKey, yKey] = ['ageDays', 'commits'];
+const x = axis(r.projects, xKey);
+const y = axis(r.projects, yKey);
+const points = r.projects.map((project) => ({ project, left: x.at(MEASURES[xKey].value(project)), bottom: y.at(MEASURES[yKey].value(project)) })).filter((point) => point.left !== null && point.bottom !== null);
+const max = Math.max(...r.projects.map(({ stars }) => stars));
+const named = [];
+for (const point of [...points].sort((a, b) => b.project.stars - a.project.stars).slice(0, 40)) {
+  if (named.length < 12 && named.every((other) => Math.abs(other.left - point.left) > 11 || Math.abs(other.bottom - point.bottom) > 5)) named.push(point);
+}
+---
+<div class="ar-explorer" data-explorer>
+  {!print && <div class="ar-controls">
+    <label>{t.vertical}<select name="y" data-axis="y">{keys.map((key) => <option value={key} selected={key === yKey}>{t.measures[key]}</option>)}</select></label>
+    <label>{t.horizontal}<select name="x" data-axis="x">{keys.map((key) => <option value={key} selected={key === xKey}>{t.measures[key]}</option>)}</select></label>
+    <input type="search" name="find" data-explorer-search placeholder={t.search} aria-label={t.search} autocomplete="off" />
+    <output data-explorer-count>{t.shown(points.length)}</output>
+  </div>}
+  <p class="ar-axis-name" data-name-y>↑ {t.measures[yKey]}</p>
+  <div class="ar-plot ar-cloud" style="--h:620px" data-cloud>
+    <div data-grid-y>{y.ticks.map((tick) => <i class="ar-grid" style={`bottom:${y.at(tick)}%`}><em>{measure(yKey, tick)}</em></i>)}</div>
+    {points.map(({ project, left, bottom }) => <a href={href(project.slug)} class="ar-star" data-p={project.slug} data-c={project.category} aria-label={project.name} tabindex="-1" style={`left:${left.toFixed(2)}%;bottom:${bottom.toFixed(2)}%;--r:${(4 + Math.sqrt(project.stars / max) * 26).toFixed(1)}px`} />)}
+    <div data-names>{named.map(({ project, left, bottom }) => <span class:list={['ar-star-name', left > 86 && 'is-end']} style={`left:${left}%;bottom:${bottom}%`}>{project.name.split(/[:(]/)[0].trim()}</span>)}</div>
+    <div class="ar-months" data-grid-x>{x.ticks.map((tick) => <span style={`left:${x.at(tick)}%`}>{measure(xKey, tick)}</span>)}</div>
+  </div>
+  <p class="ar-axis-name is-x" data-name-x>{t.measures[xKey]} →</p>
+</div>

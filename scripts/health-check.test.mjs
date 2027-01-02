@@ -57,7 +57,7 @@ function fixture(t, { projects, responses, avatars, records, history = false, cl
 
 const repo = (ownerRepo, body) => [`https://api.github.com/repos/${ownerRepo}`, body === 404 ? 404 : { archived: false, full_name: ownerRepo, ...body }];
 
-for (const dryRun of [false, true]) test(`health-check ${dryRun ? 'dry run preserves' : 'removal prunes'} ecosystem references`, (t) => {
+for (const dryRun of [false, true]) test(`health-check ${dryRun ? 'dry run preserves' : 'removal prunes'} ecosystem and governance references`, (t) => {
   const ecosystem = {
     version: 1, capabilities: {}, projects: { archived: [], missing: [], kept: [], other: [] },
     relationships: [
@@ -71,8 +71,11 @@ for (const dryRun of [false, true]) test(`health-check ${dryRun ? 'dry run prese
     responses: Object.fromEntries([repo('test/archived', { archived: true }), repo('test/missing', 404), repo('test/kept'), repo('test/other')]),
   });
   fs.writeFileSync(path.join(f.root, 'data/ecosystem.json'), JSON.stringify(ecosystem));
+  const governance = { organizations: { foundation: {} }, projects: { archived: {}, missing: {}, kept: {} } };
+  fs.writeFileSync(path.join(f.root, 'data/governance.json'), JSON.stringify(governance));
   const result = f.run(dryRun ? ['--dry-run'] : []);
   assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(f.json('data/governance.json'), dryRun ? governance : { ...governance, projects: { kept: {} } });
   if (dryRun) assert.deepEqual(f.json('data/ecosystem.json'), ecosystem);
   else {
     assert.deepEqual(Object.keys(f.json('data/ecosystem.json').projects), ['kept', 'other']);

@@ -1,0 +1,7 @@
+---
+import AnnualReportPage from '../../../components/AnnualReportPage.astro';
+import { reportYears } from '../../../components/report/context.mjs';
+
+export const getStaticPaths = () => reportYears().map((year) => ({ params: { year } }));
+---
+<AnnualReportPage lang="zh" year={Astro.params.year} />

@@ -1,5 +1,7 @@
 ---
 import { localizedPath, projectDescription, projectIconUrl, scoreLabel } from '../lib/landscape.mjs';
+import governanceData from '../../data/governance.json';
+import { governanceBadges } from '../lib/governance.mjs';
 
 const { project, lang = 'en' } = Astro.props;
 const avatar = projectIconUrl(project, 96);
@@ -7,6 +9,7 @@ const href = localizedPath(`/projects/${project.slug}/`, lang);
 const repoSlug = project.repoSlug || '';
 const desc = projectDescription(project, lang);
 const scoreStateText = scoreLabel(project.scores?.health, lang);
+const badges = governanceBadges(governanceData, project.slug, lang);
 ---
 
 <a
@@ -29,6 +32,9 @@ const scoreStateText = scoreLabel(project.scores?.health, lang);
     </span>
   </div>
   <span class="landscape-card__name">{project.name}</span>
+  {badges.length > 0 && <span class="landscape-card__badges">
+    {badges.map(badge => <span class:list={[badge.type === 'technical' && 'landscape-card__badge--technical']} title={badge.title}>{badge.text}</span>)}
+  </span>}
 
   <!-- Tooltip -->
   <span class="landscape-card__tooltip" aria-hidden="true">
@@ -97,6 +103,22 @@ const scoreStateText = scoreLabel(project.scores?.health, lang);
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     word-break: break-word;
+  }
+
+  .landscape-card__badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; }
+  .landscape-card__badges span {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .62rem;
+    overflow-wrap: anywhere;
+  }
+
+  .landscape-card__badges .landscape-card__badge--technical {
+    background: var(--surface-soft);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border);
   }
 
   /* Tooltip — :global needed because Astro scoped CSS breaks :hover chain */

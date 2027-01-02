@@ -1,0 +1,653 @@
+{
+  "organizations": {
+    "cncf": {
+      "name": {
+        "en": "Cloud Native Computing Foundation (CNCF)",
+        "zh": "云原生计算基金会（CNCF）"
+      },
+      "short": "CNCF",
+      "url": "https://www.cncf.io/projects/",
+      "parent": "linux-foundation"
+    },
+    "aaif": {
+      "name": {
+        "en": "Agentic AI Foundation (AAIF)",
+        "zh": "Agentic AI 基金会（AAIF）"
+      },
+      "short": "AAIF",
+      "url": "https://aaif.io/projects",
+      "parent": "linux-foundation"
+    },
+    "pytorch-foundation": {
+      "name": {
+        "en": "PyTorch Foundation",
+        "zh": "PyTorch 基金会"
+      },
+      "url": "https://pytorch.org/foundation/",
+      "parent": "linux-foundation"
+    },
+    "lf-ai-data": {
+      "name": {
+        "en": "LF AI & Data Foundation",
+        "zh": "LF AI & Data 基金会"
+      },
+      "short": "LF AI & Data",
+      "url": "https://lfaidata.foundation/projects/",
+      "parent": "linux-foundation"
+    },
+    "linux-foundation": {
+      "name": {
+        "en": "Linux Foundation",
+        "zh": "Linux 基金会"
+      },
+      "url": "https://www.linuxfoundation.org/projects"
+    },
+    "apache": {
+      "name": {
+        "en": "Apache Software Foundation",
+        "zh": "阿帕奇软件基金会（ASF）"
+      },
+      "short": "ASF",
+      "url": "https://projects.apache.org/projects.html"
+    },
+    "openclaw-foundation": {
+      "name": {
+        "en": "OpenClaw Foundation",
+        "zh": "OpenClaw 基金会"
+      },
+      "url": "https://www.openclaw.org/",
+      "independent": true
+    },
+    "numfocus": {
+      "name": {
+        "en": "NumFOCUS",
+        "zh": "NumFOCUS"
+      },
+      "url": "https://numfocus.org/sponsored-projects"
+    },
+    "jupyter-foundation": {
+      "name": {
+        "en": "Jupyter Foundation",
+        "zh": "Jupyter 基金会"
+      },
+      "url": "https://jupyterfoundation.org/",
+      "parent": "linux-foundation"
+    },
+    "lf-charities": {
+      "name": {
+        "en": "LF Charities",
+        "zh": "LF Charities"
+      },
+      "url": "https://www.linuxfoundation.org/press/lf-charities-welcomes-project-jupyter-expanding-role-in-data-science-and-furthering-community-innovation",
+      "parent": "linux-foundation"
+    }
+  },
+  "projects": {
+    "a2a": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/agent2agent",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "agent-router": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/agent-router",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "agentgateway": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/agentgateway",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "agentskills": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/agent-skills",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "apache-spark": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/spark.json",
+            "verifiedOn": "2027-01-01"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Spark Project Management Committee appoints new committers from active contributors.",
+          "zh": "Spark 项目管理委员会从活跃贡献者中任命新的提交者。"
+        },
+        "evidence": {
+          "url": "https://spark.apache.org/committers.html",
+          "verifiedOn": "2027-01-01",
+          "marker": "regularly adds new committers"
+        }
+      }
+    },
+    "dask": {
+      "affiliations": [
+        {
+          "organization": "numfocus",
+          "type": "fiscal",
+          "evidence": {
+            "url": "https://numfocus.org/project/dask",
+            "verifiedOn": "2027-01-01",
+            "marker": "NumFOCUS Sponsored Project"
+          }
+        }
+      ]
+    },
+    "deepspeed": {
+      "affiliations": [
+        {
+          "organization": "pytorch-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://pytorch.org/blog/driving-the-future-of-open-source-ai-an-update-from-pytorch-foundation-projects/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
+          }
+        }
+      ]
+    },
+    "doris": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/doris.json",
+            "verifiedOn": "2027-01-01"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The Project Management Committee is responsible for the overall direction, releases, and community governance.",
+          "zh": "项目管理委员会负责项目整体方向、版本发布和社区治理。"
+        },
+        "evidence": {
+          "url": "https://doris.apache.org/community/team/",
+          "verifiedOn": "2027-01-01",
+          "marker": "responsible for the project's overall direction"
+        }
+      }
+    },
+    "fluid": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/fluid/",
+            "verifiedOn": "2027-01-01",
+            "marker": "incubating maturity level"
+          }
+        }
+      ]
+    },
+    "flyte": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "graduated",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/flyte/",
+            "verifiedOn": "2027-01-01",
+            "marker": "is a graduated-stage project"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "Flyte’s published community governance model defines a path to maintainership and a Technical Steering Committee.",
+          "zh": "Flyte 的公开社区治理模式定义了成为维护者的路径和技术指导委员会。"
+        },
+        "evidence": {
+          "url": "https://lfaidata.foundation/blog/2023/05/02/flyte-adopts-a-new-community-governance-model/",
+          "verifiedOn": "2027-01-01",
+          "marker": "Technical Steering Committee"
+        }
+      }
+    },
+    "goose": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/goose",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          },
+          "donation": {
+            "url": "https://aaif.io/news/block-anthropic-openai-launch-aaif",
+            "verifiedOn": "2027-01-01",
+            "marker": "Block is contributing its open source agent"
+          }
+        }
+      ]
+    },
+    "hami": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/hami/",
+            "verifiedOn": "2027-01-01",
+            "marker": "incubating maturity level"
+          }
+        }
+      ]
+    },
+    "iceberg": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/iceberg.json",
+            "verifiedOn": "2027-01-01"
+          }
+        }
+      ]
+    },
+    "jupyter-notebook": {
+      "affiliations": [
+        {
+          "organization": "jupyter-foundation",
+          "type": "support",
+          "via": {
+            "en": "via Project Jupyter",
+            "zh": "通过 Project Jupyter"
+          },
+          "evidence": {
+            "url": "https://jupyterfoundation.org/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Supporting Project Jupyter"
+          }
+        },
+        {
+          "organization": "lf-charities",
+          "type": "hosted",
+          "via": {
+            "en": "via Project Jupyter",
+            "zh": "通过 Project Jupyter"
+          },
+          "evidence": {
+            "url": "https://www.linuxfoundation.org/press/lf-charities-welcomes-project-jupyter-expanding-role-in-data-science-and-furthering-community-innovation",
+            "verifiedOn": "2027-01-01",
+            "marker": "is now hosted by LF Charities"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "Project Jupyter’s Software Steering Council has jurisdiction over cross-project software decisions. Jupyter Notebook is part of Jupyter Frontends.",
+          "zh": "Project Jupyter 的软件指导委员会负责跨子项目的软件事务决策。Jupyter Notebook 属于 Jupyter Frontends。"
+        },
+        "evidence": {
+          "url": "https://jupyter.org/governance/software-steering-council/",
+          "verifiedOn": "2027-01-01",
+          "marker": "has jurisdiction over software-related decisions"
+        }
+      }
+    },
+    "kai-scheduler": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kai-scheduler/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox maturity level"
+          }
+        }
+      ]
+    },
+    "kaito": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kaito/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox maturity level"
+          }
+        }
+      ]
+    },
+    "koordinator": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/koordinator/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox maturity level"
+          }
+        }
+      ]
+    },
+    "kserve": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kserve/",
+            "verifiedOn": "2027-01-01",
+            "marker": "incubating maturity level"
+          }
+        }
+      ]
+    },
+    "kuberay": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/kuberay/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox maturity level"
+          }
+        }
+      ]
+    },
+    "llm-d": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "sandbox",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/llm-d/",
+            "verifiedOn": "2027-01-01",
+            "marker": "sandbox maturity level"
+          }
+        }
+      ]
+    },
+    "milvus": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "stage": "graduated",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/milvus/",
+            "verifiedOn": "2027-01-01",
+            "marker": "is a graduated-stage project"
+          }
+        }
+      ]
+    },
+    "mlflow": {
+      "affiliations": [
+        {
+          "organization": "linux-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://mlflow.org/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Backed by Linux Foundation"
+          },
+          "donation": {
+            "url": "https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation",
+            "verifiedOn": "2027-01-01",
+            "marker": "contribute MLflow to the Linux Foundation"
+          }
+        }
+      ]
+    },
+    "modelcontextprotocol": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/model-context-protocol",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          },
+          "donation": {
+            "url": "https://aaif.io/news/anthropic-donating-mcp-aaif",
+            "verifiedOn": "2027-01-01",
+            "marker": "donating the Model Context Protocol"
+          }
+        }
+      ],
+      "technical": {
+        "type": "committee",
+        "summary": {
+          "en": "The project publishes maintainer roles and the responsibilities of its MCP Steering Group.",
+          "zh": "项目公开了各级维护者的角色以及 MCP 指导小组的职责。"
+        },
+        "evidence": {
+          "url": "https://modelcontextprotocol.io/community/governance",
+          "verifiedOn": "2027-01-01",
+          "marker": "MCP Steering Group"
+        }
+      }
+    },
+    "onnx": {
+      "affiliations": [
+        {
+          "organization": "lf-ai-data",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://lfaidata.foundation/projects/onnx/",
+            "verifiedOn": "2027-01-01",
+            "marker": "ONNX is an open format"
+          }
+        }
+      ]
+    },
+    "open-sandbox": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/opensandbox",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "openclaw": {
+      "affiliations": [
+        {
+          "organization": "openclaw-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://openclaw.ai/blog/introducing-openclaw-foundation",
+            "verifiedOn": "2027-01-01",
+            "marker": "stewarding OpenClaw as open and independent"
+          }
+        }
+      ]
+    },
+    "openenv": {
+      "affiliations": [
+        {
+          "organization": "aaif",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://aaif.io/projects/openenv",
+            "verifiedOn": "2027-01-01",
+            "marker": "AAIF"
+          }
+        }
+      ]
+    },
+    "pandas": {
+      "affiliations": [
+        {
+          "organization": "numfocus",
+          "type": "fiscal",
+          "evidence": {
+            "url": "https://numfocus.org/project/pandas",
+            "verifiedOn": "2027-01-01",
+            "marker": "NumFOCUS Sponsored Project"
+          }
+        }
+      ]
+    },
+    "pytorch": {
+      "affiliations": [
+        {
+          "organization": "pytorch-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://pytorch.org/blog/driving-the-future-of-open-source-ai-an-update-from-pytorch-foundation-projects/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Module maintainers lead individual modules. Core maintainers set overall direction, with a lead core maintainer making decisions that are not resolved elsewhere.",
+          "zh": "模块维护者负责各自模块，核心维护者确定项目整体方向，首席核心维护者负责未能在其他层级解决的决策。"
+        },
+        "evidence": {
+          "url": "https://docs.pytorch.org/docs/2.16/community/governance.html",
+          "verifiedOn": "2027-01-01",
+          "marker": "who is the catch-all decision maker"
+        }
+      }
+    },
+    "ray": {
+      "affiliations": [
+        {
+          "organization": "pytorch-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://pytorch.org/blog/driving-the-future-of-open-source-ai-an-update-from-pytorch-foundation-projects/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
+          }
+        }
+      ]
+    },
+    "superset": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/superset.json",
+            "verifiedOn": "2027-01-01",
+            "marker": "https://github.com/apache/superset.git"
+          }
+        }
+      ]
+    },
+    "vllm": {
+      "affiliations": [
+        {
+          "organization": "pytorch-foundation",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://pytorch.org/blog/driving-the-future-of-open-source-ai-an-update-from-pytorch-foundation-projects/",
+            "verifiedOn": "2027-01-01",
+            "marker": "Foundation hosts six projects, including PyTorch, vLLM, DeepSpeed, Ray"
+          }
+        }
+      ],
+      "technical": {
+        "type": "maintainer-led",
+        "summary": {
+          "en": "Core Maintainers plan the project and make technical decisions. The published governance process also defines how contributors become maintainers.",
+          "zh": "核心维护者制定项目计划并作出技术决策。公开治理流程也规定了贡献者如何成为维护者。"
+        },
+        "evidence": {
+          "url": "https://docs.vllm.ai/en/latest/governance/process/",
+          "verifiedOn": "2027-01-01",
+          "marker": "Core Maintainers function like a project planning and decision making committee"
+        }
+      }
+    },
+    "volcano": {
+      "affiliations": [
+        {
+          "organization": "cncf",
+          "type": "hosted",
+          "stage": "incubating",
+          "evidence": {
+            "url": "https://www.cncf.io/projects/volcano/",
+            "verifiedOn": "2027-01-01",
+            "marker": "incubating maturity level"
+          }
+        }
+      ]
+    },
+    "yunikorn": {
+      "affiliations": [
+        {
+          "organization": "apache",
+          "type": "hosted",
+          "evidence": {
+            "url": "https://projects.apache.org/json/projects/yunikorn.json",
+            "verifiedOn": "2027-01-01",
+            "marker": "https://github.com/apache/yunikorn-core.git"
+          }
+        }
+      ]
+    }
+  }
+}

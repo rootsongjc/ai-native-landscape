@@ -1,0 +1,67 @@
+---
+// The PDF edition: fixed A4 pages that share the charts of the web page. It is printed by
+// `npm run report:pdf` and is not linked from the site.
+import '../styles/annual-report.css';
+import { CHAPTERS, reportContext } from './report/context.mjs';
+import { SITE, localizedPath } from '../lib/landscape.mjs';
+import Terrain from './report/Terrain.astro';
+import Surge from './report/Surge.astro';
+import Newcomers from './report/Newcomers.astro';
+import Authorship from './report/Authorship.astro';
+import Readers from './report/Readers.astro';
+import Languages from './report/Languages.astro';
+import Gravity from './report/Gravity.astro';
+import Hubs from './report/Hubs.astro';
+import Dependence from './report/Dependence.astro';
+import Rankings from './report/Rankings.astro';
+import Explorer from './report/Explorer.astro';
+import Departures from './report/Departures.astro';
+import Watchlist from './report/Watchlist.astro';
+import Method from './report/Method.astro';
+import KeyFigures from './report/KeyFigures.astro';
+
+const { lang = 'en', year } = Astro.props;
+const ctx = await reportContext(year, lang, { print: true });
+const { r, t, c, categoryNames } = ctx;
+const charts = { surge: Surge, newcomers: Newcomers, authorship: Authorship, readers: Readers, languages: Languages, gravity: Gravity, hubs: Hubs, dependence: Dependence, rankings: Rankings, explorer: Explorer, departures: Departures, watchlist: Watchlist, method: Method };
+const chapters = CHAPTERS.map((id, index) => ({ id, page: index + 3, ...c[id], title: c.pdf.titles?.[id] || c[id].title, Chart: charts[id] }));
+const site = SITE.url.replace(/\/$/, '');
+const online = `${site}${localizedPath(`/reports/${year}/`, lang)}`;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>{c.title}</title>
+  </head>
+  <body>
+    <article class="ar ar--print" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+      <section class="ar-page ar-page--cover">
+        <p class="ar-edition"><b>{year}</b><span>AI Native Landscape<br />{t.reportName}</span></p>
+        <h1>{c.thesis}</h1>
+        <p class="ar-deck">{c.description}</p>
+        <Terrain ctx={ctx} labels={11} />
+        <p class="ar-byline">{c.pdf.byline}<span>{site.replace('https://', '')}</span></p>
+      </section>
+      <section class="ar-page ar-page--night">
+        <h2>{c.pdf.contents}</h2>
+        <ol class="ar-contents">{chapters.map(({ id, title, page }) => <li><a href={`#${id}`}>{title}</a><b>{page}</b></li>)}</ol>
+        <KeyFigures ctx={ctx} />
+        <p class="ar-legend">{r.categories.map(({ key, count }) => <span data-c={key}>{categoryNames[key]} <small>{count}</small></span>)}</p>
+        <p class="ar-note">{c.terrain}</p>
+        <p class="ar-folio"><span>{c.title}</span><b>2</b></p>
+      </section>
+      {chapters.map(({ id, page, title, body = [], note, Chart }) => (
+        <section id={id} class:list={['ar-page', `ar-chapter--${id}`, id === 'watchlist' && 'ar-page--night']}>
+          <header class="ar-band"><h2>{title}</h2></header>
+          {body.length > 0 && <div class="ar-text">{body.map((paragraph) => <p>{id === 'explorer' ? c.pdf.explorer : id === 'rankings' ? c.pdf.rankings : paragraph}</p>)}</div>}
+          <div class="ar-charts"><Chart ctx={ctx} /></div>
+          {note && <p class="ar-note">{note}</p>}
+          {id === 'method' && <p class="ar-online">{c.pdf.back}<br /><a href={online}>{online.replace('https://', '')}</a></p>}
+          <p class="ar-folio"><span>{c.title}</span><b>{page}</b></p>
+        </section>
+      ))}
+    </article>
+  </body>
+</html>

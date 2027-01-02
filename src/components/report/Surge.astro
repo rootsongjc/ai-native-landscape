@@ -1,0 +1,47 @@
+---
+import { stack, spread } from '../../lib/annual-report-charts.mjs';
+
+const { ctx } = Astro.props;
+const { r, f, t, c, categoryNames } = ctx;
+const series = [...r.categories].sort((a, b) => b.commits - a.commits).map((category) => ({ key: category.key, values: category.monthly }));
+const max = 400000 * Math.ceil(Math.max(...r.totals.monthlyCommits) / 400000);
+const layers = stack(series, 1000, 400, max);
+const ends = spread(layers, 6.2);
+const gridlines = [0.25, 0.5, 0.75, 1].map((part) => part * max);
+
+const established = r.projects.filter((project) => project.previousCommits >= 200);
+const edges = [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3];
+const bins = [-Infinity, ...edges].map((from, index) => {
+  const to = edges[index] ?? Infinity;
+  const own = established.filter((project) => { const ratio = Math.log2(project.commitsTotal / project.previousCommits); return ratio >= from && ratio < to; });
+  return { from, to, count: own.length };
+});
+const tallest = Math.max(...bins.map(({ count }) => count));
+const ratio = (power) => f.times(2 ** power);
+const medianAt = (1 + (Math.log2(1 + r.momentum.medianGrowth) + 3) / 0.5) / bins.length * 100;
+---
+<figure class="ar-fig">
+  <figcaption>{t.measures.commits} · {r.year}</figcaption>
+  <div class="ar-area">
+    <div class="ar-plot" style="--h:380px">
+      {gridlines.map((value) => <i class="ar-grid" style={`bottom:${(value / max) * 100}%`}><em>{f.big(value)}</em></i>)}
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        {layers.map(({ key, path }) => <path class="ar-layer" data-c={key} d={path} vector-effect="non-scaling-stroke" />)}
+      </svg>
+      {r.totals.monthlyCommits.map((total, month) => <i class="ar-slice" style={`left:${((month - 0.5) / 11) * 100}%;width:${100 / 11}%`} data-tip={`${f.month(month)}\n${f.int(total)} ${t.perMonth}\n${series.map(({ key, values }) => `${categoryNames[key]}  ${f.int(values[month])}`).join('\n')}`} />)}
+      <div class="ar-months">{[0, 2, 4, 6, 8, 11].map((month) => <span style={`left:${(month / 11) * 100}%`}>{f.month(month)}</span>)}</div>
+    </div>
+    <div class="ar-ends">{ends.map(({ key, at }) => <span data-c={key} style={`top:${at}%`}>{categoryNames[key]}</span>)}</div>
+  </div>
+</figure>
+<figure class="ar-fig">
+  <figcaption>{c.surge.histogram}</figcaption>
+  <div class="ar-histogram">
+    {bins.map(({ from, to, count }) => (
+      <i class:list={[from < 0 ? 'is-down' : 'is-up']} style={`--v:${(count / tallest) * 100}%`} data-tip={`${from === -Infinity ? `< ${ratio(to)}` : to === Infinity ? `≥ ${ratio(from)}` : `${ratio(from)} – ${ratio(to)}`}\n${count} ${t.projects}`}><b>{count}</b></i>
+    ))}
+    <span class="ar-median" style={`left:${medianAt}%`}><em>{t.median} {f.times(1 + r.momentum.medianGrowth)}</em></span>
+  </div>
+  <div class="ar-histogram-axis">{[-3, -2, -1, 0, 1, 2, 3].map((power) => <span style={`left:${((1 + (power + 3) / 0.5) / bins.length) * 100}%`}>{power === 0 ? '1×' : power < 0 ? `1/${2 ** -power}` : `${2 ** power}×`}</span>)}</div>
+  <div class="ar-poles"><span>← {t.fewer}</span><span>{t.more} →</span></div>
+</figure>
